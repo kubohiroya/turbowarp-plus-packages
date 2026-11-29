@@ -39,6 +39,7 @@ localProtocols: [file:, link:, workspace:, portal:, patch:]
 #   3. Is it another non-editor app, documentation site or shared
 #      documentation infrastructure still under development?       -> in-development
 #   4. Is it a standalone project-development command?             -> toolchain
+#      Is it a shared SB3 storage-format contract or library?       -> project-formats
 #      Is it a build plugin or reusable tool library?               -> toolchain-components
 #      Is it a shared extension template or manifest contract?      -> contracts
 #   5. Does it define the editor host interface or provide a shared
@@ -74,17 +75,19 @@ localProtocols: [file:, link:, workspace:, portal:, patch:]
 
 categories:
   # Includes: standalone commands for building SB3 projects and preparing
-  #   a project repository for development with the editor.
+  #   a project repository for development with the editor or a packaged app.
   # Excludes: build plugins and tool libraries (-> toolchain-components),
+  #   shared SB3 storage-format contracts (-> project-formats),
   #   shared extension templates and manifest contracts (-> contracts).
   - id: toolchain
     title: Standalone Tools
     titleJa: 単独で使うツール
-    description: Commands for managing SB3 projects and preparing project repositories.
-    descriptionJa: コマンドから使える、SB3 の展開・検査・ビルドとプロジェクトリポジトリの準備ツール。
+    description: Commands for managing SB3 projects and preparing editor or packaged-app repositories.
+    descriptionJa: コマンドから使える、SB3 の展開・検査・ビルドとエディター・アプリ用プロジェクトの準備ツール。
     packages:
       - sb3-toolchain
       - turbowarp-plus-project-folder-starter
+      - turbowarp-app-template
 
   # Includes: plugins and libraries embedded in another project's build
   #   or preview workflow; these do not expose their own standalone command.
@@ -99,6 +102,19 @@ categories:
       - vite-plugin-turbowarp-extension
       - turbowarp-sb3-source-builder
       - turbowarp-local-preview
+
+  # Includes: SB3 storage-format contracts shared by the editor and build tools.
+  # Excludes: editor-only UI (-> editor-extensions), loading/review support
+  #   (-> shell), and commands that build or scaffold projects (-> toolchain).
+  # Keep this below its consumers: the format library uses the loader, while
+  #   editor libraries and application scaffolding use standalone build tools.
+  - id: project-formats
+    title: Project Formats
+    titleJa: プロジェクト保存形式
+    description: Shared SB3 storage-format contracts and libraries for editors and build tools.
+    descriptionJa: エディターとビルドツールで共有する、SB3 の保存形式の共通仕様・ライブラリ。
+    packages:
+      - turbowarp-sb3-save-format
 
   # Includes: only the TurboWarp-Plus-Editor web and desktop distributions.
   # Excludes: editor-only libraries (-> editor-extensions), the shared host
@@ -116,6 +132,7 @@ categories:
   # Includes: editor-only libraries, such as the workspace UI.
   # Excludes: contracts shared by extensions (-> contracts), packaged-app
   #   infrastructure and shared extension loading/review support (-> shell),
+  #   shared SB3 storage-format contracts (-> project-formats),
   #   and host interfaces, shared project test runners and test runtimes (-> editor-testing).
   - id: editor-extensions
     title: Editor Extensions
@@ -124,7 +141,6 @@ categories:
     descriptionJa: エディターの機能を拡張する専用ライブラリ・構成要素。
     packages:
       - turbowarp-document-editor
-      - turbowarp-sb3-save-format
       - turbowarp-script-transfer
       - turbowarp-plus-editor-workbench
       - turbowarp-plus-editor-guide
@@ -181,9 +197,10 @@ categories:
   #   core and its extension catalog/review UI. Keep loading and review support
   #   together: the UI uses the loader, whose tests use the UI's catalog parser.
   #   The core is shared by the editor and generated apps through host-owned
-  #   trust and registration ports. Includes the template a packaged app starts from.
+  #   trust and registration ports. App scaffolding commands belong in toolchain.
   #   Every app depends on turbowarp-app-shell.
-  # Excludes: the editor (-> foundation), build-time preview (-> toolchain),
+  # Excludes: the editor (-> foundation), build-time preview (-> toolchain-components),
+  #   standalone app scaffolding commands (-> toolchain),
   #   and the apps themselves (-> apps).
   - id: shell
     title: App Shell
@@ -197,7 +214,6 @@ categories:
       - turbowarp-extension-security-dialog
       - turbowarp-title-menu
       - turbowarp-live-reload-controller
-      - turbowarp-app-template
 
   # Includes: contracts that packages in several categories implement or
   #   consume (named data, named functions, runtime expressions, structured

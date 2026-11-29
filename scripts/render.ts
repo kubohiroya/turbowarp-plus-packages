@@ -1011,6 +1011,7 @@ function sandboxBadge(pkg: DashboardPackage) {
 const categoryIconPaths: Record<string, string> = {
   toolchain: 'M4 6h16M4 12h16M4 18h16M8 4v4m8 2v4m-6 2v4',
   'toolchain-components': 'm12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5',
+  'project-formats': 'M6 3h8l4 4v14H6zM14 3v5h4M9 12h6v6H9z',
   foundation: 'M3 4h18v13H3zM8 21h8m-4-4v4M3 8h18',
   'editor-extensions': 'M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm11 3h5m-2.5-2.5v5',
   'editor-testing': 'M9 4h6m-5 0v6L5 18a1.2 1.2 0 0 0 1 2h12a1.2 1.2 0 0 0 1-2l-5-8V4M8 15h8',
@@ -1623,7 +1624,7 @@ async function main() {
     'infrastructure:contracts': ['Extension Development Support', '拡張開発基盤',
       'Templates, manifest contracts and shared APIs used to develop extensions.', '拡張を開発するためのテンプレート・マニフェスト契約・共通API。'],
     'infrastructure:shell': ['App Runtime Support', 'アプリ実行基盤',
-      'App shells, runtime adapters, extension loading, live reload and app templates.', 'アプリシェル・ランタイム接続・拡張読み込み・ライブリロード・アプリ雛形。'],
+      'App shells, runtime adapters, extension loading and live reload.', 'アプリシェル・ランタイム接続・拡張読み込み・ライブリロード。'],
     'infrastructure:spatial': ['Support Libraries: 3D & Space', '補助ライブラリ（3D・空間）',
       'Libraries used by extensions and apps to process scene descriptions.', '機能拡張やアプリがシーン記述を処理するために利用するライブラリ。'],
     'infrastructure:camera': ['Support Libraries: QR Codes', '補助ライブラリ（QRコード）',

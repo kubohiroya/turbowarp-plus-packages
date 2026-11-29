@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { loadCatalog } from '../scripts/lib/catalog.ts';
 import { categoryCycles, categoryNetwork, categoryRelationships } from '../scripts/lib/relationships.ts';
 import type { DashboardPackage, Dependency } from '../scripts/lib/types.ts';
 
@@ -12,6 +14,26 @@ function pkg(repo: string, category: string, dependencies: [string, Dependency['
     })),
   };
 }
+
+test('catalog keeps shared SB3 formats below tools and editor consumers without a category cycle', async () => {
+  const catalog = await loadCatalog(fileURLToPath(new URL('../catalog.yaml', import.meta.url)));
+  const declared: [string, [string, Dependency['kind']][]][] = [
+    ['sb3-toolchain', [['turbowarp-sb3-save-format', 'prod']]],
+    ['turbowarp-sb3-save-format', [['turbowarp-extension-loader', 'prod']]],
+    ['turbowarp-app-template', [['turbowarp-app-shell', 'prod'], ['sb3-toolchain', 'dev']]],
+    ['turbowarp-app-shell', []],
+    ['turbowarp-extension-loader', [['turbowarp-extension-manifest', 'prod']]],
+    ['turbowarp-extension-manifest', [['vite-plugin-turbowarp-extension', 'dev']]],
+    ['vite-plugin-turbowarp-extension', []],
+    ['turbowarp-plus-editor-workbench', [['sb3-toolchain', 'peer'], ['turbowarp-sb3-save-format', 'dev']]],
+  ];
+  const packages = declared.map(([repo, dependencies]) => {
+    const entry = catalog.entries.find((entry) => entry.repo === repo);
+    assert.ok(entry, repo);
+    return pkg(repo, entry.category, dependencies);
+  });
+  assert.deepEqual(categoryCycles(packages), []);
+});
 
 test('category diagrams resolve exact names and preserve incoming/outgoing kinds without inventing edges', () => {
   const packages = [
