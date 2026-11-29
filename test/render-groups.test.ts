@@ -54,9 +54,10 @@ test('dashboard separates runnable extensions, support and forks without losing 
     for (const repo of ['turbowarp-extension-template', 'turbowarp-extension-manifest', 'turbowarp-extension-data-editor',
       'turbowarp-document-source', 'turbowarp-app-shell', 'turbowarp-runtime-adapter', 'turbowarp-extension-loader',
       'turbowarp-extension-security-dialog',
-      'turbowarp-live-reload-controller', 'turbowarp-app-template', 'turbowarp-scene-graph', 'qrcode-structured-append', 'future-library']) {
+      'turbowarp-live-reload-controller', 'turbowarp-sb3-save-format', 'turbowarp-scene-graph', 'qrcode-structured-append', 'future-library']) {
       assert.ok(repos('infrastructure').includes(repo), repo);
     }
+    assert.ok(repos('toolchain').includes('turbowarp-app-template'));
     const rows = [...groups.keys()].flatMap(repos);
     assert.equal(rows.length, packages.length - 1);
     assert.equal(new Set(rows).size, rows.length);
