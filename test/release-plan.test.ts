@@ -46,9 +46,9 @@ test('postorder traverses the upstream closure once and propagates planned versi
   const plan = createReleasePlan(input, '@family/a');
   assert.deepEqual(plan.order, ['d', 'b', 'c', 'a']);
   assert.equal(plan.ready, true);
-  assert.deepEqual(plan.steps.map(s => s.nextVersion), ['1.3.0', '1.3.0', '1.3.0', '1.3.0']);
+  assert.deepEqual(plan.steps.map(s => s.nextVersion), ['1.3.0', '1.2.4', '1.2.4', '1.2.4']);
+  assert.deepEqual(plan.steps.map(s => s.versionChange), ['minor', 'patch', 'patch', 'patch']);
   assert.equal(plan.steps[3].dependencyUpdates.length, 2);
-  assert.equal(plan.steps[3].versionChange, 'minor');
   assert(plan.steps[3].dependencyUpdates.every(update => update.source === 'planned'));
   assert.deepEqual(plan.publishTargets.map(p => p.name), ['@family/d', '@family/b', '@family/c', '@family/a']);
   assert.equal(plan.publishTargets[0].headSha, 'head-d');
@@ -70,7 +70,7 @@ test('an unchanged closure produces no releases or bumps', () => {
 test('reconciliation includes an npm/GitHub mismatch and propagates the new baseline in DFS order', () => {
   const upstream = pkg('b');
   upstream.revision!.tag!.name = 'v1.0.0';
-  const input = report(pkg('a', { dependencies: [dep('b', '^1.2.3')] }), upstream);
+  const input = report(pkg('a', { dependencies: [dep('b', '1.2.3')] }), upstream);
   const normal = createReleasePlan(input, 'a');
   assert.deepEqual(normal.publishTargets, []);
   const reconciled = createReleasePlan(input, 'a', { reconcile: true });
@@ -78,12 +78,12 @@ test('reconciliation includes an npm/GitHub mismatch and propagates the new base
   assert.deepEqual(reconciled.order, ['b', 'a']);
   assert(reconciled.steps[0].reasons.includes('github-registration'));
   assert.equal(reconciled.steps[0].sourceChanges, 'unknown', 'missing tags do not prove source changes');
-  assert.deepEqual(reconciled.publishTargets.map(target => target.version), ['1.3.0', '1.3.0']);
-  assert.equal(reconciled.steps[1].dependencyUpdates[0].to, '^1.3.0');
+  assert.deepEqual(reconciled.publishTargets.map(target => target.version), ['1.3.0', '1.2.4']);
+  assert.equal(reconciled.steps[1].dependencyUpdates[0].to, '1.3.0');
 });
 
 test('published upstream updates preserve exact, caret and tilde dependency styles, including dev and optional', () => {
-  const input = report(pkg('a', { dependencies: [dep('b', '1.0.0'), dep('b', '^1.0.0', 'dev'),
+  const input = report(pkg('a', { dependencies: [dep('b', '1.0.0'), dep('b', '^0.9.0', 'dev'),
     dep('b', '~1.0.0', 'optional')] }), pkg('b'));
   const plan = createReleasePlan(input, 'a');
   assert.deepEqual(plan.steps[1].dependencyUpdates.map(u => [u.field, u.to, u.source]), [
@@ -91,7 +91,49 @@ test('published upstream updates preserve exact, caret and tilde dependency styl
     ['optionalDependencies', '~1.2.3', 'published'],
   ]);
   assert.equal(plan.steps[0].action, 'none');
-  assert.equal(plan.steps[1].nextVersion, '1.3.0');
+  assert.equal(plan.steps[1].nextVersion, '1.2.4');
+});
+
+test('caret and tilde ranges that already accept the upstream version are left alone and stop propagation', () => {
+  const input = report(ahead('core'), pkg('lib', { dependencies: [dep('core', '^1.2.0'), dep('core', '~1.2.0', 'dev')] }),
+    pkg('app', { dependencies: [dep('lib', '1.2.3')] }));
+  input.packages[0].revision!.aheadBy = 1;
+  const plan = createDownstreamReleasePlan(input, 'core', { patch: true });
+  const step = (repo: string) => plan.steps.find(s => s.repo === repo)!;
+  assert.equal(step('core').nextVersion, '1.2.4');
+  assert.equal(step('lib').action, 'none');
+  assert.deepEqual(step('lib').dependencyUpdates, []);
+  assert.deepEqual(step('lib').satisfiedDependencies!.map(e => [e.field, e.range, e.targetVersion, e.source]), [
+    ['dependencies', '^1.2.0', '1.2.4', 'planned'], ['devDependencies', '~1.2.0', '1.2.4', 'planned'],
+  ]);
+  assert.equal(step('app').action, 'none');
+  assert.deepEqual(plan.publishTargets.map(t => t.name), ['@family/core']);
+  assert.match(formatReleasePlan(plan), /範囲内: dependencies.@family\/core \^1.2.0 が 1.2.4 を満たすため更新しません/);
+});
+
+test('a 0.x minor leaves a caret range, so the dependent takes one patch and its own dependents stop there', () => {
+  const zero = (p: DashboardPackage) => {
+    p.manifest!.version = '0.4.0'; p.npm = { ...p.npm!, latest: '0.4.0', versions: ['0.4.0'] };
+    p.revision!.tag!.name = 'v0.4.0'; return p;
+  };
+  const input = report(zero(ahead('core')), zero(pkg('lib', { dependencies: [dep('core', '^0.4.0')] })),
+    zero(pkg('app', { dependencies: [dep('lib', '^0.4.0')] })));
+  const plan = createDownstreamReleasePlan(input, 'core');
+  const step = (repo: string) => plan.steps.find(s => s.repo === repo)!;
+  assert.equal(step('core').nextVersion, '0.5.0');
+  assert.equal(step('lib').dependencyUpdates[0].to, '^0.5.0');
+  assert.equal(step('lib').nextVersion, '0.4.1');
+  assert.equal(step('lib').versionChange, 'patch');
+  assert.equal(step('app').action, 'none');
+  assert.deepEqual(step('app').satisfiedDependencies!.map(e => e.targetVersion), ['0.4.1']);
+});
+
+test('a dependent with its own commits still takes a minor even when a dependency also moved', () => {
+  const input = report(ahead('core'), ahead('lib', { dependencies: [dep('core', '1.2.3')] }));
+  const plan = createDownstreamReleasePlan(input, ['core', 'lib']);
+  const lib = plan.steps.find(s => s.repo === 'lib')!;
+  assert.deepEqual(lib.reasons, ['dependency-update', 'commits-ahead']);
+  assert.equal(lib.nextVersion, '1.3.0');
 });
 
 test('a test-only dependency release alone does not publish the dependent or its own dependents', () => {
@@ -108,15 +150,15 @@ test('a test-only dependency release alone does not publish the dependent or its
 });
 
 test('a test-only range is raised together when the dependent publishes for another reason', () => {
-  const testOnly = { ...dep('editor', '^1.2.3', 'dev'), testOnly: true as const };
+  const testOnly = { ...dep('editor', '1.2.3', 'dev'), testOnly: true as const };
   const input = report(ahead('editor'), ahead('contract'),
-    pkg('extension', { dependencies: [dep('contract', '^1.2.3'), testOnly] }));
+    pkg('extension', { dependencies: [dep('contract', '1.2.3'), testOnly] }));
   const plan = createDownstreamReleasePlan(input, ['editor', 'contract']);
   const extension = plan.steps.find(s => s.repo === 'extension')!;
   assert.equal(extension.action, 'publish');
   assert.deepEqual(extension.reasons, ['dependency-update']);
   assert.deepEqual(extension.dependencyUpdates.map(u => [u.field, u.name, u.to]), [
-    ['dependencies', '@family/contract', '^1.3.0'], ['devDependencies', '@family/editor', '^1.3.0'],
+    ['dependencies', '@family/contract', '1.3.0'], ['devDependencies', '@family/editor', '1.3.0'],
   ]);
 });
 
@@ -172,10 +214,8 @@ test('a cycle fixture stays on the published version when both packages have oth
   assert.equal(plan.ready, true);
   assert.equal(loader.action, 'publish');
   assert.equal(plan.steps.find(s => s.repo === 'dialog')!.nextVersion, '1.3.0');
-  assert.deepEqual(loader.dependencyUpdates.find(u => u.name === '@family/dialog'), {
-    field: 'devDependencies', name: '@family/dialog', upstreamRepo: 'dialog',
-    from: '^1.0.0', to: '^1.2.3', targetVersion: '1.2.3', source: 'published',
-  });
+  assert.equal(loader.dependencyUpdates.find(u => u.name === '@family/dialog'), undefined);
+  assert.equal(loader.satisfiedDependencies!.find(e => e.name === '@family/dialog'), undefined);
 });
 
 test('an unavailable or incompatible published fixture does not bypass cycle detection', () => {
@@ -237,9 +277,9 @@ test('git, workspace, alias and unsupported complex ranges are never silently re
   }
 });
 
-test('peer proposals preserve simple styles or extend complex ranges without claiming compatibility', () => {
+test('peer proposals preserve simple styles or replace complex ranges without claiming compatibility', () => {
   for (const [range, to] of [['0.9.0', '1.2.3'], ['^0.9.0', '^1.2.3'], ['~0.9.0', '~1.2.3'],
-    ['>=0.1 <1', '>=0.1 <1 || 1.2.3']]) {
+    ['>=0.1 <1', '^1.2.3'], ['>=0.1 <1 || 0.9.5', '^1.2.3']]) {
     const plan = createReleasePlan(report(pkg('a', { dependencies: [dep('b', range, 'peer')] }), pkg('b')), 'a');
     assert.equal(plan.ready, true, range);
     assert.equal(plan.applyReady, false);
@@ -400,7 +440,7 @@ test('known dependency edits still justify one minor bump when the source baseli
     assert.equal(plan.ready, true);
     assert.equal(plan.steps[1].sourceChanges, 'unknown');
     assert.deepEqual(plan.steps[1].reasons, ['dependency-update']);
-    assert.equal(plan.steps[1].nextVersion, '1.3.0');
+    assert.equal(plan.steps[1].nextVersion, '1.3.0', 'an unknown source may hide its own changes');
     assert.equal(plan.publishTargets[0].name, '@family/a');
     assert(plan.steps[1].issues.some(i => i.severity === 'warning'));
   }
@@ -497,8 +537,8 @@ test('malformed snapshot fields produce input errors', () => {
 
 test('human output includes order, version decisions, dependency changes, pins and targets', () => {
   const rendered = formatReleasePlan(createReleasePlan(report(pkg('a', { dependencies: [dep('b')] }), ahead('b')), 'a'));
-  for (const pattern of [/計画のみ/, /処理順: b → a/, /head-a/, /1.2.3 → 1.3.0/, /dependencies.@family\/b/,
-    /公開対象: 2件/, /@family\/a@1.3.0/]) assert.match(rendered, pattern);
+  for (const pattern of [/計画のみ/, /処理順: b → a/, /head-a/, /1.2.3 → 1.3.0/, /1.2.3 → 1.2.4 \(patch\)/,
+    /dependencies.@family\/b/, /公開対象: 2件/, /@family\/a@1.2.4/]) assert.match(rendered, pattern);
 });
 
 test('CLI writes only stdout, works offline, validates flags, and reports blockers with exit code 2', async () => {

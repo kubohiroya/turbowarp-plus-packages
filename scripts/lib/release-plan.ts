@@ -23,6 +23,16 @@ export interface DependencyUpdate {
   source: 'planned' | 'published';
 }
 
+/** A dependency whose current specification already accepts the upstream version, so it is left alone. */
+export interface SatisfiedDependency {
+  field: DependencyField;
+  name: string;
+  upstreamRepo: string;
+  range: string;
+  targetVersion: string;
+  source: 'planned' | 'published';
+}
+
 export interface PackagePlan {
   repo: string;
   repository: string;
@@ -36,6 +46,12 @@ export interface PackagePlan {
   action: 'none' | 'publish' | 'update-only' | 'blocked';
   reasons: string[];
   dependencyUpdates: DependencyUpdate[];
+  /**
+   * Upstream releases this step accepts without a change: the propagation stops here for them.
+   * Only releases planned in this run are listed; already published versions are not news.
+   * Plans saved before this field existed omit it.
+   */
+  satisfiedDependencies?: SatisfiedDependency[];
   issues: PlanIssue[];
 }
 
@@ -280,7 +296,7 @@ function planPackage(
     currentVersion: pkg.manifest?.version ?? null,
     publishedVersion: pkg.npm?.published ? pkg.npm.latest ?? null : null,
     nextVersion: null, versionChange: 'none', sourceChanges: 'unknown', action: 'none',
-    reasons: [], dependencyUpdates: [], issues: [],
+    reasons: [], dependencyUpdates: [], satisfiedDependencies: [], issues: [],
   };
   const issue = (code: string, message: string, severity: PlanIssue['severity'] = 'blocker') =>
     step.issues.push({ severity, code, message });
@@ -339,7 +355,14 @@ function planPackage(
     }
     if (referenceOnly || (affected && !affected.has(upstream.repo))) continue;
     const range = dep.range.trim();
-    if (dep.kind === 'peer' && semver.satisfies(version, range)) continue;
+    const field = FIELDS.find((field) => DEPENDENCY_KINDS[field] === dep.kind)!;
+    const source = plannedRelease ? 'planned' as const : 'published' as const;
+    // A range that already accepts the upstream version is a compatibility promise, not a stale pin.
+    // Raising its lower bound would make this package release only to repeat what the range says.
+    const accept = () => {
+      if (plannedRelease) step.satisfiedDependencies!.push({ field, name: dep.name, upstreamRepo: upstream.repo, range, targetVersion: version, source });
+    };
+    if (dep.kind === 'peer' && semver.satisfies(version, range)) { accept(); continue; }
     const match = /^(\^|~)?(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?)$/.exec(range);
     const simple = match && semver.valid(match[2]) ? match : null;
     if (simple && semver.gt(simple[2], version)) {
@@ -347,20 +370,18 @@ function planPackage(
       continue;
     }
     if (simple && range === `${simple[1] ?? ''}${version}`) continue;
-    if (!simple && dep.kind !== 'peer' && semver.validRange(range) && semver.satisfies(version, range)) continue;
+    if (simple?.[1] && semver.satisfies(version, range)) { accept(); continue; }
+    if (!simple && dep.kind !== 'peer' && semver.validRange(range) && semver.satisfies(version, range)) { accept(); continue; }
     let to = simple ? `${simple[1] ?? ''}${version}` : null;
     if (dep.kind === 'peer' && (simple || semver.validRange(range))) {
-      to ??= `${range} || ${version}`;
+      // Replace the range rather than append `|| <version>`: an enumeration hides which versions were verified.
+      to ??= `^${version}`;
       review('peer-compatibility', `${dep.name}: ${range} → ${to} を提案します。対象版との互換性は未検証です。`);
     } else if (to === null && upstream.npm?.published && familyGitReference(range, owner, upstream.repo)) {
       to = version;
       review('git-to-npm', `${dep.name}: Git参照をnpm版 ${version} に置換する案です。Git固有の変更・配布内容の同等性は未検証です。`);
     }
-    const update = {
-      field: FIELDS.find((field) => DEPENDENCY_KINDS[field] === dep.kind)!,
-      name: dep.name, upstreamRepo: upstream.repo, from: dep.range, to,
-      targetVersion: version, source: plannedRelease ? 'planned' as const : 'published' as const,
-    };
+    const update = { field, name: dep.name, upstreamRepo: upstream.repo, from: dep.range, to, targetVersion: version, source };
     if (to === null) later(() => issue('range-review', `${dep.name}: ${dep.kind === 'peer' ? 'peer互換性' : '依存指定'} ${range} → ${version} の変更方法を確認してください。`));
     if (held) held.update = update;
     else step.dependencyUpdates.push(update);
@@ -395,7 +416,13 @@ function planPackage(
       step.nextVersion = current;
       step.versionChange = 'initial';
     } else {
-      const increment = semver.prerelease(base) ? 'prerelease' : patch ? 'patch' : 'minor';
+      // A release whose only change is a dependency specification is compatible for its own users,
+      // unless it changes a peer range they must satisfy themselves. An unknown source baseline may
+      // hide changes of its own, so only a confirmed unchanged source qualifies.
+      const dependencyOnly = step.sourceChanges === 'none' &&
+        step.reasons.every((reason) => reason === 'dependency-update') &&
+        !step.dependencyUpdates.some((update) => update.field === 'peerDependencies');
+      const increment = semver.prerelease(base) ? 'prerelease' : patch || dependencyOnly ? 'patch' : 'minor';
       // Do not implicitly promote an older RC manifest beyond a stable registry version.
       const implicitPromotion = Boolean(semver.prerelease(current) && !semver.prerelease(base));
       let next = implicitPromotion ? null : semver.inc(base, increment);
@@ -435,6 +462,9 @@ export function formatReleasePlan(plan: ReleasePlan): string {
       `   理由: ${step.reasons.join(', ') || '計画上の変更なし'}`);
     for (const update of step.dependencyUpdates) {
       lines.push(`   ${update.field}.${update.name}: ${update.from} → ${update.to ?? '要確認'} (対象 ${update.targetVersion}, ${update.source})`);
+    }
+    for (const entry of step.satisfiedDependencies ?? []) {
+      lines.push(`   範囲内: ${entry.field}.${entry.name} ${entry.range} が ${entry.targetVersion} を満たすため更新しません`);
     }
     for (const entry of step.issues) lines.push(`   ${entry.severity} [${entry.code}]: ${entry.message}`);
   }

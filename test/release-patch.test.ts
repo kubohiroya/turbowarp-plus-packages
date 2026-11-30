@@ -13,7 +13,7 @@ const pkg = (repo: string, version: string, dependencies: Dependency[] = []): Da
 const input = (): DashboardReport => {
   const core = pkg('core', '1.2.0'); core.revision!.state = 'unreleased';
   core.revision!.tag!.oid = b; core.revision!.aheadBy = 1;
-  const consumer = pkg('consumer', '4.0.0', [{ name: '@test/core', range: '^1.2.0', kind: 'prod', family: true, local: false, stale: false }]);
+  const consumer = pkg('consumer', '4.0.0', [{ name: '@test/core', range: '1.2.0', kind: 'prod', family: true, local: false, stale: false }]);
   return { generatedAt: '2026-11-21T00:00:00Z', owner: 'test', scope: '@test', site: {}, categories: [], packages: [consumer, core] };
 };
 test('explicit patch planning propagates one patch per consumer in dependency order', () => {
@@ -21,11 +21,11 @@ test('explicit patch planning propagates one patch per consumer in dependency or
   assert.equal(plan.ready, true); assert.equal(plan.patch, true);
   assert.deepEqual(plan.order, ['core', 'consumer']);
   assert.deepEqual(plan.steps.map(s => s.nextVersion), ['1.2.1', '4.0.1']);
-  assert.equal(plan.steps[1].dependencyUpdates[0].to, '^1.2.1');
+  assert.equal(plan.steps[1].dependencyUpdates[0].to, '1.2.1');
 });
-test('the default minor planning policy is unchanged', () => {
+test('by default a changed root takes a minor and a dependency-only consumer takes a patch', () => {
   const plan = createDownstreamReleasePlan(input(), 'core');
-  assert.equal(plan.patch, undefined); assert.deepEqual(plan.steps.map(s => s.nextVersion), ['1.3.0', '4.1.0']);
+  assert.equal(plan.patch, undefined); assert.deepEqual(plan.steps.map(s => s.nextVersion), ['1.3.0', '4.0.1']);
 });
 test('patch selection skips used versions without downgrading or reusing one', () => {
   const report = input(); report.packages[1].npm!.versions!.push('1.2.1');
