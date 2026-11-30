@@ -380,6 +380,31 @@ review-required proposals when `--apply` is requested. Planning alone still
 succeeds with exit code `0` when `ready: true` and `applyReady: false`.
 Review snapshot warnings and actual compatibility before applying.
 
+## Checking the low end of ranges
+
+A shared workflow checks that a library still works at the lowest version each ranged family
+dependency admits (policy: [docs/dependency-range-policy.ja.md](docs/dependency-range-policy.ja.md), 3.5).
+Call it from the library's CI:
+
+```yaml
+jobs:
+  lowest-dependencies:
+    uses: kubohiroya/turbowarp-plus-packages/.github/workflows/lowest-dependencies.yml@main
+    with:
+      node-version: '26'        # defaults to .nvmrc, then 24
+      test-command: npm test    # defaults to npm test / pnpm test
+```
+
+- `scripts/lowest-dependencies.mjs` pins every ranged `@kubohiroya/` dependency to the oldest
+  published version in its range (`npm view <name>@<range> version`). Regular dependencies are
+  rewritten in place; for a ranged peer, the library's own devDependency is set to the peer's
+  lowest version.
+- The lockfile is removed, dependencies are reinstalled and the tests run, with npm or with pnpm
+  when `pnpm-lock.yaml` exists.
+- A package with no ranged family dependency passes without installing anything. A range that no
+  published version satisfies fails.
+- Run `node scripts/lowest-dependencies.mjs --dry-run` in a library to list the lower bounds only.
+
 ## How it is published
 
 See the [dashboard steps](docs/release-executor.md#6-ダッシュボードを更新する) after publishing packages.
