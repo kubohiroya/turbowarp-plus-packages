@@ -1,4 +1,9 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { mkdtemp, readFile, rm, writeFile, mkdir, copyFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 // @ts-expect-error The script is plain JavaScript so other repositories can run it without a build.
 import { formatChanges, isRanged, lowerManifest } from '../scripts/lowest-dependencies.mjs';
@@ -57,4 +62,20 @@ test('another scope can be selected', () => {
   const { changes } = lowerManifest({ dependencies: { '@kubohiroya/windows': '^0.3.0', '@other/x': '^1.0.0' } },
     (name: string) => name === '@other/x' ? '1.0.0' : null, { scope: '@other/' });
   assert.deepEqual(changes.map((c: { name: string }) => c.name), ['@other/x']);
+});
+
+test('the script runs when called by a relative path, as the workflow does, and reports a verdict', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'lowest-'));
+  try {
+    await mkdir(join(dir, '.plus-packages', 'scripts'), { recursive: true });
+    await copyFile(fileURLToPath(new URL('../scripts/lowest-dependencies.mjs', import.meta.url)), join(dir, '.plus-packages', 'scripts', 'lowest-dependencies.mjs'));
+    await writeFile(join(dir, 'package.json'), JSON.stringify({ name: 'lib', dependencies: { '@kubohiroya/x': '1.0.0' } }));
+    const output = join(dir, 'github-output');
+    const result = spawnSync(process.execPath, ['.plus-packages/scripts/lowest-dependencies.mjs', '--github-output', output], { cwd: dir, encoding: 'utf8' });
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /範囲で指定したファミリー依存はありません/);
+    assert.equal(await readFile(output, 'utf8'), 'changed=false\n');
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
 });

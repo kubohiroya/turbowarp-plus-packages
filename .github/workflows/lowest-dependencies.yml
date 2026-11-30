@@ -60,6 +60,8 @@ jobs:
           SCOPE: ${{ inputs.scope }}
         run: |
           node .plus-packages/scripts/lowest-dependencies.mjs --scope "$SCOPE" --github-output "$GITHUB_OUTPUT" | tee -a "$GITHUB_STEP_SUMMARY"
+          # Without a verdict the later steps would be skipped and the job would pass untested.
+          grep -q '^changed=' "$GITHUB_OUTPUT" || { echo 'lowest-dependencies.mjs reported nothing' >&2; exit 1; }
           rm -rf .plus-packages
       - name: Install without the lockfile
         if: steps.lower.outputs.changed == 'true'
