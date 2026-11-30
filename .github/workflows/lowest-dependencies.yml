@@ -36,11 +36,17 @@ permissions:
 jobs:
   lowest:
     runs-on: ubuntu-24.04
+    defaults:
+      run:
+        # bash with pipefail, so a failure before `| tee` fails the step.
+        shell: bash
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with:
           repository: kubohiroya/turbowarp-plus-packages
+          # The same commit as this workflow file, so the script always matches the workflow.
+          ref: ${{ github.job_workflow_sha }}
           path: .plus-packages
           sparse-checkout: scripts/lowest-dependencies.mjs
           sparse-checkout-cone-mode: false
