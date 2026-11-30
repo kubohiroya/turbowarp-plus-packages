@@ -320,6 +320,29 @@ npm run bump:downstream -- vite-plugin-turbowarp-extension \
 `--apply`時のレビュー必要です。計画のみなら`ready: true`・`applyReady: false`でも`0`です。
 スナップショットの警告と実際の互換性を確認してから適用してください。
 
+## 範囲の下限の検証
+
+ライブラリが範囲で宣言したファミリー依存が、範囲の下限の版でも動くかを確かめる共有のワークフローです
+（方針は[ファミリー依存の範囲指定と版上げの方針](docs/dependency-range-policy.ja.md)の 3.5）。
+各ライブラリの CI から呼び出します。
+
+```yaml
+jobs:
+  lowest-dependencies:
+    uses: kubohiroya/turbowarp-plus-packages/.github/workflows/lowest-dependencies.yml@main
+    with:
+      node-version: '26'        # 省略時は .nvmrc、なければ 24
+      test-command: npm test    # 省略時は npm test / pnpm test
+```
+
+- `scripts/lowest-dependencies.mjs` が、`@kubohiroya/` への範囲指定を下限の版へ固定します。
+  下限は `npm view <name>@<range> version` で得られる最も古い公開版です。通常の依存は package.json の
+  指定を書き換え、peer は devDependency を peer の下限の版にします。
+- lockfile を消して入れ直し、テストを実行します。npm と pnpm（`pnpm-lock.yaml` があるとき）に対応します。
+- 範囲指定がなければ、何も入れずに成功します。範囲に該当する公開版がない指定は失敗にします。
+- 手元では `node scripts/lowest-dependencies.mjs --dry-run` をライブラリの repo で実行すると、
+  下限の一覧だけを表示します。
+
 ## 公開の仕組み
 
 リリース後の更新は[ダッシュボードの手順](docs/release-executor.md#6-ダッシュボードを更新する)を参照してください。

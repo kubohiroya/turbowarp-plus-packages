@@ -1,0 +1,79 @@
+name: Lowest dependencies
+
+# Reusable check of the low end of a library's family ranges (docs/dependency-range-policy.ja.md, 3.5).
+# It pins every ranged @kubohiroya dependency to the lowest version its range admits (a ranged
+# peer through the library's own devDependency), installs without the lockfile and runs the tests.
+#
+# Call it from a library's workflow:
+#
+#   jobs:
+#     lowest-dependencies:
+#       uses: kubohiroya/turbowarp-plus-packages/.github/workflows/lowest-dependencies.yml@main
+#       with:
+#         test-command: npm test
+#
+# A package with no ranged family dependency passes without installing anything.
+
+on:
+  workflow_call:
+    inputs:
+      test-command:
+        description: Command run after installing at the lower bounds. Defaults to `<package manager> test`.
+        type: string
+        default: ''
+      node-version:
+        description: Node.js version; `.nvmrc` is used when it exists and this is empty.
+        type: string
+        default: ''
+      scope:
+        description: Only dependencies whose names start with this are lowered.
+        type: string
+        default: '@kubohiroya/'
+
+permissions:
+  contents: read
+
+jobs:
+  lowest:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: kubohiroya/turbowarp-plus-packages
+          path: .plus-packages
+          sparse-checkout: scripts/lowest-dependencies.mjs
+          sparse-checkout-cone-mode: false
+      - id: manager
+        run: |
+          if [ -f pnpm-lock.yaml ]; then echo "name=pnpm" >> "$GITHUB_OUTPUT"; else echo "name=npm" >> "$GITHUB_OUTPUT"; fi
+          if [ -z "${{ inputs.node-version }}" ] && [ -f .nvmrc ]; then echo "node-file=.nvmrc" >> "$GITHUB_OUTPUT"; fi
+      - uses: pnpm/action-setup@v6
+        if: steps.manager.outputs.name == 'pnpm'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ inputs.node-version || (steps.manager.outputs.node-file == '' && '24' || '') }}
+          node-version-file: ${{ steps.manager.outputs.node-file }}
+      - id: lower
+        name: Pin ranged family dependencies to their lower bounds
+        env:
+          SCOPE: ${{ inputs.scope }}
+        run: |
+          node .plus-packages/scripts/lowest-dependencies.mjs --scope "$SCOPE" --github-output "$GITHUB_OUTPUT" | tee -a "$GITHUB_STEP_SUMMARY"
+          rm -rf .plus-packages
+      - name: Install without the lockfile
+        if: steps.lower.outputs.changed == 'true'
+        run: |
+          if [ "${{ steps.manager.outputs.name }}" = pnpm ]; then
+            rm -f pnpm-lock.yaml
+            pnpm install --no-frozen-lockfile
+          else
+            rm -f package-lock.json
+            npm install --no-audit --no-fund
+          fi
+      - name: Test at the lower bounds
+        if: steps.lower.outputs.changed == 'true'
+        env:
+          TEST_COMMAND: ${{ inputs.test-command }}
+          MANAGER: ${{ steps.manager.outputs.name }}
+        run: ${TEST_COMMAND:-$MANAGER test}
