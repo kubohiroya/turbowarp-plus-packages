@@ -29,6 +29,10 @@ on:
         description: Only dependencies whose names start with this are lowered.
         type: string
         default: '@kubohiroya/'
+      tooling-ref:
+        description: Ref of turbowarp-plus-packages to take the script from; the same as the `uses:` ref.
+        type: string
+        default: main
 
 permissions:
   contents: read
@@ -45,8 +49,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: kubohiroya/turbowarp-plus-packages
-          # The same commit as this workflow file, so the script always matches the workflow.
-          ref: ${{ github.job_workflow_sha }}
+          # Keep this equal to the ref in the caller's `uses:` line, so script and workflow match.
+          ref: ${{ inputs.tooling-ref }}
           path: .plus-packages
           sparse-checkout: scripts/lowest-dependencies.mjs
           sparse-checkout-cone-mode: false
