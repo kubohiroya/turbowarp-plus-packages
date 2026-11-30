@@ -4,7 +4,7 @@ import { createDownstreamReleasePlan } from '../scripts/lib/release-plan.ts';
 import type { DashboardPackage, DashboardReport, Dependency } from '../scripts/lib/types.ts';
 const a = 'a'.repeat(40), b = 'b'.repeat(40);
 const pkg = (repo: string, version: string, dependencies: Dependency[] = []): DashboardPackage => ({
-  repo, label: repo, category: 'test', note: null, errors: [],
+  repo, label: repo, category: 'test', application: true, note: null, errors: [],
   manifest: { name: '@test/' + repo, version, private: false, license: 'MIT' },
   npm: { name: '@test/' + repo, published: true, latest: version, versions: [version] },
   revision: { state: 'released', head: { oid: a, committedDate: '2026-11-21T00:00:00Z' },

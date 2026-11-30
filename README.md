@@ -279,7 +279,11 @@ publish to npm. There is no `--apply` option.
   or tilde range that already includes the target is left alone, and propagation
   stops there; the plan lists it in `satisfiedDependencies`. Exact pins, and caret
   or tilde ranges that exclude the target, keep their style and get a raised
-  minimum, never a downgrade. Preserve complex ranges that include the target;
+  minimum, never a downgrade. When a library publishes, its exact family pins
+  (prod, dev and optional) become caret ranges in the same edit (`pinRelaxed:
+  true`); this is never a reason to publish and does not change the increment.
+  Apps (`application: true`, the `apps` and `foundation` categories), peers and
+  prerelease pins stay exact. Preserve complex ranges that include the target;
   leave unsupported complex ranges, workspace references and aliases blocked.
 - Treat the devDependencies named in package.json `turbowarpPlus.testOnlyDependencies`
   as test-only. Their releases alone do not make the dependent a publish target;

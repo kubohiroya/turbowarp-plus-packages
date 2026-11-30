@@ -21,6 +21,11 @@ export interface DependencyUpdate {
   to: string | null;
   targetVersion: string;
   source: 'planned' | 'published';
+  /**
+   * The exact pin becomes a caret range because this library publishes anyway.
+   * It is never a reason to publish by itself.
+   */
+  pinRelaxed?: true;
 }
 
 /** A dependency whose current specification already accepts the upstream version, so it is left alone. */
@@ -129,6 +134,37 @@ function isPublishable(pkg: DashboardPackage): boolean {
 }
 
 /** Only replace Git references that identify the recorded upstream repository. */
+/**
+ * Deployed apps and editor distributions keep exact pins: they decide which versions ship.
+ * Libraries declare the range they are compatible with; the apps' lockfiles choose versions.
+ */
+export function keepsExactPins(pkg: Pick<DashboardPackage, 'application' | 'category'>): boolean {
+  return pkg.application === true || pkg.category === 'apps' || pkg.category === 'foundation';
+}
+
+/** Turn a publishing library's exact family pins into caret ranges in the same edit. */
+function relaxExactPins(pkg: DashboardPackage, step: PackagePlan, names: Map<string, DashboardPackage>): void {
+  for (const dep of (pkg.dependencies ?? []).filter((dep) => dep.family && !dep.local && dep.kind !== 'peer')) {
+    const field = FIELDS.find((field) => DEPENDENCY_KINDS[field] === dep.kind)!;
+    const existing = step.dependencyUpdates.find((update) => update.field === field && update.name === dep.name);
+    if (existing) {
+      // A prerelease pin stays exact: a caret on it would also admit later prereleases.
+      if (existing.to && semver.valid(existing.to) && !semver.prerelease(existing.to)) {
+        existing.to = `^${existing.to}`;
+        existing.pinRelaxed = true;
+      }
+      continue;
+    }
+    const range = dep.range.trim();
+    const upstream = names.get(dep.name);
+    if (!upstream || !semver.valid(range) || semver.prerelease(range) || semver.clean(range) !== range) continue;
+    step.dependencyUpdates.push({
+      field, name: dep.name, upstreamRepo: upstream.repo, from: dep.range, to: `^${range}`,
+      targetVersion: range, source: 'published', pinRelaxed: true,
+    });
+  }
+}
+
 function familyGitReference(range: string, owner: string, repo: string): boolean {
   try {
     const url = new URL(range.replace(/^git\+/, ''));
@@ -437,6 +473,7 @@ function planPackage(
       review('prerelease-channel', `${step.nextVersion} を提案します。プレリリース系列・配布先dist-tagの確認が必要です。`);
     }
   }
+  if (step.nextVersion && isPublishable(pkg) && !keepsExactPins(pkg)) relaxExactPins(pkg, step, names);
   if (pkg.github?.isArchived && step.nextVersion) issue('archived', 'アーカイブ済みrepoの変更・公開は計画できません。');
   if (step.issues.some((entry) => entry.severity === 'blocker')) step.action = 'blocked';
   else if (step.nextVersion || step.dependencyUpdates.length) step.action = isPublishable(pkg) ? 'publish' : 'update-only';
@@ -461,7 +498,7 @@ export function formatReleasePlan(plan: ReleasePlan): string {
       `   version: ${step.currentVersion ?? 'なし'} → ${step.nextVersion ?? step.currentVersion ?? 'なし'} (${step.versionChange}) / npm: ${step.publishedVersion ?? '未公開・対象外'}`,
       `   理由: ${step.reasons.join(', ') || '計画上の変更なし'}`);
     for (const update of step.dependencyUpdates) {
-      lines.push(`   ${update.field}.${update.name}: ${update.from} → ${update.to ?? '要確認'} (対象 ${update.targetVersion}, ${update.source})`);
+      lines.push(`   ${update.field}.${update.name}: ${update.from} → ${update.to ?? '要確認'} (対象 ${update.targetVersion}, ${update.source}${update.pinRelaxed ? ', 固定を範囲へ' : ''})`);
     }
     for (const entry of step.satisfiedDependencies ?? []) {
       lines.push(`   範囲内: ${entry.field}.${entry.name} ${entry.range} が ${entry.targetVersion} を満たすため更新しません`);

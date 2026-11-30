@@ -10,7 +10,8 @@ import type { DashboardPackage, DashboardReport, Dependency } from '../scripts/l
 
 function pkg(repo: string, changes: Partial<DashboardPackage> = {}): DashboardPackage {
   return {
-    repo, label: repo, category: 'test', note: null, errors: [],
+    // Fixtures are apps, which keep exact pins; library pin relaxation has its own tests.
+    repo, label: repo, category: 'test', application: true, note: null, errors: [],
     manifest: { name: `@family/${repo}`, version: '1.2.3', private: false, license: null },
     npm: { name: `@family/${repo}`, published: true, latest: '1.2.3', versions: ['1.2.3'] },
     revision: {
@@ -126,6 +127,41 @@ test('a 0.x minor leaves a caret range, so the dependent takes one patch and its
   assert.equal(step('lib').versionChange, 'patch');
   assert.equal(step('app').action, 'none');
   assert.deepEqual(step('app').satisfiedDependencies!.map(e => e.targetVersion), ['0.4.1']);
+});
+
+const library = (p: DashboardPackage): DashboardPackage => { delete p.application; p.category = 'editor-extensions'; return p; };
+
+test('a publishing library turns its exact family pins into caret ranges in the same edit', () => {
+  const input = report(ahead('core'), pkg('other'),
+    library(pkg('lib', { dependencies: [dep('core', '1.2.3'), dep('other', '1.2.3', 'dev'),
+      dep('other', '1.2.3', 'peer'), dep('other', '^1.0.0', 'optional')] })));
+  const plan = createDownstreamReleasePlan(input, 'core');
+  const lib = plan.steps.find(s => s.repo === 'lib')!;
+  assert.deepEqual(lib.reasons, ['dependency-update']);
+  assert.equal(lib.nextVersion, '1.2.4', 'relaxing a pin does not make the release a minor');
+  assert.deepEqual(lib.dependencyUpdates.map(u => [u.field, u.name, u.from, u.to, u.pinRelaxed]), [
+    ['dependencies', '@family/core', '1.2.3', '^1.3.0', true],
+    ['devDependencies', '@family/other', '1.2.3', '^1.2.3', true],
+  ], 'peer and already ranged dependencies stay as they are');
+  assert.equal(plan.applyReady, true);
+  assert.match(formatReleasePlan(plan), /devDependencies.@family\/other: 1.2.3 → \^1.2.3 \(対象 1.2.3, published, 固定を範囲へ\)/);
+});
+
+test('relaxing pins is never a reason to publish, and apps and prerelease pins stay exact', () => {
+  const idle = createReleasePlan(report(library(pkg('lib', { dependencies: [dep('core', '1.2.3')] })), pkg('core')), 'lib');
+  assert.deepEqual(idle.publishTargets, []);
+  assert.deepEqual(idle.steps.find(s => s.repo === 'lib')!.dependencyUpdates, []);
+
+  const core = pkg('core'); core.npm = { ...core.npm!, latest: '1.3.0-rc.1', versions: ['1.2.3', '1.3.0-rc.1'] };
+  const rcPlan = createReleasePlan(report(library(ahead('lib', { dependencies: [dep('core', '1.3.0-rc.1')] })), core), 'lib');
+  assert.equal(rcPlan.steps.find(s => s.repo === 'lib')!.nextVersion, '1.3.0');
+  assert.deepEqual(rcPlan.steps.find(s => s.repo === 'lib')!.dependencyUpdates, [], 'a caret on a prerelease would admit later prereleases');
+
+  for (const kept of [{ application: true as const }, { category: 'apps' }, { category: 'foundation' }]) {
+    const app = { ...library(ahead('app', { dependencies: [dep('core', '1.2.3')] })), ...kept };
+    const plan = createReleasePlan(report(app, pkg('core')), 'app');
+    assert.deepEqual(plan.steps.find(s => s.repo === 'app')!.dependencyUpdates, [], JSON.stringify(kept));
+  }
 });
 
 test('a dependent with its own commits still takes a minor even when a dependency also moved', () => {
