@@ -238,6 +238,10 @@ npm run --silent bump -- turbowarp-title-menu --json > /tmp/release-plan.json
   記法を保って下限を更新します。新しい依存指定を古い版へ下げません。
   複雑な通常依存レンジは対象版を含む場合に維持し、未対応のレンジ・workspace・aliasは保留します。
   方針は[ファミリー依存の範囲指定と版上げの方針](docs/dependency-range-policy.ja.md)を参照してください。
+- ライブラリが公開されるときは、そのライブラリのファミリー依存（通常・dev・optional）の完全固定を、
+  同じ編集で `^` に変えます（表示は「固定を範囲へ」、計画では `pinRelaxed: true`）。これ自体は公開の
+  理由にならず、版上げの種類も変えません。アプリ（`application: true`、`apps`・`foundation` カテゴリ）
+  は完全固定のまま残し、peer とプレリリース版への固定も変えません。
 - package.json の `turbowarpPlus.testOnlyDependencies` に名前を挙げた devDependencies は、
   テスト専用の依存として扱います。その依存先の公開だけでは、依存元を公開の対象にしません。
   依存元が別の理由（先行コミット、ほかの依存の更新など）で公開されるときに、範囲が対象版を

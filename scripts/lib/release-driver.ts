@@ -8,7 +8,7 @@ import semver from 'semver';
 import type { Command, ExecutionConfig, ExecutionEntry, ExecutionState, ReleaseDriver, ReleaseProfile } from './release-execution.ts';
 import type { PackagePlan } from './release-plan.ts';
 import { profileFromContract } from './release-contract.ts';
-import { effectiveUpdates, onlyDependencyUpdate } from './release-unneeded.ts';
+import { effectiveUpdates, onlyDependencyUpdate, relaxedInPlace } from './release-unneeded.ts';
 import { provenanceSource } from './release-provenance.ts';
 import { artifactDifferences } from './release-equivalence.ts';
 
@@ -168,7 +168,7 @@ export class GithubNpmReleaseDriver implements ReleaseDriver {
       assert.equal(latest, step.publishedVersion, `${step.repo}: npm latestが解析時から変わりました。`);
     }
     for (const update of step.dependencyUpdates) {
-      if (update.source === 'published') {
+      if (update.source === 'published' && !relaxedInPlace(update)) {
         const latest = JSON.parse(await this.npm(profile, ['view', update.name, 'dist-tags', '--json', '--prefer-online'])).latest;
         assert.equal(latest, update.targetVersion, `${update.name}: 上流が解析時より進みました。再計画してください。`);
       }

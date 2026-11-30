@@ -9,6 +9,14 @@ export function onlyDependencyUpdate(step: PackagePlan): boolean {
 }
 
 /**
+ * A pin relaxed in place (1.2.3 → ^1.2.3) aims at no new version, so a newer upstream release
+ * does not make it stale and needs no re-plan.
+ */
+export function relaxedInPlace(update: DependencyUpdate): boolean {
+  return update.pinRelaxed === true && update.from.trim() === update.targetVersion;
+}
+
+/**
  * The updates that still apply once some upstream steps were cancelled.
  *
  * `cancelled` maps each cancelled repository to the version it keeps serving (its published version), or
@@ -27,8 +35,14 @@ export function effectiveUpdates(step: PackagePlan, cancelled: ReadonlyMap<strin
     }
     const kept = cancelled.get(update.upstreamRepo);
     const match = /^(\^|~)?(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)$/u.exec(update.from.trim());
-    if (!kept || !semver.valid(kept) || !match || !semver.valid(match[2]) || semver.gte(match[2], kept)) continue;
-    updates.push({ ...update, to: `${match[1] ?? ''}${kept}`, targetVersion: kept, source: 'published' });
+    // A relaxed pin keeps its caret whichever version it ends up aiming at.
+    const style = update.pinRelaxed ? '^' : match?.[1] ?? '';
+    if (!kept || !semver.valid(kept) || !match || !semver.valid(match[2])) continue;
+    if (semver.gte(match[2], kept)) {
+      if (update.pinRelaxed && !match[1]) updates.push({ ...update, to: `^${match[2]}`, targetVersion: match[2], source: 'published' });
+      continue;
+    }
+    updates.push({ ...update, to: `${style}${kept}`, targetVersion: kept, source: 'published' });
   }
   return updates;
 }

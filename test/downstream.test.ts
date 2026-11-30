@@ -13,7 +13,8 @@ import type { DashboardPackage, DashboardReport, Dependency } from '../scripts/l
 
 function pkg(repo: string, dependencies: Dependency[] = []): DashboardPackage {
   return {
-    repo, label: repo, category: 'test', note: null, errors: [], dependencies,
+    // Fixtures are apps, which keep exact pins; library pin relaxation is tested in release-plan.test.ts.
+    repo, label: repo, category: 'test', application: true, note: null, errors: [], dependencies,
     manifest: { name: `@family/${repo}`, version: '1.2.3', private: false, license: null },
     npm: { name: `@family/${repo}`, published: true, latest: '1.2.3', versions: ['1.2.3'] },
     revision: {
