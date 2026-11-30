@@ -39,7 +39,7 @@ test('downstream reconciliation bumps an unregistered root and its consumers onc
   const plan = createDownstreamReleasePlan(report(root, pkg('app', [dep('tool')])), 'tool', { reconcile: true });
   assert.deepEqual(plan.order, ['tool', 'app']);
   assert(plan.steps[0].reasons.includes('github-registration'));
-  assert.deepEqual(plan.steps.map(step => step.nextVersion), ['1.3.0', '1.3.0']);
+  assert.deepEqual(plan.steps.map(step => step.nextVersion), ['1.3.0', '1.2.4']);
 });
 
 test('downstream traversal orders a diamond once, propagates versions and keeps upstream mode unchanged', () => {
@@ -50,8 +50,8 @@ test('downstream traversal orders a diamond once, propagates versions and keeps 
   assert.deepEqual(plan.order, ['tool', 'left', 'right', 'top']);
   assert.equal(plan.direction, 'downstream');
   assert.equal(plan.ready, true);
-  assert.deepEqual(plan.steps.map(s => s.nextVersion), ['1.3.0', '1.3.0', '1.3.0', '1.3.0']);
-  assert.deepEqual(plan.steps.map(s => s.versionChange), ['prepared', 'minor', 'minor', 'minor']);
+  assert.deepEqual(plan.steps.map(s => s.nextVersion), ['1.3.0', '1.2.4', '1.2.4', '1.2.4']);
+  assert.deepEqual(plan.steps.map(s => s.versionChange), ['prepared', 'patch', 'patch', 'patch']);
   assert.equal(plan.steps[3].dependencyUpdates.length, 2);
   assert.deepEqual(plan.publishTargets.map(s => s.name), ['@family/tool', '@family/left', '@family/right', '@family/top']);
   assert.equal(JSON.stringify(input), before);
@@ -62,11 +62,11 @@ test('downstream traversal orders a diamond once, propagates versions and keeps 
 
 test('an already published root updates all stale dev and optional consumers without bumping itself', () => {
   const plan = createDownstreamReleasePlan(report(pkg('tool'),
-    pkg('a', [dep('tool', '^1.0.0', 'dev')]), pkg('b', [dep('tool', '~1.0.0', 'optional')]),
+    pkg('a', [dep('tool', '^0.9.0', 'dev')]), pkg('b', [dep('tool', '~1.0.0', 'optional')]),
     pkg('c', [dep('a')]), pkg('external', [{ ...dep('tool'), family: false }])), 'tool');
   assert.deepEqual(plan.order, ['tool', 'a', 'b', 'c']);
   assert.equal(plan.steps[0].action, 'none');
-  assert.deepEqual(plan.steps.slice(1).map(s => s.nextVersion), ['1.3.0', '1.3.0', '1.3.0']);
+  assert.deepEqual(plan.steps.slice(1).map(s => s.nextVersion), ['1.2.4', '1.2.4', '1.2.4']);
   assert.equal(plan.steps[1].dependencyUpdates[0].to, '^1.2.3');
   assert.equal(plan.steps[1].dependencyUpdates[0].field, 'devDependencies');
   assert.equal(plan.steps[2].dependencyUpdates[0].to, '~1.2.3');
@@ -170,7 +170,7 @@ test('local apply updates manifests in order, preserves locks, and a refreshed s
   const dir = await mkdtemp(join(tmpdir(), 'downstream-apply-'));
   try {
     const tool = pkg('tool');
-    const a = pkg('a', [dep('tool', '^1.0.0', 'dev')]);
+    const a = pkg('a', [dep('tool', '^0.9.0', 'dev')]);
     const b = pkg('b', [dep('a')]);
     for (const p of [tool, a, b]) await checkout(dir, p);
     const original = await readFile(join(dir, 'tool/package.json'), 'utf8');
@@ -179,19 +179,19 @@ test('local apply updates manifests in order, preserves locks, and a refreshed s
     assert.equal(await readFile(join(dir, 'tool/package.json'), 'utf8'), original);
     const first = JSON.parse(await readFile(join(dir, 'a/package.json'), 'utf8'));
     const second = JSON.parse(await readFile(join(dir, 'b/package.json'), 'utf8'));
-    assert.equal(first.version, '1.3.0');
+    assert.equal(first.version, '1.2.4');
     assert.equal(first.devDependencies['@family/tool'], '^1.2.3');
-    assert.equal(second.dependencies['@family/a'], '1.3.0');
-    assert.equal(second.version, '1.3.0');
+    assert.equal(second.dependencies['@family/a'], '1.2.4');
+    assert.equal(second.version, '1.2.4');
     assert.equal(await readFile(join(dir, 'a/package-lock.json'), 'utf8'), '{"unchanged":true}\n');
     assert.deepEqual((await readdir(join(dir, 'a'))).sort(), ['.git', 'package-lock.json', 'package.json']);
-    a.manifest!.version = b.manifest!.version = '1.3.0';
-    a.npm!.latest = b.npm!.latest = '1.3.0';
-    a.npm!.versions!.push('1.3.0');
-    b.npm!.versions!.push('1.3.0');
-    a.revision!.tag!.name = b.revision!.tag!.name = 'v1.3.0';
+    a.manifest!.version = b.manifest!.version = '1.2.4';
+    a.npm!.latest = b.npm!.latest = '1.2.4';
+    a.npm!.versions!.push('1.2.4');
+    b.npm!.versions!.push('1.2.4');
+    a.revision!.tag!.name = b.revision!.tag!.name = 'v1.2.4';
     a.dependencies![0].range = '^1.2.3';
-    b.dependencies![0].range = '1.3.0';
+    b.dependencies![0].range = '1.2.4';
     assert.deepEqual(createDownstreamReleasePlan(report(tool, a, b), 'tool').publishTargets, []);
   } finally {
     await rm(dir, { recursive: true, force: true });
@@ -332,7 +332,7 @@ test('downstream CLI is offline, validates flags, reports blockers, and applies 
     const applied = run('tool', '--data', path, '--json', '--apply', '--repos-dir', dir);
     assert.equal(applied.status, 0, applied.stderr);
     assert.equal(JSON.parse(applied.stdout).files.length, 1);
-    assert.equal(JSON.parse(await readFile(join(dir, 'a/package.json'), 'utf8')).version, '1.3.0');
+    assert.equal(JSON.parse(await readFile(join(dir, 'a/package.json'), 'utf8')).version, '1.2.4');
     await writeFile(path, JSON.stringify(report(pkg('tool'), pkg('a', [dep('tool', '0.1.0', 'peer')]))));
     const beforeBlocked = await readFile(join(dir, 'a/package.json'), 'utf8');
     const blocked = run('tool', '--data', path, '--apply', '--repos-dir', dir, '--json');

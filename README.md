@@ -275,26 +275,33 @@ publish to npm. There is no `--apply` option.
 
 - Follow the snapshot's `family: true` prod, dev, peer and optional edges in DFS
   postorder. Visit shared upstreams once; reject cycles and missing upstreams.
-- Propagate planned publications, falling back to recorded npm versions. Preserve
-  exact, caret and tilde styles for ordinary dependencies, raising their minimum
-  versions without downgrading. Preserve complex ranges that include the target;
+- Propagate planned publications, falling back to recorded npm versions. A caret
+  or tilde range that already includes the target is left alone, and propagation
+  stops there; the plan lists it in `satisfiedDependencies`. Exact pins, and caret
+  or tilde ranges that exclude the target, keep their style and get a raised
+  minimum, never a downgrade. Preserve complex ranges that include the target;
   leave unsupported complex ranges, workspace references and aliases blocked.
 - Treat the devDependencies named in package.json `turbowarpPlus.testOnlyDependencies`
   as test-only. Their releases alone do not make the dependent a publish target;
-  the range is raised when the dependent is published for another reason. The
+  the range is raised, if it excludes the target, when the dependent is published
+  for another reason. The
   same declaration can be made as `testOnlyDependencies` for the repository in
   catalog.yaml, which avoids a repository commit that would itself be a reason
   to publish. Collect reports a name that is not a devDependency, or that is
   also a regular or peer dependency.
 - Preserve compatible peer ranges. For excluded versions, preserve exact/caret/tilde
-  styles, or extend a complex peer range with `|| <target>`. These are proposals;
+  styles, or replace a complex peer range with `^<target>` (appending `|| <target>`
+  would hide which versions were verified). These are proposals;
   peer compatibility remains unverified. A Git URL identifying the recorded family
   GitHub repository can be replaced with an exact npm version when that package
   is already published. Git/npm content equivalence remains unverified. Both
   proposals carry `requiresReview: true` warnings. Private and non-npm projects
   never enter the publish list.
-- Propose one minor increment for commits ahead or dependency edits, starting
-  from the higher of manifest and npm versions and avoiding occupied numbers.
+- Propose one minor increment for commits ahead. When dependency edits are the
+  only reason and the source is unchanged from the publication (`sourceChanges:
+  none`), propose a patch instead, unless a peer range changes, which asks users
+  for a new peer and stays a minor. `--patch` makes every increment a patch.
+  Start from the higher of manifest and npm versions and avoid occupied numbers.
   Reuse an already prepared unpublished version and use the current version for
   initial publication. RC/prerelease versions reuse a prepared version or increment
   within the same prerelease series, skipping occupied versions. They never
@@ -343,9 +350,9 @@ npm run bump:downstream -- vite-plugin-turbowarp-extension \
   first. All potential consumers must be present in the snapshot, with dependency
   lists. Repositories absent from the snapshot cannot be discovered.
 - Use the root's published version or reuse a prepared unpublished version.
-  Dependency edits and minor increments follow the same rules as `bump`.
-  Already updated consumers do not get another bump; compatible peers and broad
-  ranges remain unchanged.
+  Dependency edits and version increments follow the same rules as `bump`.
+  Already updated consumers do not get another bump; caret, tilde, peer and broad
+  ranges that include the target remain unchanged.
 - Other upstreams supply recorded publications and collection status only.
   Their unpublished changes, prepared versions and stale declarations outside
   the selected scope do not trigger bumps.
