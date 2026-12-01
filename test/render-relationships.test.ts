@@ -8,7 +8,7 @@ import { test } from 'node:test';
 import { createHash } from 'node:crypto';
 import type { DashboardPackage, DashboardReport, Dependency } from '../scripts/lib/types.ts';
 
-test('renders the category overview above the package list and preserves detailed dialogs', async () => {
+test('renders a collapsed optional category overview and preserves detailed dialogs', async () => {
   const root = await mkdtemp(join(tmpdir(), 'dashboard-relationships-'));
   const pkg = (repo: string, category: string): DashboardPackage => ({
     repo, category, label: repo, note: null, errors: [],
@@ -37,6 +37,9 @@ test('renders the category overview above the package list and preserves detaile
     const html = await readFile(join(root, 'site/index.html'), 'utf8');
     assert.doesNotMatch(html, /class="content-nav"|role="tab"|id="package-relationships"|id="graph-category"/);
     const list = html.indexOf('<section id="package-list"');
+    const disclosure = html.match(/<details class="category-overview-toggle"[^>]*>/)![0];
+    assert.doesNotMatch(disclosure, /\bopen\b/);
+    assert.match(html, /<summary><span lang="en">Show category dependencies<\/span><span lang="ja">カテゴリ間の依存関係を表示<\/span><\/summary>\s*<figure class="panel category-overview"/);
     const top = html.indexOf('<figure class="panel category-overview"');
     assert.ok(top > html.indexOf('<main class="catalog-layout">') && top < html.indexOf('<nav class="category-toc"'));
     const overview = html.slice(top, html.indexOf('</figure>', top));

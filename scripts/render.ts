@@ -295,7 +295,10 @@ picture { display: block; }
 .chip.external[hidden] { display: none; }
 
 
-.category-overview { grid-column: 1 / -1; min-width: 0; margin: 0; padding: 18px 22px; }
+.category-overview-toggle { grid-column: 1 / -1; min-width: 0; }
+.category-overview-toggle > summary { width: fit-content; padding: 6px 0; color: var(--accent); font-size: 13px; cursor: pointer; }
+.category-overview-toggle[open] > summary { margin-bottom: 12px; }
+.category-overview { min-width: 0; margin: 0; padding: 18px 22px; }
 .category-overview figcaption h2 { margin: 0; font-size: 21px; }
 .category-overview figcaption p { margin: 3px 0 0; color: var(--muted); font-size: 13px; }
 .overview-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 12px 0; font-size: 13px; }
@@ -1282,7 +1285,9 @@ function categoryOverview(categories: DashboardReport['categories'], connections
     }).join('');
     return `<tr><th scope="row">${categoryIcon(id)}${label(id)}${listJump('category', id, categories.find(c => c.id === id)?.title ?? id)}</th>${cells}</tr>`;
   }).join('');
-  return `<figure class="panel category-overview" id="category-dependency-overview" aria-labelledby="category-network-heading">
+  return `<details class="category-overview-toggle">
+  <summary>${t('Show category dependencies', 'カテゴリ間の依存関係を表示')}</summary>
+  <figure class="panel category-overview" id="category-dependency-overview" aria-labelledby="category-network-heading">
   <figcaption>
     <h2 id="category-network-heading">${t('Category dependencies', 'カテゴリ間の依存関係')}</h2>
     <p>${t('Arrows go from the category that uses a package to its dependency. Numbers count package pairs.', '矢印は利用側から依存先へ向かいます。数字は依存するパッケージの組数です。')}</p>
@@ -1310,7 +1315,8 @@ function categoryOverview(categories: DashboardReport['categories'], connections
       </table>
     </div>
   </details>
-</figure>`;
+</figure>
+</details>`;
 }
 
 function relationshipDiagram(report: DashboardReport, categoryId: string, freshness = '', provenance = '', options: { includeDev?: boolean; diagramOnly?: boolean } = {}): string {
