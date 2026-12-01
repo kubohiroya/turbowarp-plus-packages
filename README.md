@@ -163,6 +163,12 @@ Moko courses, set `demoPath` in `catalog.yaml` to the repository-relative SB3
 path. The collector verifies the URL pinned to the collected default-branch
 commit and uses the same Demo button.
 
+Pura & Moko Courses and Kamishibai Works share the same three-column table:
+Work, Source, and Release. Course descriptions, Open story, and Read guide appear
+under the work title. Open Development info to see repository issues, PRs,
+revision, Pages, npm status, and dependencies. Search and status filters still
+use the course repository's data.
+
 ## Adding or moving a package
 
 Everything hand-maintained lives in [`catalog.yaml`](catalog.yaml): the

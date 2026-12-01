@@ -69,14 +69,38 @@ test('Demo precedes Issues and opens only available SB3s in TurboWarp-Plus-Edito
 
     delete report.site.demoEditorUrl;
     const guideUrl = 'https://example.github.io/course/';
-    report.categories.push({ id: 'courses', title: 'Courses' });
+    report.categories.push({ id: 'courses', title: 'Courses' }, {id: 'kamishibai', title: 'Kamishibai'});
     report.packages = [
       { ...pkg('course'), category: 'courses', demo: { projectUrl, title },
+        descriptions: {en: 'Learn <stories>', ja: '紙芝居の使い方', enSource: null, jaSource: null},
+        github: {name: 'course', description: null, url: 'https://example.org/course', homepageUrl: null,
+          isArchived: false, isPrivate: false, isFork: false, pushedAt: null, stars: 0, license: null,
+          openIssues: 2, openPullRequests: 3, defaultBranch: 'main'},
+        revision: {state: 'released', head: null, tag: null, aheadBy: 0,
+          release: {tagName: 'v1', publishedAt: '2026-12-02', url: 'https://example.org/course/releases/tag/v1', isPrerelease: false}},
         pages: { enabled: true, url: guideUrl, live: true } },
       { ...pkg('pending'), category: 'courses', demo: { projectUrl, title },
         pages: { enabled: true, url: guideUrl, live: false, status: 'building' } },
+      {...pkg('story'), category: 'kamishibai', workPageUrl: 'https://example.org/story/'},
     ];
-    const [published, pending] = [...(await render()).matchAll(/<tr data-search=[\s\S]*?<\/tr>/g)].map(match => match[0]);
+    const combined = await render();
+    const courseSection = combined.match(/<section data-category="courses"[\s\S]*?<\/section>/)![0];
+    const storySection = combined.match(/<section data-category="kamishibai-works"[\s\S]*?<\/section>/)![0];
+    assert.equal(courseSection.match(/<thead>[\s\S]*?<\/thead>/)![0], storySection.match(/<thead>[\s\S]*?<\/thead>/)![0]);
+    assert.match(courseSection, /<table class="work-table">/);
+    assert.match(storySection, /<table class="work-table">/);
+    const [published, pending] = [...courseSection.matchAll(/<tr data-work=[\s\S]*?<\/tr>/g)].map(match => match[0]);
+    assert.equal([...published.matchAll(/<td\b/g)].length, 3);
+    assert.equal([...combined.matchAll(/id="package-course"/g)].length, 1);
+    assert.match(published, /data-repo="course"/);
+    assert.match(published, /data-flags="[^"]*issues/);
+    assert.match(published, /data-search="[^"]*learn &lt;stories&gt;[^"]*紙芝居の使い方/);
+    assert.match(published, /class="work-description"/);
+    assert.match(published, /<details class="work-details"><summary>/);
+    assert.match(published, /開発情報/);
+    assert.match(published, /href="https:\/\/example.org\/course\/issues">2/);
+    assert.match(published, /href="https:\/\/example.org\/course\/pulls">3/);
+    assert.match(published, /class="work-release-link" href="https:\/\/example.org\/course\/releases\/tag\/v1"/);
     assert.match(published, /href="https:\/\/example\.github\.io\/course\/"[^>]*><span lang="en">Read guide<\/span><span lang="ja">解説を読む/);
     assert.match(published, /<span lang="en">Open story<\/span><span lang="ja">紙芝居を開く/);
     assert.match(published, /title="Open story in TurboWarp-Plus-Editor" data-course-story/);
