@@ -60,6 +60,7 @@ test('renders workspaces within one repository row and includes names and titles
       packages: [{
         repo: 'samples', label: 'samples', category: 'kamishibai', note: null, errors: [],
         workPageUrl: 'https://example.org/shared/',
+        revision: { release: { url: 'https://example.org/releases/v0.1.0' } },
         workspacePackages: [{
           name: 'samples-urashima-4', title: 'Urashima Taro <4>', titleJa: '浦島太郎（4.0）',
           sourceUrl: 'https://example.org/source/', pageUrl: 'https://example.org/urashima/#dsl4',
@@ -75,6 +76,7 @@ test('renders workspaces within one repository row and includes names and titles
     assert.match(rows[0], /href="https:\/\/example.org\/urashima\/#dsl4"/);
     assert.match(rows[0], /Urashima Taro &lt;4&gt;/);
     assert.match(rows[0], /class="work-page-link" href="https:\/\/example.org\/shared\/"/);
+    assert.match(rows[0], /class="work-page-link" href="https:\/\/example.org\/releases\/v0.1.0"/);
   } finally {
     await rm(root, { recursive: true, force: true });
   }

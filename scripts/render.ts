@@ -1086,12 +1086,16 @@ function row(pkg: DashboardPackage, thumb: Thumbnail | undefined, editorUrl: str
   const workLink = workPage?.protocol === 'https:'
     ? `<a class="work-page-link" href="${esc(workPage.href)}">${t('Open work in Samples', '作品集で開く')}</a>`
     : '';
+  const release = workLink && pkg.revision?.release?.url ? URL.parse(pkg.revision.release.url) : null;
+  const releaseLink = release?.protocol === 'https:'
+    ? ` · <a class="work-page-link" href="${esc(release.href)}">${t('Release', 'リリース')}</a>`
+    : '';
 
   return `<tr data-search="${esc(haystack)}" data-repo="${esc(pkg.repo)}" data-npm-version="${esc(pkg.npm?.latest ?? '')}" data-flags="${esc(flagsFor(pkg).join(' '))}" id="package-${esc(pkg.repo)}" tabindex="-1">
   <td class="name">
     <div class="pkg">${icon}<a href="${esc(gh.url ?? '#')}">${esc(pkg.label)}</a>${archived}</div>
     <div class="desc">${summary}</div>
-    ${workLink}
+    ${workLink}${releaseLink}
     ${workspacePackageList(pkg)}
     ${pkg.npm?.name && resourceDisplays.has(pkg.npm.name) ? resourceDisplays.get(pkg.npm.name)!.html : ''}
     ${sandboxBadge(pkg)}
