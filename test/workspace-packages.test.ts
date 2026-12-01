@@ -60,6 +60,7 @@ test('renders each work separately without cloning its shared repository state',
       categories: [{ id: 'kamishibai', title: 'Kamishibai' }],
       packages: [{
         repo: 'samples', label: 'samples', category: 'kamishibai', note: null, errors: [],
+        github: {url: 'https://example.org/samples/'},
         revision: { release: { url: 'https://example.org/shared-release/v9' } },
         workspacePackages: [{
           name: 'samples-urashima-4', title: 'Urashima Taro <4>', titleJa: '浦島太郎（4.0）',
@@ -83,10 +84,14 @@ test('renders each work separately without cloning its shared repository state',
     assert.match(works[0], /class="work-source-link" href="https:\/\/example.org\/source\/"/);
     assert.match(works[0], /href="https:\/\/example.org\/urashima\/#dsl4"/);
     assert.match(works[0], /Urashima Taro &lt;4&gt;/);
-    assert.doesNotMatch(works[0], /shared-release|work-release-link|data-repo=/);
+    assert.doesNotMatch(works[0], /shared-release|data-repo=/);
+    assert.match(works[0], /class="work-release-link" href="https:\/\/example.org\/samples\/releases"/);
+    assert.match(works[0], /Collection releases/);
+    assert.match(works[0], /作品集のリリース一覧/);
     assert.match(works[1], /地震だ！頭を守ろう/);
     assert.match(works[1], /id="package-earthquake"/);
     assert.match(works[1], /class="work-release-link" href="https:\/\/example.org\/releases\/v0.1.0"/);
+    assert.doesNotMatch(works[1], /Collection releases|作品集のリリース一覧/);
     assert.match(html, /data-category-link="kamishibai-works"/);
     assert.match(html, /class="stat"><b>2<\/b>/);
     const data = JSON.parse(await readFile(join(root, 'data/dashboard.json'), 'utf8'));
@@ -104,6 +109,15 @@ test('renders each work separately without cloning its shared repository state',
     assert.equal(workRows.length, 2);
     assert.doesNotMatch(workRows.join(''), /javascript:|user:password|Old Earthquake|old-source|old-page/);
     assert.match(workRows[1], /地震だ！頭を守ろう/);
+    assert.match(workRows[1], /class="work-release-link" href="https:\/\/example.org\/earthquake\/source\/releases"/);
+    assert.match(workRows[1], /リリース一覧/);
+    data.packages[0].github!.url = 'https://user:password@example.org/private/';
+    data.packages[1].github!.url = 'javascript:alert(3)';
+    await writeFile(join(root, 'data/dashboard.json'), JSON.stringify(data));
+    await promisify(execFile)(process.execPath, ['--import', 'tsx', join(root, 'scripts/render.ts')], {timeout: 10000});
+    const unsafe = await readFile(join(root, 'site/index.html'), 'utf8');
+    const unsafeWorks = [...unsafe.matchAll(/<tr data-work=[\s\S]*?<\/tr>/gu)].map(match => match[0]);
+    assert.doesNotMatch(unsafeWorks.join(''), /work-release-link|javascript:|user:password/);
   } finally {
     await rm(root, { recursive: true, force: true });
   }

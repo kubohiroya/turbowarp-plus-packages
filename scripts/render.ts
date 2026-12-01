@@ -1073,6 +1073,7 @@ interface WorkItem {
   pageUrl?: string;
   sourceUrl?: string;
   releaseUrl?: string;
+  releaseKind?: 'collection' | 'list';
   flags: string[];
 }
 
@@ -1083,18 +1084,28 @@ function workItems(packages: DashboardPackage[]): WorkItem[] {
     const url = value ? URL.parse(value) : null;
     return url?.protocol === 'https:' && !url.username && !url.password ? url.href : undefined;
   };
+  const releases = (pkg: DashboardPackage) => {
+    const url = URL.parse(https(pkg.github?.url) ?? '');
+    if (!url) return undefined;
+    url.pathname = `${url.pathname.replace(/\/+$/, '')}/releases`;
+    url.search = url.hash = '';
+    return url.href;
+  };
   for (const pkg of packages.filter((pkg) => pkg.category === 'kamishibai')) {
     for (const work of pkg.workspacePackages ?? []) {
-      works.set(work.name, {...work, pageUrl: https(work.pageUrl), sourceUrl: https(work.sourceUrl), flags: []});
+      // The latest collection release can contain only one work; link to its full list.
+      works.set(work.name, {...work, pageUrl: https(work.pageUrl), sourceUrl: https(work.sourceUrl),
+        releaseUrl: releases(pkg), releaseKind: 'collection', flags: []});
     }
   }
   // A standalone repository takes precedence if a migrated workspace is still present.
   for (const pkg of packages.filter((pkg) => pkg.category === 'kamishibai' && pkg.workPageUrl)) {
+    const releaseUrl = https(pkg.revision?.release?.url);
     works.set(pkg.repo, {
       name: pkg.repo, packageRepo: pkg.repo,
       title: pkg.workTitle?.en ?? pkg.label, titleJa: pkg.workTitle?.ja ?? pkg.label,
       pageUrl: https(pkg.workPageUrl), sourceUrl: https(pkg.github?.url),
-      releaseUrl: https(pkg.revision?.release?.url), flags: flagsFor(pkg),
+      releaseUrl: releaseUrl ?? releases(pkg), releaseKind: releaseUrl ? undefined : 'list', flags: flagsFor(pkg),
     });
   }
   return [...works.values()];
@@ -1105,10 +1116,12 @@ function workTable(works: WorkItem[]): string {
     const title = work.title === work.titleJa ? esc(work.title) : t(esc(work.title), esc(work.titleJa));
     const search = [work.name, work.title, work.titleJa].join(' ').toLowerCase();
     const id = work.packageRepo ? `package-${work.packageRepo}` : `work-${work.name}`;
+    const releaseLabel = work.releaseKind === 'collection' ? t('Collection releases', '作品集のリリース一覧') :
+      work.releaseKind === 'list' ? t('Releases', 'リリース一覧') : t('Release', 'リリース');
     return `<tr data-work="${esc(work.name)}" data-search="${esc(search)}" data-flags="${esc(work.flags.join(' '))}" id="${esc(id)}" tabindex="-1">
       <td class="work-name">${work.pageUrl ? `<a class="work-page-link" href="${esc(work.pageUrl)}">${title}</a>` : title}</td>
       <td>${work.sourceUrl ? `<a class="work-source-link" href="${esc(work.sourceUrl)}">${t('Source', 'ソース')}</a>` : '—'}</td>
-      <td>${work.releaseUrl ? `<a class="work-release-link" href="${esc(work.releaseUrl)}">${t('Release', 'リリース')}</a>` : '—'}</td>
+      <td>${work.releaseUrl ? `<a class="work-release-link" href="${esc(work.releaseUrl)}">${releaseLabel}</a>` : '—'}</td>
     </tr>`;
   }).join('\n');
   return `<div class="panel"><table class="work-table">
@@ -1754,8 +1767,8 @@ async function main() {
       const after = group.categories.findIndex((category) => category.sourceCategory.id === 'kamishibai');
       group.categories.splice(after < 0 ? group.categories.length : after + 1, 0, {
         ...sourceCategory, id: 'kamishibai-works', title: 'Kamishibai Works', titleJa: '紙芝居作品',
-        description: 'Open each work, browse its source and find its published release.',
-        descriptionJa: '作品ごとに開いて、ソースや公開済みのリリースを確認できます。',
+        description: 'Open each work and browse its source and releases. Works in a shared repository link to the collection’s release list.',
+        descriptionJa: '作品ごとに開いて、ソースやリリースを確認できます。共有リポジトリの作品は作品集のリリース一覧へ移動します。',
         sourceCategory, packages: [],
       });
     }
