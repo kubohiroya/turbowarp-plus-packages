@@ -71,6 +71,11 @@ export async function loadCatalog(path = 'catalog.yaml'): Promise<Catalog> {
         }
       }
       const workspace = override.workspacePackages;
+      if (override.workTitle !== undefined && (!override.workPageUrl ||
+        !override.workTitle || typeof override.workTitle.en !== 'string' || !override.workTitle.en.trim() ||
+        typeof override.workTitle.ja !== 'string' || !override.workTitle.ja.trim())) {
+        throw new Error(`${path}: workTitle for "${repo}" requires workPageUrl and English/Japanese titles`);
+      }
       if (workspace !== undefined) {
         if (!workspace || typeof workspace.prefix !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*-$/u.test(workspace.prefix)) {
           throw new Error(`${path}: invalid workspace package prefix for "${repo}"`);
@@ -92,6 +97,7 @@ export async function loadCatalog(path = 'catalog.yaml'): Promise<Catalog> {
         npm: override.npm === false ? null : (override.npm ?? `${scope}/${repo}`),
         pages: override.pages !== false,
         ...(override.workPageUrl ? { workPageUrl: override.workPageUrl } : {}),
+        ...(override.workTitle ? { workTitle: override.workTitle } : {}),
         ...(workspace ? { workspacePackages: workspace } : {}),
         ...(override.demoPath ? { demoPath: override.demoPath } : {}),
         ...(override.npmReason ? { npmReason: override.npmReason } : {}),

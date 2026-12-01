@@ -198,12 +198,16 @@ differ, or `npm: false` for a repository that is deliberately not an npm package
 repository left at the default shows as `unpublished` until it appears on npm,
 which is intentional — that is a status worth seeing.
 
-The Kamishibai Samples row lists its private per-work packages. The collector
-discovers them from nested manifests using the configured `workspacePackages.prefix`.
-Use `workspacePackages.works` to add bilingual titles and links relative to the
-shared Pages site. These children are not separate repositories or npm release targets.
-For a work that has its own repository, list it in the Kamishibai category and use
-`workPageUrl` for its page on the shared Samples site.
+Kamishibai Works lists each work in its own row, linking its title to the work page,
+with separate source and published release links. Search accepts English/Japanese titles
+and package names. The collector discovers private per-work packages from nested manifests
+using `workspacePackages.prefix`. Use `workspacePackages.works` for bilingual titles and
+links relative to the shared Pages site. These works are not separate repositories or npm
+release targets; they do not inherit copies of their shared repository's issue count or
+release. Package totals remain repository-based. Standalone works appear in the same list;
+use `workPageUrl` for their page and `workTitle.en` / `workTitle.ja` for their titles.
+Status filters use the actual standalone repository state; works in a shared repository
+are hidden when a status filter is selected.
 
 ## Running it locally
 

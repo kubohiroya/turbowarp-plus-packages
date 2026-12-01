@@ -239,9 +239,16 @@ td.name .pkg img.icon { object-fit: contain; }
 td.name .pkg .icon svg { width: 100%; height: 100%; display: block; }
 .sandbox-status { margin: 5px 0 0 27px; }
 .work-page-link { display: inline-block; font-size: .85em; margin-top: .4em; }
-.workspace-packages { font-size: .85em; margin-top: .65em; overflow-wrap: anywhere; }
-.workspace-packages ul { margin: .3em 0 0; padding-inline-start: 1.35em; }
-.workspace-packages li + li { margin-top: .4em; }
+.work-table { min-width: 0; table-layout: fixed; }
+.work-table .work-name { width: 65%; }
+.work-table th, .work-table td { overflow-wrap: anywhere; }
+.work-table th { white-space: normal; text-transform: none; letter-spacing: normal; }
+.work-table td.work-name { font-weight: 600; }
+.work-table .work-page-link { font-size: inherit; margin: 0; }
+@media (max-width: 600px) {
+  .work-table th, .work-table td { padding: 10px 6px; }
+  .work-table .work-name { width: 55%; }
+}
 td.name .desc {
   color: var(--muted); font-size: 12.5px; margin-top: 2px; max-width: 42ch;
   /* Indented to clear the icon, so the summary lines up with the name. */
@@ -605,7 +612,7 @@ function apply() {
   }
   updateCurrentCategory();
   document.getElementById('view-status').textContent = document.documentElement.lang === 'ja'
-    ? matching + ' 件が一致' : matching + ' packages match';
+    ? matching + ' 件が一致' : matching + (document.querySelector('[data-work]') ? ' items match' : ' packages match');
 }
 
 
@@ -1058,13 +1065,56 @@ function packageIcon(pkg: DashboardPackage, asImage = false) {
     : pkg.icon ? `<span class="icon" aria-hidden="true">${pkg.icon}</span>` : '';
 }
 
-function workspacePackageList(pkg: DashboardPackage) {
-  if (!pkg.workspacePackages?.length) return '';
-  const items = pkg.workspacePackages.map(({ name, title, titleJa, sourceUrl, pageUrl }) => {
-    const label = title === titleJa ? esc(title) : t(esc(title), esc(titleJa));
-    return `<li><strong>${label}</strong><br><a href="${esc(sourceUrl)}"><code>${esc(name)}</code></a>${pageUrl ? ` · <a href="${esc(pageUrl)}">${t('Work page', '作品ページ')}</a>` : ''}</li>`;
-  }).join('');
-  return `<div class="workspace-packages"><strong>${t('Workspace packages (not on npm)', '作品別パッケージ（npm 非公開）')}</strong><ul>${items}</ul></div>`;
+interface WorkItem {
+  name: string;
+  packageRepo?: string;
+  title: string;
+  titleJa: string;
+  pageUrl?: string;
+  sourceUrl?: string;
+  releaseUrl?: string;
+  flags: string[];
+}
+
+/** Display works without adding synthetic repositories to the report or planner. */
+function workItems(packages: DashboardPackage[]): WorkItem[] {
+  const works = new Map<string, WorkItem>();
+  const https = (value?: string) => {
+    const url = value ? URL.parse(value) : null;
+    return url?.protocol === 'https:' && !url.username && !url.password ? url.href : undefined;
+  };
+  for (const pkg of packages.filter((pkg) => pkg.category === 'kamishibai')) {
+    for (const work of pkg.workspacePackages ?? []) {
+      works.set(work.name, {...work, pageUrl: https(work.pageUrl), sourceUrl: https(work.sourceUrl), flags: []});
+    }
+  }
+  // A standalone repository takes precedence if a migrated workspace is still present.
+  for (const pkg of packages.filter((pkg) => pkg.category === 'kamishibai' && pkg.workPageUrl)) {
+    works.set(pkg.repo, {
+      name: pkg.repo, packageRepo: pkg.repo,
+      title: pkg.workTitle?.en ?? pkg.label, titleJa: pkg.workTitle?.ja ?? pkg.label,
+      pageUrl: https(pkg.workPageUrl), sourceUrl: https(pkg.github?.url),
+      releaseUrl: https(pkg.revision?.release?.url), flags: flagsFor(pkg),
+    });
+  }
+  return [...works.values()];
+}
+
+function workTable(works: WorkItem[]): string {
+  const rows = works.map((work) => {
+    const title = work.title === work.titleJa ? esc(work.title) : t(esc(work.title), esc(work.titleJa));
+    const search = [work.name, work.title, work.titleJa].join(' ').toLowerCase();
+    const id = work.packageRepo ? `package-${work.packageRepo}` : `work-${work.name}`;
+    return `<tr data-work="${esc(work.name)}" data-search="${esc(search)}" data-flags="${esc(work.flags.join(' '))}" id="${esc(id)}" tabindex="-1">
+      <td class="work-name">${work.pageUrl ? `<a class="work-page-link" href="${esc(work.pageUrl)}">${title}</a>` : title}</td>
+      <td>${work.sourceUrl ? `<a class="work-source-link" href="${esc(work.sourceUrl)}">${t('Source', 'ソース')}</a>` : '—'}</td>
+      <td>${work.releaseUrl ? `<a class="work-release-link" href="${esc(work.releaseUrl)}">${t('Release', 'リリース')}</a>` : '—'}</td>
+    </tr>`;
+  }).join('\n');
+  return `<div class="panel"><table class="work-table">
+    <thead><tr><th class="work-name">${t('Work', '作品')}</th><th>${t('Source', 'ソース')}</th><th>${t('Release', 'リリース')}</th></tr></thead>
+    <tbody>${rows}</tbody>
+  </table></div>`;
 }
 
 function row(pkg: DashboardPackage, thumb: Thumbnail | undefined, editorUrl: string) {
@@ -1072,8 +1122,7 @@ function row(pkg: DashboardPackage, thumb: Thumbnail | undefined, editorUrl: str
   const { en = '', ja = '' } = pkg.descriptions ?? {};
 
   // Both languages are searchable whichever one is on screen.
-  const haystack = [pkg.repo, pkg.label, pkg.npm?.name, en, ja, pkg.category,
-    ...(pkg.workspacePackages ?? []).flatMap(({ name, title, titleJa }) => [name, title, titleJa])]
+  const haystack = [pkg.repo, pkg.label, pkg.npm?.name, en, ja, pkg.category]
     .filter(Boolean)
     .join(' ')
     .toLowerCase();
@@ -1099,7 +1148,6 @@ function row(pkg: DashboardPackage, thumb: Thumbnail | undefined, editorUrl: str
     <div class="pkg">${icon}<a href="${esc(gh.url ?? '#')}">${esc(pkg.label)}</a>${archived}</div>
     <div class="desc">${summary}</div>
     ${workLink}${releaseLink}
-    ${workspacePackageList(pkg)}
     ${pkg.npm?.name && resourceDisplays.has(pkg.npm.name) ? resourceDisplays.get(pkg.npm.name)!.html : ''}
     ${sandboxBadge(pkg)}
     ${note}
@@ -1636,6 +1684,7 @@ async function main() {
   const head = HEADERS.map(([en, ja]) => `<th>${t(en, ja)}</th>`).join('');
 
   const visibleCategories = report.categories.filter((category) => byCategory.get(category.id)?.length);
+  const works = workItems(report.packages);
   const overview = categoryOverview(visibleCategories, categoryNetwork(report.packages));
   const defaultGroup = (category: string) => {
     if (['courses', 'kamishibai', 'in-development', 'apps', 'docs'].includes(category)) return 'use';
@@ -1688,7 +1737,8 @@ async function main() {
       description: t('Upstream TurboWarp sources used to build the editor and runtime.', 'エディターや実行環境の構築に使うTurboWarp上流ソースのフォーク。'),
     },
   ].map((group) => ({...group, categories: visibleCategories.flatMap((category) => {
-    const packages = byCategory.get(category.id)!.filter((pkg) => packageGroup(pkg) === group.id);
+    const packages = byCategory.get(category.id)!.filter((pkg) => packageGroup(pkg) === group.id &&
+      !(pkg.category === 'kamishibai' && pkg.workPageUrl));
     if (!packages.length) return [];
     const labels = sectionLabels[`${group.id}:${category.id}`];
     return [{
@@ -1698,7 +1748,19 @@ async function main() {
       sourceCategory: category,
       packages,
     }];
-  })})).filter((group) => group.categories.length);
+  })})).map((group) => {
+    if (group.id === 'use' && works.length) {
+      const sourceCategory = visibleCategories.find((category) => category.id === 'kamishibai')!;
+      const after = group.categories.findIndex((category) => category.sourceCategory.id === 'kamishibai');
+      group.categories.splice(after < 0 ? group.categories.length : after + 1, 0, {
+        ...sourceCategory, id: 'kamishibai-works', title: 'Kamishibai Works', titleJa: '紙芝居作品',
+        description: 'Open each work, browse its source and find its published release.',
+        descriptionJa: '作品ごとに開いて、ソースや公開済みのリリースを確認できます。',
+        sourceCategory, packages: [],
+      });
+    }
+    return group;
+  }).filter((group) => group.categories.length);
 
   const toc = `<nav class="category-toc" aria-labelledby="toc-heading">
   <h2 id="toc-heading">${t('Contents', '目次')}</h2>
@@ -1718,6 +1780,13 @@ async function main() {
       const lead = category.description
         ? `<p class="lead">${t(esc(category.description), esc(category.descriptionJa ?? category.description))}</p>`
         : '';
+
+      if (category.id === 'kamishibai-works') {
+        return [category.id, `<section data-category="kamishibai-works" data-source-category="kamishibai" id="category-kamishibai-works" aria-labelledby="category-heading-kamishibai-works" tabindex="-1">
+          <div class="category-heading"><h4 id="category-heading-kamishibai-works">${categoryIcon('kamishibai')}${heading}</h4></div>
+          ${lead}${workTable(works)}
+        </section>`] as const;
+      }
 
       return [category.id, `<section data-category="${esc(category.id)}" data-source-category="${esc(source.id)}" id="category-${esc(category.id)}" aria-labelledby="category-heading-${esc(category.id)}" tabindex="-1">
   <div class="category-heading"><h4 id="category-heading-${esc(category.id)}">${categoryIcon(source.id)}${heading}</h4>
