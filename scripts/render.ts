@@ -245,6 +245,16 @@ td.name .pkg .icon svg { width: 100%; height: 100%; display: block; }
 .work-table th { white-space: normal; text-transform: none; letter-spacing: normal; }
 .work-table td.work-name { font-weight: 600; }
 .work-table .work-page-link { font-size: inherit; margin: 0; }
+.work-description { color: var(--muted); font-size: 12.5px; font-weight: 400; margin-top: 4px; }
+.work-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; font-weight: 400; }
+.work-actions .demo-play { white-space: normal; }
+.work-details { margin-top: 8px; font-size: 12px; font-weight: 400; }
+.work-details summary { cursor: pointer; color: var(--muted); }
+.work-details dl { margin: 8px 0 0; }
+.work-details dl > div { margin-top: 8px; }
+.work-details dt { font-weight: 600; }
+.work-details dd { margin: 2px 0 0; }
+.work-details .chip, .work-details .tag { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
 @media (max-width: 600px) {
   .work-table th, .work-table td { padding: 10px 6px; }
   .work-table .work-name { width: 55%; }
@@ -1074,6 +1084,7 @@ interface WorkItem {
   sourceUrl?: string;
   releaseUrl?: string;
   releaseKind?: 'collection' | 'list';
+  course?: DashboardPackage;
   flags: string[];
 }
 
@@ -1099,27 +1110,46 @@ function workItems(packages: DashboardPackage[]): WorkItem[] {
     }
   }
   // A standalone repository takes precedence if a migrated workspace is still present.
-  for (const pkg of packages.filter((pkg) => pkg.category === 'kamishibai' && pkg.workPageUrl)) {
+  for (const pkg of packages.filter((pkg) => pkg.category === 'courses' || (pkg.category === 'kamishibai' && pkg.workPageUrl))) {
     const releaseUrl = https(pkg.revision?.release?.url);
+    const course = pkg.category === 'courses' ? pkg : undefined;
+    const pageUrl = course
+      ? (pkg.pages?.enabled && pkg.pages.live === true ? pkg.pages.url ?? pkg.github?.homepageUrl ?? undefined : undefined)
+      : pkg.workPageUrl;
     works.set(pkg.repo, {
       name: pkg.repo, packageRepo: pkg.repo,
       title: pkg.workTitle?.en ?? pkg.label, titleJa: pkg.workTitle?.ja ?? pkg.label,
-      pageUrl: https(pkg.workPageUrl), sourceUrl: https(pkg.github?.url),
+      pageUrl: https(pageUrl),
+      sourceUrl: https(pkg.github?.url), course,
       releaseUrl: releaseUrl ?? releases(pkg), releaseKind: releaseUrl ? undefined : 'list', flags: flagsFor(pkg),
     });
   }
   return [...works.values()];
 }
 
-function workTable(works: WorkItem[]): string {
+function workTable(works: WorkItem[], editorUrl: string): string {
   const rows = works.map((work) => {
     const title = work.title === work.titleJa ? esc(work.title) : t(esc(work.title), esc(work.titleJa));
-    const search = [work.name, work.title, work.titleJa].join(' ').toLowerCase();
+    const course = work.course;
+    const search = [work.name, work.title, work.titleJa, course?.descriptions?.en, course?.descriptions?.ja,
+      course?.npm?.name, course?.category].filter(Boolean).join(' ').toLowerCase();
     const id = work.packageRepo ? `package-${work.packageRepo}` : `work-${work.name}`;
     const releaseLabel = work.releaseKind === 'collection' ? t('Collection releases', '作品集のリリース一覧') :
       work.releaseKind === 'list' ? t('Releases', 'リリース一覧') : t('Release', 'リリース');
-    return `<tr data-work="${esc(work.name)}" data-search="${esc(search)}" data-flags="${esc(work.flags.join(' '))}" id="${esc(id)}" tabindex="-1">
-      <td class="work-name">${work.pageUrl ? `<a class="work-page-link" href="${esc(work.pageUrl)}">${title}</a>` : title}</td>
+    const {en = '', ja = ''} = course?.descriptions ?? {};
+    const description = en || ja ? `<div class="work-description">${ja && ja !== en ? t(esc(en), esc(ja)) : esc(en || ja)}</div>` : '';
+    const development = course ? `<details class="work-details"><summary>${t('Development info', '開発情報')}</summary><dl>
+      <div><dt>${t('Issues', 'Issue')}</dt><dd>${issuesCell(course)}</dd></div>
+      <div><dt>${t('PRs', 'PR')}</dt><dd>${pullsCell(course)}</dd></div>
+      <div><dt>${t('Revision', 'リビジョン')}</dt><dd>${revisionCell(course)}</dd></div>
+      <div><dt>GitHub Pages</dt><dd>${pagesCell(course, undefined)}</dd></div>
+      <div><dt>npm</dt><dd>${npmCell(course)}</dd></div>
+      <div><dt>${t('Upstream dependencies', '上流依存')}</dt><dd>${depsCell(course)}</dd></div>
+    </dl></details>` : '';
+    const repository = course ? ` data-repo="${esc(course.repo)}" data-npm-version="${esc(course.npm?.latest ?? '')}"` : '';
+    return `<tr data-work="${esc(work.name)}" data-search="${esc(search)}"${repository} data-flags="${esc(work.flags.join(' '))}" id="${esc(id)}" tabindex="-1">
+      <td class="work-name">${work.pageUrl ? `<a class="work-page-link" href="${esc(work.pageUrl)}">${title}</a>` : title}${description}
+        ${course ? `<div class="work-actions">${demoCell(course, editorUrl)}${pagesCell(course, undefined)}</div>` : ''}${development}</td>
       <td>${work.sourceUrl ? `<a class="work-source-link" href="${esc(work.sourceUrl)}">${t('Source', 'ソース')}</a>` : '—'}</td>
       <td>${work.releaseUrl ? `<a class="work-release-link" href="${esc(work.releaseUrl)}">${releaseLabel}</a>` : '—'}</td>
     </tr>`;
@@ -1697,7 +1727,7 @@ async function main() {
   const head = HEADERS.map(([en, ja]) => `<th>${t(en, ja)}</th>`).join('');
 
   const visibleCategories = report.categories.filter((category) => byCategory.get(category.id)?.length);
-  const works = workItems(report.packages);
+  const works = workItems(report.packages.filter((pkg) => pkg.category === 'kamishibai'));
   const overview = categoryOverview(visibleCategories, categoryNetwork(report.packages));
   const defaultGroup = (category: string) => {
     if (['courses', 'kamishibai', 'in-development', 'apps', 'docs'].includes(category)) return 'use';
@@ -1788,7 +1818,8 @@ async function main() {
       const packages = category.packages;
       const source = category.sourceCategory;
 
-      const rows = packages.map((pkg) => row(pkg, thumbs.get(pkg.repo), report.site?.demoEditorUrl ?? DEFAULT_DEMO_EDITOR)).join('\n');
+      const editorUrl = report.site?.demoEditorUrl ?? DEFAULT_DEMO_EDITOR;
+      const rows = packages.map((pkg) => row(pkg, thumbs.get(pkg.repo), editorUrl)).join('\n');
       const heading = t(esc(category.title), esc(category.titleJa ?? category.title));
       const lead = category.description
         ? `<p class="lead">${t(esc(category.description), esc(category.descriptionJa ?? category.description))}</p>`
@@ -1797,7 +1828,7 @@ async function main() {
       if (category.id === 'kamishibai-works') {
         return [category.id, `<section data-category="kamishibai-works" data-source-category="kamishibai" id="category-kamishibai-works" aria-labelledby="category-heading-kamishibai-works" tabindex="-1">
           <div class="category-heading"><h4 id="category-heading-kamishibai-works">${categoryIcon('kamishibai')}${heading}</h4></div>
-          ${lead}${workTable(works)}
+          ${lead}${workTable(works, editorUrl)}
         </section>`] as const;
       }
 
@@ -1809,12 +1840,12 @@ async function main() {
     </button>
   </div>
   ${lead}
-  <div class="panel"><table>
+  ${source.id === 'courses' ? workTable(workItems(packages), editorUrl) : `<div class="panel"><table>
     <thead><tr>${head}</tr></thead>
     <tbody>
 ${rows}
     </tbody>
-  </table></div>
+  </table></div>`}
 </section>`] as const;
     }));
   const groupedSections = groups.map((group) => `<div class="package-group" data-package-group="${group.id}" role="group" aria-labelledby="group-heading-${group.id}">
