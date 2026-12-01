@@ -299,6 +299,7 @@ async function main() {
       ...(entry.dashboardGroup ? { dashboardGroup: entry.dashboardGroup } : {}),
       ...(entry.application ? { application: true as const } : {}),
       note: entry.note,
+      ...(entry.workPageUrl ? { workPageUrl: entry.workPageUrl } : {}),
       ...(entry.editorCatalogHold ? { editorCatalogHold: entry.editorCatalogHold } : {}),
       ...(entry.releaseHold ? { releaseHold: entry.releaseHold } : {}),
       errors: [],

@@ -238,6 +238,7 @@ td.name .pkg .icon { flex: 0 0 auto; width: 20px; height: 20px; }
 td.name .pkg img.icon { object-fit: contain; }
 td.name .pkg .icon svg { width: 100%; height: 100%; display: block; }
 .sandbox-status { margin: 5px 0 0 27px; }
+.work-page-link { display: inline-block; font-size: .85em; margin-top: .4em; }
 .workspace-packages { font-size: .85em; margin-top: .65em; overflow-wrap: anywhere; }
 .workspace-packages ul { margin: .3em 0 0; padding-inline-start: 1.35em; }
 .workspace-packages li + li { margin-top: .4em; }
@@ -1080,11 +1081,17 @@ function row(pkg: DashboardPackage, thumb: Thumbnail | undefined, editorUrl: str
   // With no Japanese summary the English one stands in, untagged, so it shows
   // in both languages rather than leaving an empty cell.
   const summary = ja && ja !== en ? t(esc(en), esc(ja)) : esc(en);
+  // Standalone works use the shared catalog for playback, not their own Pages site.
+  const workPage = pkg.workPageUrl ? URL.parse(pkg.workPageUrl) : null;
+  const workLink = workPage?.protocol === 'https:'
+    ? `<a class="work-page-link" href="${esc(workPage.href)}">${t('Open work in Samples', '作品集で開く')}</a>`
+    : '';
 
   return `<tr data-search="${esc(haystack)}" data-repo="${esc(pkg.repo)}" data-npm-version="${esc(pkg.npm?.latest ?? '')}" data-flags="${esc(flagsFor(pkg).join(' '))}" id="package-${esc(pkg.repo)}" tabindex="-1">
   <td class="name">
     <div class="pkg">${icon}<a href="${esc(gh.url ?? '#')}">${esc(pkg.label)}</a>${archived}</div>
     <div class="desc">${summary}</div>
+    ${workLink}
     ${workspacePackageList(pkg)}
     ${pkg.npm?.name && resourceDisplays.has(pkg.npm.name) ? resourceDisplays.get(pkg.npm.name)!.html : ''}
     ${sandboxBadge(pkg)}

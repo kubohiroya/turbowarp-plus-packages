@@ -56,6 +56,7 @@ export interface RawCatalog {
     releaseHold?: string;
     testOnlyDependencies?: string[];
     workspacePackages?: WorkspacePackageCatalog;
+    workPageUrl?: string;
   }>;
 }
 
@@ -83,6 +84,7 @@ export interface CatalogEntry {
   /** Family devDependencies this repository uses only in tests (see `turbowarpPlus.testOnlyDependencies`). */
   testOnlyDependencies?: string[];
   workspacePackages?: WorkspacePackageCatalog;
+  workPageUrl?: string;
 }
 
 export interface Catalog {
@@ -278,6 +280,7 @@ export interface DashboardPackage {
   buildDependencies?: BuildDependency[];
   buildSourceError?: string;
   workspacePackages?: DashboardWorkspacePackage[];
+  workPageUrl?: string;
   npm?: NpmStatus;
 }
 

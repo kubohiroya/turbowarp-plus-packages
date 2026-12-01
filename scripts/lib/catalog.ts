@@ -64,6 +64,12 @@ export async function loadCatalog(path = 'catalog.yaml'): Promise<Catalog> {
         typeof override.npmReason.ja !== 'string' || !override.npmReason.ja.trim())) {
         throw new Error(`${path}: npmReason for "${repo}" requires npm: false and English/Japanese reasons`);
       }
+      if (override.workPageUrl !== undefined) {
+        const workPage = typeof override.workPageUrl === 'string' ? URL.parse(override.workPageUrl) : null;
+        if (workPage?.protocol !== 'https:' || workPage.username || workPage.password) {
+          throw new Error(`${path}: workPageUrl for "${repo}" must be a public HTTPS URL`);
+        }
+      }
       const workspace = override.workspacePackages;
       if (workspace !== undefined) {
         if (!workspace || typeof workspace.prefix !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*-$/u.test(workspace.prefix)) {
@@ -85,6 +91,7 @@ export async function loadCatalog(path = 'catalog.yaml'): Promise<Catalog> {
         ...(override.application ? { application: true as const } : {}),
         npm: override.npm === false ? null : (override.npm ?? `${scope}/${repo}`),
         pages: override.pages !== false,
+        ...(override.workPageUrl ? { workPageUrl: override.workPageUrl } : {}),
         ...(workspace ? { workspacePackages: workspace } : {}),
         ...(override.demoPath ? { demoPath: override.demoPath } : {}),
         ...(override.npmReason ? { npmReason: override.npmReason } : {}),

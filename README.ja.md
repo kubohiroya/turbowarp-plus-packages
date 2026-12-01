@@ -169,6 +169,8 @@ npm 名は既定で `@kubohiroya/<repo>` です。異なる場合は `npm:` で�
 `workspacePackages.prefix` で指定した接頭辞を持つ、リポジトリ内の `private: true` の
 パッケージを検出します。`workspacePackages.works` に日英の作品名と共通の Pages
 サイトからの相対リンクを設定できます。個別リポジトリや npm リリースの対象にはしません。
+独立リポジトリに移した作品は紙芝居カテゴリの独立した行にし、共有の作品ページを
+`workPageUrl` で指定します。
 
 ## ローカルでの実行
 

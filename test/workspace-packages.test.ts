@@ -8,12 +8,17 @@ import { promisify } from 'node:util';
 import { loadCatalog } from '../scripts/lib/catalog.ts';
 import { workspacePackages } from '../scripts/lib/workspace-packages.ts';
 
-test('lists all split sample packages without making them repository or release targets', async () => {
+test('lists private workspace samples separately from standalone repositories', async () => {
   const catalog = await loadCatalog();
   const prefix = 'turbowarp-kamishibai-samples-';
   const repo = catalog.entries.find(({ repo }) => repo === 'turbowarp-kamishibai-samples')!;
   assert.equal(repo.npm, null);
-  assert(!catalog.entries.some(({ repo }) => repo.startsWith(prefix)));
+  const standalone = catalog.entries.filter(({ repo }) => repo.startsWith(prefix));
+  assert.deepEqual(standalone.map(entry => entry.repo), [prefix + 'earthquake', prefix + 'my-urashima']);
+  assert(standalone.every(entry => entry.npm === null && entry.category === 'kamishibai'));
+  assert.deepEqual(standalone.map(entry => new URL(entry.workPageUrl!).pathname), [
+    '/turbowarp-kamishibai-samples/stories/tutorial/', '/turbowarp-kamishibai-samples/stories/my-urashima/',
+  ]);
   const expected = ['lighthouse', 'manju-kowai', 'tekona', 'urashima-3', 'urashima-4'];
   const manifests = expected.map(id => ({
     path: id === 'manju-kowai' ? 'stories/manju-kowai/package.json' : `packages/${prefix}${id}/package.json`,
@@ -54,6 +59,7 @@ test('renders workspaces within one repository row and includes names and titles
       categories: [{ id: 'kamishibai', title: 'Kamishibai' }],
       packages: [{
         repo: 'samples', label: 'samples', category: 'kamishibai', note: null, errors: [],
+        workPageUrl: 'https://example.org/shared/',
         workspacePackages: [{
           name: 'samples-urashima-4', title: 'Urashima Taro <4>', titleJa: '浦島太郎（4.0）',
           sourceUrl: 'https://example.org/source/', pageUrl: 'https://example.org/urashima/#dsl4',
@@ -68,6 +74,7 @@ test('renders workspaces within one repository row and includes names and titles
     assert.match(rows[0], /href="https:\/\/example.org\/source\/"><code>samples-urashima-4<\/code>/);
     assert.match(rows[0], /href="https:\/\/example.org\/urashima\/#dsl4"/);
     assert.match(rows[0], /Urashima Taro &lt;4&gt;/);
+    assert.match(rows[0], /class="work-page-link" href="https:\/\/example.org\/shared\/"/);
   } finally {
     await rm(root, { recursive: true, force: true });
   }

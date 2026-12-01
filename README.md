@@ -200,6 +200,8 @@ The Kamishibai Samples row lists its private per-work packages. The collector
 discovers them from nested manifests using the configured `workspacePackages.prefix`.
 Use `workspacePackages.works` to add bilingual titles and links relative to the
 shared Pages site. These children are not separate repositories or npm release targets.
+For a work that has its own repository, list it in the Kamishibai category and use
+`workPageUrl` for its page on the shared Samples site.
 
 ## Running it locally
 
