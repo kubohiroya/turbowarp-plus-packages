@@ -32,6 +32,7 @@ import { checkLive } from './lib/pages.ts';
 import { publishedDemo, publishedRepositoryDemo } from './lib/demos.ts';
 import { inheritedUnsandboxedRequirements, extensionUnsandboxed, declaresExtensionCatalog } from './lib/sandbox.ts';
 import { fixedEditorBuildDependency } from './lib/build-dependencies.ts';
+import { workspacePackages } from './lib/workspace-packages.ts';
 
 interface PagesResponse {
   html_url?: string;
@@ -254,20 +255,18 @@ async function analyseDependencies(
   };
 }
 
-/** Family dependencies a repository declares in a package.json below its root. */
-async function nestedManifestProblems(owner: string, repo: string, sha: string | null, npmToRepo: Map<string, string>) {
-  if (!sha) return [];
+/** Read nested manifests once for both dependency auditing and workspace listings. */
+async function collectNestedManifests(owner: string, repo: string, sha: string | null) {
+  if (!sha) return null;
   const tree = await rest<{ tree: { path: string; type: string }[]; truncated: boolean }>(
     `/repos/${owner}/${repo}/git/trees/${sha}?recursive=1`);
-  if (!tree) return [];
+  if (!tree) return null;
   const paths = nestedManifestPaths(tree.tree.filter((item) => item.type === 'blob').map((item) => item.path));
   const manifests = await pool(paths, 4, async (path) => {
     const file = await rest<{ content: string }>(`/repos/${owner}/${repo}/contents/${path}?ref=${sha}`);
     return { path, text: file ? Buffer.from(file.content, 'base64').toString('utf8') : '{}' };
   });
-  const problems = nestedFamilyDependencies(manifests, (name) => npmToRepo.has(name));
-  if (tree.truncated) problems.push('repository tree is truncated; nested package.json files were not all checked');
-  return problems;
+  return { manifests, truncated: tree.truncated };
 }
 
 async function main() {
@@ -350,8 +349,19 @@ async function main() {
     record.manifest = deps.manifest;
     record.dependencies = deps.dependencies;
     if (deps.error) record.errors.push(deps.error);
-    for (const problem of await nestedManifestProblems(owner, entry.repo, revision?.head?.oid ?? null, npmToRepo)) {
-      record.errors.push(problem);
+    const sha = revision?.head?.oid ?? null;
+    const nested = await collectNestedManifests(owner, entry.repo, sha);
+    if (nested) {
+      record.errors.push(...nestedFamilyDependencies(nested.manifests, (name) => npmToRepo.has(name)));
+      if (nested.truncated) record.errors.push('repository tree is truncated; nested package.json files were not all checked');
+      if (entry.workspacePackages && sha) {
+        const workspaces = workspacePackages(nested.manifests, entry.workspacePackages,
+          `${node.url}/tree/${sha}/`, pages.live ? (pages.url ?? undefined) : undefined);
+        record.workspacePackages = workspaces.packages;
+        record.errors.push(...workspaces.errors);
+      }
+    } else if (entry.workspacePackages) {
+      record.errors.push('workspace packages could not be collected');
     }
     if (entry.buildSource) {
       const result = fixedEditorBuildDependency({ sourceRevision: revision?.head?.oid ?? null,

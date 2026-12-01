@@ -238,6 +238,9 @@ td.name .pkg .icon { flex: 0 0 auto; width: 20px; height: 20px; }
 td.name .pkg img.icon { object-fit: contain; }
 td.name .pkg .icon svg { width: 100%; height: 100%; display: block; }
 .sandbox-status { margin: 5px 0 0 27px; }
+.workspace-packages { font-size: .85em; margin-top: .65em; overflow-wrap: anywhere; }
+.workspace-packages ul { margin: .3em 0 0; padding-inline-start: 1.35em; }
+.workspace-packages li + li { margin-top: .4em; }
 td.name .desc {
   color: var(--muted); font-size: 12.5px; margin-top: 2px; max-width: 42ch;
   /* Indented to clear the icon, so the summary lines up with the name. */
@@ -1051,12 +1054,22 @@ function packageIcon(pkg: DashboardPackage, asImage = false) {
     : pkg.icon ? `<span class="icon" aria-hidden="true">${pkg.icon}</span>` : '';
 }
 
+function workspacePackageList(pkg: DashboardPackage) {
+  if (!pkg.workspacePackages?.length) return '';
+  const items = pkg.workspacePackages.map(({ name, title, titleJa, sourceUrl, pageUrl }) => {
+    const label = title === titleJa ? esc(title) : t(esc(title), esc(titleJa));
+    return `<li><strong>${label}</strong><br><a href="${esc(sourceUrl)}"><code>${esc(name)}</code></a>${pageUrl ? ` · <a href="${esc(pageUrl)}">${t('Work page', '作品ページ')}</a>` : ''}</li>`;
+  }).join('');
+  return `<div class="workspace-packages"><strong>${t('Workspace packages (not on npm)', '作品別パッケージ（npm 非公開）')}</strong><ul>${items}</ul></div>`;
+}
+
 function row(pkg: DashboardPackage, thumb: Thumbnail | undefined, editorUrl: string) {
   const gh: Partial<GitHubSummary> = pkg.github ?? {};
   const { en = '', ja = '' } = pkg.descriptions ?? {};
 
   // Both languages are searchable whichever one is on screen.
-  const haystack = [pkg.repo, pkg.label, pkg.npm?.name, en, ja, pkg.category]
+  const haystack = [pkg.repo, pkg.label, pkg.npm?.name, en, ja, pkg.category,
+    ...(pkg.workspacePackages ?? []).flatMap(({ name, title, titleJa }) => [name, title, titleJa])]
     .filter(Boolean)
     .join(' ')
     .toLowerCase();
@@ -1072,6 +1085,7 @@ function row(pkg: DashboardPackage, thumb: Thumbnail | undefined, editorUrl: str
   <td class="name">
     <div class="pkg">${icon}<a href="${esc(gh.url ?? '#')}">${esc(pkg.label)}</a>${archived}</div>
     <div class="desc">${summary}</div>
+    ${workspacePackageList(pkg)}
     ${pkg.npm?.name && resourceDisplays.has(pkg.npm.name) ? resourceDisplays.get(pkg.npm.name)!.html : ''}
     ${sandboxBadge(pkg)}
     ${note}

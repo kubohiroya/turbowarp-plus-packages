@@ -165,6 +165,11 @@ npm 名は既定で `@kubohiroya/<repo>` です。異なる場合は `npm:` で�
 アプリ）は `npm: false` にします。既定のままのリポジトリは npm に出るまで
 `unpublished` と表示されます。これは意図的で、見えているべき状態です。
 
+紙芝居の作品集の行には、作品ごとの非公開ワークスペースパッケージを表示します。
+`workspacePackages.prefix` で指定した接頭辞を持つ、リポジトリ内の `private: true` の
+パッケージを検出します。`workspacePackages.works` に日英の作品名と共通の Pages
+サイトからの相対リンクを設定できます。個別リポジトリや npm リリースの対象にはしません。
+
 ## ローカルでの実行
 
 Node.js 22 以上を使用します。更新スクリプトは TypeScript で記述し、

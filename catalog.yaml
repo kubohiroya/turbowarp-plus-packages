@@ -643,6 +643,29 @@ overrides:
   turbowarp-kamishibai-samples:
     npm: false
     npmReason: {"en": "The work library distributes SB3, Web applications and authored sources on Pages.", "ja": "作品集はPagesからSB3・Webアプリ・台本ソースを配布します。"}
+    workspacePackages:
+      prefix: turbowarp-kamishibai-samples-
+      works:
+        turbowarp-kamishibai-samples-lighthouse:
+          title: Light the Lighthouse
+          titleJa: 灯台に火をともす
+          pagePath: stories/lighthouse/
+        turbowarp-kamishibai-samples-tekona:
+          title: Tekona of Mama
+          titleJa: 真間の手児奈
+          pagePath: stories/tekona/
+        turbowarp-kamishibai-samples-urashima-3:
+          title: Urashima Taro (DSL 3.2)
+          titleJa: 浦島太郎（DSL 3.2）
+          pagePath: stories/urashima/#dsl32
+        turbowarp-kamishibai-samples-urashima-4:
+          title: Urashima Taro (DSL 4.0)
+          titleJa: 浦島太郎（DSL 4.0）
+          pagePath: stories/urashima/#dsl4
+        turbowarp-kamishibai-samples-manju-kowai:
+          title: Afraid of Manju
+          titleJa: まんじゅうこわい
+          pagePath: stories/manju-kowai/
     releaseHold: >-
       作品集は紙芝居の版に合わせてSB3を切り出して配る。検証は隣の紙芝居のcheckoutとビルドを前提にし、
       sb3-toolchainの更新は配布SB3のlockを変える。依存の更新は紙芝居のリリースと一緒に持ち主が行う。
