@@ -116,6 +116,22 @@ overrides:
   }
 });
 
+test('standalone work titles require a work page and both languages', async () => {
+  const source = (fields: string) => `${BASE}
+overrides:
+  shown-site:
+${fields}
+`;
+  const valid = await loadCatalog(await catalog(source(`    workPageUrl: https://example.org/work/
+    workTitle: { en: Example Work, ja: 作品例 }`)));
+  assert.deepEqual(valid.entries[0]!.workTitle, {en: 'Example Work', ja: '作品例'});
+  for (const fields of [
+    '    workTitle: { en: Example Work, ja: 作品例 }',
+    '    workPageUrl: https://example.org/work/\n    workTitle: { en: Example Work }',
+    '    workPageUrl: https://example.org/work/\n    workTitle: { en: " ", ja: 作品例 }',
+  ]) await assert.rejects(loadCatalog(await catalog(source(fields))), /workTitle.*requires workPageUrl and English\/Japanese titles/);
+});
+
 test('a release hold carries its reason and must give one', async () => {
   const entries = (await loadCatalog(await catalog(`${BASE}
 overrides:
