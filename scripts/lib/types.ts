@@ -21,6 +21,19 @@ export interface Category {
   descriptionJa?: string | null;
 }
 
+export interface WorkspacePackageCatalog {
+  prefix: string;
+  works?: Record<string, { title: string; titleJa: string; pagePath: string }>;
+}
+
+export interface DashboardWorkspacePackage {
+  name: string;
+  title: string;
+  titleJa: string;
+  sourceUrl: string;
+  pageUrl?: string;
+}
+
 export interface RawCatalog {
   owner: string;
   scope?: string;
@@ -42,6 +55,8 @@ export interface RawCatalog {
     editorCatalogHold?: string;
     releaseHold?: string;
     testOnlyDependencies?: string[];
+    workspacePackages?: WorkspacePackageCatalog;
+    workPageUrl?: string;
   }>;
 }
 
@@ -68,6 +83,8 @@ export interface CatalogEntry {
   releaseHold?: string;
   /** Family devDependencies this repository uses only in tests (see `turbowarpPlus.testOnlyDependencies`). */
   testOnlyDependencies?: string[];
+  workspacePackages?: WorkspacePackageCatalog;
+  workPageUrl?: string;
 }
 
 export interface Catalog {
@@ -262,6 +279,8 @@ export interface DashboardPackage {
   dependencies?: Dependency[];
   buildDependencies?: BuildDependency[];
   buildSourceError?: string;
+  workspacePackages?: DashboardWorkspacePackage[];
+  workPageUrl?: string;
   npm?: NpmStatus;
 }
 

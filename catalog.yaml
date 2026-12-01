@@ -430,6 +430,8 @@ categories:
       - turbowarp-kamishibai-app
       - turbowarp-kamishibai-docs
       - turbowarp-kamishibai-samples
+      - turbowarp-kamishibai-samples-earthquake
+      - turbowarp-kamishibai-samples-my-urashima
       - turbowarp-kamishibai-site-navigation
 
   # Includes: other apps, project hosting and shared documentation infrastructure.
@@ -643,9 +645,44 @@ overrides:
   turbowarp-kamishibai-samples:
     npm: false
     npmReason: {"en": "The work library distributes SB3, Web applications and authored sources on Pages.", "ja": "作品集はPagesからSB3・Webアプリ・台本ソースを配布します。"}
+    workspacePackages:
+      prefix: turbowarp-kamishibai-samples-
+      works:
+        turbowarp-kamishibai-samples-lighthouse:
+          title: Light the Lighthouse
+          titleJa: 灯台に火をともす
+          pagePath: stories/lighthouse/
+        turbowarp-kamishibai-samples-tekona:
+          title: Tekona of Mama
+          titleJa: 真間の手児奈
+          pagePath: stories/tekona/
+        turbowarp-kamishibai-samples-urashima-3:
+          title: Urashima Taro (DSL 3.2)
+          titleJa: 浦島太郎（DSL 3.2）
+          pagePath: stories/urashima/#dsl32
+        turbowarp-kamishibai-samples-urashima-4:
+          title: Urashima Taro (DSL 4.0)
+          titleJa: 浦島太郎（DSL 4.0）
+          pagePath: stories/urashima/#dsl4
+        turbowarp-kamishibai-samples-manju-kowai:
+          title: Afraid of Manju
+          titleJa: まんじゅうこわい
+          pagePath: stories/manju-kowai/
     releaseHold: >-
       作品集は紙芝居の版に合わせてSB3を切り出して配る。検証は隣の紙芝居のcheckoutとビルドを前提にし、
       sb3-toolchainの更新は配布SB3のlockを変える。依存の更新は紙芝居のリリースと一緒に持ち主が行う。
+  turbowarp-kamishibai-samples-earthquake:
+    npm: false
+    npmReason: {"en": "A standalone work distributed through GitHub Releases and the Samples catalog.", "ja": "独立した作品です。GitHub Releases と作品集で配布します。"}
+    workPageUrl: https://kubohiroya.github.io/turbowarp-kamishibai-samples/stories/tutorial/
+    description: "Earthquake: Protect Your Head! The DSL 4.0 tutorial, with a starter and an addition kit."
+    descriptionJa: 「地震だ！頭を守ろう」。DSL 4.0 チュートリアルの完成版、スターターと追加キット。
+  turbowarp-kamishibai-samples-my-urashima:
+    npm: false
+    npmReason: {"en": "A standalone work distributed through GitHub Releases and the Samples catalog.", "ja": "独立した作品です。GitHub Releases と作品集で配布します。"}
+    workPageUrl: https://kubohiroya.github.io/turbowarp-kamishibai-samples/stories/my-urashima/
+    description: "My-Urashima: DSL 3.2 and 4.0, with workshop variants for 2, 3 and 4 poses."
+    descriptionJa: My-Urashima。DSL 3.2・4.0と、2・3・4ポーズのワークショップ版。
   turbowarp-plus-projects:
     npm: false
     npmReason: {"en": "A collection of project sources; it has no package.json or npm runtime API.", "ja": "プロジェクトのソース集で、package.jsonやnpm用の実行APIはありません。"}

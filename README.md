@@ -196,6 +196,13 @@ differ, or `npm: false` for a repository that is deliberately not an npm package
 repository left at the default shows as `unpublished` until it appears on npm,
 which is intentional — that is a status worth seeing.
 
+The Kamishibai Samples row lists its private per-work packages. The collector
+discovers them from nested manifests using the configured `workspacePackages.prefix`.
+Use `workspacePackages.works` to add bilingual titles and links relative to the
+shared Pages site. These children are not separate repositories or npm release targets.
+For a work that has its own repository, list it in the Kamishibai category and use
+`workPageUrl` for its page on the shared Samples site.
+
 ## Running it locally
 
 Use Node.js 22 or later. The update scripts are written in TypeScript and run
