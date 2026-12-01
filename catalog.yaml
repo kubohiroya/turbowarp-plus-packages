@@ -44,7 +44,8 @@ localProtocols: [file:, link:, workspace:, portal:, patch:]
 #      Is it a shared extension template or manifest contract?      -> contracts
 #   5. Does it define the editor host interface or provide a shared
 #      project test runner or minimal runtime used in package tests? -> editor-testing
-#   6. Is it an editor distribution (web or desktop)?               -> foundation
+#   6. Is it window or dialog UI shared by editor and other hosts? -> host-ui
+#      Is it an editor distribution (web or desktop)?               -> foundation
 #      Is it a library that only the editor uses?                   -> editor-extensions
 #   7. Does it provide shared extension loading or review support,
 #      host the TurboWarp runtime in a packaged app's own page,
@@ -116,6 +117,19 @@ categories:
     packages:
       - turbowarp-sb3-save-format
 
+  # Includes: host-independent window, menu and dialog UI primitives shared
+  #   by editor libraries and extension review UI. These do not depend on
+  #   the editor, extension loading, or project build tools.
+  # Excludes: editor-only workspace features (-> editor-extensions),
+  #   extension loading/review flows and runtime adapters (-> shell).
+  - id: host-ui
+    title: Shared Host UI
+    titleJa: ホスト共通UI
+    description: Shared window, menu and dialog UI primitives for editors and other hosts.
+    descriptionJa: エディターや機能拡張の確認画面で共有する、ウィンドウ・メニュー・ダイアログのUI部品。
+    packages:
+      - turbowarp-plus-editor-windows
+
   # Includes: only the TurboWarp-Plus-Editor web and desktop distributions.
   # Excludes: editor-only libraries (-> editor-extensions), the shared host
   #   interface and test runtime (-> editor-testing), and upstream forks (-> forks).
@@ -133,6 +147,7 @@ categories:
   # Excludes: contracts shared by extensions (-> contracts), packaged-app
   #   infrastructure and shared extension loading/review support (-> shell),
   #   shared SB3 storage-format contracts (-> project-formats),
+  #   shared window and dialog primitives (-> host-ui),
   #   and host interfaces, shared project test runners and test runtimes (-> editor-testing).
   - id: editor-extensions
     title: Editor Extensions
@@ -146,7 +161,6 @@ categories:
       - turbowarp-plus-editor-guide
       - turbowarp-plus-editor-pair-programming
       - turbowarp-plus-editor-project-model
-      - turbowarp-plus-editor-windows
       - turbowarp-plus-editor-sprite-panes
       - turbowarp-plus-editor-project-folder
       - turbowarp-plus-editor-git

@@ -15,14 +15,16 @@ function pkg(repo: string, category: string, dependencies: [string, Dependency['
   };
 }
 
-test('catalog keeps shared SB3 formats below tools and editor consumers without a category cycle', async () => {
+test('catalog keeps shared SB3 formats and host UI below their consumers without a category cycle', async () => {
   const catalog = await loadCatalog(fileURLToPath(new URL('../catalog.yaml', import.meta.url)));
   const declared: [string, [string, Dependency['kind']][]][] = [
     ['sb3-toolchain', [['turbowarp-sb3-save-format', 'prod']]],
     ['turbowarp-sb3-save-format', [['turbowarp-extension-loader', 'prod']]],
     ['turbowarp-app-template', [['turbowarp-app-shell', 'prod'], ['sb3-toolchain', 'dev']]],
     ['turbowarp-app-shell', []],
-    ['turbowarp-extension-loader', [['turbowarp-extension-manifest', 'prod']]],
+    ['turbowarp-extension-loader', [['turbowarp-extension-manifest', 'prod'], ['turbowarp-extension-security-dialog', 'dev']]],
+    ['turbowarp-extension-security-dialog', [['turbowarp-extension-loader', 'peer'], ['turbowarp-plus-editor-windows', 'prod']]],
+    ['turbowarp-plus-editor-windows', []],
     ['turbowarp-extension-manifest', [['vite-plugin-turbowarp-extension', 'dev']]],
     ['vite-plugin-turbowarp-extension', []],
     ['turbowarp-plus-editor-workbench', [['sb3-toolchain', 'peer'], ['turbowarp-sb3-save-format', 'dev']]],
