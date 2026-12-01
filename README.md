@@ -205,7 +205,13 @@ repository left at the default shows as `unpublished` until it appears on npm,
 which is intentional — that is a status worth seeing.
 
 Kamishibai Works lists each work in its own row, linking its title to the work page,
-with separate source and release links. Shared works link to the collection's release
+with the same **Open story** button as the courses. The button loads that work's
+verified public SB3 in Plus Editor in a new tab. Declare shared works' SB3 paths
+relative to their Pages site in `workspacePackages.works.<name>.projectPath`, and
+use `overrides.<repo>.demoUrl` for standalone works. Collection checks HTTPS,
+CORS and the ZIP signature; unavailable projects have no launch button.
+Urashima Taro's DSL 3.2 and 4.0 entries use separate SB3s.
+Separate source and release links remain available. Shared works link to the collection's release
 list, explicitly labeled as such; standalone works link to their own published release
 (or their repository's release list when no release was collected). Search accepts English/Japanese titles
 and package names. The collector discovers private per-work packages from nested manifests

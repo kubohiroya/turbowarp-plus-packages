@@ -23,6 +23,24 @@ categories:
       - hidden-site
 `;
 
+test('explicit SB3 URLs and workspace project paths reject unsafe or ambiguous targets', async () => {
+  const explicit = (url: unknown, extra = '') => `${BASE}\noverrides:\n  shown-site:\n    demoUrl: ${JSON.stringify(url)}\n${extra}`;
+  const url = 'https://example.org/story.sb3';
+  assert.equal((await loadCatalog(await catalog(explicit(url)))).entries[0]?.demoUrl, url);
+  for (const invalid of ['javascript:alert(1)', 'http://example.org/story.sb3',
+    'https://user:password@example.org/story.sb3', 'https://example.org/story.html', false]) {
+    await assert.rejects(loadCatalog(await catalog(explicit(invalid))), /demoUrl/);
+  }
+  await assert.rejects(loadCatalog(await catalog(explicit(url, '    demoPath: stories/story.sb3\n'))), /demoUrl/);
+  const workspace = (path: unknown) => `${BASE}\noverrides:\n  shown-site:\n    workspacePackages:\n      prefix: work-\n      works:\n        work-one:\n          title: One\n          titleJa: 作品\n          pagePath: stories/one/\n          projectPath: ${JSON.stringify(path)}\n`;
+  assert.equal((await loadCatalog(await catalog(workspace('stories/one/one-4.0.sb3'))))
+    .entries[0]?.workspacePackages?.works?.['work-one']?.projectPath, 'stories/one/one-4.0.sb3');
+  for (const invalid of ['../one.sb3', '/stories/one.sb3', 'https://example.org/one.sb3',
+    'stories/one/../two.sb3', 'stories/one.html', false]) {
+    await assert.rejects(loadCatalog(await catalog(workspace(invalid))), /workspace work listing/);
+  }
+});
+
 test('pages defaults to on and only "false" turns a Pages site off', async () => {
   const entries = (await loadCatalog(await catalog(`${BASE}
 overrides:

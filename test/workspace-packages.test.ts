@@ -16,6 +16,10 @@ test('lists private workspace samples separately from standalone repositories', 
   const standalone = catalog.entries.filter(({ repo }) => repo.startsWith(prefix));
   assert.deepEqual(standalone.map(entry => entry.repo), [prefix + 'earthquake', prefix + 'my-urashima']);
   assert(standalone.every(entry => entry.npm === null && entry.category === 'kamishibai'));
+  assert.deepEqual(standalone.map(entry => new URL(entry.demoUrl!).pathname.split('/').at(-1)),
+    ['tutorial-4.0.sb3', 'my-urashima-4.0.sb3']);
+  assert.equal(repo.workspacePackages?.works?.[prefix + 'urashima-3']?.projectPath, 'stories/urashima/urashima.sb3');
+  assert.equal(repo.workspacePackages?.works?.[prefix + 'urashima-4']?.projectPath, 'stories/urashima/urashima-4.0.sb3');
   assert.deepEqual(standalone.map(entry => entry.workTitle?.ja), ['地震だ！頭を守ろう', 'My-Urashima']);
   assert.deepEqual(standalone.map(entry => new URL(entry.workPageUrl!).pathname), [
     '/turbowarp-kamishibai-samples/stories/tutorial/', '/turbowarp-kamishibai-samples/stories/my-urashima/',
@@ -65,10 +69,12 @@ test('renders each work separately without cloning its shared repository state',
         workspacePackages: [{
           name: 'samples-urashima-4', title: 'Urashima Taro <4>', titleJa: '浦島太郎（4.0）',
           sourceUrl: 'https://example.org/source/', pageUrl: 'https://example.org/urashima/#dsl4',
+          demo: {projectUrl: 'https://example.org/urashima-4.0.sb3', title: 'Urashima Taro <4>'},
         }],
       }, {
         repo: 'earthquake', label: 'earthquake', category: 'kamishibai', note: null, errors: [],
         workPageUrl: 'https://example.org/earthquake/', workTitle: {en: 'Earthquake', ja: '地震だ！頭を守ろう'},
+        demo: {projectUrl: 'https://example.org/tutorial-4.0.sb3', title: 'Earthquake'},
         github: {url: 'https://example.org/earthquake/source/', openIssues: 2},
         revision: { release: {url: 'https://example.org/releases/v0.1.0'} },
       }],
@@ -80,6 +86,14 @@ test('renders each work separately without cloning its shared repository state',
     assert.doesNotMatch(rows[0], /samples-urashima-4|浦島太郎|workspace-packages/);
     const works = [...html.matchAll(/<tr data-work=[\s\S]*?<\/tr>/gu)].map(match => match[0]);
     assert.equal(works.length, 2);
+    for (const work of works) {
+      assert.match(work, /class="demo-play twpe-edit-button twpe-edit-button--small"/);
+      assert.match(work, /target="_blank" rel="noopener noreferrer"/);
+      assert.match(work, /data-course-story/);
+      assert.match(work, /紙芝居を開く/);
+    }
+    assert.match(works[0], /project_url=https%3A%2F%2Fexample.org%2Furashima-4.0.sb3/);
+    assert.match(works[1], /project_url=https%3A%2F%2Fexample.org%2Ftutorial-4.0.sb3/);
     assert.match(works[0], /data-search="[^"]*samples-urashima-4[^"]*浦島太郎/);
     assert.match(works[0], /class="work-source-link" href="https:\/\/example.org\/source\/"/);
     assert.match(works[0], /href="https:\/\/example.org\/urashima\/#dsl4"/);
@@ -101,6 +115,8 @@ test('renders each work separately without cloning its shared repository state',
     });
     data.packages[0].workspacePackages[0].pageUrl = 'javascript:alert(1)';
     data.packages[0].workspacePackages[0].sourceUrl = 'https://user:password@example.org/private/';
+    data.packages[0].workspacePackages[0].demo!.projectUrl = 'https://user:password@example.org/private.sb3';
+    data.packages[1].demo = null;
     data.packages[1].revision.release.url = 'javascript:alert(2)';
     await writeFile(join(root, 'data/dashboard.json'), JSON.stringify(data));
     await promisify(execFile)(process.execPath, ['--import', 'tsx', join(root, 'scripts/render.ts')], {timeout: 10000});
@@ -108,6 +124,7 @@ test('renders each work separately without cloning its shared repository state',
     const workRows = [...updated.matchAll(/<tr data-work=[\s\S]*?<\/tr>/gu)].map(match => match[0]);
     assert.equal(workRows.length, 2);
     assert.doesNotMatch(workRows.join(''), /javascript:|user:password|Old Earthquake|old-source|old-page/);
+    assert.doesNotMatch(workRows.join(''), /class="demo-play/);
     assert.match(workRows[1], /地震だ！頭を守ろう/);
     assert.match(workRows[1], /class="work-release-link" href="https:\/\/example.org\/earthquake\/source\/releases"/);
     assert.match(workRows[1], /リリース一覧/);

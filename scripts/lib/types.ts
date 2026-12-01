@@ -23,7 +23,7 @@ export interface Category {
 
 export interface WorkspacePackageCatalog {
   prefix: string;
-  works?: Record<string, { title: string; titleJa: string; pagePath: string }>;
+  works?: Record<string, { title: string; titleJa: string; pagePath: string; projectPath?: string }>;
 }
 
 export interface DashboardWorkspacePackage {
@@ -32,6 +32,7 @@ export interface DashboardWorkspacePackage {
   titleJa: string;
   sourceUrl: string;
   pageUrl?: string;
+  demo?: DemoProject | null;
 }
 
 export interface RawCatalog {
@@ -45,6 +46,7 @@ export interface RawCatalog {
     npmReason?: { en: string; ja: string };
     pages?: false;
     demoPath?: string;
+    demoUrl?: string;
     application?: true;
     dashboardGroup?: DashboardGroup;
     note?: string;
@@ -73,6 +75,8 @@ export interface CatalogEntry {
   pages: boolean;
   /** The repository-relative path to a project distributed with its source. */
   demoPath?: string;
+  /** A public SB3 URL, checked for CORS and ZIP format during collection. */
+  demoUrl?: string;
   note: string | null;
   label: string;
   description: string | null;

@@ -1,8 +1,10 @@
-import type { DemoProject, PagesStatus } from './types.ts';
+import type { DashboardWorkspacePackage, DemoProject, PagesStatus, WorkspacePackageCatalog } from './types.ts';
 
 const TIMEOUT_MS = 15_000;
 
-async function verifiedDemo(projectUrl: string, title: string): Promise<DemoProject | null> {
+export async function publishedProject(projectUrl: string, title: string): Promise<DemoProject | null> {
+  const url = URL.parse(projectUrl);
+  if (url?.protocol !== 'https:' || url.username || url.password) return null;
   try {
     const response = await fetch(projectUrl, {
       headers: { 'user-agent': 'turbowarp-plus-packages', range: 'bytes=0-3' },
@@ -27,7 +29,7 @@ export async function publishedRepositoryDemo(
   if (!revision || !/^[a-f0-9]{40}$/.test(revision)) return null;
   const file = path.split('/').map(encodeURIComponent).join('/');
   const projectUrl = `https://raw.githubusercontent.com/${owner}/${repo}/${revision}/${file}`;
-  return verifiedDemo(projectUrl, title);
+  return publishedProject(projectUrl, title);
 }
 
 /** Select the first declared sample that is already downloadable from Pages. */
@@ -51,8 +53,22 @@ export async function publishedDemo(manifestText: string | null | undefined, pag
     if (!sample || typeof sample.name !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(sample.name)) continue;
     const projectUrl = new URL(`samples/${sample.name}.sb3`, base).href;
     const title = typeof sample.title === 'string' && sample.title.trim() ? sample.title : sample.name;
-    const demo = await verifiedDemo(projectUrl, title);
+    const demo = await publishedProject(projectUrl, title);
     if (demo) return demo;
   }
   return null;
+}
+
+/** Verify each declared work independently instead of borrowing the collection's demo. */
+export async function publishedWorkspaceDemos(
+  packages: readonly DashboardWorkspacePackage[], config: WorkspacePackageCatalog, pages: PagesStatus,
+): Promise<DashboardWorkspacePackage[]> {
+  const base = pages.url ? URL.parse(pages.url) : null;
+  if (base && !base.pathname.endsWith('/')) base.pathname += '/';
+  return Promise.all(packages.map(async (work) => {
+    const path = config.works?.[work.name]?.projectPath;
+    const projectUrl = path && pages.enabled && pages.live === true && base?.protocol === 'https:' && !base.username && !base.password
+      ? new URL(path, base).href : null;
+    return {...work, demo: projectUrl ? await publishedProject(projectUrl, work.title) : null};
+  }));
 }
