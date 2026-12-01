@@ -46,6 +46,12 @@ export async function loadCatalog(path = 'catalog.yaml'): Promise<Catalog> {
         !/^(?:[\w-][\w.-]*\/)*[\w-][\w.-]*\.sb3$/.test(override.demoPath))) {
         throw new Error(`${path}: "demoPath" for "${repo}" must be a repository-relative SB3 path`);
       }
+      if (override.demoUrl !== undefined) {
+        const url = typeof override.demoUrl === 'string' ? URL.parse(override.demoUrl) : null;
+        if (url?.protocol !== 'https:' || url.username || url.password || !url.pathname.endsWith('.sb3') || override.demoPath) {
+          throw new Error(`${path}: "demoUrl" for "${repo}" must be a public HTTPS SB3 URL without demoPath`);
+        }
+      }
       if (override.editorCatalogHold !== undefined &&
         (typeof override.editorCatalogHold !== 'string' || !override.editorCatalogHold.trim())) {
         throw new Error(`${path}: "editorCatalogHold" for "${repo}" must say why it is held`);
@@ -85,7 +91,9 @@ export async function loadCatalog(path = 'catalog.yaml'): Promise<Catalog> {
             !name.startsWith(workspace.prefix) || !/^[a-z0-9-]+$/u.test(name) || !work ||
             typeof work.title !== 'string' || !work.title.trim() ||
             typeof work.titleJa !== 'string' || !work.titleJa.trim() ||
-            typeof work.pagePath !== 'string' || !/^(?:[a-z0-9-]+\/)+(?:#[a-z0-9-]+)?$/u.test(work.pagePath)))) {
+            typeof work.pagePath !== 'string' || !/^(?:[a-z0-9-]+\/)+(?:#[a-z0-9-]+)?$/u.test(work.pagePath) ||
+            (work.projectPath !== undefined && (typeof work.projectPath !== 'string' ||
+              !/^(?:[a-z0-9-]+\/)+[a-z0-9][a-z0-9.-]*\.sb3$/u.test(work.projectPath)))))) {
           throw new Error(`${path}: invalid workspace work listing for "${repo}"`);
         }
       }
@@ -100,6 +108,7 @@ export async function loadCatalog(path = 'catalog.yaml'): Promise<Catalog> {
         ...(override.workTitle ? { workTitle: override.workTitle } : {}),
         ...(workspace ? { workspacePackages: workspace } : {}),
         ...(override.demoPath ? { demoPath: override.demoPath } : {}),
+        ...(override.demoUrl ? { demoUrl: override.demoUrl } : {}),
         ...(override.npmReason ? { npmReason: override.npmReason } : {}),
         note: override.note ?? null,
         label: override.label ?? repo,

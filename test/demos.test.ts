@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test, type TestContext } from 'node:test';
-import { publishedDemo, publishedRepositoryDemo } from '../scripts/lib/demos.ts';
+import { publishedDemo, publishedProject, publishedRepositoryDemo, publishedWorkspaceDemos } from '../scripts/lib/demos.ts';
 
 const PAGE = 'https://example.github.io/extension/';
 const PROJECT = `${PAGE}samples/hello-world.sb3`;
@@ -76,4 +76,34 @@ test('a public repository demo is verified at its collected commit', async (t) =
     projectUrl, title: 'Lesson',
   });
   assert.deepEqual(calls, [projectUrl]);
+});
+
+test('explicit project URLs require public HTTPS and the same download verification', async (t) => {
+  const url = PAGE + 'stories/work.sb3';
+  const calls = mockFetch(t, {[url]: new Response(ZIP, {headers: {'access-control-allow-origin': '*'}})});
+  for (const invalid of ['not a URL', 'http://example.org/work.sb3', 'javascript:alert(1)',
+    'https://user:password@example.org/work.sb3']) assert.equal(await publishedProject(invalid, 'Work'), null);
+  assert.deepEqual(await publishedProject(url, 'Work'), {projectUrl: url, title: 'Work'});
+  assert.deepEqual(calls, [url]);
+});
+
+test('workspace works verify their own DSL project and do not borrow a collection demo', async (t) => {
+  const works = ['urashima-3', 'urashima-4', 'unconfigured'].map(name => ({name, title: name, titleJa: name, sourceUrl: PAGE}));
+  const config = {prefix: '', works: Object.fromEntries(works.slice(0, 2).map((work, i) => [work.name,
+    {title: work.title, titleJa: work.titleJa, pagePath: 'stories/urashima/',
+      projectPath: 'stories/urashima/' + (i ? 'urashima-4.0.sb3' : 'urashima.sb3')}]))};
+  const urls = [PAGE + 'stories/urashima/urashima.sb3', PAGE + 'stories/urashima/urashima-4.0.sb3'];
+  const calls = mockFetch(t, Object.fromEntries(urls.map(url => [url,
+    new Response(ZIP, {headers: {'access-control-allow-origin': '*'}})])));
+  const result = await publishedWorkspaceDemos(works, config, {enabled: true, live: true, url: PAGE.slice(0, -1)});
+  assert.deepEqual(result.map(work => work.demo?.projectUrl ?? null), [...urls, null]);
+  assert.deepEqual(calls, urls);
+  for (const pages of [{enabled: false}, {enabled: true, live: false, url: PAGE},
+    {enabled: true, live: true, url: 'invalid'}, {enabled: true, live: true, url: 'javascript:alert(1)'}]) {
+    assert((await publishedWorkspaceDemos(works, config, pages)).every(work => work.demo === null));
+  }
+  assert.deepEqual(calls, urls);
+  mockFetch(t, {[urls[0]]: new Response(ZIP, {headers: {'access-control-allow-origin': '*'}}), [urls[1]]: new Response(ZIP)});
+  assert.deepEqual((await publishedWorkspaceDemos(works, config, {enabled: true, live: true, url: PAGE}))
+    .map(work => work.demo?.projectUrl ?? null), [urls[0], null, null]);
 });

@@ -16,7 +16,7 @@ import { constants } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import type { DashboardPackage, DashboardReport, GitHubSummary, NpmStatus } from './lib/types.ts';
+import type { DashboardPackage, DashboardReport, DemoProject, GitHubSummary, NpmStatus } from './lib/types.ts';
 import { categoryCycles, categoryNetwork, categoryRelationships } from './lib/relationships.ts';
 
 interface Thumbnail {
@@ -823,21 +823,21 @@ setLang(document.documentElement.lang === 'ja' ? 'ja' : 'en');
 apply();
 `;
 
-function demoCell(pkg: DashboardPackage, editorUrl: string) {
+function demoCell(pkg: Pick<DashboardPackage, 'demo' | 'label' | 'category'>, editorUrl: string, story = pkg.category === 'courses') {
   const empty = '<span class="muted">—</span>';
   if (!pkg.demo) return empty;
   let editor: URL;
   try {
     const project = new URL(pkg.demo.projectUrl);
     editor = new URL(editorUrl);
-    if (project.protocol !== 'https:' || editor.protocol !== 'https:') return empty;
+    if (project.protocol !== 'https:' || project.username || project.password ||
+        editor.protocol !== 'https:' || editor.username || editor.password) return empty;
     editor.searchParams.set('project_url', project.href);
     editor.searchParams.set('project_title', pkg.demo.title);
   } catch {
     return empty;
   }
   const label = esc(`${pkg.label}: ${pkg.demo.title}`);
-  const story = pkg.category === 'courses';
   return `<a class="demo-play twpe-edit-button twpe-edit-button--small" href="${esc(editor.href)}" target="_blank" rel="noopener noreferrer" title="Open ${story ? 'story' : 'demo'} in TurboWarp-Plus-Editor"${story ? ' data-course-story' : ''}>
     <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
     <span>${story ? t('Open story', '紙芝居を開く') : t('Demo', 'デモ')}</span>
@@ -1085,6 +1085,7 @@ interface WorkItem {
   releaseUrl?: string;
   releaseKind?: 'collection' | 'list';
   course?: DashboardPackage;
+  demo?: DemoProject | null;
   flags: string[];
 }
 
@@ -1120,7 +1121,7 @@ function workItems(packages: DashboardPackage[]): WorkItem[] {
       name: pkg.repo, packageRepo: pkg.repo,
       title: pkg.workTitle?.en ?? pkg.label, titleJa: pkg.workTitle?.ja ?? pkg.label,
       pageUrl: https(pageUrl),
-      sourceUrl: https(pkg.github?.url), course,
+      sourceUrl: https(pkg.github?.url), course, demo: pkg.demo,
       releaseUrl: releaseUrl ?? releases(pkg), releaseKind: releaseUrl ? undefined : 'list', flags: flagsFor(pkg),
     });
   }
@@ -1147,9 +1148,11 @@ function workTable(works: WorkItem[], editorUrl: string): string {
       <div><dt>${t('Upstream dependencies', '上流依存')}</dt><dd>${depsCell(course)}</dd></div>
     </dl></details>` : '';
     const repository = course ? ` data-repo="${esc(course.repo)}" data-npm-version="${esc(course.npm?.latest ?? '')}"` : '';
+    const actions = course ? `${demoCell(course, editorUrl)}${pagesCell(course, undefined)}` :
+      work.demo ? demoCell({demo: work.demo, label: work.title, category: 'kamishibai'}, editorUrl, true) : '';
     return `<tr data-work="${esc(work.name)}" data-search="${esc(search)}"${repository} data-flags="${esc(work.flags.join(' '))}" id="${esc(id)}" tabindex="-1">
       <td class="work-name">${work.pageUrl ? `<a class="work-page-link" href="${esc(work.pageUrl)}">${title}</a>` : title}${description}
-        ${course ? `<div class="work-actions">${demoCell(course, editorUrl)}${pagesCell(course, undefined)}</div>` : ''}${development}</td>
+        ${actions ? `<div class="work-actions">${actions}</div>` : ''}${development}</td>
       <td>${work.sourceUrl ? `<a class="work-source-link" href="${esc(work.sourceUrl)}">${t('Source', 'ソース')}</a>` : '—'}</td>
       <td>${work.releaseUrl ? `<a class="work-release-link" href="${esc(work.releaseUrl)}">${releaseLabel}</a>` : '—'}</td>
     </tr>`;
