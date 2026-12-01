@@ -24,7 +24,9 @@ English | [日本語](README.ja.md)
 
 ## What the dashboard shows
 
-The dashboard opens with **Category dependencies**. Choose a category to see
+The category diagram at the top of the dashboard is collapsed initially. Click
+**Show category dependencies**, or focus it and press Enter or Space, to open or
+close the diagram and its controls. Choose a category to see
 which categories use it on the left and which it uses on the right. Enable
 development links when needed. Open the package graph from the center box, or
 expand **All category pairs** for a matrix of counts, with users in rows and
