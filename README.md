@@ -199,7 +199,9 @@ repository left at the default shows as `unpublished` until it appears on npm,
 which is intentional — that is a status worth seeing.
 
 Kamishibai Works lists each work in its own row, linking its title to the work page,
-with separate source and published release links. Search accepts English/Japanese titles
+with separate source and release links. Shared works link to the collection's release
+list, explicitly labeled as such; standalone works link to their own published release
+(or their repository's release list when no release was collected). Search accepts English/Japanese titles
 and package names. The collector discovers private per-work packages from nested manifests
 using `workspacePackages.prefix`. Use `workspacePackages.works` for bilingual titles and
 links relative to the shared Pages site. These works are not separate repositories or npm
