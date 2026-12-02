@@ -13,7 +13,7 @@ function mockFetch(t: TestContext, routes: Record<string, Response | Error>) {
     const url = String(input);
     calls.push(url);
     assert.ok(init?.signal, 'Requests must have a timeout');
-    assert.equal((init.headers as Record<string, string>).range, 'bytes=0-3');
+    if (url.endsWith('.sb3')) assert.equal(new Headers(init.headers).get('range'), 'bytes=0-3');
     const result = routes[url];
     if (!result) throw new Error(`Unexpected URL: ${url}`);
     if (result instanceof Error) throw result;
@@ -93,17 +93,25 @@ test('workspace works verify their own DSL project and do not borrow a collectio
     {title: work.title, titleJa: work.titleJa, pagePath: 'stories/urashima/',
       projectPath: 'stories/urashima/' + (i ? 'urashima-4.0.sb3' : 'urashima.sb3')}]))};
   const urls = [PAGE + 'stories/urashima/urashima.sb3', PAGE + 'stories/urashima/urashima-4.0.sb3'];
-  const calls = mockFetch(t, Object.fromEntries(urls.map(url => [url,
-    new Response(ZIP, {headers: {'access-control-allow-origin': '*'}})])));
+  const lockUrls = ['artifacts.lock.json', 'dsl4-artifacts.lock.json']
+    .map(filename => PAGE + 'stories/urashima/' + filename);
+  const calls = mockFetch(t, Object.fromEntries([
+    ...urls.map(url => [url, new Response(ZIP, {headers: {'access-control-allow-origin': '*'}})] as const),
+    ...lockUrls.map(url => [url, new Response(null, {status: 404})] as const),
+  ]));
   const result = await publishedWorkspaceDemos(works, config, {enabled: true, live: true, url: PAGE.slice(0, -1)});
   assert.deepEqual(result.map(work => work.demo?.projectUrl ?? null), [...urls, null]);
-  assert.deepEqual(calls, urls);
+  assert.deepEqual([...calls].sort(), [...urls, ...lockUrls].sort());
   for (const pages of [{enabled: false}, {enabled: true, live: false, url: PAGE},
     {enabled: true, live: true, url: 'invalid'}, {enabled: true, live: true, url: 'javascript:alert(1)'}]) {
     assert((await publishedWorkspaceDemos(works, config, pages)).every(work => work.demo === null));
   }
-  assert.deepEqual(calls, urls);
-  mockFetch(t, {[urls[0]]: new Response(ZIP, {headers: {'access-control-allow-origin': '*'}}), [urls[1]]: new Response(ZIP)});
+  assert.deepEqual([...calls].sort(), [...urls, ...lockUrls].sort());
+  mockFetch(t, {
+    [urls[0]]: new Response(ZIP, {headers: {'access-control-allow-origin': '*'}}),
+    [urls[1]]: new Response(ZIP),
+    [lockUrls[0]]: new Response(null, {status: 404}),
+  });
   assert.deepEqual((await publishedWorkspaceDemos(works, config, {enabled: true, live: true, url: PAGE}))
     .map(work => work.demo?.projectUrl ?? null), [urls[0], null, null]);
 });
