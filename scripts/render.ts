@@ -1147,11 +1147,19 @@ function workTable(works: WorkItem[], editorUrl: string): string {
       <div><dt>npm</dt><dd>${npmCell(course)}</dd></div>
       <div><dt>${t('Upstream dependencies', '上流依存')}</dt><dd>${depsCell(course)}</dd></div>
     </dl></details>` : '';
+    const runtime = work.demo?.workRuntime;
+    const unknown = t('Version unverified', '版未確認');
+    const runtimeValue = runtime?.sb3 && runtime.sb3 === runtime.web
+      ? esc(runtime.sb3)
+      : runtime?.sb3 || runtime?.web
+        ? `SB3 ${runtime.sb3 ? esc(runtime.sb3) : unknown} / Web ${runtime.web ? esc(runtime.web) : unknown}`
+        : unknown;
+    const workRuntime = course ? '' : `<div class="work-description">${t('Published Kamishibai App', '配布版の紙芝居 App')} ${runtimeValue}</div>`;
     const repository = course ? ` data-repo="${esc(course.repo)}" data-npm-version="${esc(course.npm?.latest ?? '')}"` : '';
     const actions = course ? `${demoCell(course, editorUrl)}${pagesCell(course, undefined)}` :
       work.demo ? demoCell({demo: work.demo, label: work.title, category: 'kamishibai'}, editorUrl, true) : '';
     return `<tr data-work="${esc(work.name)}" data-search="${esc(search)}"${repository} data-flags="${esc(work.flags.join(' '))}" id="${esc(id)}" tabindex="-1">
-      <td class="work-name">${work.pageUrl ? `<a class="work-page-link" href="${esc(work.pageUrl)}">${title}</a>` : title}${description}
+      <td class="work-name">${work.pageUrl ? `<a class="work-page-link" href="${esc(work.pageUrl)}">${title}</a>` : title}${description}${workRuntime}
         ${actions ? `<div class="work-actions">${actions}</div>` : ''}${development}</td>
       <td>${work.sourceUrl ? `<a class="work-source-link" href="${esc(work.sourceUrl)}">${t('Source', 'ソース')}</a>` : '—'}</td>
       <td>${work.releaseUrl ? `<a class="work-release-link" href="${esc(work.releaseUrl)}">${releaseLabel}</a>` : '—'}</td>

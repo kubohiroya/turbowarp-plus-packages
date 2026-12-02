@@ -302,6 +302,12 @@ export interface BuildDependency {
 export interface DemoProject {
   projectUrl: string;
   title: string;
+  workRuntime?: WorkRuntimeVersions;
+}
+
+export interface WorkRuntimeVersions {
+  sb3?: string;
+  web?: string;
 }
 
 export type UnsandboxedRequirement = 'required' | 'optional' | 'not-needed' | 'unknown';

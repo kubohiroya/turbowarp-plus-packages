@@ -29,7 +29,7 @@ import { packageStatus, allVersions } from './lib/npm.ts';
 import { declaredDependencies, evaluateRange, nestedFamilyDependencies, nestedManifestPaths, testOnlyDependencyProblems } from './lib/dependencies.ts';
 import { describeFromReadme, looksJapanese } from './lib/descriptions.ts';
 import { checkLive } from './lib/pages.ts';
-import { publishedDemo, publishedProject, publishedRepositoryDemo, publishedWorkspaceDemos } from './lib/demos.ts';
+import { publishedDemo, publishedKamishibaiWorkDemo, publishedProject, publishedRepositoryDemo, publishedWorkspaceDemos } from './lib/demos.ts';
 import { inheritedUnsandboxedRequirements, extensionUnsandboxed, declaresExtensionCatalog } from './lib/sandbox.ts';
 import { fixedEditorBuildDependency } from './lib/build-dependencies.ts';
 import { workspacePackages } from './lib/workspace-packages.ts';
@@ -346,7 +346,7 @@ async function main() {
     record.revision = revision;
     record.pages = pages;
     record.demo = entry.demoUrl
-      ? await publishedProject(entry.demoUrl, entry.workTitle?.en ?? entry.label)
+      ? await (entry.workPageUrl ? publishedKamishibaiWorkDemo : publishedProject)(entry.demoUrl, entry.workTitle?.en ?? entry.label)
       : entry.demoPath && !node.isPrivate
       ? await publishedRepositoryDemo(owner, entry.repo, revision?.head?.oid, entry.demoPath, entry.label)
       : await publishedDemo(node.samplesManifest?.text, pages);
