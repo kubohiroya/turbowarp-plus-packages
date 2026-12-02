@@ -430,6 +430,10 @@ categories:
       - turbowarp-kamishibai-app
       - turbowarp-kamishibai-docs
       - turbowarp-kamishibai-samples
+      - turbowarp-kamishibai-samples-lighthouse
+      - turbowarp-kamishibai-samples-tekona
+      - turbowarp-kamishibai-samples-urashima
+      - turbowarp-kamishibai-samples-manju-kowai
       - turbowarp-kamishibai-samples-earthquake
       - turbowarp-kamishibai-samples-my-urashima
       - turbowarp-kamishibai-site-navigation
@@ -644,38 +648,42 @@ overrides:
     npmReason: {"en": "Documentation is distributed as a Pages site, not as a runtime npm library.", "ja": "文書はPagesサイトで配布します。実行時にimportするnpmライブラリではありません。"}
   turbowarp-kamishibai-samples:
     npm: false
-    npmReason: {"en": "The work library distributes SB3, Web applications and authored sources on Pages.", "ja": "作品集はPagesからSB3・Webアプリ・台本ソースを配布します。"}
+    npmReason: {"en": "The work library links to independent works and serves legacy URLs.", "ja": "作品集は独立した作品の案内と旧URLの互換配信を行います。"}
+    releaseHold: 作品ごとの配布更新は独立した作品リポジトリで行い、作品集は公開先への案内と旧URLを管理する。
+  turbowarp-kamishibai-samples-lighthouse:
+    npm: false
+    npmReason: &workPagesDistribution {"en": "This independent work is distributed through GitHub Pages.", "ja": "独立した紙芝居作品です。GitHub Pages で配布します。"}
+    workTitle: { en: Light the Lighthouse, ja: 灯台に火をともす }
+    workPageUrl: https://kubohiroya.github.io/turbowarp-kamishibai-samples-lighthouse/editions/samples-7995ebb/stories/lighthouse/
+    demoUrl: https://kubohiroya.github.io/turbowarp-kamishibai-samples-lighthouse/editions/samples-7995ebb/stories/lighthouse/lighthouse.sb3
+  turbowarp-kamishibai-samples-tekona:
+    npm: false
+    npmReason: *workPagesDistribution
+    workTitle: { en: Tekona of Mama, ja: 真間の手児奈 }
+    workPageUrl: https://kubohiroya.github.io/turbowarp-kamishibai-samples-tekona/editions/samples-7995ebb/stories/tekona/
+    demoUrl: https://kubohiroya.github.io/turbowarp-kamishibai-samples-tekona/editions/samples-7995ebb/stories/tekona/tekona-4.0.sb3
+  turbowarp-kamishibai-samples-urashima:
+    npm: false
+    npmReason: *workPagesDistribution
     workspacePackages:
-      prefix: turbowarp-kamishibai-samples-
+      prefix: turbowarp-kamishibai-samples-urashima-
       works:
-        turbowarp-kamishibai-samples-lighthouse:
-          title: Light the Lighthouse
-          titleJa: 灯台に火をともす
-          pagePath: stories/lighthouse/
-          projectPath: stories/lighthouse/lighthouse.sb3
-        turbowarp-kamishibai-samples-tekona:
-          title: Tekona of Mama
-          titleJa: 真間の手児奈
-          pagePath: stories/tekona/
-          projectPath: stories/tekona/tekona-4.0.sb3
         turbowarp-kamishibai-samples-urashima-3:
           title: Urashima Taro (DSL 3.2)
           titleJa: 浦島太郎（DSL 3.2）
-          pagePath: stories/urashima/#dsl32
-          projectPath: stories/urashima/urashima.sb3
+          pagePath: editions/samples-7995ebb/stories/urashima/#dsl32
+          projectPath: editions/samples-7995ebb/stories/urashima/urashima.sb3
         turbowarp-kamishibai-samples-urashima-4:
           title: Urashima Taro (DSL 4.0)
           titleJa: 浦島太郎（DSL 4.0）
-          pagePath: stories/urashima/#dsl4
-          projectPath: stories/urashima/urashima-4.0.sb3
-        turbowarp-kamishibai-samples-manju-kowai:
-          title: Afraid of Manju
-          titleJa: まんじゅうこわい
-          pagePath: stories/manju-kowai/
-          projectPath: stories/manju-kowai/manju-kowai-4.0.sb3
-    releaseHold: >-
-      作品集は紙芝居の版に合わせてSB3を切り出して配る。検証は隣の紙芝居のcheckoutとビルドを前提にし、
-      sb3-toolchainの更新は配布SB3のlockを変える。依存の更新は紙芝居のリリースと一緒に持ち主が行う。
+          pagePath: editions/samples-7995ebb/stories/urashima/#dsl4
+          projectPath: editions/samples-7995ebb/stories/urashima/urashima-4.0.sb3
+  turbowarp-kamishibai-samples-manju-kowai:
+    npm: false
+    npmReason: *workPagesDistribution
+    workTitle: { en: Afraid of Manju, ja: まんじゅうこわい }
+    workPageUrl: https://kubohiroya.github.io/turbowarp-kamishibai-samples-manju-kowai/editions/samples-7995ebb/stories/manju-kowai/
+    demoUrl: https://kubohiroya.github.io/turbowarp-kamishibai-samples-manju-kowai/editions/samples-7995ebb/stories/manju-kowai/manju-kowai-4.0.sb3
   turbowarp-kamishibai-samples-earthquake:
     npm: false
     npmReason: {"en": "A standalone work distributed through GitHub Releases and the Samples catalog.", "ja": "独立した作品です。GitHub Releases と作品集で配布します。"}

@@ -1105,7 +1105,7 @@ function workItems(packages: DashboardPackage[]): WorkItem[] {
   };
   for (const pkg of packages.filter((pkg) => pkg.category === 'kamishibai')) {
     for (const work of pkg.workspacePackages ?? []) {
-      // The latest collection release can contain only one work; link to its full list.
+      // A repository release can contain only one work or edition; link to the full list.
       works.set(work.name, {...work, pageUrl: https(work.pageUrl), sourceUrl: https(work.sourceUrl),
         releaseUrl: releases(pkg), releaseKind: 'collection', flags: []});
     }
@@ -1135,7 +1135,7 @@ function workTable(works: WorkItem[], editorUrl: string): string {
     const search = [work.name, work.title, work.titleJa, course?.descriptions?.en, course?.descriptions?.ja,
       course?.npm?.name, course?.category].filter(Boolean).join(' ').toLowerCase();
     const id = work.packageRepo ? `package-${work.packageRepo}` : `work-${work.name}`;
-    const releaseLabel = work.releaseKind === 'collection' ? t('Collection releases', '作品集のリリース一覧') :
+    const releaseLabel = work.releaseKind === 'collection' ? t('Repository releases', '配布元のリリース一覧') :
       work.releaseKind === 'list' ? t('Releases', 'リリース一覧') : t('Release', 'リリース');
     const {en = '', ja = ''} = course?.descriptions ?? {};
     const description = en || ja ? `<div class="work-description">${ja && ja !== en ? t(esc(en), esc(ja)) : esc(en || ja)}</div>` : '';
@@ -1808,8 +1808,8 @@ async function main() {
       const after = group.categories.findIndex((category) => category.sourceCategory.id === 'kamishibai');
       group.categories.splice(after < 0 ? group.categories.length : after + 1, 0, {
         ...sourceCategory, id: 'kamishibai-works', title: 'Kamishibai Works', titleJa: '紙芝居作品',
-        description: 'Open each work and browse its source and releases. Works in a shared repository link to the collection’s release list.',
-        descriptionJa: '作品ごとに開いて、ソースやリリースを確認できます。共有リポジトリの作品は作品集のリリース一覧へ移動します。',
+        description: 'Open each work and browse its source and releases. Works in a shared repository link to their repository’s release list.',
+        descriptionJa: '作品ごとに開いて、ソースやリリースを確認できます。共有リポジトリの作品は配布元のリリース一覧へ移動します。',
         sourceCategory, packages: [],
       });
     }
