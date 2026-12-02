@@ -176,11 +176,11 @@ npm 名は既定で `@kubohiroya/<repo>` です。異なる場合は `npm:` で�
 
 「紙芝居作品」には、作品ごとに独立した行を表示します。作品名から作品ページを開け、
 講座と同じ「紙芝居を開く」ボタンで、その作品の検証済みSB3をPlus Editorの新しいタブで開けます。
-共有作品は `workspacePackages.works.<name>.projectPath` にPagesサイトからの相対SB3パスを、
+同一リポジトリに複数版がある作品は `workspacePackages.works.<name>.projectPath` にPagesサイトからの相対SB3パスを、
 独立作品は `overrides.<repo>.demoUrl` に公開SB3のURLを指定します。収集時にHTTPS・CORS・
 ZIPシグネチャを確認し、取得できない作品の起動ボタンは表示しません。
 浦島太郎のDSL 3.2と4.0は別々のSB3を指定します。
-全作品にソースとリリースへのリンクを表示します。共有リポジトリの作品は「作品集のリリース一覧」、
+全作品にソースとリリースへのリンクを表示します。共有リポジトリの作品は「配布元のリリース一覧」、
 独立した作品は自身の公開済みリリース（未取得時は自身のリリース一覧）へリンクします。
 日英の作品名・package名で検索できます。
 `workspacePackages.prefix` で指定した接頭辞を持つ、リポジトリ内の `private: true` の

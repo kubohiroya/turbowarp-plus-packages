@@ -11,42 +11,46 @@ import { workspacePackages } from '../scripts/lib/workspace-packages.ts';
 test('lists private workspace samples separately from standalone repositories', async () => {
   const catalog = await loadCatalog();
   const prefix = 'turbowarp-kamishibai-samples-';
-  const repo = catalog.entries.find(({ repo }) => repo === 'turbowarp-kamishibai-samples')!;
-  assert.equal(repo.npm, null);
-  const standalone = catalog.entries.filter(({ repo }) => repo.startsWith(prefix));
-  assert.deepEqual(standalone.map(entry => entry.repo), [prefix + 'earthquake', prefix + 'my-urashima']);
-  assert(standalone.every(entry => entry.npm === null && entry.category === 'kamishibai'));
-  assert.deepEqual(standalone.map(entry => new URL(entry.demoUrl!).pathname.split('/').at(-1)),
-    ['tutorial-4.0.sb3', 'my-urashima-4.0.sb3']);
-  assert.equal(repo.workspacePackages?.works?.[prefix + 'urashima-3']?.projectPath, 'stories/urashima/urashima.sb3');
-  assert.equal(repo.workspacePackages?.works?.[prefix + 'urashima-4']?.projectPath, 'stories/urashima/urashima-4.0.sb3');
-  assert.deepEqual(standalone.map(entry => entry.workTitle?.ja), ['地震だ！頭を守ろう', 'My-Urashima']);
-  assert.deepEqual(standalone.map(entry => new URL(entry.workPageUrl!).pathname), [
-    '/turbowarp-kamishibai-samples/stories/tutorial/', '/turbowarp-kamishibai-samples/stories/my-urashima/',
+  const collection = catalog.entries.find(({ repo }) => repo === 'turbowarp-kamishibai-samples')!;
+  assert.equal(collection.npm, null);
+  assert.equal(collection.workspacePackages, undefined);
+  const repositories = catalog.entries.filter(({ repo }) => repo.startsWith(prefix));
+  assert.deepEqual(repositories.map(entry => entry.repo), [
+    'lighthouse', 'tekona', 'urashima', 'manju-kowai', 'earthquake', 'my-urashima',
+  ].map(name => prefix + name));
+  assert(repositories.every(entry => entry.npm === null && entry.category === 'kamishibai'));
+  const standalone = repositories.filter(entry => entry.workPageUrl);
+  assert.deepEqual(standalone.map(entry => new URL(entry.demoUrl!).pathname.split('/').at(-1)), [
+    'lighthouse.sb3', 'tekona-4.0.sb3', 'manju-kowai-4.0.sb3', 'tutorial-4.0.sb3', 'my-urashima-4.0.sb3',
   ]);
-  const expected = ['lighthouse', 'manju-kowai', 'tekona', 'urashima-3', 'urashima-4'];
+  assert(standalone.slice(0, 3).every(entry =>
+    new URL(entry.demoUrl!).pathname.split('/')[1] === entry.repo));
+  const repo = repositories.find(entry => entry.repo === prefix + 'urashima')!;
+  const edition = 'editions/samples-7995ebb/stories/urashima/';
+  assert.equal(repo.workspacePackages?.works?.[prefix + 'urashima-3']?.projectPath, edition + 'urashima.sb3');
+  assert.equal(repo.workspacePackages?.works?.[prefix + 'urashima-4']?.projectPath, edition + 'urashima-4.0.sb3');
+  const expected = ['urashima-3', 'urashima-4'];
   const manifests = expected.map(id => ({
-    path: id === 'manju-kowai' ? 'stories/manju-kowai/package.json' : `packages/${prefix}${id}/package.json`,
+    path: `packages/${prefix}${id}/package.json`,
     text: JSON.stringify({ name: prefix + id, private: true }),
   }));
   const source = 'https://github.com/owner/samples/tree/revision/';
   const pages = 'https://example.org/samples/';
   const result = workspacePackages([
     ...manifests,
-    { path: 'packages/new/package.json', text: JSON.stringify({ name: prefix + 'new', description: 'New work', private: true }) },
+    { path: 'packages/new/package.json', text: JSON.stringify({ name: prefix + 'urashima-new', description: 'New work', private: true }) },
     { path: 'packages/other/package.json', text: JSON.stringify({ name: 'other', private: true }) },
     { path: 'packages/public/package.json', text: JSON.stringify({ name: prefix + 'public' }) },
     { path: 'packages/invalid/package.json', text: '{' },
   ], repo.workspacePackages!, source, pages);
   assert.deepEqual(result.errors, []);
-  assert.deepEqual(result.packages.map(p => p.name), [...expected, 'new'].sort().map(id => prefix + id));
-  assert.equal(result.packages.find(p => p.name.endsWith('manju-kowai'))?.sourceUrl, source + 'stories/manju-kowai/');
-  assert.equal(result.packages.find(p => p.name.endsWith('urashima-3'))?.pageUrl, pages + 'stories/urashima/#dsl32');
-  assert.equal(result.packages.find(p => p.name.endsWith('urashima-4'))?.pageUrl, pages + 'stories/urashima/#dsl4');
+  assert.deepEqual(result.packages.map(p => p.name), [...expected, 'urashima-new'].sort().map(id => prefix + id));
+  assert.equal(result.packages.find(p => p.name.endsWith('urashima-3'))?.pageUrl, pages + edition + '#dsl32');
+  assert.equal(result.packages.find(p => p.name.endsWith('urashima-4'))?.pageUrl, pages + edition + '#dsl4');
   assert.equal(result.packages.find(p => p.name.endsWith('new'))?.title, 'New work');
   assert.equal(result.packages.find(p => p.name.endsWith('new'))?.pageUrl, undefined);
   const missing = workspacePackages(manifests.slice(1), repo.workspacePackages!, source);
-  assert.deepEqual(missing.errors, ['private workspace package not found: ' + prefix + 'lighthouse']);
+  assert.deepEqual(missing.errors, ['private workspace package not found: ' + prefix + 'urashima-3']);
   assert(missing.packages.every(p => p.pageUrl === undefined));
 });
 
@@ -102,12 +106,12 @@ test('renders each work separately without cloning its shared repository state',
     assert.match(works[0], /Urashima Taro &lt;4&gt;/);
     assert.doesNotMatch(works[0], /shared-release|data-repo=/);
     assert.match(works[0], /class="work-release-link" href="https:\/\/example.org\/samples\/releases"/);
-    assert.match(works[0], /Collection releases/);
-    assert.match(works[0], /作品集のリリース一覧/);
+    assert.match(works[0], /Repository releases/);
+    assert.match(works[0], /配布元のリリース一覧/);
     assert.match(works[1], /地震だ！頭を守ろう/);
     assert.match(works[1], /id="package-earthquake"/);
     assert.match(works[1], /class="work-release-link" href="https:\/\/example.org\/releases\/v0.1.0"/);
-    assert.doesNotMatch(works[1], /Collection releases|作品集のリリース一覧/);
+    assert.doesNotMatch(works[1], /Repository releases|配布元のリリース一覧/);
     assert.match(html, /data-category-link="kamishibai-works"/);
     assert.match(html, /class="stat"><b>2<\/b>/);
     const data = JSON.parse(await readFile(join(root, 'data/dashboard.json'), 'utf8'));
