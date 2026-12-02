@@ -1,4 +1,5 @@
 import type { DashboardWorkspacePackage, DemoProject, PagesStatus, WorkspacePackageCatalog } from './types.ts';
+import { publishedWorkRuntime } from './work-runtime.ts';
 
 const TIMEOUT_MS = 15_000;
 
@@ -20,6 +21,11 @@ export async function publishedProject(projectUrl: string, title: string): Promi
     // A network failure should not block dashboard collection.
   }
   return null;
+}
+
+export async function publishedKamishibaiWorkDemo(projectUrl: string, title: string): Promise<DemoProject | null> {
+  const demo = await publishedProject(projectUrl, title);
+  return demo ? { ...demo, workRuntime: await publishedWorkRuntime(projectUrl) } : null;
 }
 
 /** Use the same public revision the dashboard reports for the repository. */
@@ -69,6 +75,6 @@ export async function publishedWorkspaceDemos(
     const path = config.works?.[work.name]?.projectPath;
     const projectUrl = path && pages.enabled && pages.live === true && base?.protocol === 'https:' && !base.username && !base.password
       ? new URL(path, base).href : null;
-    return {...work, demo: projectUrl ? await publishedProject(projectUrl, work.title) : null};
+    return {...work, demo: projectUrl ? await publishedKamishibaiWorkDemo(projectUrl, work.title) : null};
   }));
 }

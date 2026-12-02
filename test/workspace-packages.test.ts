@@ -69,7 +69,7 @@ test('renders each work separately without cloning its shared repository state',
         workspacePackages: [{
           name: 'samples-urashima-4', title: 'Urashima Taro <4>', titleJa: '浦島太郎（4.0）',
           sourceUrl: 'https://example.org/source/', pageUrl: 'https://example.org/urashima/#dsl4',
-          demo: {projectUrl: 'https://example.org/urashima-4.0.sb3', title: 'Urashima Taro <4>'},
+          demo: {workRuntime: {sb3: '4.0.69', web: '4.0.69'}, projectUrl: 'https://example.org/urashima-4.0.sb3', title: 'Urashima Taro <4>'},
         }],
       }, {
         repo: 'earthquake', label: 'earthquake', category: 'kamishibai', note: null, errors: [],
@@ -97,6 +97,8 @@ test('renders each work separately without cloning its shared repository state',
     assert.match(works[0], /data-search="[^"]*samples-urashima-4[^"]*浦島太郎/);
     assert.match(works[0], /class="work-source-link" href="https:\/\/example.org\/source\/"/);
     assert.match(works[0], /href="https:\/\/example.org\/urashima\/#dsl4"/);
+    assert.match(works[0], /配布版の紙芝居 App.*4\.0\.69/);
+    assert.match(works[1], /版未確認/);
     assert.match(works[0], /Urashima Taro &lt;4&gt;/);
     assert.doesNotMatch(works[0], /shared-release|data-repo=/);
     assert.match(works[0], /class="work-release-link" href="https:\/\/example.org\/samples\/releases"/);

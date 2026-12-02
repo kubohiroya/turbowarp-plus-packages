@@ -169,6 +169,8 @@ under the work title. Open Development info to see repository issues, PRs,
 revision, Pages, npm status, and dependencies. Search and status filters still
 use the course repository's data.
 
+Each Kamishibai work shows the App version recorded for its published SB3 and Web build after verifying their hashes. Versions are shown per format if they differ, and unverified versions are labelled accordingly.
+
 ## Adding or moving a package
 
 Everything hand-maintained lives in [`catalog.yaml`](catalog.yaml): the
