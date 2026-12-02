@@ -652,16 +652,19 @@ overrides:
     releaseHold: 作品ごとの配布更新は独立した作品リポジトリで行い、作品集は公開先への案内と旧URLを管理する。
   turbowarp-kamishibai-samples-lighthouse:
     npm: false
+    npmReason: &workPagesDistribution {"en": "This independent work is distributed through GitHub Pages.", "ja": "独立した紙芝居作品です。GitHub Pages で配布します。"}
     workTitle: { en: Light the Lighthouse, ja: 灯台に火をともす }
     workPageUrl: https://kubohiroya.github.io/turbowarp-kamishibai-samples-lighthouse/editions/samples-7995ebb/stories/lighthouse/
     demoUrl: https://kubohiroya.github.io/turbowarp-kamishibai-samples-lighthouse/editions/samples-7995ebb/stories/lighthouse/lighthouse.sb3
   turbowarp-kamishibai-samples-tekona:
     npm: false
+    npmReason: *workPagesDistribution
     workTitle: { en: Tekona of Mama, ja: 真間の手児奈 }
     workPageUrl: https://kubohiroya.github.io/turbowarp-kamishibai-samples-tekona/editions/samples-7995ebb/stories/tekona/
     demoUrl: https://kubohiroya.github.io/turbowarp-kamishibai-samples-tekona/editions/samples-7995ebb/stories/tekona/tekona-4.0.sb3
   turbowarp-kamishibai-samples-urashima:
     npm: false
+    npmReason: *workPagesDistribution
     workspacePackages:
       prefix: turbowarp-kamishibai-samples-urashima-
       works:
@@ -677,6 +680,7 @@ overrides:
           projectPath: editions/samples-7995ebb/stories/urashima/urashima-4.0.sb3
   turbowarp-kamishibai-samples-manju-kowai:
     npm: false
+    npmReason: *workPagesDistribution
     workTitle: { en: Afraid of Manju, ja: まんじゅうこわい }
     workPageUrl: https://kubohiroya.github.io/turbowarp-kamishibai-samples-manju-kowai/editions/samples-7995ebb/stories/manju-kowai/
     demoUrl: https://kubohiroya.github.io/turbowarp-kamishibai-samples-manju-kowai/editions/samples-7995ebb/stories/manju-kowai/manju-kowai-4.0.sb3
