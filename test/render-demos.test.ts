@@ -69,6 +69,8 @@ test('Demo precedes Issues and opens only available SB3s in TurboWarp-Plus-Edito
 
     delete report.site.demoEditorUrl;
     const guideUrl = 'https://example.github.io/course/';
+    await mkdir(join(root, 'site/thumbs'));
+    for (const scheme of ['light', 'dark']) await writeFile(join(root, `site/thumbs/course.${scheme}.png`), '');
     report.categories.push({ id: 'courses', title: 'Courses' }, {id: 'kamishibai', title: 'Kamishibai'});
     report.packages = [
       { ...pkg('course'), category: 'courses', demo: { projectUrl, title },
@@ -102,6 +104,9 @@ test('Demo precedes Issues and opens only available SB3s in TurboWarp-Plus-Edito
     assert.match(published, /href="https:\/\/example.org\/course\/pulls">3/);
     assert.match(published, /class="work-release-link" href="https:\/\/example.org\/course\/releases\/tag\/v1"/);
     assert.match(published, /href="https:\/\/example\.github\.io\/course\/"[^>]*><span lang="en">Read guide<\/span><span lang="ja">解説を読む/);
+    assert.match(published, /<a class="page-thumbnail" href="https:\/\/example\.github\.io\/course\/">/);
+    assert.match(published, /src="thumbs\/course.light.png"/);
+    assert.match(published, /srcset="thumbs\/course.dark.png"/);
     assert.match(published, /<span lang="en">Open story<\/span><span lang="ja">紙芝居を開く/);
     assert.match(published, /title="Open story in TurboWarp-Plus-Editor" data-course-story/);
     assert.match(pending, /紙芝居を開く/);

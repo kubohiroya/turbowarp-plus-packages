@@ -32,15 +32,16 @@ development links when needed. Open the package graph from the center box, or
 expand **All category pairs** for a matrix of counts, with users in rows and
 dependencies in columns.
 
-The **Package list** and its table of contents separate **Apps & Documentation** (Kamishibai and Other (in development)),
+The **Package list** and its table of contents separate **Works** (Kamishibai Works and Tutorial Works),
+**Apps & Documentation** (Kamishibai and Other),
 **Editor** (Editor, Editor Extensions and Editor Test Support),
 **Toolchain** (Standalone Tools and Build Plugins & Tool Libraries), **TurboWarp-Plus Extensions**,
 **Development & Runtime Support**, and **Upstream Forks**. On wide screens, the table
 of contents stays on the left while scrolling; category links jump to their
 headings. On narrow screens it appears above the list. Categories with no
 search or status-filter matches are also hidden from the table of contents.
-Kamishibai brings together the app, guides, samples and dedicated site navigation;
-Other (in development) contains the remaining apps and shared site infrastructure.
+Kamishibai brings together the app, guides, work library and dedicated site navigation.
+Other contains the remaining apps and shared site infrastructure.
 Editor contains only the web and desktop distributions; editor-only libraries appear under Editor Extensions.
 Standalone Tools contains the SB3 command-line tool and project starter. Build Plugins & Tool Libraries
 contains the Vite plugin, SB3 source builder and local preview library.
@@ -163,11 +164,11 @@ Moko courses, set `demoPath` in `catalog.yaml` to the repository-relative SB3
 path. The collector verifies the URL pinned to the collected default-branch
 commit and uses the same Demo button.
 
-Pura & Moko Courses and Kamishibai Works share the same three-column table:
-Work, Source, and Release. Course descriptions, Open story, and Read guide appear
-under the work title. Open Development info to see repository issues, PRs,
-revision, Pages, npm status, and dependencies. Search and status filters still
-use the course repository's data.
+Tutorial Works and Kamishibai Works use the same Work, Source, and Release table
+and the same GitHub Pages thumbnails as the package list. Open Development info
+to see repository issues, PRs, revision, Pages, npm status, and dependencies.
+Each work repository appears in one row. Urashima Taro's DSL 3.2 and DSL 4.0
+editions each have an editor link in that row.
 
 Each Kamishibai work shows the App version recorded for its published SB3 and Web build after verifying their hashes. Versions are shown per format if they differ, and unverified versions are labelled accordingly.
 
@@ -206,23 +207,19 @@ differ, or `npm: false` for a repository that is deliberately not an npm package
 repository left at the default shows as `unpublished` until it appears on npm,
 which is intentional — that is a status worth seeing.
 
-Kamishibai Works lists each work in its own row, linking its title to the work page,
+Kamishibai Works lists each work repository in its own row, linking its title to the work page,
 with the same **Open story** button as the courses. The button loads that work's
 verified public SB3 in Plus Editor in a new tab. Declare SB3 paths for works with multiple editions in one repository
 relative to their Pages site in `workspacePackages.works.<name>.projectPath`, and
 use `overrides.<repo>.demoUrl` for standalone works. Collection checks HTTPS,
 CORS and the ZIP signature; unavailable projects have no launch button.
-Urashima Taro's DSL 3.2 and 4.0 entries use separate SB3s.
-Separate source and release links remain available. Editions in a shared repository link to that repository's release list; standalone works link to their own published release
-(or their repository's release list when no release was collected). Search accepts English/Japanese titles
-and package names. The collector discovers private per-work packages from nested manifests
+The Source and Release columns use the work repository's source and published release
+or release list. Search accepts English and Japanese titles and package names, including
+the DSL editions. The collector discovers private per-work packages from nested manifests
 using `workspacePackages.prefix`. Use `workspacePackages.works` for bilingual titles and
-links relative to the shared Pages site. These works are not separate repositories or npm
-release targets; they do not inherit copies of their shared repository's issue count or
-release. Package totals remain repository-based. Standalone works appear in the same list;
-use `workPageUrl` for their page and `workTitle.en` / `workTitle.ja` for their titles.
-Status filters use the actual standalone repository state; works in a shared repository
-are hidden when a status filter is selected.
+links relative to the shared Pages site. Set `workPageUrl` and
+`workTitle.en` / `workTitle.ja` for the work repository. Package totals and
+status filters use repository-level data.
 
 ## Running it locally
 
