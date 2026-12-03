@@ -15,6 +15,7 @@ test('dashboard separates runnable extensions, support and forks without losing 
     const packages: DashboardPackage[] = catalog.entries.map((entry) => ({
       repo: entry.repo, label: entry.label, category: entry.category,
       dashboardGroup: entry.dashboardGroup, note: null, errors: [],
+      workPageUrl: entry.workPageUrl,
       manifest: {name: entry.npm, private: false, version: null, license: null},
     }));
     // A held, unpublished extension still belongs with runnable extensions.
@@ -42,7 +43,12 @@ test('dashboard separates runnable extensions, support and forks without losing 
     const list = html.slice(html.indexOf('<section id="package-list"'), html.indexOf('</main>'));
     const groups = new Map([...list.matchAll(/<div class="package-group" data-package-group="([^"]+)"[\s\S]*?(?=<div class="package-group"|$)/g)]
       .map(([body, id]) => [id, body]));
-    assert.deepEqual([...groups.keys()], ['use', 'editor', 'toolchain', 'extensions', 'infrastructure', 'forks']);
+    assert.deepEqual([...groups.keys()], ['works', 'use', 'editor', 'toolchain', 'extensions', 'infrastructure', 'forks']);
+    const categoriesFor = (group: string) =>
+      [...groups.get(group)!.matchAll(/<section data-category="([^"]+)"/g)].map(([, id]) => id);
+    assert.deepEqual(categoriesFor('works'), ['kamishibai-works', 'courses']);
+    assert.deepEqual(categoriesFor('use'), ['kamishibai', 'in-development']);
+    assert.match(groups.get('works')!, /チュートリアル作品/);
     const repos = (group: string) => [...groups.get(group)!.matchAll(/<tr [^>]*data-repo="([^"]+)"/g)].map(([, repo]) => repo!);
     assert.equal(repos('extensions').length, 42);
     assert.equal(repos('infrastructure').length, 14);
@@ -62,6 +68,8 @@ test('dashboard separates runnable extensions, support and forks without losing 
     const rows = [...groups.keys()].flatMap(repos);
     assert.equal(rows.length, packages.length - 1);
     assert.equal(new Set(rows).size, rows.length);
+    assert.ok(repos('works').includes('turbowarp-kamishibai-samples-urashima'));
+    assert.ok(!repos('use').includes('turbowarp-kamishibai-samples-urashima'));
     assert.ok(!rows.includes(deprecated.repo));
     assert.doesNotMatch(html, /Development Packages|開発用パッケージ/);
     assert.match(groups.get('extensions')!, /共通機能・UI/);
