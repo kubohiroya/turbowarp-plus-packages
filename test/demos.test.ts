@@ -95,22 +95,25 @@ test('workspace works verify their own DSL project and do not borrow a collectio
   const urls = [PAGE + 'stories/urashima/urashima.sb3', PAGE + 'stories/urashima/urashima-4.0.sb3'];
   const lockUrls = ['artifacts.lock.json', 'dsl4-artifacts.lock.json']
     .map(filename => PAGE + 'stories/urashima/' + filename);
+  const playbackManifest = PAGE + 'stories/urashima/playback-manifest.json';
+  const expectedCalls = [...urls, ...lockUrls, playbackManifest, playbackManifest].sort();
   const calls = mockFetch(t, Object.fromEntries([
     ...urls.map(url => [url, new Response(ZIP, {headers: {'access-control-allow-origin': '*'}})] as const),
-    ...lockUrls.map(url => [url, new Response(null, {status: 404})] as const),
+    ...[...lockUrls, playbackManifest].map(url => [url, new Response(null, {status: 404})] as const),
   ]));
   const result = await publishedWorkspaceDemos(works, config, {enabled: true, live: true, url: PAGE.slice(0, -1)});
   assert.deepEqual(result.map(work => work.demo?.projectUrl ?? null), [...urls, null]);
-  assert.deepEqual([...calls].sort(), [...urls, ...lockUrls].sort());
+  assert.deepEqual([...calls].sort(), expectedCalls);
   for (const pages of [{enabled: false}, {enabled: true, live: false, url: PAGE},
     {enabled: true, live: true, url: 'invalid'}, {enabled: true, live: true, url: 'javascript:alert(1)'}]) {
     assert((await publishedWorkspaceDemos(works, config, pages)).every(work => work.demo === null));
   }
-  assert.deepEqual([...calls].sort(), [...urls, ...lockUrls].sort());
+  assert.deepEqual([...calls].sort(), expectedCalls);
   mockFetch(t, {
     [urls[0]]: new Response(ZIP, {headers: {'access-control-allow-origin': '*'}}),
     [urls[1]]: new Response(ZIP),
     [lockUrls[0]]: new Response(null, {status: 404}),
+    [playbackManifest]: new Response(null, {status: 404}),
   });
   assert.deepEqual((await publishedWorkspaceDemos(works, config, {enabled: true, live: true, url: PAGE}))
     .map(work => work.demo?.projectUrl ?? null), [urls[0], null, null]);

@@ -47,3 +47,35 @@ test('can display different explicitly attested App versions and leaves mismatch
   assert.deepEqual(await publishedWorkRuntime(project, fixtures(web)), {sb3: '4.0.69', web: '4.0.71'});
   assert.deepEqual(await publishedWorkRuntime(project, fixtures(web, 'tampered')), {web: '4.0.71'});
 });
+
+test('verifies the playback SB3 and Web files independently against their playback manifest', async () => {
+  const workBase = 'https://example.org/stories/lighthouse/';
+  const workProject = workBase + 'lighthouse.sb3';
+  const manifest = {
+    runtime: {repository: github, version: '4.0.74'},
+    playback: artifact('lighthouse.sb3', sb3Bytes),
+    blocks: artifact('lighthouse-blocks-4.0.sb3', 'block script'),
+    web: artifact('web/index.html', webBytes),
+  };
+
+  function playbackFixtures(sb3Content = sb3Bytes, webContent = webBytes): typeof fetch {
+    return async (input) => {
+      switch (String(input)) {
+        case workBase + 'artifacts.lock.json':
+          return new Response(null, {status: 404});
+        case workBase + 'playback-manifest.json':
+          return Response.json(manifest);
+        case workProject:
+          return new Response(sb3Content);
+        case workBase + manifest.web.path:
+          return new Response(webContent);
+        default:
+          throw new Error('Unexpected URL: ' + String(input));
+      }
+    };
+  }
+
+  assert.deepEqual(await publishedWorkRuntime(workProject, playbackFixtures()), {sb3: '4.0.74', web: '4.0.74'});
+  assert.deepEqual(await publishedWorkRuntime(workProject, playbackFixtures(sb3Bytes.toUpperCase())), {web: '4.0.74'});
+  assert.deepEqual(await publishedWorkRuntime(workProject, playbackFixtures(sb3Bytes, webBytes.toUpperCase())), {sb3: '4.0.74'});
+});

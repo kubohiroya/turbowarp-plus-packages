@@ -654,8 +654,8 @@ overrides:
     npm: false
     npmReason: &workPagesDistribution {"en": "This independent work is distributed through GitHub Pages.", "ja": "独立した紙芝居作品です。GitHub Pages で配布します。"}
     workTitle: { en: Light the Lighthouse, ja: 灯台に火をともす }
-    workPageUrl: https://kubohiroya.github.io/turbowarp-kamishibai-samples-lighthouse/editions/samples-7995ebb/stories/lighthouse/
-    demoUrl: https://kubohiroya.github.io/turbowarp-kamishibai-samples-lighthouse/editions/samples-7995ebb/stories/lighthouse/lighthouse.sb3
+    workPageUrl: https://kubohiroya.github.io/turbowarp-kamishibai-samples-lighthouse/editions/app-4.0.74-181e14e/stories/lighthouse/
+    demoUrl: https://kubohiroya.github.io/turbowarp-kamishibai-samples-lighthouse/editions/app-4.0.74-181e14e/stories/lighthouse/lighthouse.sb3
   turbowarp-kamishibai-samples-tekona:
     npm: false
     npmReason: *workPagesDistribution

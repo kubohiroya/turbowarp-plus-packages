@@ -74,15 +74,17 @@ export async function publishedWorkRuntime(projectUrl: string, fetchImpl = fetch
   const filename = project.pathname.split('/').at(-1);
   const dsl4 = filename?.endsWith('-4.0.sb3') === true;
   const lock = await json(new URL(dsl4 ? 'dsl4-artifacts.lock.json' : 'artifacts.lock.json', base), fetchImpl);
-  if (!lock) return {};
-  const legacyPlayer = record(record(lock.profiles)?.player);
+  const manifest = lock ? undefined : await json(new URL('playback-manifest.json', base), fetchImpl);
+  const generation = lock ?? manifest;
+  if (!generation) return {};
+  const legacyPlayer = record(record(lock?.profiles)?.player);
   const legacySb3 = record(legacyPlayer?.sb3);
-  const entries = [lock.output, ...Object.values(record(lock.outputs) ?? {}),
+  const entries = [manifest?.playback, lock?.output, ...Object.values(record(lock?.outputs) ?? {}),
     legacySb3 && { ...legacySb3, path: `${legacyPlayer?.outputName}.sb3` }];
   const sb3 = entries.map(artifact).find(entry => entry?.path === filename);
-  const version = runtimeVersion(lock.runtime, lock.builder);
-  const bundledWeb = record(lock.web);
-  const web = bundledWeb ?? (dsl4
+  const version = runtimeVersion(generation.runtime, lock?.builder);
+  const bundledWeb = record(generation.web);
+  const web = bundledWeb ?? (lock && dsl4
     ? await json(new URL('dsl4-web-artifacts.lock.json', base), fetchImpl)
     : undefined);
   const webArtifact = artifact(web?.output ?? web);
