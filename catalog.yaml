@@ -167,6 +167,7 @@ categories:
       - turbowarp-plus-editor-auth
       - turbowarp-plus-editor-code-views
       - turbowarp-plus-editor-fonts
+      - turbowarp-plus-editor-block-guides
       - turbowarp-plus-editor-opfs-project
       - turbowarp-test
 
