@@ -1,0 +1,23 @@
+kind: concept
+alt:
+  en: turbowarp-plus-editor-test-runtime-blocks packages the Editor's pinned Scratch Blocks build for the test runtime
+  ja: turbowarp-plus-editor-test-runtime-blocks は Editor が固定した Scratch Blocks のビルドをテスト用ランタイムに提供する
+concept:
+  tagline:
+    en: The Scratch Blocks build that Plus Editor pins, packaged on its own so the test runtime can stay MPL-2.0.
+    ja: Plus Editor が固定している Scratch Blocks のビルドを別パッケージにし、テスト用ランタイムを MPL-2.0 のまま保ちます。
+  leftLabel: { en: "SOURCE", ja: "取得元" }
+  left:
+    - { en: "scratch-blocks build", ja: "scratch-blocks のビルド" }
+    - { en: "Editor's pinned revision", ja: "Editor が固定した版" }
+  core:
+    - { en: "Copies the build files unchanged", ja: "ビルド済みファイルをそのまま複製" }
+    - { en: "Exports directory and scripts", ja: "directory と scripts を公開" }
+    - { en: "dist/source.json names the revision", ja: "dist/source.json に版を記録" }
+  rightLabel: { en: "USED BY", ja: "利用側" }
+  right:
+    - { en: "editor-test-runtime", ja: "editor-test-runtime" }
+    - { en: "Blocks drawn as in Editor", ja: "Editor と同じブロック表示" }
+  note:
+    en: GPL-3.0-only, the license of TurboWarp Scratch Blocks.
+    ja: ライセンスは TurboWarp Scratch Blocks と同じ GPL-3.0-only です。

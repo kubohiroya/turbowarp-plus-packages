@@ -1,0 +1,24 @@
+kind: concept
+alt:
+  en: turbowarp-extension-loader loads the extensions a project declares only after verifying their SHA-256 and getting the host's approval
+  ja: turbowarp-extension-loader は作品が宣言した機能拡張を、SHA-256 の照合とホストの許可を経てから読み込む
+concept:
+  tagline:
+    en: Loads a project's custom extensions only after each SHA-256 matches and the host approves.
+    ja: 作品が宣言したカスタム機能拡張を、SHA-256 の照合とホストの許可を経てから読み込みます。
+  leftLabel: { en: "INPUT", ja: "入力" }
+  left:
+    - { en: "Manifest in project.json", ja: "project.json の Manifest" }
+    - { en: "Remote or embedded JS", ja: "外部 URL か埋め込みの拡張" }
+  core:
+    - { en: "Strict Manifest validation", ja: "Manifest を厳密に検証" }
+    - { en: "Verify the pinned SHA-256", ja: "固定した SHA-256 と照合" }
+    - { en: "Register after host approval", ja: "ホストの許可を得てから登録" }
+    - { en: "Cancel, roll back, diagnostics", ja: "取り消し・ロールバック・診断" }
+  rightLabel: { en: "HOSTS", ja: "利用するホスト" }
+  right:
+    - { en: "TurboWarp Plus Editor", ja: "TurboWarp Plus Editor" }
+    - { en: "TurboWarp apps", ja: "TurboWarp のアプリ" }
+  note:
+    en: The host asks the person, for example with turbowarp-extension-security-dialog.
+    ja: 許可の確認はホストが turbowarp-extension-security-dialog などで行います。

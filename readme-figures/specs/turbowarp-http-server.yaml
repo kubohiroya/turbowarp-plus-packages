@@ -1,0 +1,26 @@
+# The demo answers HTTP only while the CLI bridge runs on localhost, which the figure
+# run does not have, so the figure draws the bridge instead.
+kind: concept
+alt:
+  en: TurboWarp HTTP Server bridges HTTP requests from a local CLI server over WebSocket to blocks in a TurboWarp project, which send the response back
+  ja: TurboWarp HTTP Server は、ローカルの CLI サーバーが受けた HTTP リクエストを WebSocket で TurboWarp 作品のブロックへ渡し、その応答を返す
+concept:
+  tagline:
+    en: Answer HTTP requests with Scratch-style blocks, through a local bridge server started from the command line.
+    ja: コマンドラインで起動するローカルのブリッジサーバーを通して、HTTP リクエストにブロックで応えます。
+  leftLabel: { en: CLIENTS, ja: 利用側 }
+  left:
+    - { en: "curl, a browser, another app", ja: "curl・ブラウザー・他のアプリ" }
+    - { en: "GET http://127.0.0.1:8787/hello", ja: "GET http://127.0.0.1:8787/hello" }
+  core:
+    - { en: "CLI bridge: turbowarp-http-server --port 8787", ja: "CLI ブリッジ: turbowarp-http-server --port 8787" }
+    - { en: "WebSocket link to the TurboWarp extension", ja: "TurboWarp 拡張と WebSocket でつなぐ" }
+    - { en: "Blocks: connect, current request path, respond", ja: "ブロック: 接続・リクエストのパス・応答" }
+    - { en: "Optional named assets under /@assets/", ja: "/@assets/ で名前付きの素材を配信（任意）" }
+  rightLabel: { en: TURBOWARP, ja: TurboWarp }
+  right:
+    - { en: "A project that answers with text", ja: "テキストで応答する作品" }
+    - { en: "Sprite routes such as /camera", ja: "/camera のようなスプライトごとのルート" }
+  note:
+    en: Runs unsandboxed, so incoming requests can start hat blocks. Needs Node.js 22 for the bridge.
+    ja: リクエストでハットブロックを起動するため、サンドボックスなしで実行します。ブリッジには Node.js 22 が必要です。

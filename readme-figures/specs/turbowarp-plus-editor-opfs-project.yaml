@@ -1,0 +1,21 @@
+kind: concept
+alt:
+  en: turbowarp-plus-editor-opfs-project keeps Plus Editor projects as Git repositories in the browser's private file system, importing and exporting SB3
+  ja: turbowarp-plus-editor-opfs-project は Plus Editor の作品をブラウザーの専用ファイルシステムに Git リポジトリとして保存し、SB3 を取り込み・書き出す
+concept:
+  tagline:
+    en: An experimental library that keeps each project as a Git repository in the browser's Origin Private File System (OPFS).
+    ja: 作品ごとに Git リポジトリを作り、ブラウザーの Origin Private File System（OPFS）に保存する実験的なライブラリです。
+  leftLabel: { en: INPUT, ja: 入力 }
+  left:
+    - { en: An SB3 file, ja: SB3 ファイル }
+    - { en: "Project ID, title and author", ja: 作品 ID・タイトル・作者 }
+  core:
+    - { en: Create a repository and first commit, ja: リポジトリ作成と最初のコミット }
+    - { en: "Import SB3: expand and commit", ja: "SB3 取り込み: 展開してコミット" }
+    - { en: Lock with a 30-second heartbeat, ja: 30 秒の心拍で保つロック }
+    - { en: OPFS as the fs of isomorphic-git, ja: OPFS を isomorphic-git の fs に }
+  rightLabel: { en: OUTPUT, ja: 出力 }
+  right:
+    - { en: turbowarp-plus-projects/<id>/ in OPFS, ja: OPFS の turbowarp-plus-projects/<id>/ }
+    - { en: Files for the editor to build an SB3, ja: エディターが SB3 を作るためのファイル }

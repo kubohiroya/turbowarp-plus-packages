@@ -1,0 +1,21 @@
+kind: concept
+alt:
+  en: turbowarp-plus-editor-workspace-hub lets Plus Editor tabs share save arbitration and a script clipboard through a SharedWorker
+  ja: turbowarp-plus-editor-workspace-hub は SharedWorker を通じて、Plus Editor のタブ間で保存の調停とスクリプトのクリップボードを共有する
+concept:
+  tagline:
+    en: Shares the edit state of several projects across browser tabs through a SharedWorker; a tab without it works alone as before.
+    ja: 複数の作品の編集状態を SharedWorker でブラウザーのタブ間に共有します。使えないタブは従来どおり単独で動きます。
+  leftLabel: { en: TABS, ja: タブ }
+  left:
+    - { en: Plus Editor tab A (SB3 file), ja: Plus Editor のタブ A（SB3 ファイル） }
+    - { en: Plus Editor tab B (project folder), ja: Plus Editor のタブ B（プロジェクトフォルダ） }
+  core:
+    - { en: One hub in a SharedWorker, ja: SharedWorker 上の一つのハブ }
+    - { en: "Save arbitration with Web Locks", ja: "Web Locks による保存の調停" }
+    - { en: Shared script clipboard, ja: 共有のスクリプトクリップボード }
+    - { en: Falls back to working alone, ja: 使えないときは単独で動作 }
+  rightLabel: { en: RESULT, ja: 結果 }
+  right:
+    - { en: No tab overwrites another's save, ja: 別のタブの保存を上書きしない }
+    - { en: "Copy a script here, paste it there", ja: こちらでコピーし、あちらに貼り付け }

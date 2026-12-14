@@ -1,0 +1,21 @@
+kind: concept
+alt:
+  en: turbowarp-plus-project-folder-starter turns a Scratch project into a GitHub repository ready to develop in Plus Editor
+  ja: turbowarp-plus-project-folder-starter は Scratch の作品を、Plus Editor で開発できる GitHub リポジトリにする
+concept:
+  tagline:
+    en: Turn a Scratch project into a Git repository that you develop in Plus Editor and publish on GitHub.
+    ja: Scratch の作品を、Plus Editor で開発して GitHub に公開できる Git リポジトリにします。
+  leftLabel: { en: "INPUT", ja: "入力" }
+  left:
+    - { en: "Scratch project URL", ja: "Scratch の作品 URL" }
+    - { en: "or a project.sb3 file", ja: "または SB3 ファイル" }
+  core:
+    - { en: "init: project folder, first commit", ja: "init: フォルダーと初回コミット" }
+    - { en: "README and GitHub Actions", ja: "README と GitHub Actions" }
+    - { en: "publish: private repo via gh", ja: "publish: gh で非公開で作成" }
+  rightLabel: { en: "OUTPUT", ja: "出力" }
+  right:
+    - { en: "Repository on GitHub", ja: "GitHub のリポジトリ" }
+    - { en: "Opens in Plus Editor", ja: "Plus Editor で開ける" }
+    - { en: "SB3 built by Actions", ja: "Actions がビルドする SB3" }

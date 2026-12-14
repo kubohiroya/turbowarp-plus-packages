@@ -1,0 +1,22 @@
+kind: concept
+alt:
+  en: The template turns block definitions and TypeScript into one TurboWarp extension file, a manifest and generated docs
+  ja: このテンプレートはブロック定義と TypeScript から、TurboWarp 機能拡張の単一ファイル・マニフェスト・生成ドキュメントを作る
+concept:
+  tagline:
+    en: A TypeScript + Vite starting point for developing, testing, building and releasing TurboWarp extensions.
+    ja: TurboWarp 機能拡張を開発・テスト・ビルド・リリースするための、TypeScript と Vite の出発点です。
+  leftLabel: { en: YOU WRITE, ja: 書くもの }
+  left:
+    - { en: src/block-definitions.json, ja: src/block-definitions.json }
+    - { en: src/extension.ts, ja: src/extension.ts }
+    - { en: "src/config.ts, package.json", ja: src/config.ts と package.json }
+  core:
+    - { en: "Vite build into a single file", ja: "Vite で 1 ファイルにビルド" }
+    - { en: "Generate README block docs", ja: "README のブロック一覧を生成" }
+    - { en: "One check: tests, docs, dist, policy", ja: "一括検査: テスト・文書・dist・規約" }
+  rightLabel: { en: YOU GET, ja: できるもの }
+  right:
+    - { en: One extension .js file, ja: 機能拡張の .js 1 ファイル }
+    - { en: extension-manifest.json, ja: extension-manifest.json }
+    - { en: Release-ready npm package, ja: リリースできる npm パッケージ }

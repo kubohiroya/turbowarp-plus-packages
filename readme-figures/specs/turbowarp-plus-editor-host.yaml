@@ -1,0 +1,24 @@
+kind: concept
+alt:
+  en: turbowarp-plus-editor-host is the contract that both Plus Editor and the test runtime implement for editor packages
+  ja: turbowarp-plus-editor-host は Plus Editor とテスト用ランタイムの両方が、エディター向けパッケージのために実装する契約
+concept:
+  tagline:
+    en: What an editor gives the Plus Editor packages that work inside it — types plus one check, no dependencies.
+    ja: エディターがその中で動くパッケージに渡すものを決める契約です。型と検査 1 つだけで、依存はありません。
+  leftLabel: { en: "IMPLEMENTED BY", ja: "実装する側" }
+  left:
+    - { en: "TurboWarp Plus Editor", ja: "TurboWarp Plus Editor" }
+    - { en: "Minimal test runtime", ja: "テスト用の最小ランタイム" }
+  core:
+    - { en: "vm, locale, getBlockly()", ja: "vm・locale・getBlockly()" }
+    - { en: "isProjectDirty(), isRunning()", ja: "isProjectDirty()・isRunning()" }
+    - { en: "subscribe(), refreshBlockViews()", ja: "subscribe()・refreshBlockViews()" }
+    - { en: "verifyEditorHost(host)", ja: "verifyEditorHost(host) で検査" }
+  rightLabel: { en: "USED BY", ja: "利用側" }
+  right:
+    - { en: "Editor packages", ja: "エディター拡張" }
+    - { en: "Tests without the Editor", ja: "パッケージ単体のテスト" }
+  note:
+    en: Run verifyEditorHost against both hosts so they cannot drift apart.
+    ja: 両方のホストを verifyEditorHost で検査し、食い違いを防ぎます。

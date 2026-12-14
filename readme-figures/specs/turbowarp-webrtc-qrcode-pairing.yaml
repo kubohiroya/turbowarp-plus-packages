@@ -1,0 +1,31 @@
+kind: demo
+project: https://kubohiroya.github.io/turbowarp-webrtc-qrcode-pairing/samples/pair-two-devices.sb3
+alt:
+  en: The pairing script run by pressing O, and the WebRTC offer QR code it shows on the Stage
+  ja: O キーで動くペアリングのスクリプトと、それがステージに表示する WebRTC の Offer の QR コード
+viewport: [1920, 1100]
+steps:
+  - flag: true
+  - wait: 2500
+  - clickSelector: '[class*="stage_stage_"] canvas'
+  - press: o
+  - wait: 5000
+  # The demo shows each QR part small; enlarge the sprite so the code reads in the figure.
+  - eval: (t => t.setSize(t.size * 2.3))(vm.runtime.getSpriteTargetByName('Pairing QR'))
+  # Keep the "when O key pressed" script only, at the top-left of the code area.
+  - eval: |
+      (() => {
+        const ws = ScratchBlocks.getMainWorkspace();
+        for (const b of ws.getTopBlocks(false)) if (!(b.type === 'event_whenkeypressed' && b.getFieldValue('KEY_OPTION') === 'o')) b.dispose(false);
+        const m = ws.getMetrics(), s = ws.scale;
+        let x = m.viewLeft / s + 24; const y = m.viewTop / s + 24;
+        for (const b of ws.getTopBlocks(true)) {
+          const p = b.getRelativeToSurfaceXY();
+          b.moveBy(x - p.x, y - p.y);
+          x += b.getHeightWidth().width + 40;
+        }
+      })()
+clip:
+  - scripts
+  - stage: [8, 168, 404, 134]
+arrows: [{ en: press O, ja: O キー }]

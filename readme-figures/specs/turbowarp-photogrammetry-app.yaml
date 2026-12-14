@@ -1,0 +1,23 @@
+kind: concept
+alt:
+  en: The Photogrammetry App is planned to reconstruct a space with WebGPU from a calibrated camera carried around it
+  ja: Photogrammetry App は校正済みカメラを持って歩き、WebGPU で空間を再構成する予定のアプリ
+concept:
+  tagline:
+    en: Walk around carrying a calibrated camera and rebuild the space step by step with WebGPU. Currently a scaffold.
+    ja: 校正したカメラを持って歩き回り、WebGPU で空間を少しずつ再構成します。現在は雛形の段階です。
+  leftLabel: { en: INPUT, ja: 入力 }
+  left:
+    - { en: Lens profile from camera-calibration-app, ja: camera-calibration-app のレンズプロファイル }
+    - { en: "A fixed stereo rig, or cameras on several PCs", ja: "固定ステレオリグ、または複数 PC のカメラ" }
+  core:
+    - { en: "Standalone: one PC, no pairing", ja: "単独：1台の PC、ペアリング不要" }
+    - { en: "Cluster: pairing, timing and placement first", ja: "クラスター：ペアリング・時刻・配置を先に確定" }
+    - { en: "Track pose while moving, update depth and mesh", ja: "移動中の姿勢を追い、深度とメッシュを更新" }
+  rightLabel: { en: OUTPUT, ja: 出力 }
+  right:
+    - { en: Point cloud and mesh, ja: 点群とメッシュ }
+    - { en: Keyframes with calibration and timing, ja: 校正・時刻情報つきのキーフレーム }
+  note:
+    en: Planned features; the current release has mode selection and a startup-check SB3.
+    ja: 図は予定している機能です。現在はモード選択と起動確認用の SB3 までです。

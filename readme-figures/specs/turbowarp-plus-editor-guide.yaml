@@ -1,0 +1,25 @@
+kind: editor
+alt:
+  en: The Plus Editor Guide blocks, which point at parts of the editor, speak through a sprite and wait for the user's action
+  ja: Plus Editor 案内のブロック。エディターの部品を指し示し、スプライトに話させて、利用者の操作を待つ
+viewport: [1800, 900]
+steps:
+  - eval: |
+      (() => {
+        const SB = ScratchBlocks;
+        const ws = SB.getMainWorkspace();
+        const blocks = ws.getFlyout().getWorkspace().getTopBlocks(true).filter((b) => b.type.startsWith('kubohiroyaeditorguide_'));
+        const xml = document.createElementNS('http://www.w3.org/1999/xhtml', 'xml');
+        let y = 40;
+        for (const b of blocks) {
+          const d = SB.Xml.blockToDom(b);
+          d.setAttribute('x', 40);
+          d.setAttribute('y', y);
+          y += b.getHeightWidth().height + 20;
+          xml.appendChild(d);
+        }
+        SB.Xml.domToWorkspace(xml, ws);
+      })()
+  - wait: 1500
+clip:
+  - scripts

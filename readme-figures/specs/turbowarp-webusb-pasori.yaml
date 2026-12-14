@@ -1,0 +1,24 @@
+# The demo needs a PaSoRi reader and an NFC card, so the figure draws the path instead.
+kind: concept
+alt:
+  en: TurboWarp WebUSB PaSoRi connects Sony PaSoRi readers over WebUSB and puts the IDm of the NFC card held over them into the project
+  ja: TurboWarp WebUSB PaSoRi は Sony PaSoRi を WebUSB でつなぎ、かざした NFC カードの IDm を作品に渡す
+concept:
+  tagline:
+    en: Read NFC card IDs (IDm / PMm) from Sony PaSoRi readers in TurboWarp, through WebUSB.
+    ja: Sony PaSoRi で読んだ NFC カードの ID（IDm／PMm）を、WebUSB を通して TurboWarp で使います。
+  leftLabel: { en: DEVICE, ja: 機器 }
+  left:
+    - { en: "Sony PaSoRi readers on USB", ja: "USB につないだ Sony PaSoRi" }
+    - { en: "An NFC card held over a reader", ja: "リーダーにかざした NFC カード" }
+  core:
+    - { en: "connect PaSoRi as [left] — one name per reader", ja: "connect PaSoRi as [left]: リーダーごとに名前" }
+    - { en: "wait for NFC card on PaSoRi […]", ja: "wait for NFC card on PaSoRi […] で待つ" }
+    - { en: "Runtime API for other extensions", ja: "他の拡張向けのランタイム API" }
+  rightLabel: { en: PROJECT, ja: 作品 }
+  right:
+    - { en: "The card's IDm in a runtime variable", ja: "カードの IDm を一時変数に" }
+    - { en: "last IDm, connected reader count", ja: "直近の IDm・接続中のリーダー数" }
+  note:
+    en: Card IDs only — no NDEF payloads or transit-card history. Needs a WebUSB browser and a user click to connect.
+    ja: 扱うのはカード ID だけで、NDEF の中身や交通系 IC の履歴は読みません。WebUSB 対応ブラウザーと接続時のクリックが必要です。

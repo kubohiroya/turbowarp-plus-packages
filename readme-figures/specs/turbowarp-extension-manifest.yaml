@@ -1,0 +1,23 @@
+kind: concept
+alt:
+  en: turbowarp-extension-manifest turns block definitions into a deterministic dist/extension-manifest.json
+  ja: turbowarp-extension-manifest はブロック定義から決定的な dist/extension-manifest.json を作る
+concept:
+  tagline:
+    en: The extension manifest contract — block definitions in, a deterministic dist/extension-manifest.json out.
+    ja: 機能拡張のマニフェストの契約です。ブロック定義から、決定的な dist/extension-manifest.json を作ります。
+  leftLabel: { en: "INPUT", ja: "入力" }
+  left:
+    - { en: "block-definitions.json", ja: "block-definitions.json" }
+    - { en: "block-metadata.json", ja: "block-metadata.json" }
+  core:
+    - { en: "Check opcodes and menus", ja: "opcode とメニュー参照を検査" }
+    - { en: "Serialize with stable key order", ja: "キーの順序を固定して書き出す" }
+    - { en: "Map definitions to getInfo()", ja: "定義を getInfo() に変換" }
+  rightLabel: { en: "OUTPUT", ja: "出力" }
+  right:
+    - { en: "extension-manifest.json", ja: "extension-manifest.json" }
+    - { en: "v2: data for compilers", ja: "v2: コンパイラー向け情報" }
+  note:
+    en: Shared by every repository based on turbowarp-extension-template.
+    ja: turbowarp-extension-template をもとにしたリポジトリで共有します。

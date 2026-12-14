@@ -1,0 +1,17 @@
+kind: editor
+alt:
+  en: One sprite open in two panels side by side in TurboWarp Plus Editor, its code on the left and its message diagram on the right
+  ja: TurboWarp Plus Editor で一つのスプライトを左右二つのパネルに開き、左にコード、右にメッセージの図を表示したところ
+url:
+  en: https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?locale=en&twPlusStandardLayout=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-editor%2Ffeatures%2Fball-demo%2FBall%2520Demo%2520Plus.sb3
+  ja: https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?locale=ja&twPlusStandardLayout=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-editor%2Ffeatures%2Fball-demo%2FBall%2520Demo%2520Plus.sb3
+viewport: [1280, 720]
+steps:
+  - clickSelector: ".tw-plus-sprite-layout-menu-trigger"
+  - wait: 800
+  - clickSelector: ".tw-plus-sprite-layout-menu-popup button"
+  - wait: 3000
+  - clickSelector: ".tw-plus-sprite-toolbar-sections >> nth=1 >> button >> nth=6"
+  - wait: 2000
+clip:
+  - rect: [108, 48, 1172, 340]

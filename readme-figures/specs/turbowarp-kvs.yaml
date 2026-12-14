@@ -1,0 +1,9 @@
+kind: demo
+project: https://kubohiroya.github.io/turbowarp-kvs/samples/save-and-read-score.sb3
+alt:
+  en: Blocks that save, read, check and delete a key in a namespace, and the results on the Stage
+  ja: 名前空間のキーを保存・読み出し・確認・削除するブロックと、ステージに出る結果
+clip:
+  - scripts
+  - stage: [8, 110, 212, 100]
+arrows: [{ en: run, ja: 実行 }]

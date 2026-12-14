@@ -1,0 +1,26 @@
+kind: demo
+project: https://kubohiroya.github.io/turbowarp-qr-display/samples/show-and-hide-qr.sb3
+alt:
+  en: A QR Display script and the QR code it shows on a sprite on the Stage
+  ja: QR Display のスクリプトと、それがステージ上のスプライトに表示する QR コード
+viewport: [1920, 1000]
+steps:
+  - flag: true
+  - wait: 3000
+  # Keep the green-flag script only, at the top-left of the code area.
+  - eval: |
+      (() => {
+        const ws = ScratchBlocks.getMainWorkspace();
+        for (const b of ws.getTopBlocks(false)) if (b.type !== 'event_whenflagclicked') b.dispose(false);
+        const m = ws.getMetrics(), s = ws.scale;
+        let x = m.viewLeft / s + 24; const y = m.viewTop / s + 24;
+        for (const b of ws.getTopBlocks(true)) {
+          const p = b.getRelativeToSurfaceXY();
+          b.moveBy(x - p.x, y - p.y);
+          x += b.getHeightWidth().width + 40;
+        }
+      })()
+clip:
+  - scripts
+  - stage: [10, 104, 400, 184]
+arrows: [{ en: run, ja: 実行 }]

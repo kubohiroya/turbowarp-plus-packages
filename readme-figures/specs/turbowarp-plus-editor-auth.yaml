@@ -1,0 +1,21 @@
+kind: concept
+alt:
+  en: turbowarp-plus-editor-auth defines how the Editor's Git panel gets short-lived proxy sessions from Desktop or Cloudflare without seeing GitHub credentials
+  ja: turbowarp-plus-editor-auth は、Editor の Git パネルが GitHub の資格情報に触れずに Desktop や Cloudflare から短期のプロキシセッションを得る取り決めを定める
+concept:
+  tagline:
+    en: TypeScript contracts that connect TurboWarp Plus Editor's Git to a proxy, while the host keeps the GitHub credentials.
+    ja: TurboWarp Plus Editor の Git をプロキシにつなぐ TypeScript の取り決めです。GitHub の資格情報はホストが持ちます。
+  leftLabel: { en: HOSTS, ja: ホスト }
+  left:
+    - { en: "Desktop: device flow, loopback proxy", ja: "Desktop: デバイス認可とループバックのプロキシ" }
+    - { en: "Cloudflare: BFF and a Git-only proxy", ja: "Cloudflare: BFF と Git 専用プロキシ" }
+  core:
+    - { en: "GitAuthProvider: mode, proxy origin, session", ja: "GitAuthProvider: 接続方式・プロキシ・セッション" }
+    - { en: Read-only by default; push and review asked for, ja: 既定は読み取り。プッシュとレビューは明示して許可 }
+    - { en: Session bound to one repository, ja: セッションは一つのリポジトリに限定 }
+    - { en: Disconnect revokes on the issuer, ja: 切断で発行元のセッションを失効 }
+  rightLabel: { en: USED BY, ja: 利用側 }
+  right:
+    - { en: The Git panel's Smart HTTP transport, ja: Git パネルの Smart HTTP 通信 }
+    - { en: Connection settings in the Editor, ja: Editor の接続設定 }

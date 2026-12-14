@@ -1,0 +1,22 @@
+kind: editor
+alt:
+  en: The context menu of a script, with Copy This Script and Save This Script to File… for moving scripts between windows and projects
+  ja: スクリプトの右クリックメニュー。ウィンドウや作品の間でスクリプトを移す「このスクリプトをコピー」「ファイルに保存」
+url:
+  en: https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?locale=en&twPlusStandardLayout=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-editor%2Ffeatures%2Fball-demo%2FBall%2520Demo%2520Plus.sb3
+  ja: https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?locale=ja&twPlusStandardLayout=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-editor%2Ffeatures%2Fball-demo%2FBall%2520Demo%2520Plus.sb3
+viewport: [1200, 760]
+steps:
+  - eval: |
+      (() => {
+        const g = document.querySelectorAll('.blocklyWorkspace .blocklyBlockCanvas > g')[1];
+        const path = g.querySelector('path');
+        const r = path.getBoundingClientRect();
+        const o = { bubbles: true, cancelable: true, button: 2, buttons: 2, clientX: r.x + 15, clientY: r.y + 10, view: window };
+        path.dispatchEvent(new MouseEvent('mousedown', o));
+        path.dispatchEvent(new MouseEvent('mouseup', o));
+        path.dispatchEvent(new MouseEvent('contextmenu', o));
+      })()
+  - wait: 1000
+clip:
+  - selector: ".blocklyContextMenu"

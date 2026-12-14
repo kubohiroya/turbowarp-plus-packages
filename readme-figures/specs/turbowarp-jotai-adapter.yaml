@@ -1,0 +1,10 @@
+kind: demo
+project: https://kubohiroya.github.io/turbowarp-jotai-adapter/samples/atom-value-and-plan.sb3
+viewport: [1800, 1000]
+alt:
+  en: Blocks that define and set a Jotai atom, and the atom value and bridge plan check on the Stage
+  ja: Jotai の atom を定義して値を設定するブロックと、ステージに出る atom の値とブリッジ計画の確認結果
+clip:
+  - scripts
+  - stage: [8, 110, 262, 66]
+arrows: [{ en: run, ja: 実行 }]

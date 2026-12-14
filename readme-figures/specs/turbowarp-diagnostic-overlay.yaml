@@ -1,0 +1,15 @@
+kind: demo
+project: https://kubohiroya.github.io/turbowarp-diagnostic-overlay/samples/show-and-clear-diagnostic.sb3
+viewport: [1800, 900]
+alt:
+  en: A script that shows a warning diagnostic, and the overlay it draws over the Stage
+  ja: 警告の診断を表示するスクリプトと、それがステージの上に描くオーバーレイ
+steps:
+  - flag: true
+  - wait: 3000
+  - arrange: column
+  - wait: 800
+clip:
+  - scripts
+  - stage: [6, 6, 468, 106]
+arrows: [{ en: run, ja: 実行 }]

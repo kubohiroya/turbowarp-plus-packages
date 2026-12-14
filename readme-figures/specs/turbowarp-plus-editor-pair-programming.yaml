@@ -1,0 +1,10 @@
+kind: editor
+alt:
+  en: The Accounts and pair programming dialog, choosing the driver, the navigator and who represents the pair in commits
+  ja: 「アカウント・ペアプロ」画面。ドライバーとナビゲーター、コミットの代表者を選ぶ
+viewport: [1200, 760]
+steps:
+  - clickSelector: ".tw-pair-trigger"
+  - wait: 1200
+clip:
+  - selector: ".tw-plus-dialog"

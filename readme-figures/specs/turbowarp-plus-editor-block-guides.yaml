@@ -1,0 +1,16 @@
+kind: editor
+alt:
+  en: Yellow guide bands crossing the code area at the blocks that match a project search for the variable speed
+  ja: 作品検索で変数 speed に一致したブロックの位置で、コードエリアを縦横に横切る黄色のガイド
+url:
+  en: https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?locale=en&twPlusStandardLayout=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-editor%2Ffeatures%2Fball-demo%2FBall%2520Demo%2520Plus.sb3
+  ja: https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?locale=ja&twPlusStandardLayout=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-editor%2Ffeatures%2Fball-demo%2FBall%2520Demo%2520Plus.sb3
+viewport: [1200, 760]
+steps:
+  - clickSelector: ".tw-project-search__field input"
+  - type: speed
+  - wait: 1500
+  - clickSelector: ".tw-project-search__option"
+  - wait: 1500
+clip:
+  - rect: [545, 262, 655, 498]

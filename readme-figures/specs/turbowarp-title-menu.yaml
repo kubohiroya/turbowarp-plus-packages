@@ -1,0 +1,20 @@
+kind: demo
+project: https://kubohiroya.github.io/turbowarp-title-menu/samples/choose-menu-action.sb3
+alt:
+  en: Blocks that add actions to the application menu, and the menu they show on the Stage
+  ja: アプリケーションメニューに項目を加えるブロックと、ステージに表示されたメニュー
+viewport: [1700, 900]
+steps:
+  - flag: true
+  - wait: 3000
+  - eval: >-
+      (() => { const ws = ScratchBlocks.getMainWorkspace(); const keep = (b) => true;
+      const s = ws.scale, m = ws.getMetrics(); let x = m.viewLeft / s + 20, y = m.viewTop / s + 20;
+      for (const b of ws.getTopBlocks(true)) { if (!keep(b)) { b.dispose(false); continue; }
+      const p = b.getRelativeToSurfaceXY(); b.moveBy(x - p.x, y - p.y); x += b.getHeightWidth().width + 48; } })()
+  - wait: 500
+  - eval: "document.querySelectorAll('[class*=monitor_monitor-container]').forEach((e) => { e.style.visibility = 'hidden'; })"
+clip:
+  - scripts
+  - stage: [40, 86, 404, 104]
+arrows: [{ en: run, ja: 実行 }]

@@ -1,0 +1,25 @@
+# A scaffold: only the template's hello block runs, so there is nothing to photograph.
+# The figure shows the planned role and says that it is planned.
+kind: concept
+alt:
+  en: TurboWarp Visual Tracking is planned as a shared camera-pose tracking layer between camera sources and AR or reconstruction; today it is a scaffold
+  ja: TurboWarp Visual Tracking は、カメラ入力と AR・3 次元復元の間でカメラ姿勢を追跡する共通基盤として計画中で、現在は雛形の段階
+concept:
+  tagline:
+    en: "Planned: camera pose tracking for TurboWarp. Today only the template's hello block runs."
+    ja: 計画中のカメラ姿勢追跡の拡張です。現在動くのは雛形の挨拶ブロックだけです。
+  leftLabel: { en: INPUT, ja: 入力 }
+  left:
+    - { en: "camera-source: images and calibration", ja: "camera-source: 画像と内部校正" }
+    - { en: "time-space-sync: capture times, rig layout", ja: "time-space-sync: 撮影時刻と rig の配置" }
+  core:
+    - { en: "First: 6-DoF pose of fiducial markers", ja: "最初は平面マーカーの 6-DoF 姿勢" }
+    - { en: "Later: feature tracking, PnP / RANSAC", ja: "その後: 特徴点追跡・PnP／RANSAC" }
+    - { en: "Tracking quality, loss and relocalisation", ja: "追跡品質・追跡喪失・再局在化" }
+  rightLabel: { en: USED BY, ja: 利用側 }
+  right:
+    - { en: AR, ja: AR }
+    - { en: Photogrammetry, ja: フォトグラメトリー }
+  note:
+    en: Not implemented yet — see the marker tracking provider design in docs/.
+    ja: まだ実装されていません。設計は docs/ のマーカートラッキング provider を参照してください。

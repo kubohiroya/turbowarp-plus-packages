@@ -1,0 +1,22 @@
+kind: concept
+alt:
+  en: turbowarp-local-preview provides the file watcher, loopback server and browser launcher that local preview tools share
+  ja: turbowarp-local-preview はローカルのプレビューツールが共有するファイル監視・ループバック配信・ブラウザー起動を提供する
+concept:
+  tagline:
+    en: Shared parts for local live-preview tools — watch a file, serve it on loopback, open the browser.
+    ja: ローカルのライブプレビューに共通する部品です。ファイル監視・配信・ブラウザー起動を担います。
+  leftLabel: { en: "USED BY", ja: "利用側" }
+  left:
+    - { en: "DSL4 and SB3 previews", ja: "DSL4・SB3 用ツール" }
+    - { en: "A-Frame YAML preview", ja: "A-Frame YAML 用ツール" }
+  core:
+    - { en: "Watch: debounce, retry, dedupe", ja: "監視: 待機・再試行・重複排除" }
+    - { en: "Loopback host: auth, JSON, SSE", ja: "ループバック配信: 認証・SSE" }
+    - { en: "Open only authenticated URLs", ja: "認証付きの URL だけを開く" }
+  rightLabel: { en: "RESULT", ja: "結果" }
+  right:
+    - { en: "Preview updated on save", ja: "保存で更新される画面" }
+  note:
+    en: Parsing DSL4, SB3 or YAML stays in the caller's adapter.
+    ja: DSL4・SB3・YAML の解析は、呼び出し側のアダプターが担います。

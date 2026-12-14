@@ -1,0 +1,22 @@
+kind: concept
+alt:
+  en: turbowarp-app-shell provides the app-neutral overlays, title controls, menus, loading screens and source choosers of TurboWarp apps
+  ja: turbowarp-app-shell は TurboWarp アプリ共通のオーバーレイ・タイトル操作・メニュー・読み込み表示・読み込み元の選択を提供する
+concept:
+  tagline:
+    en: App-neutral DOM pieces for a packaged TurboWarp app — the app supplies the words, icons and actions.
+    ja: TurboWarp アプリ共通の DOM 部品です。文言・アイコン・処理はアプリが渡します。
+  leftLabel: { en: "USED BY", ja: "利用側" }
+  left:
+    - { en: "turbowarp-app-template", ja: "turbowarp-app-template" }
+    - { en: "Apps built from it", ja: "そこから作るアプリ" }
+  core:
+    - { en: "createAppShellTitleControls", ja: "createAppShellTitleControls" }
+    - { en: "createAppShellApplicationMenu", ja: "createAppShellApplicationMenu" }
+    - { en: "createAppShellLoadingPresenter", ja: "createAppShellLoadingPresenter" }
+    - { en: "createAppShellSourceChooser", ja: "createAppShellSourceChooser" }
+  rightLabel: { en: "PROVIDES", ja: "得られるもの" }
+  right:
+    - { en: "Overlays on the stage", ja: "ステージ上の表示" }
+    - { en: "Labels in en / ja", ja: "日英の表示切り替え" }
+    - { en: "Runtime messages", ja: "実行時メッセージ" }

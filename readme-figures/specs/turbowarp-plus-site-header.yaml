@@ -1,0 +1,15 @@
+kind: page
+url: https://kubohiroya.github.io/turbowarp-plus-site-header/
+viewport: [780, 300]
+alt:
+  en: The TurboWarp Plus family bar, with the package name, GitHub and npm links, and the language switch
+  ja: TurboWarp Plus ファミリーのヘッダー。パッケージ名、GitHub と npm へのリンク、言語の切り替え
+steps:
+  # Show the language buttons, and mark the figure's language as the page's language.
+  - eval:
+      "(() => { const h = document.querySelector('turbowarp-plus-header'); h.setAttribute('lang-switch', 'buttons'); })()"
+  - eval:
+      "(() => { const h = document.querySelector('turbowarp-plus-header'); h.setAttribute('site-lang', navigator.language.startsWith('ja') ? 'ja' : 'en'); })()"
+  - wait: 800
+clip:
+  - selector: turbowarp-plus-header

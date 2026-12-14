@@ -1,0 +1,10 @@
+kind: demo
+project: https://kubohiroya.github.io/turbowarp-html/samples/build-html-card.sb3
+viewport: [2200, 900]
+alt:
+  en: Blocks that compose an h1 and a p element, and the escaped HTML they render
+  ja: h1 と p 要素を組み立てるブロックと、それが書き出すエスケープ済みの HTML
+clip:
+  - scripts
+  - stage: [8, 110, 360, 34]
+arrows: [{ en: run, ja: 実行 }]

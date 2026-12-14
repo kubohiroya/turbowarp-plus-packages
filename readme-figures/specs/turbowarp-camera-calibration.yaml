@@ -1,0 +1,15 @@
+kind: demo
+project: https://kubohiroya.github.io/turbowarp-camera-calibration/samples/capture-calibration-board.sb3
+alt:
+  en: A script that starts a ChArUco calibration session on a shared camera, and the session asking to be shown the board
+  ja: 共有カメラで ChArUco キャリブレーションを始めるスクリプトと、ボードを見せるよう促すセッションの状態
+viewport: [1800, 900]
+steps:
+  - flag: true
+  - wait: 2000
+  - eval: "vm.runtime.startHats('event_whenthisspriteclicked', null, vm.runtime.getSpriteTargetByName('Start'))"
+  - wait: 6000
+clip:
+  - scripts
+  - stage: [0, 62, 330, 200]
+arrows: [{ en: run, ja: 実行 }]

@@ -1,0 +1,9 @@
+kind: demo
+project: https://kubohiroya.github.io/turbowarp-binary-data/samples/utf8-byte-count.sb3
+alt:
+  en: Blocks that store "Hello" as named UTF-8 binary, and its byte length and MIME type on the Stage
+  ja: 「Hello」を名前付きの UTF-8 バイナリとして保存するブロックと、ステージに出るバイト長と MIME タイプ
+clip:
+  - scripts
+  - stage: [8, 110, 242, 66]
+arrows: [{ en: run, ja: 実行 }]

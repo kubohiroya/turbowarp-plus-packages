@@ -1,0 +1,24 @@
+kind: concept
+alt:
+  en: The Time-Space Sync App verifies optical time correspondence and placement calibration with real cameras and displays
+  ja: Time-Space Sync App は光学的な時刻対応と配置校正を、実際のカメラと画面で検証する
+concept:
+  tagline:
+    en: Check the time-space-sync extension against real cameras and real screens before a venue depends on it. Currently a scaffold.
+    ja: 会場で使う前に、time-space-sync 拡張を実カメラと実画面で検証します。現在は雛形の段階です。
+  leftLabel: { en: INPUT, ja: 入力 }
+  left:
+    - { en: Several cameras on one PC, ja: 1台の PC につないだ複数のカメラ }
+    - { en: A time-code panel and a reference of known size, ja: 時刻コード画面と寸法既知の基準面 }
+    - { en: Lens profiles as files, ja: ファイルで受け取るレンズプロファイル }
+  core:
+    - { en: Gather observations of the shared panel, ja: 共通の画面を撮って観測を集める }
+    - { en: Estimate relative latency between cameras, ja: カメラ間の相対的な遅れを推定 }
+    - { en: Solve placement against the common reference, ja: 共通の基準面に対して配置を解く }
+  rightLabel: { en: OUTPUT, ja: 出力 }
+  right:
+    - { en: "Latency, clock offset and what stays unknown", ja: "遅れ・時計のずれ・決められない成分" }
+    - { en: Placement with reprojection error, ja: 再投影誤差つきの配置結果 }
+  note:
+    en: Planned features; the current release has mode selection and a startup-check SB3.
+    ja: 図は予定している機能です。現在はモード選択と起動確認用の SB3 までです。

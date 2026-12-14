@@ -1,0 +1,24 @@
+kind: concept
+alt:
+  en: The Camera Calibration App shows and photographs a ChArUco board and hands over the lens profile as a QR code or a file
+  ja: Camera Calibration App は ChArUco ボードを表示・撮影し、レンズ校正プロファイルを QR コードまたはファイルで渡す
+concept:
+  tagline:
+    en: Display a ChArUco board, photograph it while tilting, and get a lens calibration profile for this camera.
+    ja: ChArUco ボードを表示し、傾けながら撮影して、そのカメラのレンズ校正プロファイルを作ります。
+  leftLabel: { en: INPUT, ja: 入力 }
+  left:
+    - { en: "A ChArUco board: 10x7, 8x6 or 6x5", ja: "ChArUco ボード（10x7・8x6・6x5）" }
+    - { en: "Camera frames, tilted as guided", ja: "案内どおりに傾けて撮ったカメラ映像" }
+  core:
+    - { en: "Show the board on screen, as SVG or in print", ja: "ボードを画面・SVG・印刷で表示" }
+    - { en: Capture and solve automatically, ja: 撮影と計算を自動で実行 }
+    - { en: Register the profile with Camera Source, ja: Camera Source にプロファイルを登録 }
+  rightLabel: { en: OUTPUT, ja: 出力 }
+  right:
+    - { en: Lens profile as a QR code, ja: QR コードで渡すレンズプロファイル }
+    - { en: ROS camera_info YAML file, ja: ROS の camera_info 形式の YAML ファイル }
+    - { en: Copy kept in browser storage, ja: ブラウザ内に保存した控え }
+  note:
+    en: Read by time-space-sync-app, photogrammetry-app and realtime-motion-capture-app.
+    ja: time-space-sync-app・photogrammetry-app・realtime-motion-capture-app が読み込みます。

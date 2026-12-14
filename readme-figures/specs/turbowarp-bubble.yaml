@@ -1,0 +1,5 @@
+kind: demo
+project: https://kubohiroya.github.io/turbowarp-bubble/samples/say-and-close-bubble.sb3
+alt:
+  en: A Bubble script and the speech bubble it shows on the Stage
+  ja: Bubble のスクリプトと、それがステージに表示する吹き出し

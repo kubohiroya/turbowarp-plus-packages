@@ -1,0 +1,8 @@
+kind: page
+url: https://kubohiroya.github.io/turbowarp-kamishibai-app/
+viewport: [1000, 400]
+alt:
+  en: The shared navigation bar of the TurboWarp Kamishibai sites (app, documents, workshops, works, downloads; Japanese only)
+  ja: TurboWarp紙芝居の各サイトに共通のナビゲーションバー（トップ・ドキュメント・ワークショップ・作品・ダウンロード）
+clip:
+  - selector: header.site-header

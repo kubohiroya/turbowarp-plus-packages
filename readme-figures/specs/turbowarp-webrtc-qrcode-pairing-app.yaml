@@ -1,0 +1,23 @@
+kind: concept
+alt:
+  en: The WebRTC QRCode Pairing App pairs two devices by carrying the WebRTC offer and answer over QR codes
+  ja: WebRTC QRCode Pairing App は WebRTC の Offer と Answer を QR コードで運び、2台の端末をペアリングする
+concept:
+  tagline:
+    en: Pair two devices with no server and no network setup by showing the WebRTC offer and answer as QR codes. Currently a scaffold.
+    ja: WebRTC の Offer と Answer を QR コードで見せ合い、サーバーなしで2台の端末をつなぎます。現在は雛形の段階です。
+  leftLabel: { en: HUB SIDE, ja: ハブ側 }
+  left:
+    - { en: Shows the offer as split QR codes, ja: Offer を分割 QR コードで表示 }
+    - { en: Reads the answer QR with its camera, ja: Answer の QR をカメラで読む }
+  core:
+    - { en: "Split, show and reassemble QR parts", ja: "QR の分割表示と組み立て" }
+    - { en: Show reading and connecting as two states, ja: 読み取り完了と接続確立を別々に表示 }
+    - { en: "Cancel, retry, time out; never apply a stale QR", ja: "取消・再試行・時間切れ、古い QR は使わない" }
+  rightLabel: { en: CAMERA SIDE, ja: カメラ側 }
+  right:
+    - { en: Reads the offer QR with its camera, ja: Offer の QR をカメラで読む }
+    - { en: Shows the answer as split QR codes, ja: Answer を分割 QR コードで表示 }
+  note:
+    en: Planned features; the current release has mode selection and a startup-check SB3.
+    ja: 図は予定している機能です。現在はモード選択と起動確認用の SB3 までです。

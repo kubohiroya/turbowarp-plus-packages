@@ -1,0 +1,19 @@
+kind: demo
+project: https://kubohiroya.github.io/turbowarp-asset-cache/samples/show-cached-svg.sb3
+alt:
+  en: A script that registers an SVG URL in the asset cache and shows it on a sprite, and the star it displays
+  ja: SVG の URL をアセットキャッシュに登録してスプライトに表示するスクリプトと、表示された星
+viewport: [1700, 900]
+steps:
+  - flag: true
+  - wait: 3000
+  - eval: >-
+      (() => { const ws = ScratchBlocks.getMainWorkspace(); const keep = (b) => b.type === 'event_whenflagclicked';
+      const s = ws.scale, m = ws.getMetrics(); let x = m.viewLeft / s + 20, y = m.viewTop / s + 20;
+      for (const b of ws.getTopBlocks(true)) { if (!keep(b)) { b.dispose(false); continue; }
+      const p = b.getRelativeToSurfaceXY(); b.moveBy(x - p.x, y - p.y); x += b.getHeightWidth().width + 48; } })()
+  - wait: 500
+clip:
+  - scripts
+  - stage: [150, 135, 180, 165]
+arrows: [{ en: run, ja: 実行 }]

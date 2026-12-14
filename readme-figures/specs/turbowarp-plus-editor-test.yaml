@@ -1,0 +1,23 @@
+kind: concept
+alt:
+  en: turbowarp-plus-editor-test runs the tests written in a project with TurboWarp-Test blocks and reports each result
+  ja: turbowarp-plus-editor-test は TurboWarp-Test のブロックで作品に書いたテストを実行し、結果をテストごとに返す
+concept:
+  tagline:
+    en: Runs the tests written in a project with TurboWarp-Test blocks on a VM of their own, and reports each result.
+    ja: TurboWarp-Test のブロックで作品に書いたテストを専用の VM で実行し、結果をテストごとに返します。
+  leftLabel: { en: "INPUT", ja: "入力" }
+  left:
+    - { en: "project.json", ja: "project.json" }
+    - { en: "TurboWarp-Test scripts", ja: "TurboWarp-Test のテスト" }
+  core:
+    - { en: "discoverTests: find every test", ja: "discoverTests: テストを探す" }
+    - { en: "runTests: fresh copy per test", ja: "runTests: 毎回作品を読み直す" }
+    - { en: "Test run view, failure marks", ja: "テスト実行ビューと失敗マーク" }
+  rightLabel: { en: "OUTPUT", ja: "出力" }
+  right:
+    - { en: "passed / failed / error", ja: "成功・失敗・エラー" }
+    - { en: "JUnit XML for CI", ja: "CI 向けの JUnit XML" }
+  note:
+    en: Shared by Plus Editor and sb3-toolchain; the project open in the editor is left untouched.
+    ja: Plus Editor と sb3-toolchain が共有します。エディターで開いている作品には触れません。

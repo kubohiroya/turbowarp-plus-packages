@@ -1,0 +1,35 @@
+kind: editor
+alt:
+  en: The TurboWarp-Test blocks, added from the TurboWarp Plus extension list, with test hats, checks and frame-counting waits
+  ja: TurboWarp Plus の拡張機能一覧から追加した TurboWarp-Test のブロック。テストのハット、確認、フレーム単位の待機
+viewport: [1800, 900]
+steps:
+  - clickSelector: "[class*=extension-button]"
+  - wait: 2000
+  - click: TurboWarp Plus
+    exact: true
+  - wait: 2000
+  - clickSelector: ".twextsec-pick input[type=checkbox]"
+  - wait: 500
+  - click: { en: Add, ja: 追加 }
+    exact: true
+  - wait: 4000
+  - eval: |
+      (() => {
+        const SB = ScratchBlocks;
+        const ws = SB.getMainWorkspace();
+        const blocks = ws.getFlyout().getWorkspace().getTopBlocks(true).filter((b) => b.type.startsWith('kubohiroyatest_'));
+        const xml = document.createElementNS('http://www.w3.org/1999/xhtml', 'xml');
+        let y = 40;
+        for (const b of blocks) {
+          const d = SB.Xml.blockToDom(b);
+          d.setAttribute('x', 40);
+          d.setAttribute('y', y);
+          y += b.getHeightWidth().height + 20;
+          xml.appendChild(d);
+        }
+        SB.Xml.domToWorkspace(xml, ws);
+      })()
+  - wait: 1500
+clip:
+  - scripts

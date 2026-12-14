@@ -1,0 +1,14 @@
+kind: demo
+project: https://kubohiroya.github.io/turbowarp-camera-source/samples/camera-preview-and-size.sb3
+alt:
+  en: A script that starts a named shared camera and shows its preview, and the camera frame and size on the Stage
+  ja: 名前付きの共有カメラを起動してプレビューを表示するスクリプトと、ステージに映ったカメラ映像とその大きさ
+steps:
+  - flag: true
+  - wait: 2000
+  - eval: "vm.runtime.startHats('event_whenthisspriteclicked', null, vm.runtime.getSpriteTargetByName('Start'))"
+  - wait: 4000
+clip:
+  - scripts
+  - stage: [0, 0, 420, 262]
+arrows: [{ en: run, ja: 実行 }]

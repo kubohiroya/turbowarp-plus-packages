@@ -1,0 +1,25 @@
+kind: demo
+project: https://kubohiroya.github.io/turbowarp-uuid/samples/generate-and-check-uuid.sb3
+alt:
+  en: A UUID script and the UUID v4 and v7 values it generates and validates on the Stage
+  ja: UUID のスクリプトと、それがステージに表示する生成済みの UUID v4・v7 と検証結果
+steps:
+  - flag: true
+  - wait: 3000
+  # Put the script at the top-left of the code area.
+  - eval: |
+      (() => {
+        const ws = ScratchBlocks.getMainWorkspace();
+        for (const b of ws.getTopBlocks(false)) if (!(true)) b.dispose(false);
+        const m = ws.getMetrics(), s = ws.scale;
+        let x = m.viewLeft / s + 24; const y = m.viewTop / s + 24;
+        for (const b of ws.getTopBlocks(true)) {
+          const p = b.getRelativeToSurfaceXY();
+          b.moveBy(x - p.x, y - p.y);
+          x += b.getHeightWidth().width + 40;
+        }
+      })()
+clip:
+  - scripts
+  - stage: [8, 108, 330, 132]
+arrows: [{ en: run, ja: 実行 }]

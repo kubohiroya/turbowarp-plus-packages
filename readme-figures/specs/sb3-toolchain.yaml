@@ -1,0 +1,20 @@
+kind: concept
+alt:
+  en: sb3-toolchain expands an SB3 into Git-friendly sources and rebuilds the identical SB3
+  ja: sb3-toolchain は SB3 を Git で扱えるソースに展開し、同一の SB3 に再構築する
+concept:
+  tagline:
+    en: Manage Scratch 3 / TurboWarp projects as diffable sources, and rebuild bit-for-bit identical SB3 files.
+    ja: Scratch 3／TurboWarp の作品を差分の取れるソースとして管理し、同一の SB3 を再構築します。
+  leftLabel: { en: INPUT, ja: 入力 }
+  left:
+    - { en: project.sb3, ja: project.sb3 }
+    - { en: Extensions pinned by commit or npm version, ja: コミット・npm 版で固定した機能拡張 }
+  core:
+    - { en: "expand: project.source.json + assets", ja: "展開: project.source.json と素材" }
+    - { en: "check: references, MD5, ZIP entries", ja: "検査: 参照・MD5・ZIP エントリ" }
+    - { en: "build: the same bytes again", ja: "ビルド: 同じバイト列を再生成" }
+  rightLabel: { en: OUTPUT, ja: 出力 }
+  right:
+    - { en: Readable diffs in Git, ja: Git で読める差分 }
+    - { en: Reproducible project.sb3, ja: 再現できる project.sb3 }

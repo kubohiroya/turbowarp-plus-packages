@@ -1,0 +1,9 @@
+kind: demo
+project: https://kubohiroya.github.io/turbowarp-yaml-json/samples/yaml-json-roundtrip.sb3
+alt:
+  en: Blocks that parse YAML and render it as JSON and YAML, and both outputs on the Stage
+  ja: YAML を読み込み JSON と YAML に書き出すブロックと、ステージに出る両方の出力
+clip:
+  - scripts
+  - stage: [8, 110, 264, 164]
+arrows: [{ en: run, ja: 実行 }]

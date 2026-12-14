@@ -1,0 +1,17 @@
+kind: demo
+project: https://kubohiroya.github.io/turbowarp-time-space-sync/samples/optical-pattern-observation.sb3
+alt:
+  en: The time-coded pattern that Time-Space-Sync flashes on screen for cameras to decode
+  ja: カメラが読み取るために Time-Space-Sync が画面に点滅表示する、時刻を符号化したパターン
+steps:
+  - flag: true
+  - wait: 3000
+  - eval: "vm.runtime.startHats('event_whenthisspriteclicked', null, vm.runtime.getSpriteTargetByName('Display'))"
+  - wait: 1500
+  - type: SHOW
+  - press: Enter
+  - wait: 1400
+clip:
+  - rect: [545, 275, 350, 350]
+captions:
+  - { en: "show time pattern: each frame encodes the moment it was drawn", ja: "show time pattern: 各フレームが表示時刻を符号化する" }

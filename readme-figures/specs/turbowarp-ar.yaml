@@ -1,0 +1,24 @@
+kind: concept
+title: { en: TurboWarp-AR, ja: TurboWarp-AR }
+alt:
+  en: TurboWarp-AR puts a shared camera image behind the Stage and keeps named target poses that A-Frame nodes follow
+  ja: TurboWarp-AR は共有カメラの映像をステージの背面に敷き、A-Frame のノードが追従する名前付き target の姿勢を保持する
+concept:
+  tagline:
+    en: A camera backdrop plus a store of named target poses. Nothing is tracked yet; poses are set by blocks.
+    ja: カメラ背景と名前付き target の姿勢ストア。まだ追跡はせず、姿勢はブロックで設定します。
+  leftLabel: { en: INPUT, ja: 入力 }
+  left:
+    - { en: Shared camera from Camera Source, ja: Camera Source の共有カメラ }
+    - { en: "Target pose, visibility, confidence set by blocks", ja: ブロックで設定する target の姿勢・可視・確からしさ }
+  core:
+    - { en: Camera frames as a layer behind the Stage, ja: カメラ映像をステージ背面のレイヤに }
+    - { en: Named targets with found / lost events, ja: 名前付き target と found／lost イベント }
+    - { en: Attached selectors follow the target pose, ja: attach した selector を target の姿勢に追従 }
+  rightLabel: { en: OUTPUT, ja: 出力 }
+  right:
+    - { en: A-Frame nodes placed on the target, ja: target に置かれる A-Frame のノード }
+    - { en: Pose and visibility reporters, ja: 姿勢と可視を返すレポーター }
+  note:
+    en: A future marker or WebXR provider will update the same target state.
+    ja: 将来のマーカー検出や WebXR の provider が、同じ target の状態を更新します。

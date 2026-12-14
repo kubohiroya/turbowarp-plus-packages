@@ -1,0 +1,21 @@
+kind: concept
+alt:
+  en: turbowarp-plus-editor-test-runtime runs the Editor's pinned VM and Scratch Blocks so packages can test against them
+  ja: turbowarp-plus-editor-test-runtime は Editor と同じ固定版の VM と Scratch Blocks を動かし、パッケージのテストに使わせる
+concept:
+  tagline:
+    en: A minimal editor runtime that lets a package test against the Editor's real VM and blocks in about a second.
+    ja: Editor と同じ VM とブロックで、パッケージのテストを約 1 秒で動かせる最小のエディターランタイムです。
+  leftLabel: { en: "USED BY", ja: "利用側" }
+  left:
+    - { en: "Package browser tests", ja: "パッケージのテスト" }
+    - { en: "Playwright, test/page.js", ja: "Playwright と page.js" }
+  core:
+    - { en: "Pinned scratch-vm and renderer", ja: "固定版の scratch-vm と描画" }
+    - { en: "One Scratch Blocks workspace", ja: "Scratch Blocks の作業領域" }
+    - { en: "EditorHost, registerExtension()", ja: "EditorHost と拡張の登録" }
+    - { en: "serveEditorRuntime() server", ja: "serveEditorRuntime() で配信" }
+  rightLabel: { en: "PROVIDES", ja: "得られるもの" }
+  right:
+    - { en: "Real VM and blocks", ja: "本物の VM とブロック" }
+    - { en: "No Editor build needed", ja: "Editor のビルド不要" }

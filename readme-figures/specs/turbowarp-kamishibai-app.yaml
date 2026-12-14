@@ -1,0 +1,11 @@
+kind: page
+url: https://kubohiroya.github.io/turbowarp-kamishibai-app/
+viewport: [900, 1000]
+alt:
+  en: The Kamishibai app running Urashima Taro over the camera image, advanced by the player's pose (Japanese UI)
+  ja: カメラ映像に浦島太郎と亀を重ね、ポーズ認識で紙芝居を進めている TurboWarp紙芝居のアプリ画面
+steps:
+  - eval: "(async () => { const i = document.querySelector('img.hero-image'); await i.decode(); i.scrollIntoView({ block: 'center' }); })()"
+  - wait: 500
+clip:
+  - selector: img.hero-image
