@@ -112,6 +112,12 @@ export class GithubNpmReleaseDriver implements ReleaseDriver {
   }
 
   async preflight(step: PackagePlan, profile: ReleaseProfile, entry: ExecutionEntry): Promise<void> {
+    await this.check(step, profile, entry);
+    await this.checkout(step, profile, entry);
+  }
+
+  /** Remote checks only (GitHub and npm): no checkout is created, so every target can be checked before any clone. */
+  async check(step: PackagePlan, profile: ReleaseProfile, entry: ExecutionEntry): Promise<void> {
     const contract = this.config.contracts?.find(item => item.repository === step.repository);
     if (contract) {
       assert.equal(contract.sha, step.headSha, 'リリース契約の入力SHAが計画と異なります。');
@@ -175,6 +181,10 @@ export class GithubNpmReleaseDriver implements ReleaseDriver {
         assert.equal(latest, update.targetVersion, `${update.name}: 上流が解析時より進みました。再計画してください。`);
       }
     }
+  }
+
+  /** Clone or reopen the target's dedicated checkout. Run after every target passed check(). */
+  async checkout(step: PackagePlan, _profile: ReleaseProfile, entry: ExecutionEntry): Promise<void> {
     if (step.action !== 'none') {
       const branch = `codex/release/${step.repo}-${versionOf(step)}-${this.state.digest.slice(0, 8)}`;
       assert(!entry.branch || entry.branch === branch, '作業ブランチが実行記録と一致しません。');

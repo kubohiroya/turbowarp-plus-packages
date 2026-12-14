@@ -39,6 +39,39 @@ for (const resumedMismatch of [false, true]) test(`pre-existing unpublished tags
   } finally { await rm(root, { recursive: true, force: true }); }
 });
 
+test('check() reads GitHub and npm only; the checkout is cloned by checkout()', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'release-check-only-'));
+  try {
+    const sha = 'a'.repeat(40);
+    const step: PackagePlan = { repo: 'tool', repository: 'family/tool', name: '@family/tool', headSha: sha,
+      currentVersion: '1.0.0', publishedVersion: '1.0.0', nextVersion: '1.0.1', versionChange: 'patch',
+      sourceChanges: 'none', action: 'publish', reasons: ['dependency-update'], dependencyUpdates: [], issues: [] };
+    const profile = { install: [['fixture-install']], verify: [['fixture-verify']], publish: { mode: 'cli' as const, provenance: false } };
+    const entry: ExecutionEntry = { phase: 'pending' };
+    const commands: string[][] = [];
+    const runner: Runner = async command => {
+      commands.push(command);
+      if (command[0] === 'npm') {
+        if (command.includes('dist-tags')) return JSON.stringify({ latest: '1.0.0' });
+        throw new CommandFailure(command, '{"error":{"code":"E404"}}', 'E404', 1);
+      }
+      if (command[0] === 'git') throw new CommandFailure(command, '', 'stop after the clone was attempted', 1);
+      const path = command.at(-1)!;
+      if (path === 'repos/family/tool') return JSON.stringify({ default_branch: 'main', archived: false, permissions: { push: true } });
+      if (path.includes('/git/ref/heads/')) return JSON.stringify({ object: { type: 'commit', sha } });
+      if (path.includes('/git/ref/tags/')) throw new CommandFailure(command, '', 'HTTP 404', 1);
+      throw new Error(`unexpected request ${path}`);
+    };
+    const execute = new GithubNpmReleaseDriver(root, { schemaVersion: 1, repositories: {} },
+      { schemaVersion: 1, digest: 'c'.repeat(64), entries: { tool: entry } }, async () => {}, runner);
+    await execute.check(step, profile, entry);
+    assert(!commands.some(command => command[0] === 'git'), 'check must not clone');
+    assert.deepEqual(await readdir(root), []);
+    await assert.rejects(execute.checkout(step, profile, entry), /stop after the clone/u);
+    assert(commands.some(command => command[0] === 'git' && command[1] === 'clone'));
+  } finally { await rm(root, { recursive: true, force: true }); }
+});
+
 const lifecycles: { privatePackage: boolean; interruption: string; prepared: boolean; withoutNext?: boolean }[] = [
   ...[false, true].flatMap(privatePackage => ['none', 'verification', 'main-ci', 'cleanup', 'cleanup-ff'].map(interruption => ({ privatePackage, interruption, prepared: false }))),
   // The prepared release is already merged, so preparation changes nothing and the input commit is the candidate.
