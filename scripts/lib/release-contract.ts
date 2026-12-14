@@ -11,7 +11,8 @@ export interface ResolvedConfig extends ExecutionConfig {
   trustedPublisherOnly: true;
   contracts: ContractSource[];
 }
-type ReadSource = (repository: string, sha: string, file: string) => string;
+/** Reads a file at a commit; `list` names the files of a directory there, when the source can enumerate them. */
+type ReadSource = ((repository: string, sha: string, file: string) => string) & { list?: (repository: string, sha: string, directory: string) => string[] };
 export interface ContractOverrides {
   repositories: Record<string, Partial<ReleaseProfile>>;
   reviewedRepositories?: string[];
@@ -41,11 +42,14 @@ const object = (value: unknown): Record<string, any> => {
 
 /** Read immutable Git objects; do not fetch, checkout, or use dirty working files. */
 export function localContractReader(directory: string): ReadSource {
-  return (repository, sha, file) => {
+  const checkout = (repository: string, sha: string) => {
     const name = repository.split('/')[1];
     assert(/^[A-Za-z0-9_.-]+$/u.test(name) && !['.', '..'].includes(name));
     assert(/^[a-f0-9]{40}$/u.test(sha));
-    const cwd = join(resolve(directory), name);
+    return join(resolve(directory), name);
+  };
+  const read: ReadSource = (repository, sha, file) => {
+    const cwd = checkout(repository, sha);
     try {
       execFileSync('git', ['cat-file', '-e', `${sha}^{commit}`], { cwd, stdio: ['ignore', 'pipe', 'pipe'] });
     } catch {
@@ -59,6 +63,51 @@ export function localContractReader(directory: string): ReadSource {
       throw new Error(`入力SHA ${sha}に${file}がありません。GitHub最新版の状態は未判定です。最新データから再計画してください。`);
     }
   };
+  read.list = (repository, sha, dir) => {
+    const cwd = checkout(repository, sha);
+    let output: string;
+    try {
+      output = execFileSync('git', ['ls-tree', '--name-only', `${sha}:${dir}`], { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+    } catch { return []; }
+    return output.split('\n').filter(Boolean).map(name => `${dir}/${name}`);
+  };
+  return read;
+}
+
+/** The release branch the executor pushes (`codex/release/<repo>-<version>-<digest>`), as a push filter sees it. */
+const RELEASE_BRANCH = 'codex/release/repo-1.0.0-00000000';
+/** GitHub's branch filter glob: `**` crosses `/`, `*` does not. Negated patterns are not evaluated here. */
+const globMatches = (pattern: string, ref: string) => new RegExp('^' + pattern.split(/(\*\*|\*|\?)/u).map(part =>
+  part === '**' ? '.*' : part === '*' ? '[^/]*' : part === '?' ? '[^/]' : part.replace(/[.+^${}()|[\]\\]/gu, '\\$&')).join('') + '$', 'u').test(ref);
+/**
+ * Whether a workflow can run on the release PR's head commit: any `pull_request`/`pull_request_target` trigger, or a
+ * push trigger whose branch filter admits the release branch. Path filters, job conditions and negated patterns are
+ * not evaluated; those count as running, so an unsure case keeps waiting for checks as before.
+ */
+export function workflowRunsOnReleasePullRequest(text: string): boolean {
+  const doc = parseDocument(text, { uniqueKeys: false });
+  if (doc.errors.length) return true;
+  const workflow = doc.toJS();
+  const on: unknown = workflow?.on;
+  const names = typeof on === 'string' ? [on] : Array.isArray(on) ? on : on && typeof on === 'object' ? Object.keys(on) : [];
+  if (!names.length) return true;
+  if (names.some(name => name === 'pull_request' || name === 'pull_request_target')) return true;
+  if (!names.includes('push')) return false;
+  const push = on && typeof on === 'object' && !Array.isArray(on) ? (on as Record<string, any>).push : null;
+  if (!push || typeof push !== 'object') return true;
+  if (Array.isArray(push['branches-ignore'])) return !push['branches-ignore'].some((pattern: unknown) => typeof pattern === 'string' && globMatches(pattern, RELEASE_BRANCH));
+  if (Array.isArray(push.branches)) {
+    if (push.branches.some((pattern: unknown) => typeof pattern !== 'string' || pattern.startsWith('!'))) return true;
+    return push.branches.some((pattern: string) => globMatches(pattern, RELEASE_BRANCH));
+  }
+  // A push filtered by tags alone never runs on a branch push.
+  return !Array.isArray(push.tags) && !Array.isArray(push['tags-ignore']);
+}
+
+/** Lines for the dry-run that name each repository whose release PR is verified by the executor alone. */
+export function pullRequestCheckNotices(config: ExecutionConfig): string[] {
+  return Object.entries(config.repositories).filter(([, profile]) => profile.pullRequestChecks === 'none').map(([repository]) =>
+    `${repository}: PR CIがありません。executorの install/prepare/verify を PR の検証として扱い、baseが入力SHAのままであることを確かめてmergeします。`);
 }
 
 /** Infer existing scripts and generic OIDC jobs; extra repository declarations are optional. */
@@ -86,6 +135,7 @@ export function profileFromContract(manifestText: string, workflowText: string, 
     prepare: prepareName ? [command.concat('run', prepareName)] : ['docs', 'build', 'samples:build'].filter(has).map(name => command.concat('run', name)),
     verify, artifacts: contract.artifacts ?? [],
   };
+  assert(exception.pullRequestChecks === undefined || exception.pullRequestChecks === 'none', 'pullRequestChecks例外は"none"だけを指定できます。');
   if (exception.publish) assert(exception.publish.mode !== 'cli' && exception.publish.workflow === 'release.yml', '例外もTrusted Publisher・release.ymlが必須です。');
   // Private packages and update-only steps never publish, so they need no publishing workflow.
   if (manifest.private === true || unpublished) return { ...commands, ...exception, publish: { mode: 'tag-workflow', workflow: 'release.yml' } };
@@ -170,6 +220,10 @@ export function resolveContracts(plan: ReleasePlan, read: ReadSource, overrides?
       const workflow = unpublished ? '' : read(step.repository, step.headSha!, '.github/workflows/release.yml');
       const override = overrides?.repositories[step.repository];
       const profile = profileFromContract(manifest, workflow, override, unpublished);
+      if (!profile.pullRequestChecks && read.list) {
+        const workflows = read.list(step.repository, step.headSha!, '.github/workflows').filter(file => /\.ya?ml$/u.test(file));
+        if (!workflows.some(file => workflowRunsOnReleasePullRequest(read(step.repository, step.headSha!, file)))) profile.pullRequestChecks = 'none';
+      }
       assert.equal(metadata.name, step.name, '計画とpackage名が異なります。');
       assert.equal(metadata.version, step.currentVersion, '計画とpackage版が異なります。');
       result.repositories[step.repository] = profile;

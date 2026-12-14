@@ -7,7 +7,7 @@ import { GithubNpmReleaseDriver } from './lib/release-driver.ts';
 import { executeReleasePlan, executionDigest, PHASES } from './lib/release-execution.ts';
 import type { ExecutionConfig } from './lib/release-execution.ts';
 import type { ReleasePlan } from './lib/release-plan.ts';
-import { localContractReader, resolveContracts, trustedConfig } from './lib/release-contract.ts';
+import { localContractReader, pullRequestCheckNotices, resolveContracts, trustedConfig } from './lib/release-contract.ts';
 import { createBundle, verifyBundle } from './lib/release-candidates.ts';
 
 const HELP = `使い方: pnpm release --plan <plan.json> --workspace <専用dir> [--discover --repos-dir <repo群の親dir>]
@@ -61,6 +61,7 @@ try {
     if (!values.execute && !values.prepare) console.log(JSON.stringify({
       mode: 'dry-run', digest, workspace: resolve(values.workspace),
       effectiveConfig: config,
+      notices: pullRequestCheckNotices(config),
       phases: PHASES.slice(1),
       steps: plan.steps.map(step => ({
         repository: step.repository, action: step.action, inputSha: step.headSha,
