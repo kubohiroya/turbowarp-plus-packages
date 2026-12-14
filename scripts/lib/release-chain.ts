@@ -1,7 +1,7 @@
 import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { createReleasePlan, createDownstreamReleasePlan } from './release-plan.ts';
-import { resolveContracts } from './release-contract.ts';
+import { pullRequestCheckNotices, resolveContracts } from './release-contract.ts';
 import { executionDigest, PHASES } from './release-execution.ts';
 import { runCommand } from './release-driver.ts';
 import type { Runner } from './release-driver.ts';
@@ -31,7 +31,7 @@ export async function createChain(options: { workspace: string; data?: string; r
     const { localContractReader } = await import('./release-contract.ts');
     const config = resolveContracts(plan, localContractReader(sources), options.config ? await readJson(options.config) : undefined);
     const preview = { mode: 'dry-run', digest: executionDigest(plan, config), effectiveConfig: config,
-      phases: PHASES.slice(1), steps: plan.steps, workspace: join(options.workspace, 'execution') };
+      notices: pullRequestCheckNotices(config), phases: PHASES.slice(1), steps: plan.steps, workspace: join(options.workspace, 'execution') };
     await writeJson(join(options.workspace, 'preview.json'), preview);
     await writeJson(join(options.workspace, 'result.json'), { mode: 'ready', digest: preview.digest });
     return preview;

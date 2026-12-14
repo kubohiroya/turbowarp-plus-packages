@@ -318,3 +318,68 @@ for (const changed of [false, true]) test(`a dependency-only step is cancelled w
     assert(!(await readdir(workspace)).some(name => name.startsWith('compare-')), 'the comparison leaves nothing behind');
   } finally { await rm(root, { recursive: true, force: true }); }
 });
+
+const cases: { declared: boolean; lateCheck?: boolean; baseMoved?: boolean }[] = [
+  { declared: true }, { declared: true, lateCheck: true }, { declared: true, baseMoved: true }, { declared: false },
+];
+for (const { declared, lateCheck = false, baseMoved = false } of cases) test(`a release PR without CI (declared=${declared}, late check=${lateCheck}, base moved=${baseMoved})`, async () => {
+  const input = 'a'.repeat(40), candidate = 'b'.repeat(40), merge = 'c'.repeat(40);
+  const step: PackagePlan = { repo: 'tool', repository: 'family/tool', name: '@family/tool', headSha: input,
+    currentVersion: '1.0.0', publishedVersion: '1.0.0', nextVersion: '1.0.1', versionChange: 'patch',
+    sourceChanges: 'ahead', action: 'publish', reasons: ['commits-ahead'], issues: [], dependencyUpdates: [] };
+  const profile = { install: [['fixture-install']], verify: [['fixture-verify']], publish: { mode: 'tag-workflow' as const, workflow: 'release.yml' },
+    ...(declared ? { pullRequestChecks: 'none' as const } : {}) };
+  const entry: ExecutionEntry = { phase: 'pushed', base: 'main', branch: 'codex/release/tool-1.0.1-cccccccc', commit: candidate, pr: 7 };
+  const pr = { number: 7, html_url: 'https://github.com/family/tool/pull/7', state: 'open', merged: false, merge_commit_sha: null as string | null, head: { sha: candidate }, base: { ref: 'main' } };
+  const events: string[] = [];
+  let polls = 0, saves = 0;
+  const runner: Runner = async command => {
+    if (command[0] === 'git') {
+      if (command[1] === 'rev-list') return `${merge} ${baseMoved ? 'd'.repeat(40) : input}`;
+      return '';
+    }
+    if (command[0] === 'gh' && command[1] === 'pr' && command[2] === 'merge') {
+      assert.deepEqual(command.slice(-2), ['--match-head-commit', candidate]);
+      events.push('merge'); pr.merged = true; pr.state = 'closed'; pr.merge_commit_sha = merge; return '';
+    }
+    assert.deepEqual(command.slice(0, 4), ['gh', 'api', '--method', 'GET']);
+    const path = command.at(-1)!;
+    if (path === 'repos/family/tool/pulls/7') return JSON.stringify(pr);
+    if (path === 'repos/family/tool/git/ref/heads/main') { events.push('base'); return JSON.stringify({ object: { sha: input } }); }
+    if (path.includes('/check-runs?')) {
+      polls++;
+      const late = lateCheck && polls > 2 && path.includes(candidate);
+      if (late) events.push('late-check');
+      return JSON.stringify({ total_count: late ? 1 : 0, check_runs: late ? [{ status: 'completed', conclusion: 'success' }] : [] });
+    }
+    if (path.endsWith('/status')) return '{"statuses":[]}';
+    if (path.startsWith('repos/family/tool/contents/package.json?ref=')) {
+      return JSON.stringify({ encoding: 'base64', content: Buffer.from(JSON.stringify({ name: '@family/tool', version: '1.0.1' })).toString('base64') });
+    }
+    throw new Error(`Unexpected command: ${command.join(' ')}`);
+  };
+  const driver = new GithubNpmReleaseDriver('/unused', { schemaVersion: 1, workflowTimeoutSeconds: 3600, repositories: { 'family/tool': profile } },
+    { schemaVersion: 1, digest: 'c'.repeat(64), entries: { tool: entry } }, async () => { saves++; }, runner, async () => {});
+  if (!declared) {
+    await assert.rejects(driver.merged(step, profile, entry), /PR CI: timeout.*1件も現れませんでした.*pullRequestChecks/su);
+    assert.equal(polls, 360, 'an undeclared repository keeps waiting for the full timeout');
+    assert.deepEqual(events, []);
+    return;
+  }
+  if (baseMoved) {
+    await assert.rejects(driver.merged(step, profile, entry), /merge中にbaseが進み/u);
+    assert.equal(entry.mergeCommit, merge, 'the merge is recorded, but nothing is tagged or published');
+    return;
+  }
+  await driver.merged(step, profile, entry);
+  assert.equal(entry.mergeCommit, merge);
+  if (lateCheck) {
+    assert(events.indexOf('late-check') < events.indexOf('merge'), 'a check that does appear is awaited before merging');
+    assert.equal(entry.localVerification, undefined);
+  } else {
+    assert.equal(polls, 6, 'no check within the grace period');
+    assert.match(entry.localVerification!, /PR CI: CIがないため.*install\/prepare\/verify/u);
+    assert(saves > 0, 'the accepted local verification is recorded');
+  }
+  assert(events.indexOf('base') < events.indexOf('merge'), 'the base is confirmed unchanged before merging');
+});

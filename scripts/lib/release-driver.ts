@@ -45,6 +45,8 @@ const pinnedDocument = (file: string) => /^README[^/]*\.md$/u.test(file) ||
 const unpublishedReference = (step: PackagePlan) => step.action === 'none' && !step.publishedVersion;
 /** How long the registry may keep serving old dist-tags after the release workflow has moved them. */
 const DIST_TAG_PROPAGATION_SECONDS = 300;
+/** How long a repository without PR CI is watched for a check that runs anyway (an app, or a workflow discovery missed). */
+const NO_CHECKS_GRACE_SECONDS = 60;
 const versionOf = (step: PackagePlan) => step.nextVersion ?? step.publishedVersion ?? step.currentVersion!;
 const tagOf = (step: PackagePlan) => `v${versionOf(step)}`;
 interface RegistryVersion { name: string; version: string; gitHead?: string; provenanceCommit?: string; dist: { integrity?: string; attestations?: { provenance?: { predicateType: string } } } }
@@ -295,7 +297,7 @@ export class GithubNpmReleaseDriver implements ReleaseDriver {
         return;
       }
     }
-    this.publication(step, entry);
+    this.publication(step, profile, entry);
     if (step.action === 'publish') {
       await mkdir(this.artifacts(step), { recursive: true });
       if (!entry.extraArtifacts) {
@@ -342,17 +344,18 @@ export class GithubNpmReleaseDriver implements ReleaseDriver {
     }
   }
 
-  private publication(step: PackagePlan, entry: ExecutionEntry) {
+  private publication(step: PackagePlan, profile: ReleaseProfile, entry: ExecutionEntry) {
+    const checks = profile.pullRequestChecks === 'none' ? '\nPR CI: このrepoにはPRで動くworkflowがありません。上記の検証をPRの検証として扱い、baseが入力SHAのままであることを確かめてmergeします。' : '';
     entry.publication ??= {
       title: `chore(release): prepare ${step.name} ${versionOf(step)}`,
-      body: `${step.name}を${versionOf(step)}へ更新する。\n\n依存更新:\n${this.updates(step).map(u => `- ${u.name}: ${u.from} → ${u.to}`).join('\n') || '- なし'}\n\n検証: 設定されたinstall/prepare/verifyを実行済み。\n計画SHA: ${this.state.digest}\n\nロールバック: 未公開差分はrevert。公開済み版は上書きせず別番号で修正する。\n`,
+      body: `${step.name}を${versionOf(step)}へ更新する。\n\n依存更新:\n${this.updates(step).map(u => `- ${u.name}: ${u.from} → ${u.to}`).join('\n') || '- なし'}\n\n検証: 設定されたinstall/prepare/verifyを実行済み。${checks}\n計画SHA: ${this.state.digest}\n\nロールバック: 未公開差分はrevert。公開済み版は上書きせず別番号で修正する。\n`,
       releaseBody: `${step.name} ${versionOf(step)}\n\nCandidate: ${entry.commit}\nPlan: ${this.state.digest}\n\n公開後の修正は別番号で発行し、この版・タグは上書きしません。\n`,
     };
   }
 
-  async pushed(step: PackagePlan, _profile: ReleaseProfile, entry: ExecutionEntry): Promise<void> {
+  async pushed(step: PackagePlan, profile: ReleaseProfile, entry: ExecutionEntry): Promise<void> {
     if (step.action === 'none') return;
-    this.publication(step, entry);
+    this.publication(step, profile, entry);
     assert(entry.branch?.startsWith('codex/release/') && entry.commit);
     assert.equal(await this.git(step, 'rev-parse', 'HEAD'), entry.commit);
     assert.equal(await this.git(step, 'status', '--porcelain'), '');
@@ -389,25 +392,54 @@ export class GithubNpmReleaseDriver implements ReleaseDriver {
     throw new Error(`${description}: timeout。再開時も公開済み版は再公開しません。`);
   }
 
-  private async waitForCommitChecks(step: PackagePlan, sha: string, description: string): Promise<void> {
-    await this.wait(async () => {
-      const checks = await this.api<{ check_runs: { status: string; conclusion: string | null }[]; total_count: number }>(`repos/${step.repository}/commits/${sha}/check-runs?per_page=100`);
-      assert(checks.total_count <= 100, 'CI checksが100件を超えるため自動判定できません。');
-      const status = await this.api<{ statuses: { state: string }[] }>(`repos/${step.repository}/commits/${sha}/status`);
-      if (!checks.check_runs.length && !status.statuses.length) return null;
-      for (const check of checks.check_runs) if (check.status === 'completed') assert(['success', 'neutral', 'skipped'].includes(check.conclusion ?? ''), `${description}が失敗しました。`);
-      for (const item of status.statuses) assert(!['failure', 'error'].includes(item.state), `${description}のcommit statusが失敗しました。`);
-      return checks.check_runs.every(check => check.status === 'completed') && status.statuses.every(item => item.state === 'success') ? true : null;
-    }, description);
+  /** The check-runs and commit statuses on a commit; `null` while none has appeared. */
+  private async commitChecks(step: PackagePlan, sha: string, description: string): Promise<boolean | null> {
+    const checks = await this.api<{ check_runs: { status: string; conclusion: string | null }[]; total_count: number }>(`repos/${step.repository}/commits/${sha}/check-runs?per_page=100`);
+    assert(checks.total_count <= 100, 'CI checksが100件を超えるため自動判定できません。');
+    const status = await this.api<{ statuses: { state: string }[] }>(`repos/${step.repository}/commits/${sha}/status`);
+    if (!checks.check_runs.length && !status.statuses.length) return null;
+    for (const check of checks.check_runs) if (check.status === 'completed') assert(['success', 'neutral', 'skipped'].includes(check.conclusion ?? ''), `${description}が失敗しました。`);
+    for (const item of status.statuses) assert(!['failure', 'error'].includes(item.state), `${description}のcommit statusが失敗しました。`);
+    return checks.check_runs.every(check => check.status === 'completed') && status.statuses.every(item => item.state === 'success');
   }
 
-  async merged(step: PackagePlan, _profile: ReleaseProfile, entry: ExecutionEntry): Promise<void> {
+  private async waitForCommitChecks(step: PackagePlan, sha: string, description: string): Promise<void> {
+    let seen = false;
+    try {
+      await this.wait(async () => {
+        const result = await this.commitChecks(step, sha, description);
+        if (result !== null) seen = true;
+        return result ? true : null;
+      }, description);
+    } catch (error) {
+      if (seen || !(error instanceof Error) || !error.message.includes('timeout')) throw error;
+      throw new Error(`${error.message} check-runも commit statusも1件も現れませんでした。PRで動くworkflowがないrepoなら、PR CIを追加するか、例外に"pullRequestChecks": "none"を宣言して再計画してください。`);
+    }
+  }
+
+  /**
+   * Wait for CI on the candidate, or, for a repository declared without PR CI, accept the executor's own
+   * install/prepare/verify when no check appears within a short grace. A check that does appear is still awaited.
+   */
+  private async candidateChecks(step: PackagePlan, profile: ReleaseProfile, entry: ExecutionEntry, sha: string, description: string, verifiedLocally = true): Promise<void> {
+    if (profile.pullRequestChecks !== 'none') return this.waitForCommitChecks(step, sha, description);
+    let appeared = false;
+    try {
+      await this.wait(async () => (await this.commitChecks(step, sha, description)) === null ? null : (appeared = true), description, NO_CHECKS_GRACE_SECONDS);
+    } catch (error) { if (appeared || !(error instanceof Error) || !error.message.includes('timeout')) throw error; }
+    if (appeared) return this.waitForCommitChecks(step, sha, description);
+    assert(verifiedLocally, `${description}: PR CIがないrepoでmerge中にbaseが進み、executorの検証はmerge commit ${sha} を覆いません。タグ・公開へ進まず停止します。mainを確認してから再計画してください。`);
+    entry.localVerification = `${description}: CIがないため、executorが ${sha} で実行した install/prepare/verify を検証として扱いました。`;
+    await this.save();
+  }
+
+  async merged(step: PackagePlan, profile: ReleaseProfile, entry: ExecutionEntry): Promise<void> {
     if (step.action === 'none') return;
     if (onBase(step, entry)) {
       // No PR CI ran in this execution, so the base's own CI on the input commit stands in for it.
       await this.git(step, 'fetch', 'origin', entry.base!);
       await this.git(step, 'merge-base', '--is-ancestor', entry.commit!, `origin/${entry.base}`);
-      await this.waitForCommitChecks(step, entry.commit!, 'main CI');
+      await this.candidateChecks(step, profile, entry, entry.commit!, 'main CI');
       entry.mergeCommit = entry.commit;
       await this.save();
       await this.sourceVersion(step, entry.mergeCommit!);
@@ -419,7 +451,8 @@ export class GithubNpmReleaseDriver implements ReleaseDriver {
     assert.equal(pr.base.ref, entry.base);
     if (!pr.merged) {
       assert.equal(pr.state, 'open', 'PRがmergeされずcloseされています。');
-      await this.waitForCommitChecks(step, entry.commit!, 'PR CI');
+      await this.candidateChecks(step, profile, entry, entry.commit!, 'PR CI');
+      // Without PR CI this check is what keeps the local verification valid: it ran on the same base.
       const base = await this.api<{ object: { sha: string } }>(`repos/${step.repository}/git/ref/heads/${encodeURIComponent(entry.base!)}`);
       assert.equal(base.object.sha, step.headSha, '検証中にbaseが変わりました。mergeせず再計画してください。');
       await this.run(['gh', 'pr', 'merge', String(entry.pr), '--repo', step.repository, '--squash', '--match-head-commit', entry.commit!]);
@@ -433,7 +466,7 @@ export class GithubNpmReleaseDriver implements ReleaseDriver {
     await this.sourceVersion(step, entry.mergeCommit);
     // PR CI already checked this tree on the same base. Wait for main CI only when the base moved during the merge.
     const [, parent] = (await this.git(step, 'rev-list', '--parents', '-n', '1', entry.mergeCommit)).split(' ');
-    if (parent !== step.headSha) await this.waitForCommitChecks(step, entry.mergeCommit, 'main CI');
+    if (parent !== step.headSha) await this.candidateChecks(step, profile, entry, entry.mergeCommit, 'main CI', false);
   }
 
   async tagged(step: PackagePlan, _profile: ReleaseProfile, entry: ExecutionEntry): Promise<void> {

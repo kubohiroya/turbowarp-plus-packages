@@ -16,6 +16,11 @@ export interface ReleaseProfile {
       /** Branches whose push also starts the workflow, so merging the release PR there publishes without a dispatch. */
       pushBranches?: string[] };
   npm?: Command;
+  /**
+   * `none`: no workflow runs on the release PR, so the executor's own install/prepare/verify of the candidate stands in
+   * for PR CI. Discovery sets it from `.github/workflows`; an exception may declare it for a PR workflow that never runs.
+   */
+  pullRequestChecks?: 'none';
 }
 export interface ExecutionConfig {
   schemaVersion: 1;
@@ -48,6 +53,8 @@ export interface ExecutionEntry {
   keptVersion?: string;
   /** For a step that only follows dependency updates: how its artifact differs from the published version. */
   artifactDifferences?: string[];
+  /** Set when no CI ran on the candidate and the executor's own verification was accepted in its place. */
+  localVerification?: string;
   error?: string;
   publication?: { title: string; body: string; releaseBody: string };
 }

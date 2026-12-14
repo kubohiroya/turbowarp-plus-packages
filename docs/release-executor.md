@@ -88,6 +88,7 @@ npm run --silent release -- --plan /tmp/release-plan.json --workspace /tmp/famil
 ```
 
 出力の `steps` と `effectiveConfig` を確認します。`digest` は、その内容を固定する識別子です。
+`notices` に出る repo は、PR で CI が動きません。executor の検証を PR の検証として扱う経路で進みます（[PR CI がない repo](#pr-ciがないrepo)）。
 不足している SHA は各 repo で fetch します。dry-run は自分で fetch しません。
 peer・Git・RC がある場合は、[例外設定](#例外明示config移行)の `reviewedRepositories` にレビュー済みの repo を記載し、
 `--config <例外ファイル>` を付けて dry-run を作り直します。
@@ -243,6 +244,8 @@ executorは公開版・公開元commit（`gitHead`）・SLSA provenance・両タ
 }
 ```
 
+PRで動くworkflowがあるのにリリースPRでは動かないrepoは、`"pullRequestChecks": "none"`を宣言します（[PR CIがないrepo](#pr-ciがないrepo)）。
+
 peer/Git/RC変更は従来どおり明示レビューが必要です。レビュー済みrepoのみ`reviewedRepositories`へ指定します。
 例外も参照元SHAも承認digestへ含まれます。絶対パスを使う中央補助処理を標準契約に埋め込む必要はありません。
 
@@ -282,6 +285,31 @@ workspaceのstate.jsonにはdigest、実効設定、phase、commit、PR、merge�
 途中失敗後も同じplan、preview、workspace、digestで再開します。完了済み上流を再照合し、同じworkflowを再dispatchしません。
 通常エラーではlockを解放します。強制終了でlockが残った場合は元プロセス停止を確認してからlockだけを削除します。
 workflow失敗時は原因を修正し、記録したrunの失敗jobを再実行してからresumeします。
+
+### PR CIがないrepo
+
+PRの候補commitにcheck-runもcommit statusも付かないrepo（workflowがpushの`release.yml`だけ、など）では、CIを待っても結果が出ません。以前は`workflowTimeoutSeconds`（既定3600秒）で必ず時間切れになっていました。
+
+discoverは、入力SHAの`.github/workflows/*.yml`を読み、リリースPRのhead commitで動きうるworkflowがあるかを判定します。動きうるとみなすのは次のどれかです。
+
+- `pull_request`か`pull_request_target`がある（`paths`などの絞り込みは評価しません）。
+- `push`の`branches`・`branches-ignore`が作業ブランチ`codex/release/…`を通す。絞り込みのない`push`も含みます。`!`で始まる否定パターンは評価せず、動くとみなします。
+
+1つもなければ、そのrepoの実効設定に`"pullRequestChecks": "none"`を付けます。迷う場合は「動く」側に倒すので、従来どおりCIを待ちます。PRのworkflowが絞り込みで実際には動かない場合は、例外ファイルに`"pullRequestChecks": "none"`を宣言します。値は`"none"`だけです。
+
+この設定は実効設定の一部なので承認digestに入り、dry-runの`notices`にrepo名つきで出ます。PR本文にも「PR CIなし」と書きます。黙って通る経路ではありません。
+
+実行時、`pullRequestChecks: "none"`のrepoは次のように進みます。
+
+1. executorの専用checkoutで、候補commitにinstall/prepare/verifyを実行する（通常どおり）。
+2. PRを作り、60秒だけcheckが現れるかを見る。現れたら（GitHub Appなど）、通常どおりその成功を待つ。
+3. 現れなければ、手元の検証を採用したことを`state.json`の`localVerification`に記録する。
+4. baseが計画の入力SHAのままであることを確かめて、`--match-head-commit`付きでsquash mergeする。手元の検証は入力SHAの上で行ったので、baseが動いていなければmerge結果は検証したツリーと同じです。
+5. merge中にbaseが進んでいた場合、手元の検証はmerge commitを覆いません。main CIのcheckも現れなければ、タグ・公開へ進まずに停止します。mainを確認してから再計画してください。
+
+準備済みの版をmainへmerge済みで入力SHAそのものを候補にする場合（上記）も、main CIのcheckが現れなければ同じく手元の検証を採用して記録します。
+
+`pullRequestChecks`のないrepoでcheckが1件も現れないまま時間切れになったときは、PR CIを追加するか例外に宣言して再計画するよう案内を出します。
 
 ## 段階導入・切戻し
 

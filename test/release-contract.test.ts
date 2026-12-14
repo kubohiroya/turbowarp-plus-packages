@@ -241,3 +241,56 @@ test('a workflow is never handed a tarball hash', () => {
   // An optional shasum input that the contract does not name is left out.
   assert.deepEqual((profileFromContract(manifest(), declared).publish as { inputs?: Record<string, string> }).inputs, { version: '{version}' });
 });
+
+test('a workflow counts as PR CI only when it can run on the release PR head', async () => {
+  const { workflowRunsOnReleasePullRequest } = await import('../scripts/lib/release-contract.ts');
+  for (const runs of ['on: pull_request\njobs: {}\n', 'on: [push, workflow_dispatch]\njobs: {}\n', 'on:\n  pull_request_target:\njobs: {}\n',
+    'on:\n  pull_request:\n    paths: [src/**]\njobs: {}\n', 'on:\n  push:\njobs: {}\n', 'on:\n  push:\n    branches: ["**"]\njobs: {}\n',
+    'on:\n  push:\n    branches: [codex/**]\njobs: {}\n', 'on:\n  push:\n    branches-ignore: [main]\njobs: {}\n',
+    'on:\n  push:\n    branches: [main, "!x"]\njobs: {}\n', 'not: [valid', 'jobs: {}\n']) {
+    assert.equal(workflowRunsOnReleasePullRequest(runs), true, runs);
+  }
+  for (const quiet of [workflow, 'on:\n  push:\n    branches: [main]\n  workflow_dispatch:\njobs: {}\n', 'on:\n  push:\n    tags: ["v*"]\njobs: {}\n',
+    'on:\n  push:\n    branches-ignore: ["codex/**"]\njobs: {}\n', 'on: [workflow_dispatch, schedule]\njobs: {}\n', 'on:\n  push:\n    branches: ["*"]\njobs: {}\n']) {
+    assert.equal(workflowRunsOnReleasePullRequest(quiet), false, quiet);
+  }
+});
+
+test('discovery marks a repository without PR CI and shows it before approval', async () => {
+  const { pullRequestCheckNotices } = await import('../scripts/lib/release-contract.ts');
+  const files: Record<string, string> = { '.github/workflows/release.yml': workflow };
+  const read = Object.assign((_repo: string, _sha: string, file: string) => file === 'package.json' ? manifest() : files[file],
+    { list: () => Object.keys(files) });
+  const p = plan();
+  const quiet = resolveContracts(p, read);
+  assert.equal(quiet.repositories['family/tool'].pullRequestChecks, 'none');
+  assert.match(pullRequestCheckNotices(quiet).join('\n'), /family\/tool: PR CIがありません/u);
+  files['.github/workflows/ci.yml'] = 'on: [pull_request]\njobs: {}\n';
+  const checked = resolveContracts(p, read);
+  assert.equal(checked.repositories['family/tool'].pullRequestChecks, undefined);
+  assert.deepEqual(pullRequestCheckNotices(checked), []);
+  assert.notEqual(executionDigest(p, quiet), executionDigest(p, checked), 'approval covers the path taken without PR CI');
+  // A PR workflow that never runs on the release PR is declared explicitly.
+  const declared = resolveContracts(p, read, { repositories: { 'family/tool': { pullRequestChecks: 'none' } } });
+  assert.equal(declared.repositories['family/tool'].pullRequestChecks, 'none');
+  assert.throws(() => resolveContracts(p, read, { repositories: { 'family/tool': { pullRequestChecks: 'skip' as never } } }), /pullRequestChecks/u);
+  // A source that cannot list workflows leaves the repository waiting for checks as before.
+  assert.equal(resolveContracts(p, reader).repositories['family/tool'].pullRequestChecks, undefined);
+});
+
+test('the local reader lists workflows at the input commit', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'release-contract-list-'));
+  try {
+    const repo = join(root, 'tool'); await mkdir(join(repo, '.github/workflows'), { recursive: true });
+    const git = (...args: string[]) => execFileSync('git', args, { cwd: repo, encoding: 'utf8' }).trim();
+    git('init', '--quiet'); git('config', 'user.name', 'Test'); git('config', 'user.email', 'test@localhost');
+    await writeFile(join(repo, 'package.json'), manifest()); await writeFile(join(repo, '.github/workflows/release.yml'), workflow);
+    git('add', '.'); git('commit', '--quiet', '-m', 'contract'); const sha = git('rev-parse', 'HEAD');
+    // A workflow added after the input commit does not count.
+    await writeFile(join(repo, '.github/workflows/ci.yml'), 'on: [pull_request]\njobs: {}\n');
+    const read = localContractReader(root);
+    assert.deepEqual(read.list!('family/tool', sha, '.github/workflows'), ['.github/workflows/release.yml']);
+    assert.deepEqual(read.list!('family/tool', sha, 'missing'), []);
+    assert.equal(resolveContracts(plan(sha), read).repositories['family/tool'].pullRequestChecks, 'none');
+  } finally { await rm(root, { recursive: true, force: true }); }
+});
