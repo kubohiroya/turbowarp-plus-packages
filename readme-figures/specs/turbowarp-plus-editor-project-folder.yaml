@@ -1,0 +1,15 @@
+kind: editor
+alt:
+  en: The File menu's Open from Another Location, with Open Folder… for a folder on this device and Open Folder Saved in This Browser…
+  ja: ファイルメニューの「別の場所から開く」。端末のフォルダを開く「フォルダを開く…」と、ブラウザー内に保存したフォルダを開く項目
+url:
+  en: https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?locale=en&twPlusStandardLayout=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-editor%2Ffeatures%2Fball-demo%2FBall%2520Demo%2520Plus.sb3
+  ja: https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?locale=ja&twPlusStandardLayout=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-editor%2Ffeatures%2Fball-demo%2FBall%2520Demo%2520Plus.sb3
+viewport: [1200, 760]
+steps:
+  - clickSelector: "[class*=menu-bar_hoverable] >> nth=0"
+  - wait: 800
+  - click: { en: Open from Another Location, ja: 別の場所から開く }
+  - wait: 1200
+clip:
+  - selector: ".tw-project-file-menu__submenu-items:visible"

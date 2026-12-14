@@ -9,3 +9,5 @@ site/thumbs/
 site/assets/*.png
 *.log
 .DS_Store
+readme-figures/out/
+readme-figures/gallery/

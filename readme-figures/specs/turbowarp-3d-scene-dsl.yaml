@@ -1,0 +1,19 @@
+kind: concept
+alt:
+  en: turbowarp-3d-scene-dsl is retired; its code moves to turbowarp-scene-graph
+  ja: turbowarp-3d-scene-dsl は廃止され、turbowarp-scene-graph へ移行する
+concept:
+  tagline:
+    en: Retired. Everything it did now lives in @kubohiroya/turbowarp-scene-graph.
+    ja: 廃止されました。機能はすべて @kubohiroya/turbowarp-scene-graph にあります。
+  leftLabel: { en: "BEFORE", ja: "移行前" }
+  left:
+    - { en: "turbowarp-3d-scene-dsl", ja: "turbowarp-3d-scene-dsl" }
+  core:
+    - { en: "Same behavior, renamed APIs", ja: "動作は同じで API 名を変更" }
+    - { en: "e.g. parseSceneGraphYaml()", ja: "例: parseSceneGraphYaml()" }
+    - { en: "AR types: turbowarp-ar/plan", ja: "AR の型は turbowarp-ar/plan" }
+    - { en: "Errors: “Scene graph …”", ja: "エラーは「Scene graph …」" }
+  rightLabel: { en: "AFTER", ja: "移行後" }
+  right:
+    - { en: "turbowarp-scene-graph", ja: "turbowarp-scene-graph" }

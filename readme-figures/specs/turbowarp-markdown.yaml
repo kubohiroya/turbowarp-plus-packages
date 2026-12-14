@@ -1,0 +1,10 @@
+kind: demo
+project: https://kubohiroya.github.io/turbowarp-markdown/samples/build-markdown-card.sb3
+viewport: [2200, 900]
+alt:
+  en: Blocks that compose a heading and a bold paragraph, and the Markdown text they render
+  ja: 見出しと太字の段落を組み立てるブロックと、それが書き出す Markdown テキスト
+clip:
+  - scripts
+  - stage: [8, 110, 198, 56]
+arrows: [{ en: run, ja: 実行 }]

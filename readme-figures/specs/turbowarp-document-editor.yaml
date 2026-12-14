@@ -1,0 +1,12 @@
+kind: editor
+alt:
+  en: The document dialog for a Kamishibai script kept in the project, with its YAML text, guide link, external editing and save
+  ja: 作品内の紙芝居台本を開いた文書ダイアログ。YAML テキスト、ガイドへのリンク、外部エディターでの編集、保存
+url:
+  en: https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?locale=en&twPlusStandardLayout=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-events%2Fwork%2Fevents-4.0.sb3
+  ja: https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?locale=ja&twPlusStandardLayout=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-events%2Fwork%2Fevents-4.0.sb3
+viewport: [1360, 720]
+steps:
+  - wait: 3000
+clip:
+  - selector: "dialog.twpe-yaml-dialog"

@@ -1,0 +1,9 @@
+kind: demo
+project: https://kubohiroya.github.io/turbowarp-text-lines/samples/lines-to-list.sb3
+alt:
+  en: Text Lines blocks that count lines, pick the second line and fill a list, and the results on the Stage
+  ja: 行数を数え、2 行目を取り出し、リストに入れる Text Lines のブロックと、ステージに出る結果
+clip:
+  - scripts
+  - stage: [10, 70, 465, 200]
+arrows: [{ en: run, ja: 実行 }]

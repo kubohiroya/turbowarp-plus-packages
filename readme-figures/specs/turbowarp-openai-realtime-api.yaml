@@ -1,0 +1,26 @@
+# The demo needs capability-proxy running with an OpenAI API key, so the figure draws the
+# connection instead.
+kind: concept
+alt:
+  en: TurboWarp OpenAI Realtime API connects a project to the OpenAI Realtime API through a localhost relay that keeps the API key, and lets the model call functions written in blocks
+  ja: TurboWarp OpenAI Realtime API は、API キーを預かる localhost の中継を通して作品を OpenAI Realtime API につなぎ、ブロックで書いた関数をモデルから呼べるようにする
+concept:
+  tagline:
+    en: Talk with the OpenAI Realtime API by voice or text, and let the model call functions written in blocks.
+    ja: OpenAI Realtime API と声やテキストで会話し、ブロックで書いた関数をモデルから呼び出せます。
+  leftLabel: { en: TURBOWARP, ja: TurboWarp }
+  left:
+    - { en: "The microphone, or the send text block", ja: "マイク、または send text でテキスト" }
+    - { en: "define function … export as tool", ja: "define function … export as tool" }
+  core:
+    - { en: "Pair with capability-proxy by one-time code", ja: "ワンタイムコードで capability-proxy とペアリング" }
+    - { en: "Ephemeral key per connection; API key stays local", ja: "接続ごとに一時キー。API キーは手元に残る" }
+    - { en: "WebRTC session with the Realtime API", ja: "Realtime API と WebRTC で接続" }
+    - { en: "Tool calls run block scripts, return values", ja: "ツール呼び出しでスクリプトを実行し値を返す" }
+  rightLabel: { en: RESULT, ja: 結果 }
+  right:
+    - { en: "Spoken reply through the page", ja: "ページから流れる音声の応答" }
+    - { en: "last response text, when response done (hat)", ja: "応答テキストと、応答完了のハットブロック" }
+  note:
+    en: The relay token and ephemeral keys live only in memory, never in the .sb3.
+    ja: 中継のトークンと一時キーはメモリにだけ置き、.sb3 には保存しません。

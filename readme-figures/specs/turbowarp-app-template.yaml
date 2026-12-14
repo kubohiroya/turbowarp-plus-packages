@@ -1,0 +1,20 @@
+kind: concept
+alt:
+  en: turbowarp-app-template is the starting scaffold for a TurboWarp app, with shell, SB3 sources, distribution page and CI
+  ja: turbowarp-app-template は TurboWarp アプリの出発点となる雛形で、シェル・SB3 ソース・配布ページ・CI を備える
+concept:
+  tagline:
+    en: The starting scaffold for a TurboWarp app, with the shell, SB3 sources, a distribution page and CI in place.
+    ja: TurboWarp アプリの出発点になる雛形です。シェル・SB3 ソース・配布ページ・CI がそろっています。
+  leftLabel: { en: "YOU EDIT", ja: "編集するもの" }
+  left:
+    - { en: "config/app.json", ja: "config/app.json" }
+    - { en: "scripts/project.ts", ja: "scripts/project.ts" }
+  core:
+    - { en: "Modes and guidance via app-shell", ja: "app-shell でモード選択と案内" }
+    - { en: "SB3 sources, startup-check script", ja: "SB3 ソースと起動確認スクリプト" }
+    - { en: "Build, SHA-256 record and CI", ja: "ビルド・SHA-256 の記録・CI" }
+  rightLabel: { en: "OUTPUT", ja: "出力" }
+  right:
+    - { en: "Startup-check SB3", ja: "起動確認用の SB3" }
+    - { en: "Distribution page", ja: "配布ページ" }

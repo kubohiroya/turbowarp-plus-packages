@@ -1,0 +1,55 @@
+kind: demo
+project: https://kubohiroya.github.io/turbowarp-zxing/samples/read-one-qr.sb3
+alt:
+  en: A QR code held up to the camera, the ZXing script that waits for it, and the decoded text on the Stage
+  ja: カメラに映した QR コード、それを待ち受ける ZXing のスクリプト、ステージに出た読み取り結果
+viewport: [1920, 1100]
+steps:
+  - flag: true
+  - wait: 2500
+  # No printed QR in front of the headless browser's fake camera: feed the camera a canvas
+  # that shows one, and put the same picture on the page to be photographed as "the camera's view".
+  - eval: |
+      (async () => {
+        const { createStructuredAppend } = await import('https://cdn.jsdelivr.net/npm/@kubohiroya/qrcode-structured-append@0.3.1/+esm');
+        const [symbol] = createStructuredAppend('Hello from a printed QR!', { level: 'M', maxVersion: 4 });
+        const img = new Image();
+        img.src = symbol.toDataUri();
+        await img.decode();
+        const canvas = document.createElement('canvas');
+        canvas.width = 640; canvas.height = 480;
+        const g = canvas.getContext('2d');
+        const draw = () => {
+          g.fillStyle = '#d9dde3'; g.fillRect(0, 0, 640, 480);
+          g.fillStyle = '#fff'; g.fillRect(170, 90, 300, 300);
+          g.imageSmoothingEnabled = false; g.drawImage(img, 180, 100, 280, 280);
+        };
+        draw(); setInterval(draw, 100);
+        const stream = canvas.captureStream(15);
+        navigator.mediaDevices.getUserMedia = async () => stream.clone();
+        canvas.id = 'camera-view';
+        Object.assign(canvas.style, { position: 'fixed', left: '0', top: '0', width: '320px', height: '240px', zIndex: 9999 });
+        document.body.append(canvas);
+      })()
+  - eval: vm.runtime.startHats('event_whenthisspriteclicked', null, vm.runtime.getSpriteTargetByName('Start'))
+  - wait: 5000
+  - eval: vm.setEditingTarget(vm.runtime.getSpriteTargetByName('Start').id)
+  - wait: 1000
+  - eval: |
+      (() => {
+        const ws = ScratchBlocks.getMainWorkspace();
+        const m = ws.getMetrics(), s = ws.scale;
+        let x = m.viewLeft / s + 24; const y = m.viewTop / s + 24;
+        for (const b of ws.getTopBlocks(true)) {
+          const p = b.getRelativeToSurfaceXY();
+          b.moveBy(x - p.x, y - p.y);
+          x += b.getHeightWidth().width + 40;
+        }
+      })()
+clip:
+  - selector: "#camera-view"
+  - scripts
+  - stage: [8, 64, 215, 150]
+arrows:
+  - { en: camera, ja: カメラ }
+  - { en: read, ja: 読み取り }

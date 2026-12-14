@@ -1,0 +1,24 @@
+kind: concept
+alt:
+  en: turbowarp-document-source is the shared contract for where an extension's document lives and how it is represented
+  ja: turbowarp-document-source は機能拡張の文書がどこにあり、どう表されるかを決める共通の契約
+concept:
+  tagline:
+    en: The shared contract for where an extension's document lives and how it is represented.
+    ja: 機能拡張の文書がどこにあり、どう表されるかを決める共通の契約です。
+  leftLabel: { en: "IMPLEMENTED BY", ja: "実装する側" }
+  left:
+    - { en: "document-data", ja: "document-data" }
+    - { en: "yaml-json", ja: "yaml-json" }
+  core:
+    - { en: "providerId + documentId", ja: "providerId と documentId" }
+    - { en: "Where: embedded-file or url", ja: "場所: embedded-file か url" }
+    - { en: "Form: yaml- or schema-blocks", ja: "表現: yaml／schema-blocks" }
+    - { en: "Provider and registry types", ja: "提供元・レジストリの型" }
+  rightLabel: { en: "USED BY", ja: "利用側" }
+  right:
+    - { en: "Document owners", ja: "文書を持つ機能拡張" }
+    - { en: "Editors, runtime hosts", ja: "エディターと実行ホスト" }
+  note:
+    en: It defines the protocol only; it fetches, stores and parses nothing itself.
+    ja: 決めるのはプロトコルだけで、取得・保存・YAML の解析はしません。

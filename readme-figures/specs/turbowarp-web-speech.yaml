@@ -1,0 +1,29 @@
+kind: demo
+project: https://kubohiroya.github.io/turbowarp-web-speech/samples/speak-one-sentence.sb3
+alt:
+  en: A Web Speech script that picks a Japanese browser voice, and the voice and status it reports on the Stage
+  ja: ブラウザーの日本語音声を選ぶ Web Speech のスクリプトと、それがステージに表示する音声と状態
+viewport: [1920, 1100]
+steps:
+  - flag: true
+  - wait: 3000
+  # The Stage's green-flag script sets up the voice. (The Speak sprite's script does not render
+  # in the editor: its sample puts a reporter into a Boolean slot.)
+  - eval: vm.setEditingTarget(vm.runtime.getTargetForStage().id)
+  - wait: 1000
+  # Put the script at the top-left of the code area.
+  - eval: |
+      (() => {
+        const ws = ScratchBlocks.getMainWorkspace();
+        const m = ws.getMetrics(), s = ws.scale;
+        let x = m.viewLeft / s + 24; const y = m.viewTop / s + 24;
+        for (const b of ws.getTopBlocks(true)) {
+          const p = b.getRelativeToSurfaceXY();
+          b.moveBy(x - p.x, y - p.y);
+          x += b.getHeightWidth().width + 40;
+        }
+      })()
+clip:
+  - scripts
+  - stage: [10, 120, 420, 176]
+arrows: [{ en: run, ja: 実行 }]

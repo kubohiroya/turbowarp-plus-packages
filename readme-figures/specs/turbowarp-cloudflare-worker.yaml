@@ -1,0 +1,26 @@
+# The demo shows only two "true" checks, and its script is too wide to crop legibly, so the
+# figure draws the generation instead.
+kind: concept
+alt:
+  en: turbowarp-cloudflare-worker turns HTTP handlers described in blocks or JSON into a Cloudflare Workers project in TypeScript and Hono
+  ja: turbowarp-cloudflare-worker は、ブロックや JSON で書いた HTTP ハンドラーを TypeScript と Hono の Cloudflare Workers プロジェクトに変換する
+concept:
+  tagline:
+    en: Take HTTP handlers written in TurboWarp blocks to Cloudflare Workers, as generated TypeScript / Hono files.
+    ja: TurboWarp のブロックで書いた HTTP ハンドラーを、TypeScript／Hono のファイルとして Cloudflare Workers へ持ち出します。
+  leftLabel: { en: INPUT, ja: 入力 }
+  left:
+    - { en: "Blocks: Cloudflare handler GET /hello returns …", ja: "ブロック: Cloudflare handler GET /hello returns …" }
+    - { en: "worker-ir.json for the CLI", ja: "CLI 向けの worker-ir.json" }
+  core:
+    - { en: "Shared IR: handlers, storage, auth", ja: "共通の IR: ハンドラー・ストレージ・認証" }
+    - { en: "Generator → GeneratedFile[]", ja: "生成器 → GeneratedFile[]" }
+    - { en: "Bindings for D1, KV, R2, Durable Objects", ja: "D1・KV・R2・Durable Objects のバインディング" }
+  rightLabel: { en: OUTPUT, ja: 出力 }
+  right:
+    - { en: wrangler.jsonc, ja: wrangler.jsonc }
+    - { en: package.json, ja: package.json }
+    - { en: "src/index.ts (Hono)", ja: "src/index.ts（Hono）" }
+  note:
+    en: Deploy with wrangler yourself; the extension does not deploy from the browser.
+    ja: デプロイは wrangler で行います。拡張機能がブラウザーからデプロイすることはありません。

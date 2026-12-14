@@ -1,0 +1,26 @@
+# The demo (two-tab-ping) needs a second tab and a pasted offer/answer to show anything,
+# so the figure draws the pairing instead.
+kind: concept
+alt:
+  en: TurboWarp WebRTC pairs two TurboWarp projects by exchanging an offer and an answer by hand, then sends JSON events over a DataChannel
+  ja: TurboWarp WebRTC は Offer と Answer を手で受け渡して 2 つの TurboWarp 作品をつなぎ、DataChannel で JSON のイベントを送り合う
+concept:
+  tagline:
+    en: Connect TurboWarp projects peer to peer over a WebRTC DataChannel, with no signalling server to run.
+    ja: シグナリングサーバーを置かずに、TurboWarp の作品どうしを WebRTC の DataChannel で直接つなぎます。
+  leftLabel: { en: DEVICE A, ja: 端末 A }
+  left:
+    - { en: "create offer code for peer", ja: "create offer code で Offer を作る" }
+    - { en: "send event [ping] payload {…}", ja: "send event でイベントを送る" }
+  core:
+    - { en: "Offer / answer passed by copy-paste or QR code", ja: "Offer と Answer をコピペか QR コードで受け渡す" }
+    - { en: "LAN-first ICE, no public STUN by default", ja: "既定は LAN 優先の ICE（公開 STUN を使わない）" }
+    - { en: "DataChannel: JSON events, queue, named peers", ja: "DataChannel: JSON イベント・受信キュー・名前付き peer" }
+    - { en: "Clock probes and frame-sync latency", ja: "時計合わせとフレーム同期の遅延計測" }
+  rightLabel: { en: DEVICE B, ja: 端末 B }
+  right:
+    - { en: "accept offer, return an answer", ja: "Offer を受け取り Answer を返す" }
+    - { en: "when a network message arrives (hat)", ja: "メッセージ受信で動くハットブロック" }
+  note:
+    en: No audio or video — data only. Exchange codes only over a channel you trust.
+    ja: 音声・映像は扱わず、データだけを送ります。コードは信頼できる経路で受け渡してください。

@@ -1,0 +1,16 @@
+kind: demo
+# The work's playable SB3 (the catalog's demoUrl points at an edition that is no longer served).
+project: https://kubohiroya.github.io/turbowarp-kamishibai-samples-lighthouse/editions/app-4.0.88-3adbe04/stories/lighthouse/lighthouse.sb3
+alt:
+  en: "Light the Lighthouse playing on the Stage: Mio points at the dark lighthouse and speaks in the subtitle bubble"
+  ja: "「灯台に火をともす」の再生画面。ミオが明かりの消えた灯台を指差し、字幕の吹き出しで話す"
+steps:
+  # Wait for the extension review (it opens late for a large SB3) and accept it.
+  - eval: "new Promise((resolve) => { let n = 0, quiet = 0; const t = setInterval(() => { n++; const b = [...document.querySelectorAll('button')].find((b) => /すべて有効にして実行|Enable all|Allow all/i.test(b.textContent)); if (b) { b.click(); clearInterval(t); setTimeout(resolve, 3000); return; } const busy = document.querySelector('.ReactModal__Overlay, [class*=\"loader_background\"], [class*=\"loader_\"]'); quiet = busy ? 0 : quiet + 1; if ((n > 10 && quiet > 6) || n > 240) { clearInterval(t); resolve(); } }, 500); }) "
+  - flag: true
+  - wait: 6000
+  # Past the title screen to the first line. The story picks its English or Japanese track from the locale.
+  - clickSelector: "[class*=stage_stage_]"
+  - wait: 8000
+clip:
+  - stage: [0, 66, 480, 284]

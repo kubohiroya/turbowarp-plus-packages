@@ -1,0 +1,19 @@
+kind: demo
+project: https://kubohiroya.github.io/turbowarp-svg-text/samples/style-hello-text.sb3
+alt:
+  en: A script that defines a named text style and the styled SVG text it puts on the Stage
+  ja: 名前付きの文字スタイルを定義するスクリプトと、それがステージに表示する SVG 文字
+viewport: [1900, 900]
+steps:
+  - flag: true
+  - wait: 3000
+  - eval: >-
+      (() => { const ws = ScratchBlocks.getMainWorkspace(); const keep = (b) => b.type === 'event_whenflagclicked';
+      const s = ws.scale, m = ws.getMetrics(); let x = m.viewLeft / s + 20, y = m.viewTop / s + 20;
+      for (const b of ws.getTopBlocks(true)) { if (!keep(b)) { b.dispose(false); continue; }
+      const p = b.getRelativeToSurfaceXY(); b.moveBy(x - p.x, y - p.y); x += b.getHeightWidth().width + 48; } })()
+  - wait: 500
+clip:
+  - scripts
+  - stage: [130, 160, 220, 80]
+arrows: [{ en: run, ja: 実行 }]

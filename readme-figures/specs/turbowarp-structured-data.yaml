@@ -1,0 +1,9 @@
+kind: demo
+project: https://kubohiroya.github.io/turbowarp-structured-data/samples/edit-json-profile.sb3
+alt:
+  en: Blocks that parse JSON under a name and update a value by path, and the updated score and JSON on the Stage
+  ja: JSON を名前付きで読み込みパス指定で値を更新するブロックと、ステージに出る更新後の値と JSON
+clip:
+  - scripts
+  - stage: [8, 110, 298, 66]
+arrows: [{ en: run, ja: 実行 }]

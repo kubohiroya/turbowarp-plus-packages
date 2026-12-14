@@ -1,0 +1,23 @@
+kind: concept
+alt:
+  en: turbowarp-plus-projects is the default address space where the Plus Editor files a project under a UUID-based URI
+  ja: turbowarp-plus-projects は、Plus Editor が作品を UUID にもとづく URI で置く既定のアドレス空間
+concept:
+  tagline:
+    en: The default address for projects made with the Plus Editor. A project is named by its URI, not by a hash of its content.
+    ja: Plus Editor で作った作品の既定の置き場所です。作品は内容のハッシュではなく URI で識別されます。
+  leftLabel: { en: FIRST SAVE, ja: 最初の保存 }
+  left:
+    - { en: A project with no address chosen, ja: アドレスを決めていない作品 }
+    - { en: The editor's origin, ja: エディターの origin }
+  core:
+    - { en: "Give it a UUID v7 (sorts by save time)", ja: "UUID v7 を付ける（保存時刻順に並ぶ）" }
+    - { en: Shard by the last 2 and last 4 characters, ja: 末尾2文字・4文字でフォルダを分ける }
+    - { en: Store the URI in the SB3 manifest, ja: URI を SB3 のマニフェストに記録 }
+  rightLabel: { en: ADDRESS, ja: アドレス }
+  right:
+    - { en: "…/turbowarp-plus-projects/{2}/{4}/{uuid}.sb3", ja: "…/turbowarp-plus-projects/{2}/{4}/{uuid}.sb3" }
+    - { en: Key for the extension cache and decisions, ja: 拡張キャッシュと許可記録のキー }
+  note:
+    en: No projects are published here yet; the address space is claimed first.
+    ja: まだ作品は置かれていません。アドレス空間を先に確保しています。

@@ -1,0 +1,44 @@
+# No demo or site: the figure is drawn on a blank page by the published package itself, so the
+# QR symbols in it are real Structured Append symbols that any conforming decoder reads.
+kind: page
+url: about:blank
+viewport: [1400, 800]
+alt:
+  en: qrcode-structured-append splits one message into linked QR symbols, each carrying its position, the count and the parity, and joins them back in any order
+  ja: qrcode-structured-append は 1 つのメッセージを、位置・総数・パリティを持つ連結 QR シンボルに分け、どの順で読んでも元に戻す
+steps:
+  - eval: |
+      (async () => {
+        const ja = navigator.language.startsWith('ja');
+        const { createStructuredAppend } = await import('https://cdn.jsdelivr.net/npm/@kubohiroya/qrcode-structured-append@0.3.1/+esm');
+        const message = ja
+          ? 'こんにちは、TurboWarp！ 1つのメッセージを、規格どおりの連結QRで複数のコードに分けて運びます。'
+          : 'Hello, TurboWarp! One message carried in several linked QR codes, the way the QR standard intends.';
+        const symbols = createStructuredAppend(message, { level: 'M', maxVersion: 3 });
+        const L = ja
+          ? { msg: 'メッセージ', split: 'createStructuredAppend', join: 'StructuredAppendAssembler', any: 'どの順で読んでも', out: '元のメッセージ', sym: (s) => `${s.index + 1} / ${s.count} 枚目 · パリティ 0x${s.parity.toString(16).padStart(2, '0')}` }
+          : { msg: 'Message', split: 'createStructuredAppend', join: 'StructuredAppendAssembler', any: 'read in any order', out: 'The message again', sym: (s) => `${s.index + 1} of ${s.count} · parity 0x${s.parity.toString(16).padStart(2, '0')}` };
+        const arrow = (label) => `<div class="arr"><span>${label}</span><svg viewBox="0 0 48 24"><path d="M2 12h40M32 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`;
+        document.body.innerHTML = `<style>
+          body{margin:0;font-family:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;color:#1f2533}
+          #fig{display:inline-flex;flex-direction:column;align-items:center;gap:12px;padding:28px;background:#f4f6fb;border-radius:16px}
+          .card{background:#fff;border:1.5px solid #d6dbec;border-radius:12px;padding:14px 16px;width:600px;font-size:16px;line-height:1.55}
+          .card h3{margin:0 0 6px;font-size:13px;color:#6b7386;letter-spacing:.04em}
+          .syms{display:grid;grid-template-columns:repeat(2,auto);gap:10px}
+          .sym{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid #d6dbec;border-radius:12px;padding:8px 14px 8px 8px}
+          .sym img{width:112px;height:112px;image-rendering:pixelated}
+          .sym span{font-size:14px;font-weight:600;color:#3b4252;white-space:nowrap}
+          .arr{display:flex;flex-direction:row-reverse;align-items:center;color:#5b6ee1;font-size:13px;font-weight:600;gap:4px;text-align:left;font-family:ui-monospace,Menlo,monospace}
+          .arr .plain{font-family:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif}
+          .arr svg{width:24px;height:44px;transform:rotate(90deg)}
+        </style><div id="fig">
+          <div class="card"><h3>${L.msg}</h3>${message}</div>
+          ${arrow(L.split)}
+          <div class="syms">${symbols.map((s) => `<div class="sym"><img src="${s.toDataUri()}"><span>${L.sym(s)}</span></div>`).join('')}</div>
+          ${arrow(`${L.join}<br><span class="plain">${L.any}</span>`)}
+          <div class="card"><h3>${L.out}</h3>${message}</div>
+        </div>`;
+        await Promise.all([...document.images].map((i) => i.decode()));
+      })()
+clip:
+  selector: "#fig"

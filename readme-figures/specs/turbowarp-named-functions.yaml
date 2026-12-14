@@ -1,0 +1,15 @@
+kind: demo
+project: https://kubohiroya.github.io/turbowarp-named-functions/samples/call-greeting-function.sb3
+viewport: [2000, 900]
+alt:
+  en: A named function defined with blocks, a script that calls it by name with JSON arguments, and the returned greeting
+  ja: ブロックで定義した名前付き関数と、それを名前と JSON 引数で呼び出すスクリプト、返ってきた挨拶文
+steps:
+  - flag: true
+  - wait: 3000
+  - arrange: column
+  - wait: 800
+clip:
+  - scripts
+  - stage: [8, 110, 222, 34]
+arrows: [{ en: run, ja: 実行 }]

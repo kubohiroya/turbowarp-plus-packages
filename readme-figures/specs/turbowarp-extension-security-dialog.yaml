@@ -1,0 +1,13 @@
+kind: page
+alt:
+  en: The review dialog listing every extension a project wants to run, with how it runs and who made it, before the project starts
+  ja: 作品が実行しようとする拡張機能を一覧にし、実行方法と作成者を示す、作品開始前の確認ダイアログ
+url:
+  en: https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?locale=en&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-bubble%2Fsamples%2Fsay-and-close-bubble.sb3
+  ja: https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?locale=ja&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-bubble%2Fsamples%2Fsay-and-close-bubble.sb3
+viewport: [1200, 800]
+steps:
+  - eval: "new Promise((resolve) => { const t = setInterval(() => { if (document.querySelector('.twextsec-review')) { clearInterval(t); resolve(); } }, 200); setTimeout(() => { clearInterval(t); resolve(); }, 60000); })"
+  - wait: 1500
+clip:
+  - selector: ".ReactModal__Content"

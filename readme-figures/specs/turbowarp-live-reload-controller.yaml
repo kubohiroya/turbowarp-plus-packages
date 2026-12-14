@@ -1,0 +1,24 @@
+kind: concept
+alt:
+  en: turbowarp-live-reload-controller handles the handshake, sessions, revision order and queueing of a live preview protocol
+  ja: turbowarp-live-reload-controller はライブプレビューのプロトコルの接続確立・セッション・版の順序・直列化を担う
+concept:
+  tagline:
+    en: The protocol mechanics of live preview — the app decides what is reloaded and how.
+    ja: ライブプレビューのプロトコル処理だけを担います。何をどう再読み込みするかはアプリが決めます。
+  leftLabel: { en: "USED BY", ja: "利用側" }
+  left:
+    - { en: "e.g. Kamishibai preview", ja: "例: 紙芝居のプレビュー" }
+    - { en: "e.g. 3D scene preview", ja: "例: 3D シーンのプレビュー" }
+  core:
+    - { en: "Version, capability negotiation", ja: "版と機能のネゴシエーション" }
+    - { en: "One connection, no stale sessions", ja: "接続は 1 つ、古い接続は拒否" }
+    - { en: "Ordered revisions, serial queue", ja: "リビジョン順と操作の直列化" }
+    - { en: "stage / defer / commit", ja: "stage／defer／commit" }
+  rightLabel: { en: "PROVIDES", ja: "得られるもの" }
+  right:
+    - { en: "Reloads in order", ja: "順序どおりの再読み込み" }
+    - { en: "Protocol error codes", ja: "プロトコルのエラーコード" }
+  note:
+    en: File watching, compiling and diagnostics stay with the app.
+    ja: ファイル監視・コンパイル・診断の表示はアプリ側の責任です。

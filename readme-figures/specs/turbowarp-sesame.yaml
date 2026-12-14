@@ -1,0 +1,26 @@
+# The demo needs a Sesame lock and a paired relay, so the figure draws the routes instead.
+kind: concept
+alt:
+  en: TurboWarp Sesame reads a Candy House Sesame lock from blocks, through Bluetooth, a localhost relay or the cloud API
+  ja: TurboWarp Sesame は、Bluetooth・localhost の中継・クラウド API のいずれかを通して、Candy House Sesame の鍵の状態をブロックから読む
+concept:
+  tagline:
+    en: Read a Candy House Sesame smart lock from TurboWarp blocks, and operate it only in builds that enable it.
+    ja: Candy House Sesame の状態を TurboWarp のブロックで読み取ります。施錠・解錠は有効にしたビルドだけで行えます。
+  leftLabel: { en: BLOCKS, ja: ブロック }
+  left:
+    - { en: "status field: lock state, battery, angle", ja: "状態の取得: 施錠状態・電池・角度" }
+    - { en: "history as JSON", ja: "履歴を JSON で取得" }
+    - { en: "when the lock moves (hat, Bluetooth)", ja: "鍵が動いたとき（ハット、Bluetooth）" }
+  core:
+    - { en: "Bluetooth LE: direct, no cloud", ja: "Bluetooth LE: クラウドを使わず直接" }
+    - { en: "Relay: keybroker on localhost, one-time code", ja: "Relay: localhost の keybroker とワンタイムコード" }
+    - { en: "Direct: Candy House cloud API", ja: "Direct: Candy House のクラウド API" }
+    - { en: "Errors reported through a block", ja: "エラーはブロックで確認" }
+  rightLabel: { en: DEVICE, ja: 機器 }
+  right:
+    - { en: Sesame smart lock, ja: Sesame スマートロック }
+    - { en: "Lock / unlock: safety-flagged builds only", ja: "施錠・解錠は安全フラグを有効にしたビルドだけ" }
+  note:
+    en: Credentials typed into Direct-mode blocks are saved in the .sb3. Relay mode keeps them out of the project.
+    ja: Direct mode のブロックに書いた認証情報は .sb3 に保存されます。Relay mode なら作品に入りません。

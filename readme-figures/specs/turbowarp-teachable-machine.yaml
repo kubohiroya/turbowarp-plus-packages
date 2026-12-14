@@ -1,0 +1,14 @@
+kind: demo
+project: https://kubohiroya.github.io/turbowarp-teachable-machine/samples/recognize-two-labels.sb3
+alt:
+  en: A script that starts Teachable Machine recognition on the camera, and the label and confidence it reports
+  ja: カメラで Teachable Machine の認識を始めるスクリプトと、返されたラベルと確からしさ
+steps:
+  - flag: true
+  - wait: 2000
+  - eval: "vm.runtime.startHats('event_whenthisspriteclicked', null, vm.runtime.getSpriteTargetByName('Start'))"
+  - wait: 10000
+clip:
+  - scripts
+  - stage: [14, 102, 252, 192]
+arrows: [{ en: run, ja: 実行 }]

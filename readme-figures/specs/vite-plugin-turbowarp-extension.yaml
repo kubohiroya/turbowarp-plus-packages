@@ -1,0 +1,21 @@
+kind: concept
+alt:
+  en: vite-plugin-turbowarp-extension builds a TypeScript project into one TurboWarp extension file with a metadata header
+  ja: vite-plugin-turbowarp-extension は TypeScript のプロジェクトを、メタデータ付きの TurboWarp 機能拡張ファイル 1 本にビルドする
+concept:
+  tagline:
+    en: A Vite plugin that builds a TypeScript project into a single TurboWarp extension file with its metadata header.
+    ja: TypeScript のプロジェクトを、ヘッダー付きの TurboWarp 機能拡張ファイル 1 本にビルドする Vite プラグインです。
+  leftLabel: { en: "INPUT", ja: "入力" }
+  left:
+    - { en: "src/index.ts", ja: "src/index.ts" }
+    - { en: "turboWarpExtension({…})", ja: "turboWarpExtension({…})" }
+  core:
+    - { en: "Bundle into one IIFE with Vite 8", ja: "Vite 8 で 1 つの IIFE にまとめる" }
+    - { en: "Header: Name, ID, By, License", ja: "ヘッダー: Name・ID・By・License" }
+    - { en: "Description[ja], Unsandboxed", ja: "多言語の説明と Unsandboxed 宣言" }
+  rightLabel: { en: "OUTPUT", ja: "出力" }
+  right:
+    - { en: "example-extension.js", ja: "example-extension.js" }
+    - { en: "Loads in TurboWarp", ja: "TurboWarp で読み込める" }
+    - { en: "Bundled by sb3-toolchain", ja: "sb3-toolchain で同梱" }

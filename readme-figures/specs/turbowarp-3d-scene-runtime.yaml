@@ -1,0 +1,19 @@
+kind: demo
+project: https://kubohiroya.github.io/turbowarp-3d-scene-runtime/samples/apply-one-cube-scene.sb3
+alt:
+  en: One block applies a 3D scene written as JSON, and the cube it builds appears with the scene status ready
+  ja: JSON で書いた 3D シーンを 1 つのブロックで適用し、立方体が表示されてシーンの状態が ready になる様子
+viewport: [1700, 900]
+steps:
+  - flag: true
+  - wait: 4000
+  - eval: >-
+      (() => { const ws = ScratchBlocks.getMainWorkspace(); const keep = (b) => b.type === 'event_whenflagclicked';
+      const s = ws.scale, m = ws.getMetrics(); let x = m.viewLeft / s + 20, y = m.viewTop / s + 20;
+      for (const b of ws.getTopBlocks(true)) { if (!keep(b)) { b.dispose(false); continue; }
+      const p = b.getRelativeToSurfaceXY(); b.moveBy(x - p.x, y - p.y); x += b.getHeightWidth().width + 48; } })()
+  - wait: 500
+clip:
+  - scripts
+  - stage: [12, 175, 300, 125]
+arrows: [{ en: run, ja: 実行 }]

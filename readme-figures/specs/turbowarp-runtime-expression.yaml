@@ -1,0 +1,9 @@
+kind: demo
+project: https://kubohiroya.github.io/turbowarp-runtime-expression/samples/condition-score-gate.sb3
+alt:
+  en: A script that checks the condition "score >= 10" at score 9 and 10, and the results false and true on the Stage
+  ja: 条件「score >= 10」を score 9 と 10 で評価するスクリプトと、ステージに出る結果 false と true
+clip:
+  - scripts
+  - stage: [8, 110, 182, 100]
+arrows: [{ en: run, ja: 実行 }]

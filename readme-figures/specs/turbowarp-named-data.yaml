@@ -1,0 +1,26 @@
+kind: concept
+alt:
+  en: Named Data resolves references by namespace, name, kind and scope to the extensions that provide the data
+  ja: Named Data は名前空間・名前・種類・スコープによる参照を、データを提供する機能拡張へ解決する
+concept:
+  tagline:
+    en: One shared registry that lets separately bundled TurboWarp extensions find each other's data by name.
+    ja: 別々にバンドルされた TurboWarp 機能拡張どうしが、互いのデータを名前で見つけられる共有レジストリです。
+  leftLabel: { en: PROVIDERS, ja: 提供側 }
+  left:
+    - { en: Binary Data, ja: Binary Data }
+    - { en: Structured Data, ja: Structured Data }
+    - { en: Document Data, ja: Document Data }
+  core:
+    - { en: "Resolve namespace + name + kind + scope", ja: "名前空間・名前・種類・スコープで解決" }
+    - { en: "Metadata and versioned schemaRef", ja: "メタデータと版付き schemaRef" }
+    - { en: "Byte / stream bodies, never copied", ja: "本体はバイト列・ストリームのまま渡す" }
+    - { en: "Session cleanup on project stop", ja: "停止時にセッションの資源を片付け" }
+  rightLabel: { en: CONSUMERS, ja: 利用側 }
+  right:
+    - { en: HTTP Server responses, ja: HTTP Server の応答 }
+    - { en: Asset Manager and Asset Cache, ja: Asset Manager と Asset Cache }
+    - { en: Other extensions via the Composition API, ja: Composition API を使う他の機能拡張 }
+  note:
+    en: "Shared through a stable Symbol.for key; errors carry stable NAMED_DATA_* codes."
+    ja: "Symbol.for の固定キーで共有し、エラーは固定の NAMED_DATA_* コードで返します。"

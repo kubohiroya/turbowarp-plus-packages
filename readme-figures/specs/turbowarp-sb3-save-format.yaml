@@ -1,0 +1,26 @@
+kind: concept
+alt:
+  en: turbowarp-sb3-save-format names where the extensions, source data and assets of an SB3 are stored
+  ja: turbowarp-sb3-save-format は SB3 の機能拡張・ソースデータ・素材をどこに保存するかの名前を定める
+concept:
+  tagline:
+    en: One vocabulary for where each part of an SB3 is stored, shared by the CLI, the save dialog and converters.
+    ja: SB3 の各部分をどこに保存するかを表す共通の語彙です。CLI・保存ダイアログ・変換処理が同じ名前を使います。
+  leftLabel: { en: "PAYLOADS", ja: "保存するもの" }
+  left:
+    - { en: "extensions", ja: "extensions（機能拡張）" }
+    - { en: "source (e.g. DSL)", ja: "source（DSL など）" }
+    - { en: "assets (images, sounds)", ja: "assets（画像と音）" }
+  core:
+    - { en: "remote-non-cacheable: URL only", ja: "remote-non-cacheable: 毎回取得" }
+    - { en: "remote-cacheable: URL + copy", ja: "remote-cacheable: 複製を保持" }
+    - { en: "embedded-file: file in the ZIP", ja: "embedded-file: ZIP 内のファイル" }
+    - { en: "embedded-data: in project.json", ja: "embedded-data: project.json 内" }
+  rightLabel: { en: "USED BY", ja: "利用側" }
+  right:
+    - { en: "sb3-toolchain CLI", ja: "sb3-toolchain の CLI" }
+    - { en: "Plus Editor save dialog", ja: "Editor の保存ダイアログ" }
+    - { en: "Loader's Manifest", ja: "ローダーの Manifest" }
+  note:
+    en: Each caller declares the pairs it can actually write with Sb3SaveCapabilities.
+    ja: 実際に書ける組み合わせは、呼び出し側が Sb3SaveCapabilities で宣言します。

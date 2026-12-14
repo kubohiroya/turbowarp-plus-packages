@@ -1,0 +1,21 @@
+kind: concept
+alt:
+  en: turbowarp-photogrammetry is planned to reconstruct 3D shapes from calibrated camera images on WebGPU; today it is a scaffold
+  ja: turbowarp-photogrammetry は校正済みカメラ画像から WebGPU で 3D 形状を再構成する予定で、現在は雛形
+concept:
+  tagline:
+    en: "Planned: incremental 3D reconstruction on WebGPU. Today it is a scaffold with only a hello block."
+    ja: WebGPU による逐次 3D 再構成を予定しています。現在は hello ブロックだけの雛形です。
+  leftLabel: { en: "INPUT (PLANNED)", ja: "入力（予定）" }
+  left:
+    - { en: "camera-source images", ja: "camera-source の画像" }
+    - { en: "time-space-sync timing", ja: "time-space-sync の時刻" }
+    - { en: "visual-tracking poses", ja: "visual-tracking の姿勢" }
+  core:
+    - { en: "Rectify, estimate depth", ja: "平行化と深度の推定" }
+    - { en: "Fuse into points and mesh", ja: "点群・メッシュへ融合" }
+    - { en: "Keyframes, memory, export", ja: "キーフレーム・書き出し" }
+  rightLabel: { en: "OUTPUT (PLANNED)", ja: "出力（予定）" }
+  right:
+    - { en: "Shapes drawn by aframe", ja: "aframe で描く形状" }
+    - { en: "photogrammetry-app UI", ja: "撮影アプリの画面" }

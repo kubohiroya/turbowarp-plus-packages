@@ -1,0 +1,41 @@
+kind: editor
+alt:
+  en: The Actor state blocks, which save a sprite's state to a YAML file or a hat and apply it to the same or a compatible sprite
+  ja: アクターの状態のブロック。スプライトの状態を YAML ファイルやハットに保存し、同じスプライトや互換のスプライトに適用する
+viewport: [1800, 900]
+steps:
+  - eval: |
+      (() => {
+        const SB = ScratchBlocks;
+        const ws = SB.getMainWorkspace();
+        const byType = new Map(ws.getFlyout().getWorkspace().getTopBlocks(true)
+          .filter((b) => b.type.startsWith('twplusactorstate_')).map((b) => [b.type.slice(17), b]));
+        const xml = document.createElementNS('http://www.w3.org/1999/xhtml', 'xml');
+        let y = 40;
+        for (const name of ['save', 'apply', 'exists', 'lastOk', 'lastError']) {
+          const b = byType.get(name);
+          const d = SB.Xml.blockToDom(b);
+          d.setAttribute('x', 40);
+          d.setAttribute('y', y);
+          y += b.getHeightWidth().height + 20;
+          xml.appendChild(d);
+        }
+        const hat = SB.Xml.blockToDom(byType.get('state'));
+        hat.setAttribute('x', 560);
+        hat.setAttribute('y', 40);
+        let tail = hat;
+        for (const name of ['x', 'y', 'direction', 'size', 'costume', 'layer', 'variable']) {
+          const next = document.createElementNS('http://www.w3.org/1999/xhtml', 'next');
+          const d = SB.Xml.blockToDom(byType.get(name));
+          d.removeAttribute('x');
+          d.removeAttribute('y');
+          next.appendChild(d);
+          tail.appendChild(next);
+          tail = d;
+        }
+        xml.appendChild(hat);
+        SB.Xml.domToWorkspace(xml, ws);
+      })()
+  - wait: 1500
+clip:
+  - scripts

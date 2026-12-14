@@ -1,0 +1,15 @@
+kind: page
+url: https://kubohiroya.github.io/turbowarp-kamishibai-samples/
+viewport: [1200, 1400]
+alt:
+  en: The work library's catalogue of official sample works, each with a scene and its title (Japanese only)
+  ja: 作品ライブラリの公式サンプル一覧。各作品の場面とタイトル
+steps:
+  # Keep each card to its scene and title so the catalogue fits in one figure, unstick the site
+  # header so it does not cover the cards, and leave out the DSL 3.2 edition of Urashima Taro
+  # (the same scene as its DSL 4.0 card) so six works fill two rows.
+  - eval: "(() => { const s = document.createElement('style'); s.textContent = '.work-card__summary, .work-meta, .work-card__actions { display: none !important } .work-card { min-height: 0 !important; height: auto !important; align-self: start !important } header.site-header { position: static !important }'; document.head.append(s); const cards = [...document.querySelectorAll('.work-list .work-card')]; const dup = cards.find((c) => /DSL3\\.2/.test(c.textContent)); if (dup) dup.style.display = 'none'; document.querySelector('.work-list').scrollIntoView({ block: 'start' }); })()"
+  - wait: 800
+clip:
+  - selector: .work-list
+    pad: 8

@@ -1,0 +1,22 @@
+kind: concept
+alt:
+  en: TurboWarp Plus Desktop runs the Plus Editor as a desktop app on TurboWarp Desktop, with project locks, project transfer and saved layouts
+  ja: TurboWarp Plus Desktop は TurboWarp Desktop の上で Plus Editor をデスクトップアプリとして動かし、作品の排他・転送・レイアウト保存を担う
+concept:
+  tagline:
+    en: TurboWarp Plus Editor as a desktop app for macOS, Windows and Linux, built on TurboWarp Desktop 1.17.1.
+    ja: TurboWarp Desktop 1.17.1 を基点にした、macOS・Windows・Linux 向けの TurboWarp Plus Editor デスクトップ版です。
+  leftLabel: { en: BUILT FROM, ja: 構成 }
+  left:
+    - { en: TurboWarp Desktop (Electron), ja: TurboWarp Desktop（Electron） }
+    - { en: "Plus Editor renderer, pinned by commit", ja: コミットで固定した Plus Editor の renderer }
+    - { en: "Asset library, Packager, extensions", ja: 素材ライブラリ・Packager・拡張機能 }
+  core:
+    - { en: One process and lock per project, ja: 作品ごとのプロセス分離と排他 }
+    - { en: Transfer between project windows, ja: 作品ウィンドウ間の転送 }
+    - { en: Restores each project's layout, ja: 作品ごとのレイアウト復元 }
+    - { en: GitHub sign-in in the main process, ja: メインプロセスでの GitHub 認証 }
+  rightLabel: { en: OUTPUT, ja: 出力 }
+  right:
+    - { en: "macOS, Windows and Linux installers", ja: macOS・Windows・Linux のインストーラー }
+    - { en: Projects edited offline on the desktop, ja: デスクトップでオフライン編集する作品 }

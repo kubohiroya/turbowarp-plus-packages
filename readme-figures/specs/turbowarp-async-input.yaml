@@ -1,0 +1,21 @@
+kind: demo
+project: https://kubohiroya.github.io/turbowarp-async-input/samples/wait-for-space.sb3
+alt:
+  en: A script that listens for the Space key into a runtime variable, and the count and value after one press
+  ja: Space キーを実行時変数で待ち受けるスクリプトと、1 回押したあとの回数と値
+viewport: [1700, 900]
+steps:
+  - flag: true
+  - wait: 2500
+  - press: Space
+  - wait: 1000
+  - eval: >-
+      (() => { const ws = ScratchBlocks.getMainWorkspace(); const keep = (b) => b.type !== 'event_whenkeypressed';
+      const s = ws.scale, m = ws.getMetrics(); let x = m.viewLeft / s + 20, y = m.viewTop / s + 20;
+      for (const b of ws.getTopBlocks(true)) { if (!keep(b)) { b.dispose(false); continue; }
+      const p = b.getRelativeToSurfaceXY(); b.moveBy(x - p.x, y - p.y); y += b.getHeightWidth().height + 40; } })()
+  - wait: 500
+clip:
+  - scripts
+  - stage: [12, 116, 245, 94]
+arrows: [{ en: press Space, ja: Space を押す }]

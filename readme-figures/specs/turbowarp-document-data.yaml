@@ -1,0 +1,9 @@
+kind: demo
+project: https://kubohiroya.github.io/turbowarp-document-data/samples/replace-document-text.sb3
+alt:
+  en: Blocks that parse HTML as a named document and replace the paragraph text, and the resulting text and HTML
+  ja: HTML を名前付き文書として読み込み段落の文字を置き換えるブロックと、結果の文字と HTML
+clip:
+  - scripts
+  - stage: [8, 110, 282, 66]
+arrows: [{ en: run, ja: 実行 }]

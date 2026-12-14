@@ -1,0 +1,21 @@
+kind: concept
+alt:
+  en: turbowarp-plus-editor-project-model reads and edits a running project for the Editor's panels and project search, without any UI
+  ja: turbowarp-plus-editor-project-model は UI を持たずに実行中の作品を読み書きし、Editor のパネルと作品検索に同じ答えを返す
+concept:
+  tagline:
+    en: Reads and edits a running Scratch project without any UI, so every panel and the project search agree on what it contains.
+    ja: UI を持たずに実行中の Scratch 作品を読み書きし、どのパネルも作品検索も同じ内容を見るようにします。
+  leftLabel: { en: INPUT, ja: 入力 }
+  left:
+    - { en: The VM and its targets (structural types), ja: VM とターゲット（構造的な型） }
+    - { en: "Blocks, variables, messages, assets", ja: ブロック・変数・メッセージ・素材 }
+  core:
+    - { en: "Messages: who sends and who receives", ja: "メッセージ: 送信元と受信先" }
+    - { en: "Variables: create, rename, delete safely", ja: "変数: 安全な作成・改名・削除" }
+    - { en: "Search across the whole project", ja: "作品全体の検索" }
+    - { en: "Replace a result, refusing stale ones", ja: "検索結果の置換（古い結果は拒否）" }
+  rightLabel: { en: USED BY, ja: 利用側 }
+  right:
+    - { en: "Sprite panes (variables, messages)", ja: スプライトのペイン（変数・メッセージ） }
+    - { en: The Editor's project search and replace, ja: Editor の作品検索と置換 }

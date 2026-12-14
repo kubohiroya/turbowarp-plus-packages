@@ -1,0 +1,14 @@
+kind: editor
+alt:
+  en: The panel layout menu of a sprite tab, which splits the panel, maximizes it or moves it to another window
+  ja: スプライトタブのパネル配置メニュー。分割、最大化、別ウィンドウへの移動を選べる
+url:
+  en: https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?locale=en&twPlusStandardLayout=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-editor%2Ffeatures%2Fball-demo%2FBall%2520Demo%2520Plus.sb3
+  ja: https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?locale=ja&twPlusStandardLayout=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-editor%2Ffeatures%2Fball-demo%2FBall%2520Demo%2520Plus.sb3
+viewport: [1200, 760]
+steps:
+  - clickSelector: ".tw-plus-sprite-layout-menu-trigger"
+  - wait: 1000
+clip:
+  - selector: ".tw-plus-sprite-layout-menu-popup"
+    pad: 8

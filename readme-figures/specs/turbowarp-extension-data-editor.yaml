@@ -1,0 +1,23 @@
+kind: concept
+alt:
+  en: turbowarp-extension-data-editor lets a block's JSON or YAML argument be edited in a form generated from a JSON Schema
+  ja: turbowarp-extension-data-editor はブロックの JSON／YAML の引数を、JSON Schema から生成したフォームで編集できるようにする
+concept:
+  tagline:
+    en: Edit a block's JSON or YAML argument in a form generated from a JSON Schema, instead of as raw text.
+    ja: ブロックの JSON／YAML の引数を、生のテキストではなく JSON Schema から生成したフォームで編集します。
+  leftLabel: { en: "EXTENSION GIVES", ja: "拡張が渡すもの" }
+  left:
+    - { en: "Schema of an argument", ja: "引数の JSON Schema" }
+    - { en: "blockEditors.register()", ja: "blockEditors に登録" }
+  core:
+    - { en: "Block icon opens a form", ja: "アイコンからフォームを開く" }
+    - { en: "Validate with AJV, then save", ja: "AJV で検証してから保存" }
+    - { en: "Save as one Undo step", ja: "保存は 1 回の Undo で戻せる" }
+    - { en: "Nested blocks edited together", ja: "入れ子のブロックもまとめて編集" }
+  rightLabel: { en: "RESULT", ja: "結果" }
+  right:
+    - { en: "Updated block argument", ja: "更新されたブロックの引数" }
+  note:
+    en: Built into TurboWarp Plus Editor.
+    ja: TurboWarp Plus Editor に組み込まれています。

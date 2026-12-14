@@ -1,0 +1,24 @@
+kind: concept
+alt:
+  en: turbowarp-sb3-source-builder turns an extension bundle into the sb3-toolchain source files of a TurboWarp app
+  ja: turbowarp-sb3-source-builder は機能拡張のバンドルから TurboWarp アプリの sb3-toolchain ソースファイルを作る
+concept:
+  tagline:
+    en: Deterministically generates the sb3-toolchain source files of a TurboWarp app from an extension bundle.
+    ja: 機能拡張のバンドルから、TurboWarp アプリの sb3-toolchain 用ソースファイルを決定的に生成します。
+  leftLabel: { en: "INPUT", ja: "入力" }
+  left:
+    - { en: "Extension bundle (.js)", ja: "機能拡張のバンドル" }
+    - { en: "App id, extension path", ja: "アプリ名と拡張のパス" }
+  core:
+    - { en: "Minimal Scratch project source", ja: "最小の Scratch プロジェクト" }
+    - { en: "Embedded extension descriptors", ja: "埋め込む機能拡張の記述" }
+    - { en: "Deterministic map of Buffers", ja: "決定的なファイルマップ" }
+  rightLabel: { en: "OUTPUT", ja: "出力" }
+  right:
+    - { en: "project.source.json", ja: "project.source.json" }
+    - { en: "sb3-source.json", ja: "sb3-source.json" }
+    - { en: "Embedded extension list", ja: "機能拡張の登録情報" }
+  note:
+    en: sb3-toolchain then builds the SB3 from these files.
+    ja: これらのファイルから sb3-toolchain が SB3 をビルドします。

@@ -1,0 +1,23 @@
+kind: concept
+alt:
+  en: turbowarp-scene-graph turns a YAML scene graph into deterministic call plans for turbowarp-aframe and turbowarp-ar
+  ja: turbowarp-scene-graph は YAML のシーングラフを turbowarp-aframe と turbowarp-ar の決定的な呼び出し計画に変換する
+concept:
+  tagline:
+    en: Turns a small YAML scene graph into a deterministic plan of TurboWarp extension calls. It plans; it does not run.
+    ja: 小さな YAML のシーングラフを、TurboWarp 拡張の決定的な呼び出し計画に変換します。計画を作るだけで、実行はしません。
+  leftLabel: { en: "INPUT", ja: "入力" }
+  left:
+    - { en: "Scene graph YAML", ja: "シーングラフの YAML" }
+    - { en: "Kamishibai scene3d / ar", ja: "紙芝居の scene3d／ar" }
+  core:
+    - { en: "Parse and validate the nodes", ja: "ノードを解析・検証" }
+    - { en: "Normalize ids, fill in options", ja: "id の正規化と既定値の補完" }
+    - { en: "Values → A-Frame strings", ja: "値を A-Frame の文字列に" }
+  rightLabel: { en: "CALL PLANS", ja: "呼び出し計画" }
+  right:
+    - { en: "turbowarp-aframe", ja: "turbowarp-aframe" }
+    - { en: "turbowarp-ar", ja: "turbowarp-ar" }
+  note:
+    en: The caller dispatches the calls; this package never loads A-Frame or opens a camera.
+    ja: 呼び出しは利用側が行います。A-Frame の読み込みやカメラの起動はしません。

@@ -1,0 +1,23 @@
+kind: concept
+title: { en: Realtime Motion Capture, ja: Realtime Motion Capture }
+alt:
+  en: Realtime Motion Capture turns several cameras into 2D and fused 3D poses, and drives VRM avatars in A-Frame
+  ja: Realtime Motion Capture は複数のカメラから 2D と統合した 3D の姿勢を求め、A-Frame の VRM アバターを動かす
+concept:
+  tagline:
+    en: Composite blocks for multiview pose estimation, from paired cameras to 3D performers and avatars.
+    ja: 複数視点の姿勢推定のための複合ブロック。カメラの接続から 3D の演者とアバターまで扱います。
+  leftLabel: { en: INPUT, ja: 入力 }
+  left:
+    - { en: Cameras shared through Camera Source, ja: Camera Source で共有したカメラ }
+    - { en: Peers paired by QR codes over WebRTC, ja: QR コードで WebRTC 接続した端末 }
+    - { en: A chessboard for calibration, ja: キャリブレーション用のチェスボード }
+  core:
+    - { en: "MoveNet MultiPose on WebGPU, up to 6 people", ja: WebGPU の MoveNet MultiPose で最大 6 人 }
+    - { en: Camera calibration and timing measurement, ja: カメラのキャリブレーションと時刻計測 }
+    - { en: Fuse synchronized 2D poses into 3D, ja: 同期した 2D の姿勢を 3D に統合 }
+    - { en: Identify performers by glow sticks, ja: サイリウムで演者を識別 }
+  rightLabel: { en: OUTPUT, ja: 出力 }
+  right:
+    - { en: PoseFrame2D / PoseFrame3D JSON, ja: PoseFrame2D／PoseFrame3D の JSON }
+    - { en: VRM avatars moving in A-Frame, ja: A-Frame で動く VRM アバター }

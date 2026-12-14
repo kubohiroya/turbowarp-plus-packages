@@ -1,0 +1,13 @@
+kind: demo
+project: https://raw.githubusercontent.com/kubohiroya/turbowarp-plus-guides-remix/main/docs/work/remix-4.0.sb3
+alt:
+  en: "The first screen of the Remix and Reuse course on the Stage, where Pura and Moko open the first chapter (in Japanese)"
+  ja: "リミックスと再利用講座の最初の画面。プラとモコが最初の章「動機」を始める"
+steps:
+  # Wait for the extension review (it can open late for a large SB3) and accept it.
+  - eval: "new Promise((resolve) => { let n = 0, quiet = 0; const t = setInterval(() => { n++; const b = [...document.querySelectorAll('button')].find((b) => /すべて有効にして実行|Enable all|Allow all/i.test(b.textContent)); if (b) { b.click(); clearInterval(t); setTimeout(resolve, 3000); return; } const busy = document.querySelector('.ReactModal__Overlay, [class*=\"loader_background\"], [class*=\"loader_\"]'); quiet = busy ? 0 : quiet + 1; if ((n > 10 && quiet > 6) || n > 240) { clearInterval(t); resolve(); } }, 500); }) "
+  - flag: true
+  - wait: 4000
+# The course's first screen: chapter title, Pura and Moko, and the first line. The hint line at the bottom is left out.
+clip:
+  - stage: [0, 0, 480, 322]

@@ -1,0 +1,24 @@
+kind: concept
+alt:
+  en: turbowarp-runtime-adapter gives extensions and apps a narrow, app-neutral interface to the TurboWarp runtime
+  ja: turbowarp-runtime-adapter は機能拡張やアプリに、TurboWarp ランタイムへの狭くアプリ非依存のインターフェースを提供する
+concept:
+  tagline:
+    en: A narrow, app-neutral interface to the TurboWarp runtime for unsandboxed extensions and packaged apps.
+    ja: サンドボックス外の機能拡張やアプリが TurboWarp ランタイムを扱うための、アプリに依存しない狭い窓口です。
+  leftLabel: { en: "USED BY", ja: "利用側" }
+  left:
+    - { en: "Unsandboxed extensions", ja: "サンドボックス外の拡張" }
+    - { en: "Apps such as Kamishibai", ja: "紙芝居などのアプリ" }
+  core:
+    - { en: "Events, hats and threads", ja: "イベント・ハット・スレッド" }
+    - { en: "Stage, sprites, renderer, monitors", ja: "ステージ・スプライト・描画" }
+    - { en: "broadcastMessageAndWait", ja: "broadcastMessageAndWait" }
+    - { en: "Block lists for getInfo()", ja: "getInfo() のブロック定義" }
+  rightLabel: { en: "RUNTIME", ja: "ランタイム" }
+  right:
+    - { en: "Scratch.vm.runtime", ja: "Scratch.vm.runtime" }
+    - { en: "or a runtime passed in", ja: "または渡したランタイム" }
+  note:
+    en: "Entry points: createTurboWarpRuntimeHost() and createBlockSurfaceBuilder()."
+    ja: "入口は createTurboWarpRuntimeHost() と createBlockSurfaceBuilder() です。"

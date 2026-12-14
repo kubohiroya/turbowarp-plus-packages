@@ -1,0 +1,23 @@
+kind: concept
+alt:
+  en: The Realtime Motion Capture Apps estimate 2D poses on each camera and fuse them into 3D avatars for a performance
+  ja: Realtime Motion Capture Apps はカメラごとに 2D 姿勢を推定し、統合した 3D 姿勢でアバターを動かす
+concept:
+  tagline:
+    en: Estimate people's 2D pose from several cameras and use the reconstructed 3D pose to drive a performance.
+    ja: 複数のカメラで人物の 2D 姿勢を推定し、復元した 3D 姿勢を演出に使う TurboWarp アプリです。
+  leftLabel: { en: INPUT, ja: 入力 }
+  left:
+    - { en: "Several cameras, one camera app each", ja: "複数のカメラ（1台ごとに camera app）" }
+    - { en: Lens profiles and QR pairing, ja: レンズプロファイルと QR ペアリング }
+  core:
+    - { en: "camera app: MoveNet 2D pose on WebGPU", ja: "camera app：WebGPU の MoveNet で 2D 姿勢" }
+    - { en: "fusion app: calibrate space-time, gather poses", ja: "fusion app：時空間を校正し、姿勢を集約" }
+    - { en: "local app: several USB cameras on one PC", ja: "local app：1台の PC で複数の USB カメラ" }
+  rightLabel: { en: OUTPUT, ja: 出力 }
+  right:
+    - { en: A VRM avatar per performer, ja: 演者ごとの VRM アバター }
+    - { en: Effects from the Performance DSL, ja: Performance DSL による演出 }
+  note:
+    en: Working towards v0.1.0; not yet verified on venue hardware.
+    ja: v0.1.0 に向けて開発中で、会場機材での検証はこれからです。

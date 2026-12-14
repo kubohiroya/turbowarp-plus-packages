@@ -1,0 +1,10 @@
+kind: demo
+project: https://kubohiroya.github.io/turbowarp-react-islands/samples/describe-counter-island.sb3
+viewport: [1800, 1000]
+alt:
+  en: Blocks that register a React component and describe a Counter island, and the checks on its descriptor and HTML
+  ja: React コンポーネントを登録して Counter のアイランドを記述するブロックと、記述子と HTML の確認結果
+clip:
+  - scripts
+  - stage: [8, 110, 232, 100]
+arrows: [{ en: run, ja: 実行 }]

@@ -1,0 +1,26 @@
+# The demo needs capability-proxy running with an OpenAI API key, so the figure draws the
+# conversation instead.
+kind: concept
+alt:
+  en: TurboWarp Voice Chat lets a project talk with an AI by voice, choosing how speech is heard and spoken, with block functions the AI can call and a forced coffee break
+  ja: TurboWarp Voice Chat は、声の聞き取り方と話し方を選び、AI が呼べるブロックの関数と強制コーヒーブレイクを備えて、作品から AI と声で会話させる
+concept:
+  tagline:
+    en: Talk with an AI by voice from a TurboWarp project, trading naturalness for cost, with short conversations by design.
+    ja: TurboWarp の作品から AI と声で会話します。自然さと料金のどちらを取るか選べ、会話は短く区切られます。
+  leftLabel: { en: YOUR VOICE, ja: 聞き取り }
+  left:
+    - { en: "realtime: the AI hears the microphone", ja: "realtime: AI がマイクを直接聞く" }
+    - { en: "browser: Web Speech turns it into text", ja: "browser: Web Speech で文字にして送る" }
+  core:
+    - { en: "OpenAI Realtime API via capability-proxy", ja: "capability-proxy 経由で OpenAI Realtime API" }
+    - { en: "Block functions the AI can call", ja: "AI が呼べるブロックの関数" }
+    - { en: "Forced coffee break, then a fresh session", ja: "強制コーヒーブレイクの後、新しいセッションで再開" }
+    - { en: "Estimated usage and cost", ja: "使用量と料金の概算" }
+  rightLabel: { en: REPLIES, ja: 応答 }
+  right:
+    - { en: "realtime voice, browser voice or text", ja: "realtime の声・ブラウザーの声・テキスト" }
+    - { en: "when the AI replies (hat)", ja: "AI が答えたときのハットブロック" }
+  note:
+    en: The OpenAI API key stays in the localhost relay; the browser receives short-lived keys only.
+    ja: OpenAI の API キーは localhost の中継に置いたままで、ブラウザーには短時間だけ有効なキーしか渡しません。

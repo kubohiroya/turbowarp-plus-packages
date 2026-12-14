@@ -1,0 +1,12 @@
+kind: page
+url: https://kubohiroya.github.io/turbowarp-kamishibai-samples-manju-kowai/
+viewport: [760, 900]
+alt:
+  en: "A scene from Afraid of Manju: four men in a row house compare what they fear most"
+  ja: "「まんじゅうこわい」の一場面。長屋で怖いもの比べをする四人"
+steps:
+  # The work page shows an animated GIF of its scenes; show one fixed scene instead (the reduced-motion source would always pick the first, often a title screen), uncropped by the 16:9 frame.
+  - eval: "(async () => { const g = document.querySelector('img[src*=\"card-scenes.gif\"]'); g.id = 'figure-scene'; g.loading = 'eager'; for (let e = g; e && e.tagName !== 'FIGURE'; e = e.parentElement) Object.assign(e.style, { aspectRatio: 'auto', height: 'auto', maxHeight: 'none', objectFit: 'contain' }); g.parentElement.querySelectorAll('source').forEach((s) => s.remove()); g.src = g.src.replace('card-scenes.gif', 'card-scenes/02.webp'); await g.decode(); document.querySelectorAll('header').forEach((h) => h.style.setProperty('position', 'static', 'important')); g.scrollIntoView({ block: 'center' }); })()"
+  - wait: 500
+clip:
+  - selector: "#figure-scene"
