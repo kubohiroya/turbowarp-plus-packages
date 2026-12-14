@@ -617,3 +617,17 @@ test('CLI writes only stdout, works offline, validates flags, and reports blocke
     await rm(dir, { recursive: true, force: true });
   }
 });
+
+test('keepDependencies releases only the given packages on the dependencies they already have', () => {
+  const input = report(ahead('core'), ahead('lib', { dependencies: [dep('core', '1.2.3')] }),
+    pkg('app', { dependencies: [dep('lib', '1.2.3')] }));
+  const plan = createDownstreamReleasePlan(input, ['core', 'lib'], { patch: true, keepDependencies: true });
+  assert.equal(plan.keepDependencies, true);
+  assert.deepEqual(plan.order, ['core', 'lib']);
+  for (const step of plan.steps) {
+    assert.deepEqual(step.reasons, ['commits-ahead']);
+    assert.deepEqual(step.dependencyUpdates, []);
+    assert.equal(step.nextVersion, '1.2.4');
+  }
+  assert.equal(plan.held, undefined);
+});
