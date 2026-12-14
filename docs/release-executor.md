@@ -76,6 +76,14 @@ GitHub と npm の不一致を新しい版で揃える場合だけ、`--reconcil
 npm run --silent bump:downstream -- <公開するrepo>... --reconcile --patch --keep-dependencies --json > /tmp/release-plan.json
 ```
 
+**family 全体の依存更新**では、依存されているパッケージを起点に指定します。起点は、先行コミットがあるだけで公開対象になります（CI だけの変更など、npm の中身が変わらないものも含みます）。
+依存の更新だけを公開したい場合は、`--dependencies-only` を付けます。依存の更新か準備済みの版がある対象だけを公開し、先行コミットだけの対象は起点も含めて公開しません。
+公開しない起点も依存先として扱い、依存元は公開済みの版へ揃えます。依存の更新で公開する対象では、溜まっていた先行コミットも一緒に公開されます。
+
+```sh
+npm run --silent bump:downstream -- <依存されているパッケージ>... --patch --dependencies-only --json > /tmp/release-plan.json
+```
+
 `catalog.yaml` に `releaseHold` がある repo（例：kamishibai-app）は、依存元として伝播しても計画に入れません。
 版は持ち主がリリースごとに決め、依存の更新はその repo の次のリリースに含めます。
 計画の `held` に保留した repo と理由が出ます。その repo だけを通じて届く依存元も計画に入りません。

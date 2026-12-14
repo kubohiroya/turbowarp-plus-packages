@@ -632,3 +632,24 @@ test('keepDependencies releases only the given packages on the dependencies they
   }
   assert.equal(plan.held, undefined);
 });
+
+test('dependenciesOnly does not release a root for unreleased commits alone, and dependents follow its published version', () => {
+  const input = report(ahead('core'), ahead('tool'), ahead('lib', { dependencies: [dep('core', '1.2.2')] }),
+    pkg('app', { dependencies: [dep('lib', '1.2.3')] }));
+  const without = createDownstreamReleasePlan(input, ['core', 'tool'], { patch: true });
+  assert.equal(without.steps.find((step) => step.repo === 'core')!.nextVersion, '1.2.4');
+
+  const plan = createDownstreamReleasePlan(input, ['core', 'tool'], { patch: true, dependenciesOnly: true });
+  assert.equal(plan.dependenciesOnly, true);
+  assert.equal(plan.ready, true);
+  const step = (repo: string) => plan.steps.find((candidate) => candidate.repo === repo)!;
+  for (const repo of ['core', 'tool']) {
+    assert.deepEqual(step(repo).reasons, []);
+    assert.equal(step(repo).versionChange, 'none');
+  }
+  // lib follows core's published 1.2.3, and its own unreleased commits ride along with that release.
+  assert.deepEqual(step('lib').dependencyUpdates.map((update) => [update.from, update.to, update.source]), [['1.2.2', '1.2.3', 'published']]);
+  assert.deepEqual(step('lib').reasons, ['dependency-update', 'commits-ahead']);
+  assert.equal(step('lib').nextVersion, '1.2.4');
+  assert.deepEqual(step('app').dependencyUpdates.map((update) => [update.to, update.source]), [['1.2.4', 'planned']]);
+});
