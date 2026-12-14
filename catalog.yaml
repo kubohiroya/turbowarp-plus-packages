@@ -439,9 +439,6 @@ categories:
       - turbowarp-kamishibai-samples-manju-kowai
       - turbowarp-kamishibai-samples-earthquake
       - turbowarp-kamishibai-samples-my-urashima
-      - turbowarp-kamishibai-samples-three-visits
-      - turbowarp-kamishibai-samples-editor-guide
-      - turbowarp-kamishibai-samples-audio-playback
       - turbowarp-kamishibai-site-navigation
 
   # Includes: other apps, project hosting and shared documentation infrastructure.
@@ -662,24 +659,6 @@ overrides:
     workTitle: { en: Light the Lighthouse, ja: 灯台に火をともす }
     workPageUrl: https://kubohiroya.github.io/turbowarp-kamishibai-samples-lighthouse/editions/app-4.0.74-181e14e/stories/lighthouse/
     demoUrl: https://kubohiroya.github.io/turbowarp-kamishibai-samples-lighthouse/editions/app-4.0.74-181e14e/stories/lighthouse/lighthouse.sb3
-  turbowarp-kamishibai-samples-three-visits:
-    npm: false
-    npmReason: *workPagesDistribution
-    workTitle: { en: Three Visits, ja: 三人の訪問 }
-    workPageUrl: https://kubohiroya.github.io/turbowarp-kamishibai-samples-three-visits/editions/samples-7995ebb/stories/three-visits/
-    demoUrl: https://kubohiroya.github.io/turbowarp-kamishibai-samples-three-visits/editions/samples-7995ebb/stories/three-visits/three-visits-4.0.sb3
-  turbowarp-kamishibai-samples-editor-guide:
-    npm: false
-    npmReason: *workPagesDistribution
-    workTitle: { en: Editor Guide, ja: エディター教材 }
-    workPageUrl: https://kubohiroya.github.io/turbowarp-kamishibai-samples-editor-guide/editions/samples-7995ebb/stories/editor-guide/
-    demoUrl: https://kubohiroya.github.io/turbowarp-kamishibai-samples-editor-guide/editions/samples-7995ebb/stories/editor-guide/editor-guide-01-4.0.sb3
-  turbowarp-kamishibai-samples-audio-playback:
-    npm: false
-    npmReason: *workPagesDistribution
-    workTitle: { en: Audio Playback Sample, ja: 音声再生サンプル }
-    workPageUrl: https://kubohiroya.github.io/turbowarp-kamishibai-samples-audio-playback/editions/samples-7995ebb/stories/audio-playback/
-    demoUrl: https://kubohiroya.github.io/turbowarp-kamishibai-samples-audio-playback/editions/samples-7995ebb/stories/audio-playback/audio-4.0.sb3
   turbowarp-kamishibai-samples-tekona:
     npm: false
     npmReason: *workPagesDistribution

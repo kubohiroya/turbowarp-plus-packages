@@ -17,13 +17,11 @@ test('lists private workspace samples separately from standalone repositories', 
   const repositories = catalog.entries.filter(({ repo }) => repo.startsWith(prefix));
   assert.deepEqual(repositories.map(entry => entry.repo), [
     'lighthouse', 'tekona', 'urashima', 'manju-kowai', 'earthquake', 'my-urashima',
-    'three-visits', 'editor-guide', 'audio-playback',
   ].map(name => prefix + name));
   assert(repositories.every(entry => entry.npm === null && entry.category === 'kamishibai'));
   const standalone = repositories.filter(entry => entry.demoUrl);
   assert.deepEqual(standalone.map(entry => new URL(entry.demoUrl!).pathname.split('/').at(-1)), [
     'lighthouse.sb3', 'tekona-4.0.sb3', 'manju-kowai-4.0.sb3', 'tutorial-4.0.sb3', 'my-urashima-4.0.sb3',
-    'three-visits-4.0.sb3', 'editor-guide-01-4.0.sb3', 'audio-4.0.sb3',
   ]);
   assert(standalone.slice(0, 3).every(entry =>
     new URL(entry.demoUrl!).pathname.split('/')[1] === entry.repo));
