@@ -68,6 +68,14 @@ peer・Git 参照・RC は追加のレビューが必要です。`ready: true` �
 GitHub と npm の不一致を新しい版で揃える場合だけ、`--reconcile` を追加します。
 これは新しい版を発行するため、対象と番号を改めて確認します。
 
+**依存元に伝えなくてよい変更**（README の図など、文書だけの変更）を公開する場合は、`--keep-dependencies` を付けます。
+起点だけを、いまの依存指定のまま公開し、依存指定の変更も依存元の追加もしません。
+溜まっていた依存の更新は、それぞれの次の依存更新のリリースに残ります。
+
+```sh
+npm run --silent bump:downstream -- <公開するrepo>... --reconcile --patch --keep-dependencies --json > /tmp/release-plan.json
+```
+
 `catalog.yaml` に `releaseHold` がある repo（例：kamishibai-app）は、依存元として伝播しても計画に入れません。
 版は持ち主がリリースごとに決め、依存の更新はその repo の次のリリースに含めます。
 計画の `held` に保留した repo と理由が出ます。その repo だけを通じて届く依存元も計画に入りません。

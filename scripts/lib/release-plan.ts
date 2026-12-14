@@ -66,6 +66,7 @@ export interface ReleasePlan {
   direction?: 'downstream';
   reconcile?: true;
   patch?: true;
+  keepDependencies?: true;
   snapshot: { generatedAt: string; sha256: string };
   target: string;
   /** Present only when one downstream plan starts from several roots. */
@@ -176,8 +177,8 @@ function familyGitReference(range: string, owner: string, repo: string): boolean
 }
 
 /** Pure snapshot planning: no API requests, repository writes or release commands. */
-export function createReleasePlan(input: unknown, target: string, options: { reconcile?: boolean; patch?: boolean } = {}): ReleasePlan {
-  return createPlan(input, [target], false, options.reconcile ?? false, options.patch ?? false);
+export function createReleasePlan(input: unknown, target: string, options: PlanOptions = {}): ReleasePlan {
+  return createPlan(input, [target], false, options.reconcile ?? false, options.patch ?? false, options.keepDependencies ?? false);
 }
 
 /**
@@ -185,12 +186,21 @@ export function createReleasePlan(input: unknown, target: string, options: { rec
  * Several roots share one plan, so a consumer of more than one root is updated and released once.
  */
 export function createDownstreamReleasePlan(
-  input: unknown, target: string | readonly string[], options: { reconcile?: boolean; patch?: boolean } = {},
+  input: unknown, target: string | readonly string[], options: PlanOptions = {},
 ): ReleasePlan {
-  return createPlan(input, typeof target === 'string' ? [target] : target, true, options.reconcile ?? false, options.patch ?? false);
+  return createPlan(input, typeof target === 'string' ? [target] : target, true, options.reconcile ?? false, options.patch ?? false,
+    options.keepDependencies ?? false);
 }
 
-function createPlan(input: unknown, targets: readonly string[], downstream: boolean, reconcile: boolean, patch: boolean): ReleasePlan {
+/**
+ * keepDependencies releases only the given packages, each on the dependencies it already has: no
+ * dependency specification changes and no dependent is added. For a change of the packages' own
+ * that their dependents need not follow, such as documentation.
+ */
+export interface PlanOptions { reconcile?: boolean; patch?: boolean; keepDependencies?: boolean }
+
+function createPlan(input: unknown, targets: readonly string[], downstream: boolean, reconcile: boolean, patch: boolean,
+  keepDependencies = false): ReleasePlan {
   const report = snapshot(input);
   const repos = new Map<string, DashboardPackage>();
   const names = new Map<string, DashboardPackage>();
@@ -211,9 +221,9 @@ function createPlan(input: unknown, targets: readonly string[], downstream: bool
     if (roots.includes(root)) throw new Error(`起点が重複しています: ${target}`);
     roots.push(root);
   }
-  const affected = downstream ? new Set(roots.map((root) => root.repo)) : undefined;
+  const affected = downstream || keepDependencies ? new Set(roots.map((root) => root.repo)) : undefined;
   const held = new Set<string>();
-  if (affected) {
+  if (affected && !keepDependencies) {
     const dependents = new Map<string, Set<string>>();
     for (const pkg of report.packages) {
       if (!pkg.dependencies) throw new Error(`${pkg.repo}: 依存一覧がなく、依存元を確定できません。`);
@@ -286,7 +296,7 @@ function createPlan(input: unknown, targets: readonly string[], downstream: bool
 
   const planned = new Map<string, PackagePlan>();
   for (const pkg of ordered) {
-    const step = planPackage(report.owner, pkg, names, planned, affected, reconcile, patch, testOnlyBaselines.get(pkg.repo));
+    const step = planPackage(report.owner, pkg, names, planned, affected, reconcile, patch, testOnlyBaselines.get(pkg.repo), keepDependencies);
     planned.set(pkg.repo, step);
   }
   const steps = [...planned.values()].filter((step) => !affected || affected.has(step.repo));
@@ -295,6 +305,7 @@ function createPlan(input: unknown, targets: readonly string[], downstream: bool
     mode: 'plan',
     ...(reconcile ? { reconcile: true as const } : {}),
     ...(patch ? { patch: true as const } : {}),
+    ...(keepDependencies ? { keepDependencies: true as const } : {}),
     ...(downstream ? { direction: 'downstream' as const } : {}),
     snapshot: {
       generatedAt: report.generatedAt,
@@ -324,6 +335,7 @@ function planPackage(
   reconcile = false,
   patch = false,
   testOnlyBaselines: ReadonlyMap<string, string> = new Map(),
+  keepDependencies = false,
 ): PackagePlan {
   const referenceOnly = affected !== undefined && !affected.has(pkg.repo);
   const step: PackagePlan = {
@@ -374,7 +386,7 @@ function planPackage(
   // A test-only dependency's release is not a reason to publish. Its update is held here and
   // applied only when this package is published for another reason.
   const deferred: {update?: PackagePlan['dependencyUpdates'][number]; issues: (() => void)[]}[] = [];
-  for (const dep of (pkg.dependencies ?? []).filter((dep) => dep.family)) {
+  for (const dep of (pkg.dependencies ?? []).filter((dep) => dep.family && !keepDependencies)) {
     const upstream = names.get(dep.name)!;
     const baseline = testOnlyBaselines.get(dep.name);
     const upstreamPlan = planned.get(upstream.repo);
@@ -473,7 +485,8 @@ function planPackage(
       review('prerelease-channel', `${step.nextVersion} を提案します。プレリリース系列・配布先dist-tagの確認が必要です。`);
     }
   }
-  if (step.nextVersion && isPublishable(pkg) && !keepsExactPins(pkg)) relaxExactPins(pkg, step, names);
+  // Relaxing pins is a dependency change too; keepDependencies leaves them for the next dependency release.
+  if (step.nextVersion && isPublishable(pkg) && !keepsExactPins(pkg) && !keepDependencies) relaxExactPins(pkg, step, names);
   if (pkg.github?.isArchived && step.nextVersion) issue('archived', 'アーカイブ済みrepoの変更・公開は計画できません。');
   if (step.issues.some((entry) => entry.severity === 'blocker')) step.action = 'blocked';
   else if (step.nextVersion || step.dependencyUpdates.length) step.action = isPublishable(pkg) ? 'publish' : 'update-only';

@@ -13,6 +13,7 @@ const HELP = `使い方: npm run bump -- <npm名またはrepo名> [--data <解�
 --json   機械可読JSONを標準出力（保存時は npm run --silent bump -- ... --json）
 --patch                安定版の互換更新をpatch採番する（RC系列は維持）
 --reconcile  GitHub/npm不一致も新規リリース対象にし、依存元へ版を伝播
+--keep-dependencies  依存指定を変えず、起点だけを公開する（文書だけの変更など）
 --help   この説明を表示
 
 ネットワークアクセス・対象repoの変更・公開操作は行いません。
@@ -21,7 +22,8 @@ const HELP = `使い方: npm run bump -- <npm名またはrepo名> [--data <解�
 try {
   const { values, positionals } = parseArgs({
     allowPositionals: true,
-    options: { data: { type: 'string' }, json: { type: 'boolean' }, help: { type: 'boolean' }, reconcile: { type: 'boolean' }, patch: { type: 'boolean' } },
+    options: { data: { type: 'string' }, json: { type: 'boolean' }, help: { type: 'boolean' }, reconcile: { type: 'boolean' }, patch: { type: 'boolean' },
+      'keep-dependencies': { type: 'boolean' } },
   });
   if (values.help) {
     console.log(HELP);
@@ -34,7 +36,8 @@ try {
     } catch (error) {
       throw new Error(`解析JSONを読み込めません: ${path}。既存のdashboard.jsonを配置するか --data で指定してください。`, { cause: error });
     }
-    const plan = createReleasePlan(JSON.parse(source), positionals[0], { reconcile: values.reconcile, patch: values.patch });
+    const plan = createReleasePlan(JSON.parse(source), positionals[0], { reconcile: values.reconcile, patch: values.patch,
+      keepDependencies: values['keep-dependencies'] });
     console.log(values.json ? JSON.stringify(plan, null, 2) : formatReleasePlan(plan));
     if (!plan.ready) process.exitCode = 2;
   }
