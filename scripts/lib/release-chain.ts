@@ -8,13 +8,14 @@ import type { Runner } from './release-driver.ts';
 import { readJson, writeJson } from './release-io.ts';
 
 export async function createChain(options: { workspace: string; data?: string; roots: string[]; upstream?: boolean;
-  reconcile?: boolean; patch?: boolean; keepDependencies?: boolean; config?: string; referenceDir?: string }, run: Runner = runCommand) {
+  reconcile?: boolean; patch?: boolean; keepDependencies?: boolean; dependenciesOnly?: boolean; config?: string; referenceDir?: string }, run: Runner = runCommand) {
   // Exclusive creation prevents accidental reuse, including after an interrupted run.
   await mkdir(options.workspace);
   try {
     if (!options.data) await run([process.execPath, '--import', 'tsx', new URL('../collect.ts', import.meta.url).pathname,
       '--output', join(options.workspace, 'collected.json')]);
-    const planOptions = { reconcile: options.reconcile, patch: options.patch, keepDependencies: options.keepDependencies };
+    const planOptions = { reconcile: options.reconcile, patch: options.patch, keepDependencies: options.keepDependencies,
+      dependenciesOnly: options.dependenciesOnly };
     const snapshot = await readJson(options.data ?? join(options.workspace, 'collected.json'));
     await writeJson(join(options.workspace, 'snapshot.json'), snapshot);
     const plan = options.upstream ? createReleasePlan(snapshot, options.roots[0], planOptions) :

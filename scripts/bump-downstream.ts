@@ -16,6 +16,7 @@ const HELP = `使い方: npm run bump:downstream -- <npm名またはrepo名>... 
 --patch                安定版の互換更新をpatch採番する（RC系列は維持）
 --reconcile            GitHub/npm不一致も新規リリース対象にする
 --keep-dependencies    依存指定を変えず、依存元も加えずに、起点だけを公開する（文書だけの変更など）
+--dependencies-only    依存の更新がある対象だけを公開する。先行コミットだけの対象（起点を含む）は公開しない
 --apply                ローカルのpackage.jsonへ依存指定とversionを適用
 --repos-dir <親dir>     --apply時に必須。<親dir>/<repo名>が各checkout
 --help                 この説明を表示
@@ -31,7 +32,7 @@ try {
     options: {
       data: { type: 'string' }, json: { type: 'boolean' }, help: { type: 'boolean' },
       apply: { type: 'boolean' }, 'repos-dir': { type: 'string' },
-      reconcile: { type: 'boolean' }, patch: { type: 'boolean' }, 'keep-dependencies': { type: 'boolean' },
+      reconcile: { type: 'boolean' }, patch: { type: 'boolean' }, 'keep-dependencies': { type: 'boolean' }, 'dependencies-only': { type: 'boolean' },
     },
   });
   if (values.help) {
@@ -49,7 +50,7 @@ try {
       throw new Error(`解析JSONを読み込めません: ${path}。--dataで入力を指定してください。`, { cause: error });
     }
     const plan = createDownstreamReleasePlan(JSON.parse(source), positionals, { reconcile: values.reconcile, patch: values.patch,
-      keepDependencies: values['keep-dependencies'] });
+      keepDependencies: values['keep-dependencies'], dependenciesOnly: values['dependencies-only'] });
     if (!plan.ready || (values.apply && !plan.applyReady)) {
       console.log(values.json ? JSON.stringify(plan, null, 2) : formatReleasePlan(plan));
       process.exitCode = 2;

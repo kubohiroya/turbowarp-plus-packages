@@ -67,6 +67,7 @@ export interface ReleasePlan {
   reconcile?: true;
   patch?: true;
   keepDependencies?: true;
+  dependenciesOnly?: true;
   snapshot: { generatedAt: string; sha256: string };
   target: string;
   /** Present only when one downstream plan starts from several roots. */
@@ -178,7 +179,8 @@ function familyGitReference(range: string, owner: string, repo: string): boolean
 
 /** Pure snapshot planning: no API requests, repository writes or release commands. */
 export function createReleasePlan(input: unknown, target: string, options: PlanOptions = {}): ReleasePlan {
-  return createPlan(input, [target], false, options.reconcile ?? false, options.patch ?? false, options.keepDependencies ?? false);
+  return createPlan(input, [target], false, options.reconcile ?? false, options.patch ?? false, options.keepDependencies ?? false,
+    options.dependenciesOnly ?? false);
 }
 
 /**
@@ -189,7 +191,7 @@ export function createDownstreamReleasePlan(
   input: unknown, target: string | readonly string[], options: PlanOptions = {},
 ): ReleasePlan {
   return createPlan(input, typeof target === 'string' ? [target] : target, true, options.reconcile ?? false, options.patch ?? false,
-    options.keepDependencies ?? false);
+    options.keepDependencies ?? false, options.dependenciesOnly ?? false);
 }
 
 /**
@@ -197,10 +199,16 @@ export function createDownstreamReleasePlan(
  * dependency specification changes and no dependent is added. For a change of the packages' own
  * that their dependents need not follow, such as documentation.
  */
-export interface PlanOptions { reconcile?: boolean; patch?: boolean; keepDependencies?: boolean }
+/**
+ * dependenciesOnly releases a package only for its dependency updates (or a prepared version), never for
+ * unreleased commits alone, roots included. A root left unreleased is still a dependency source: its
+ * dependents follow its published version. For a family-wide dependency update that must not turn
+ * unrelated unreleased commits, such as a CI-only change, into releases.
+ */
+export interface PlanOptions { reconcile?: boolean; patch?: boolean; keepDependencies?: boolean; dependenciesOnly?: boolean }
 
 function createPlan(input: unknown, targets: readonly string[], downstream: boolean, reconcile: boolean, patch: boolean,
-  keepDependencies = false): ReleasePlan {
+  keepDependencies = false, dependenciesOnly = false): ReleasePlan {
   const report = snapshot(input);
   const repos = new Map<string, DashboardPackage>();
   const names = new Map<string, DashboardPackage>();
@@ -296,7 +304,8 @@ function createPlan(input: unknown, targets: readonly string[], downstream: bool
 
   const planned = new Map<string, PackagePlan>();
   for (const pkg of ordered) {
-    const step = planPackage(report.owner, pkg, names, planned, affected, reconcile, patch, testOnlyBaselines.get(pkg.repo), keepDependencies);
+    const step = planPackage(report.owner, pkg, names, planned, affected, reconcile, patch, testOnlyBaselines.get(pkg.repo), keepDependencies,
+      dependenciesOnly);
     planned.set(pkg.repo, step);
   }
   const steps = [...planned.values()].filter((step) => !affected || affected.has(step.repo));
@@ -306,6 +315,7 @@ function createPlan(input: unknown, targets: readonly string[], downstream: bool
     ...(reconcile ? { reconcile: true as const } : {}),
     ...(patch ? { patch: true as const } : {}),
     ...(keepDependencies ? { keepDependencies: true as const } : {}),
+    ...(dependenciesOnly ? { dependenciesOnly: true as const } : {}),
     ...(downstream ? { direction: 'downstream' as const } : {}),
     snapshot: {
       generatedAt: report.generatedAt,
@@ -336,6 +346,7 @@ function planPackage(
   patch = false,
   testOnlyBaselines: ReadonlyMap<string, string> = new Map(),
   keepDependencies = false,
+  dependenciesOnly = false,
 ): PackagePlan {
   const referenceOnly = affected !== undefined && !affected.has(pkg.repo);
   const step: PackagePlan = {
@@ -435,7 +446,10 @@ function planPackage(
     else step.dependencyUpdates.push(update);
   }
   if (step.dependencyUpdates.length) step.reasons.push('dependency-update');
-  if (!referenceOnly && step.sourceChanges === 'ahead') step.reasons.push('commits-ahead');
+  // Unreleased commits ride along with a dependency release; under dependenciesOnly they never start one.
+  if (!referenceOnly && step.sourceChanges === 'ahead' && (!dependenciesOnly || step.dependencyUpdates.length)) {
+    step.reasons.push('commits-ahead');
+  }
   if (!referenceOnly && isPublishable(pkg) && pkg.npm?.published === false) step.reasons.push('unpublished');
 
   if (pkg.npm?.published && !pkg.npm.versions) {
