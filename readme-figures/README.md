@@ -92,3 +92,24 @@ starts a new key and cuts the text short. `npm test` rejects such specs.
 
 Write the Japanese as natural Japanese, not a word-for-word translation; keep each item
 to about 30 Japanese characters or 45 English characters.
+
+## Placing the figures
+
+`npm run readme-figures:rollout -- prepare [filter...]` places the generated figures in each
+repository and opens one pull request per repository on the branch `docs/readme-figure`;
+`status` lists those pull requests with their checks, and `merge` squash-merges the ones whose
+checks passed. Run `npm run readme-figures` first: it writes the figures the rollout copies.
+
+- The images go to `.github/readme/figure.en.png` and `figure.ja.png` in the repository.
+  Many packages publish `assets/` and `docs/` to npm; `.github/` keeps the images out of the
+  package. npm shows them anyway, because it resolves relative images against the GitHub
+  repository.
+- In `README.md` and `README.ja.md` the figure comes right after the `# ` title, the block icon
+  and the language links, before the first paragraph. It is drawn at its CSS size (half the
+  PNG's width), so it stays sharp and never wider than the figure was laid out.
+- `README.ja.md` gets the Japanese figure. `README.md` gets the English one, unless its first
+  paragraph is in Japanese (a repository with a Japanese README only).
+- The figure sits between `<!-- readme-figure: ... -->` and `<!-- /readme-figure -->`. Running
+  the rollout again replaces that block instead of adding another, so do not edit it by hand.
+- A README change needs no release: GitHub shows the default branch, and npm picks the figure
+  up with the next release of the package.

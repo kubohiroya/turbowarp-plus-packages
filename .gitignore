@@ -11,3 +11,4 @@ site/assets/*.png
 .DS_Store
 readme-figures/out/
 readme-figures/gallery/
+readme-figures/rollout/
