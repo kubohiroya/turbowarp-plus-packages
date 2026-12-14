@@ -169,7 +169,7 @@ async function main() {
       catch (error) { report(repo, `error: ${(error as Error).message.split('\n')[0]}`); }
     });
   } else if (command === 'status' || command === 'merge') {
-    await pool(repos, 8, async (repo) => {
+    await pool(repos, command === 'merge' ? 2 : 8, async (repo) => {
       try {
         const pr = await prState(repo);
         if (!pr) return report(repo, 'no PR');
