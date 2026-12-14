@@ -485,7 +485,8 @@ function planPackage(
       review('prerelease-channel', `${step.nextVersion} を提案します。プレリリース系列・配布先dist-tagの確認が必要です。`);
     }
   }
-  if (step.nextVersion && isPublishable(pkg) && !keepsExactPins(pkg)) relaxExactPins(pkg, step, names);
+  // Relaxing pins is a dependency change too; keepDependencies leaves them for the next dependency release.
+  if (step.nextVersion && isPublishable(pkg) && !keepsExactPins(pkg) && !keepDependencies) relaxExactPins(pkg, step, names);
   if (pkg.github?.isArchived && step.nextVersion) issue('archived', 'アーカイブ済みrepoの変更・公開は計画できません。');
   if (step.issues.some((entry) => entry.severity === 'blocker')) step.action = 'blocked';
   else if (step.nextVersion || step.dependencyUpdates.length) step.action = isPublishable(pkg) ? 'publish' : 'update-only';

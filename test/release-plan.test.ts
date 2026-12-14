@@ -621,6 +621,7 @@ test('CLI writes only stdout, works offline, validates flags, and reports blocke
 test('keepDependencies releases only the given packages on the dependencies they already have', () => {
   const input = report(ahead('core'), ahead('lib', { dependencies: [dep('core', '1.2.3')] }),
     pkg('app', { dependencies: [dep('lib', '1.2.3')] }));
+  library(input.packages[1]); // A publishing library would otherwise relax its exact pin to a caret range.
   const plan = createDownstreamReleasePlan(input, ['core', 'lib'], { patch: true, keepDependencies: true });
   assert.equal(plan.keepDependencies, true);
   assert.deepEqual(plan.order, ['core', 'lib']);
