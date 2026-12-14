@@ -23,13 +23,16 @@ test('lists private workspace samples separately from standalone repositories', 
   assert.deepEqual(standalone.map(entry => new URL(entry.demoUrl!).pathname.split('/').at(-1)), [
     'lighthouse.sb3', 'tekona-4.0.sb3', 'manju-kowai-4.0.sb3', 'tutorial-4.0.sb3', 'my-urashima-4.0.sb3',
   ]);
-  assert(standalone.slice(0, 3).every(entry =>
-    new URL(entry.demoUrl!).pathname.split('/')[1] === entry.repo));
+  assert(standalone.every(entry =>
+    new URL(entry.demoUrl!).pathname === `/${entry.repo}/latest/${new URL(entry.demoUrl!).pathname.split('/').at(-1)}` &&
+    entry.workPageUrl === `https://kubohiroya.github.io/${entry.repo}/`));
   const repo = repositories.find(entry => entry.repo === prefix + 'urashima')!;
   assert.equal(repo.workPageUrl, 'https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/');
-  const edition = 'editions/samples-7995ebb/stories/urashima/';
-  assert.equal(repo.workspacePackages?.works?.[prefix + 'urashima-3']?.projectPath, edition + 'urashima.sb3');
-  assert.equal(repo.workspacePackages?.works?.[prefix + 'urashima-4']?.projectPath, edition + 'urashima-4.0.sb3');
+  const latest = 'latest/';
+  assert.equal(repo.workspacePackages?.works?.[prefix + 'urashima-3']?.projectPath, latest + 'urashima.sb3');
+  assert.equal(repo.workspacePackages?.works?.[prefix + 'urashima-4']?.projectPath, latest + 'urashima-4.0.sb3');
+  assert.equal(repo.workspacePackages?.works?.[prefix + 'urashima-3']?.pagePath, latest + '#dsl32');
+  assert.equal(repo.workspacePackages?.works?.[prefix + 'urashima-4']?.pagePath, latest + '#dsl4');
   const expected = ['urashima-3', 'urashima-4'];
   const manifests = expected.map(id => ({
     path: `packages/${prefix}${id}/package.json`,
@@ -46,8 +49,8 @@ test('lists private workspace samples separately from standalone repositories', 
   ], repo.workspacePackages!, source, pages);
   assert.deepEqual(result.errors, []);
   assert.deepEqual(result.packages.map(p => p.name), [...expected, 'urashima-new'].sort().map(id => prefix + id));
-  assert.equal(result.packages.find(p => p.name.endsWith('urashima-3'))?.pageUrl, pages + edition + '#dsl32');
-  assert.equal(result.packages.find(p => p.name.endsWith('urashima-4'))?.pageUrl, pages + edition + '#dsl4');
+  assert.equal(result.packages.find(p => p.name.endsWith('urashima-3'))?.pageUrl, pages + latest + '#dsl32');
+  assert.equal(result.packages.find(p => p.name.endsWith('urashima-4'))?.pageUrl, pages + latest + '#dsl4');
   assert.equal(result.packages.find(p => p.name.endsWith('new'))?.title, 'New work');
   assert.equal(result.packages.find(p => p.name.endsWith('new'))?.pageUrl, undefined);
   const missing = workspacePackages(manifests.slice(1), repo.workspacePackages!, source);
