@@ -11,6 +11,8 @@ import { profileFromContract } from './release-contract.ts';
 import { effectiveUpdates, onlyDependencyUpdate, relaxedInPlace } from './release-unneeded.ts';
 import { provenanceSource } from './release-provenance.ts';
 import { artifactDifferences } from './release-equivalence.ts';
+import { onlyTestUpdates } from './release-plan.ts';
+import { dependencyMergeTitle } from './revision.ts';
 
 export class CommandFailure extends Error {
   constructor(readonly command: Command, readonly stdout: string, readonly stderr: string, readonly status: number | null) {
@@ -69,6 +71,9 @@ export class GithubNpmReleaseDriver implements ReleaseDriver {
   ) { this.root = resolve(workspace); }
 
   private path(step: PackagePlan) { return join(this.root, 'checkouts', step.repo); }
+  private withoutRelease(step: PackagePlan) { return Boolean(this.state.entries[step.repo]?.withoutRelease); }
+  /** The version the candidate carries: the planned release, or the current one when merging without a release. */
+  private version(step: PackagePlan) { return this.withoutRelease(step) ? step.currentVersion! : versionOf(step); }
   private artifacts(step: PackagePlan) { return join(this.root, 'artifacts', step.repo); }
   private git(step: PackagePlan, ...args: string[]) { return this.run(['git', ...args], { cwd: this.path(step) }); }
   private npm(profile: ReleaseProfile, args: string[], cwd?: string, interactive = false) {
@@ -96,7 +101,7 @@ export class GithubNpmReleaseDriver implements ReleaseDriver {
     const file = await this.api<{ content: string; encoding: string }>(`repos/${step.repository}/contents/package.json?ref=${sha}`);
     assert.equal(file.encoding, 'base64');
     const manifest = JSON.parse(Buffer.from(file.content, 'base64').toString('utf8'));
-    assert(manifest.name === step.name && manifest.version === versionOf(step) &&
+    assert(manifest.name === step.name && manifest.version === this.version(step) &&
       (step.action === 'update-only' || !manifest.private), `${step.repo}: GitHubソースのname/versionがnpmと一致しません。--reconcileで新しいリリースを計画してください。`);
   }
   private async tagSha(step: PackagePlan): Promise<string | null> {
@@ -225,13 +230,18 @@ export class GithubNpmReleaseDriver implements ReleaseDriver {
           }), '', 'cleanup再開checkoutがdetached HEADではありません。');
         }
       }
-      else if (entry.phase === 'pending') assert.equal(await this.git(step, 'rev-parse', 'HEAD'), step.headSha, 'checkoutのHEADが変わりました。');
+      else if (entry.phase === 'pending') {
+        // A release candidate given up for a merge without a release is discarded, also when interrupted in between.
+        if (entry.withoutRelease) await this.git(step, 'reset', '--hard', step.headSha!);
+        assert.equal(await this.git(step, 'rev-parse', 'HEAD'), step.headSha, 'checkoutのHEADが変わりました。');
+      }
       if (entry.phase !== 'pending') assert.equal(await this.git(step, 'status', '--porcelain'), '', '再開checkoutに未コミット変更があります。');
     }
   }
 
   private updates(step: PackagePlan) {
-    const cancelled = new Map(Object.entries(this.state.entries).filter(([, entry]) => entry.cancelled)
+    // An upstream merged without a release keeps serving its published version, as a cancelled one does.
+    const cancelled = new Map(Object.entries(this.state.entries).filter(([, entry]) => entry.cancelled || entry.withoutRelease)
       .map(([repo, entry]) => [repo, entry.keptVersion]));
     return effectiveUpdates(step, cancelled);
   }
@@ -246,12 +256,12 @@ export class GithubNpmReleaseDriver implements ReleaseDriver {
   /** Move pinned `<name>@<previous version>` references in tracked documentation to the release version. */
   private async pinDocuments(step: PackagePlan, cwd: string): Promise<void> {
     const previous = step.currentVersion;
-    if (!step.name || !previous || previous === versionOf(step)) return;
+    if (!step.name || !previous || previous === this.version(step)) return;
     const pattern = new RegExp(`${escapeRegExp(`${step.name}@${previous}`)}(?![0-9A-Za-z.+-])`, 'gu');
     for (const file of (await this.git(step, 'ls-files')).split('\n').filter(pinnedDocument)) {
       const path = join(cwd, file);
       const source = await readFile(path, 'utf8');
-      const next = source.replace(pattern, `${step.name}@${versionOf(step)}`);
+      const next = source.replace(pattern, `${step.name}@${this.version(step)}`);
       if (next !== source) await writeFile(path, next);
     }
   }
@@ -265,7 +275,15 @@ export class GithubNpmReleaseDriver implements ReleaseDriver {
       if (step.publishedVersion) entry.keptVersion = step.publishedVersion;
       return;
     }
+    // Test-only dependencies never reach the artifact: merge their updates without a release.
+    if (step.action === 'publish' && step.publishedVersion && onlyTestUpdates({ reasons: step.reasons, dependencyUpdates: updates }) &&
+        !entry.withoutRelease && !entry.commit) {
+      entry.withoutRelease = 'テスト専用の依存の更新だけのため、版を上げずに依存の更新をmergeします。公開はしません。';
+      entry.keptVersion = step.publishedVersion;
+      await this.save();
+    }
     const cwd = this.path(step);
+    const version = this.version(step);
     if (!entry.commit) {
       const path = join(cwd, 'package.json');
       const before = await readFile(path, 'utf8');
@@ -274,17 +292,17 @@ export class GithubNpmReleaseDriver implements ReleaseDriver {
         assert([change.from, change.to].includes(manifest[change.field]?.[change.name]), '依存指定が解析時から変わっています。');
         manifest[change.field][change.name] = change.to;
       }
-      manifest.version = versionOf(step);
+      manifest.version = version;
       const newline = before.includes('\r\n') ? '\r\n' : '\n';
       await writeFile(path, JSON.stringify(manifest, null, /\n([\t ]+)\S/u.exec(before)?.[1] ?? 2).replace(/\n/gu, newline) + newline);
       await this.pinDocuments(step, cwd);
       for (const command of [...profile.install, ...(profile.prepare ?? [])]) {
-        await this.run(command, { cwd, interactive: true, env: { RELEASE_VERSION: versionOf(step), RELEASE_PLAN_SHA: this.state.digest } });
+        await this.run(command, { cwd, interactive: true, env: { RELEASE_VERSION: version, RELEASE_PLAN_SHA: this.state.digest } });
       }
       // Freeze generated outputs before checks that require a clean Git tree.
       await this.git(step, 'add', '--all');
       if (await this.git(step, 'status', '--porcelain')) {
-        await this.git(step, 'commit', '-m', `chore(release): prepare ${step.name} ${versionOf(step)}`);
+        await this.git(step, 'commit', '-m', this.title(step));
       } else {
         // The base already holds the prepared release (a prepared version merged beforehand), so the input commit is the candidate.
         assert.equal(await this.git(step, 'rev-parse', 'HEAD'), step.headSha, '準備で差分がないのにHEADが入力SHAと異なります。');
@@ -294,26 +312,32 @@ export class GithubNpmReleaseDriver implements ReleaseDriver {
     }
     // A saved candidate is not evidence that verification finished before interruption.
     for (const command of profile.verify) {
-      await this.run(command, { cwd, interactive: true, env: { RELEASE_VERSION: versionOf(step), RELEASE_PLAN_SHA: this.state.digest } });
+      await this.run(command, { cwd, interactive: true, env: { RELEASE_VERSION: version, RELEASE_PLAN_SHA: this.state.digest } });
     }
     assert.equal(await this.git(step, 'rev-parse', 'HEAD'), entry.commit, '検証コマンドが候補commitを変更しました。');
     assert.equal(await this.git(step, 'status', '--porcelain'), '', '検証後に未コミット変更があります。');
     // A rebuild that only follows dependency updates often yields what the registry already serves.
-    if (step.action === 'publish' && onlyDependencyUpdate(step) && step.publishedVersion) {
+    // Its dependency updates are still merged, without a release, so the base does not keep the old ones.
+    if (step.action === 'publish' && onlyDependencyUpdate(step) && step.publishedVersion && !entry.withoutRelease) {
       entry.artifactDifferences ??= await this.publishedDifferences(step, profile, cwd);
       if (!entry.artifactDifferences.length) {
-        entry.cancelled = `成果物が公開済みの${step.publishedVersion}と同じため、公開を取りやめました。`;
+        entry.withoutRelease = `成果物が公開済みの${step.publishedVersion}と同じため、版を上げずに依存の更新をmergeします。公開はしません。`;
         entry.keptVersion = step.publishedVersion;
-        return;
+        // The release candidate is given up: build the merge from the input commit again, on the current version.
+        delete entry.commit;
+        delete entry.publication;
+        await this.save();
+        await this.git(step, 'reset', '--hard', step.headSha!);
+        return this.prepared(step, profile, entry);
       }
     }
     this.publication(step, profile, entry);
-    if (step.action === 'publish') {
+    if (step.action === 'publish' && !entry.withoutRelease) {
       await mkdir(this.artifacts(step), { recursive: true });
       if (!entry.extraArtifacts) {
         const extraArtifacts: NonNullable<ExecutionEntry['extraArtifacts']> = [];
         for (const file of profile.artifacts ?? []) {
-          const filename = file.replaceAll('{version}', versionOf(step));
+          const filename = file.replaceAll('{version}', version);
           const source = await realpath(join(cwd, filename));
           const rel = relative(await realpath(cwd), source);
           assert(rel && !rel.startsWith('..') && !rel.startsWith('/'), '成果物がcheckout外を参照しています。');
@@ -327,7 +351,7 @@ export class GithubNpmReleaseDriver implements ReleaseDriver {
       }
     }
     const after = JSON.parse(await readFile(join(cwd, 'package.json'), 'utf8'));
-    assert(after.name === step.name && after.version === versionOf(step), '検証コマンドがname/versionを変更しました。');
+    assert(after.name === step.name && after.version === version, '検証コマンドがname/versionを変更しました。');
     for (const change of updates) assert.equal(after[change.field]?.[change.name], change.to);
   }
 
@@ -354,11 +378,19 @@ export class GithubNpmReleaseDriver implements ReleaseDriver {
     }
   }
 
+  /** The commit and PR title. A merge without a release carries the title the collector recognizes. */
+  private title(step: PackagePlan) {
+    return this.withoutRelease(step) ? dependencyMergeTitle(step.name!) : `chore(release): prepare ${step.name} ${versionOf(step)}`;
+  }
+
   private publication(step: PackagePlan, profile: ReleaseProfile, entry: ExecutionEntry) {
     const checks = profile.pullRequestChecks === 'none' ? '\nPR CI: このrepoにはPRで動くworkflowがありません。上記の検証をPRの検証として扱い、baseが入力SHAのままであることを確かめてmergeします。' : '';
+    const summary = entry.withoutRelease
+      ? `${step.name}の依存を更新する。版は${this.version(step)}のままで、公開しない。\n\n理由: ${entry.withoutRelease}`
+      : `${step.name}を${versionOf(step)}へ更新する。`;
     entry.publication ??= {
-      title: `chore(release): prepare ${step.name} ${versionOf(step)}`,
-      body: `${step.name}を${versionOf(step)}へ更新する。\n\n依存更新:\n${this.updates(step).map(u => `- ${u.name}: ${u.from} → ${u.to}`).join('\n') || '- なし'}\n\n検証: 設定されたinstall/prepare/verifyを実行済み。${checks}\n計画SHA: ${this.state.digest}\n\nロールバック: 未公開差分はrevert。公開済み版は上書きせず別番号で修正する。\n`,
+      title: this.title(step),
+      body: `${summary}\n\n依存更新:\n${this.updates(step).map(u => `- ${u.name}: ${u.from} → ${u.to}`).join('\n') || '- なし'}\n\n検証: 設定されたinstall/prepare/verifyを実行済み。${checks}\n計画SHA: ${this.state.digest}\n\nロールバック: 未公開差分はrevert。公開済み版は上書きせず別番号で修正する。\n`,
       releaseBody: `${step.name} ${versionOf(step)}\n\nCandidate: ${entry.commit}\nPlan: ${this.state.digest}\n\n公開後の修正は別番号で発行し、この版・タグは上書きしません。\n`,
     };
   }
@@ -384,7 +416,7 @@ export class GithubNpmReleaseDriver implements ReleaseDriver {
         const notes = join(this.root, 'notes', step.repo, 'pr-body.md');
         await mkdir(dirname(notes), { recursive: true });
         await writeFile(notes, entry.publication?.body ?? '');
-        entry.prUrl = await this.run(['gh', 'pr', 'create', '--repo', step.repository, '--base', entry.base!, '--head', entry.branch!, '--title', entry.publication?.title ?? `chore(release): prepare ${step.name} ${versionOf(step)}`, '--body-file', notes]);
+        entry.prUrl = await this.run(['gh', 'pr', 'create', '--repo', step.repository, '--base', entry.base!, '--head', entry.branch!, '--title', entry.publication?.title ?? this.title(step), '--body-file', notes]);
         assert.match(entry.prUrl, new RegExp(`^https://github.com/${step.repository}/pull/\\d+$`, 'u'));
         entry.pr = Number(entry.prUrl.split('/').at(-1));
       }
@@ -480,7 +512,7 @@ export class GithubNpmReleaseDriver implements ReleaseDriver {
   }
 
   async tagged(step: PackagePlan, _profile: ReleaseProfile, entry: ExecutionEntry): Promise<void> {
-    if (step.action === 'update-only' || unpublishedReference(step)) return;
+    if (step.action === 'update-only' || unpublishedReference(step) || entry.withoutRelease) return;
     assert(entry.mergeCommit);
     const existing = await this.tagSha(step);
     if (existing) assert.equal(existing, entry.mergeCommit, '既存タグは別のSHAです。移動・上書きしません。');
@@ -495,7 +527,7 @@ export class GithubNpmReleaseDriver implements ReleaseDriver {
   }
 
   async released(step: PackagePlan, profile: ReleaseProfile, entry: ExecutionEntry): Promise<void> {
-    if (step.action === 'update-only' || unpublishedReference(step)) return;
+    if (step.action === 'update-only' || unpublishedReference(step) || entry.withoutRelease) return;
     let release = await this.optional<GithubRelease>(`repos/${step.repository}/releases/tags/${tagOf(step)}`);
     if (!release) {
       await mkdir(this.artifacts(step), { recursive: true });
@@ -533,7 +565,7 @@ export class GithubNpmReleaseDriver implements ReleaseDriver {
   }
 
   async published(step: PackagePlan, profile: ReleaseProfile, entry: ExecutionEntry): Promise<void> {
-    if (step.action !== 'publish') return;
+    if (step.action !== 'publish' || entry.withoutRelease) return;
     const old = await this.registry(step, profile, versionOf(step));
     if (old) assert(this.fromSource(profile, entry, old), '公開済み版がこのリリースのコミットから公開されていません。');
     if (profile.publish.mode === 'cli') {
@@ -590,7 +622,8 @@ export class GithubNpmReleaseDriver implements ReleaseDriver {
   }
 
   async complete(step: PackagePlan, profile: ReleaseProfile, entry: ExecutionEntry): Promise<void> {
-    if (step.action !== 'update-only' && !unpublishedReference(step)) {
+    if (entry.withoutRelease) await this.sourceVersion(step, entry.mergeCommit!);
+    else if (step.action !== 'update-only' && !unpublishedReference(step)) {
       const published = await this.registry(step, profile, versionOf(step));
       assert(published, 'npm公開版を取得できません。');
       // An unchanged upstream is known by its tag and source below; a new version must come from this release.

@@ -2,7 +2,14 @@ import type { RepositoryNode, RevisionStatus, TagNode } from './types.ts';
 import { rest } from './github.ts';
 import { errorMessage } from './errors.ts';
 
-type Comparison = { ahead_by?: number; behind_by?: number };
+type Comparison = { ahead_by?: number; behind_by?: number; commits?: { commit?: { message?: string } }[] };
+
+/**
+ * The first line of the release executor's commit (and squash-merge title) for dependency updates merged without
+ * a release. Its artifact was found equal to the published version, so it is not a change of the package's own.
+ */
+export const DEPENDENCY_MERGE_TITLE = /^chore\(deps\): update dependencies of \S+ without a release(?: \(#\d+\))?$/u;
+export const dependencyMergeTitle = (name: string) => `chore(deps): update dependencies of ${name} without a release`;
 type Compare = (path: string) => Promise<Comparison | null>;
 
 /** A fork's upstream delta is independent of the upstream's historical release tags. */
@@ -73,15 +80,21 @@ export async function revisionStatus(owner: string, repo: string, node: Reposito
 
   // Only ask how far ahead the branch is once we know it is ahead at all.
   let aheadBy = null;
+  let dependencyMergesAhead: number | undefined;
   try {
     const comparison = await compare(
       `/repos/${owner}/${repo}/compare/${encodeURIComponent(tag.name)}...${head.oid}`,
     );
     aheadBy = comparison?.ahead_by ?? null;
+    // The comparison lists at most 250 commits; count only when it lists all of them.
+    if (aheadBy != null && Array.isArray(comparison?.commits) && comparison.commits.length === aheadBy) {
+      dependencyMergesAhead = comparison.commits.filter((entry) =>
+        DEPENDENCY_MERGE_TITLE.test((entry.commit?.message ?? '').split('\n')[0].trim())).length;
+    }
   } catch (error) {
     console.warn(`compare failed for ${repo}: ${errorMessage(error)}`);
   }
 
-  return { ...base, state: 'unreleased', aheadBy };
+  return { ...base, state: 'unreleased', aheadBy, ...(dependencyMergesAhead !== undefined ? { dependencyMergesAhead } : {}) };
 }
 

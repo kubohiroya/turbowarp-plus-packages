@@ -62,3 +62,20 @@ test('ordinary packages still compare the package release tag', async () => {
   assert.equal(result.state, 'unreleased'); assert.equal(result.aheadBy, 2);
   assert.deepEqual(paths, [`/repos/test/scratch-vm/compare/0.1.0...${head}`]);
 });
+
+test('commits that merged dependency updates without a release are counted when the comparison lists every commit', async () => {
+  const node = fork(); node.isFork = false;
+  const commit = (message: string) => ({ commit: { message } });
+  const commits = [
+    commit('chore(deps): update dependencies of @family/tool without a release (#12)\n\n依存の更新だけ'),
+    commit('chore(deps): update dependencies of @family/tool without a release'),
+    commit('fix: something of its own'),
+  ];
+  const listed = await revisionStatus('test', node.name, node, async () => ({ ahead_by: 3, commits }));
+  assert.equal(listed.aheadBy, 3); assert.equal(listed.dependencyMergesAhead, 2);
+  // A truncated list (over 250 commits) or none at all says nothing about the rest.
+  const truncated = await revisionStatus('test', node.name, node, async () => ({ ahead_by: 300, commits }));
+  assert.equal(truncated.dependencyMergesAhead, undefined);
+  const unlisted = await revisionStatus('test', node.name, node, async () => ({ ahead_by: 2 }));
+  assert.equal(unlisted.dependencyMergesAhead, undefined);
+});

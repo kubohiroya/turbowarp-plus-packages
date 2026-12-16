@@ -46,7 +46,9 @@ export async function finish(plan: ReleasePlan, config: ExecutionConfig, workspa
     for (const step of plan.steps) if (step.action === 'publish' && !state.entries[step.repo].cancelled) {
       const name = step.repo.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       const row = new RegExp(`<tr[^>]*data-repo="${name}"[^>]*data-npm-version="([^"]*)"`).exec(html);
-      assert.equal(row?.[1], step.nextVersion, `${step.repo}: 公開ページの版が一致しません。`);
+      // A step merged without a release keeps serving its published version.
+      const expected = state.entries[step.repo].withoutRelease ? state.entries[step.repo].keptVersion : step.nextVersion;
+      assert.equal(row?.[1], expected, `${step.repo}: 公開ページの版が一致しません。`);
     }
     record.complete = true;
     await writeJson(path, record);

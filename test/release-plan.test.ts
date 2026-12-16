@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
-import { createDownstreamReleasePlan, createReleasePlan, formatReleasePlan } from '../scripts/lib/release-plan.ts';
+import { createDownstreamReleasePlan, createReleasePlan, formatReleasePlan, onlyTestUpdates } from '../scripts/lib/release-plan.ts';
 import type { DashboardPackage, DashboardReport, Dependency } from '../scripts/lib/types.ts';
 
 function pkg(repo: string, changes: Partial<DashboardPackage> = {}): DashboardPackage {
@@ -172,7 +172,7 @@ test('a dependent with its own commits still takes a minor even when a dependenc
   assert.equal(lib.nextVersion, '1.3.0');
 });
 
-test('a test-only dependency release alone does not publish the dependent or its own dependents', () => {
+test('a test-only range that accepts the upstream release is left alone', () => {
   const testOnly = { ...dep('editor', '^1.2.3', 'dev'), testOnly: true as const };
   const input = report(ahead('editor'), pkg('extension', { dependencies: [testOnly] }),
     pkg('app', { dependencies: [dep('extension', '^1.2.3')] }));
@@ -183,6 +183,27 @@ test('a test-only dependency release alone does not publish the dependent or its
   assert.deepEqual(step('extension').dependencyUpdates, []);
   assert.equal(step('app').action, 'none');
   assert.deepEqual(plan.publishTargets.map(t => t.name), ['@family/editor']);
+});
+
+test('a stale test-only dependency is updated, but its dependents do not follow a release that is never made', () => {
+  // A library: its own exact pins would be relaxed if it published.
+  const testOnly = { ...dep('runtime', '1.2.3', 'dev'), testOnly: true as const };
+  const extension = pkg('extension', { dependencies: [testOnly, dep('core', '1.2.3')] });
+  delete extension.application;
+  const runtime = pkg('runtime');
+  runtime.npm = { ...runtime.npm!, latest: '1.2.6', versions: ['1.2.3', '1.2.6'] };
+  const input = report(runtime, pkg('core'), extension, pkg('app', { dependencies: [dep('extension', '1.2.3')] }));
+  for (const plan of [createDownstreamReleasePlan(input, 'runtime'), createReleasePlan(input, 'app')]) {
+    const step = (repo: string) => plan.steps.find(s => s.repo === repo)!;
+    assert.equal(step('extension').action, 'publish');
+    assert.deepEqual(step('extension').reasons, ['dependency-update']);
+    assert.deepEqual(step('extension').dependencyUpdates.map(u => [u.field, u.name, u.from, u.to, u.source, u.testOnly]),
+      [['devDependencies', '@family/runtime', '1.2.3', '1.2.6', 'published', true]], 'no pin is relaxed for a merge without a release');
+    assert.equal(onlyTestUpdates(step('extension')), true);
+    assert.equal(step('app').action, 'none', 'the dependent keeps the published version');
+    assert.deepEqual(step('app').dependencyUpdates, []);
+    assert.match(formatReleasePlan(plan), /テスト専用の依存の更新だけ: 版を上げずにmerge/u);
+  }
 });
 
 test('a test-only range is raised together when the dependent publishes for another reason', () => {
@@ -198,17 +219,14 @@ test('a test-only range is raised together when the dependent publishes for anot
   ]);
 });
 
-test('a blocked test-only upstream does not block a dependent that is not publishing', () => {
+test('a blocked test-only upstream blocks its dependent like any other dependency', () => {
   const testOnly = { ...dep('editor', '^1.2.3', 'dev'), testOnly: true as const };
   const blocked = pkg('editor', { errors: ['collection failed'] });
-  const plan = createReleasePlan(report(blocked, pkg('extension', { dependencies: [testOnly] })), 'extension');
-  const extension = plan.steps.find(s => s.repo === 'extension')!;
-  assert.equal(extension.action, 'none');
-  assert(!extension.issues.some(i => i.code === 'upstream-blocked'));
-  const ahead2 = ahead('extension', { dependencies: [testOnly] });
-  const publishing = createReleasePlan(report(blocked, ahead2), 'extension').steps.find(s => s.repo === 'extension')!;
-  assert(publishing.issues.some(i => i.code === 'upstream-blocked'));
-  assert.equal(publishing.action, 'blocked');
+  for (const extension of [pkg('extension', { dependencies: [testOnly] }), ahead('extension', { dependencies: [testOnly] })]) {
+    const step = createReleasePlan(report(blocked, extension), 'extension').steps.find(s => s.repo === 'extension')!;
+    assert(step.issues.some(i => i.code === 'upstream-blocked'));
+    assert.equal(step.action, 'blocked');
+  }
 });
 
 test('testOnly is accepted in snapshots only on dev dependencies', () => {
@@ -231,14 +249,15 @@ test('a test-only cycle uses a compatible published fixture independently of roo
   assert.equal(JSON.stringify(input), before);
 });
 
-test('a test-only cycle keeps a compatible published fixture when latest leaves the pinned range', () => {
+test('a test-only cycle follows the newest published fixture, also beyond the pinned range', () => {
   const fixture = {...dep('dialog', '1.2.3', 'dev'), testOnly: true as const};
   const dialog = pkg('dialog', {dependencies: [dep('loader', '^1.2.3', 'peer')]});
-  dialog.npm = {...dialog.npm!, latest: '2.0.0', versions: ['1.2.2', '2.0.0', '1.2.3']};
+  dialog.npm = {...dialog.npm!, latest: '2.0.0', versions: ['1.2.2', '2.0.0', '1.2.3', '2.1.0-rc.1']};
   const plan = createReleasePlan(report(pkg('loader', {dependencies: [fixture]}), dialog), 'loader');
   assert.equal(plan.ready, true);
-  assert(plan.steps[0].issues.some(i => i.code === 'test-only-cycle-baseline' && i.message.includes('1.2.3')));
-  assert.deepEqual(plan.steps[0].dependencyUpdates, []);
+  assert(plan.steps[0].issues.some(i => i.code === 'test-only-cycle-baseline' && i.message.includes('2.0.0')));
+  assert.deepEqual(plan.steps[0].dependencyUpdates.map(u => [u.from, u.to, u.source, u.testOnly]), [['1.2.3', '2.0.0', 'published', true]]);
+  assert.equal(onlyTestUpdates(plan.steps[0]), true, 'the loader merges the fixture update without a release');
 });
 
 test('a cycle fixture stays on the published version when both packages have other release reasons', () => {
@@ -261,13 +280,33 @@ test('an unavailable or incompatible published fixture does not bypass cycle det
     {...dialog, errors: ['collection failed']},
     {...dialog, npm: {...dialog.npm!, published: false}},
     {...dialog, npm: {...dialog.npm!, versions: undefined}},
-    {...dialog, npm: {...dialog.npm!, latest: '2.0.0', versions: ['2.0.0']}},
     {...dialog, npm: {...dialog.npm!, latest: '1.2.4-rc.1', versions: ['1.2.4-rc.1']}},
     {...dialog, npm: {...dialog.npm!, name: '@family/renamed'}},
   ];
   for (const upstream of variants) {
     assert.throws(() => createReleasePlan(report(pkg('loader', {dependencies: [fixture]}), upstream), 'loader'), /循環依存/);
   }
+});
+
+test('commits ahead that only merged dependency updates without a release are no change of the package', () => {
+  const merged = (dependencyMergesAhead: number) => {
+    const result = ahead('lib', { dependencies: [dep('core', '1.2.3')] });
+    result.revision = { ...result.revision!, dependencyMergesAhead };
+    return result;
+  };
+  const core = ahead('core');
+  const only = createDownstreamReleasePlan(report(core, merged(2)), 'core').steps.find(s => s.repo === 'lib')!;
+  assert.equal(only.sourceChanges, 'none');
+  assert.deepEqual(only.reasons, ['dependency-update']);
+  assert.equal(only.versionChange, 'patch');
+  const mixed = createDownstreamReleasePlan(report(core, merged(1)), 'core').steps.find(s => s.repo === 'lib')!;
+  assert.equal(mixed.sourceChanges, 'ahead');
+  assert.deepEqual(mixed.reasons, ['dependency-update', 'commits-ahead']);
+  // As a root, merges without a release alone give nothing to publish.
+  assert.equal(createReleasePlan(report(pkg('core'), merged(2)), 'lib').steps.find(s => s.repo === 'lib')!.action, 'none');
+  const bad = merged(2);
+  bad.revision = { ...bad.revision!, dependencyMergesAhead: -1 };
+  assert.throws(() => createReleasePlan(report(pkg('core'), bad), 'lib'), /パッケージ情報が不正/);
 });
 
 test('ordinary development and production cycles remain errors even alongside a test-only edge', () => {
