@@ -26,6 +26,11 @@ export interface DependencyUpdate {
    * It is never a reason to publish by itself.
    */
   pinRelaxed?: true;
+  /**
+   * The dependency is declared test-only (`testOnlyDependencies`): updating it never changes the published
+   * artifact, so a step with only such updates merges them without a release and its dependents do not follow it.
+   */
+  testOnly?: true;
 }
 
 /** A dependency whose current specification already accepts the upstream version, so it is left alone. */
@@ -94,6 +99,15 @@ const text = (value: unknown): value is string => typeof value === 'string' && v
 const strings = (value: unknown): value is string[] => Array.isArray(value) && value.every(text);
 const nullableText = (value: unknown) => value == null || text(value);
 
+/**
+ * The step is planned only for updates of test-only dependencies. Its artifact stays what the registry serves,
+ * so the executor merges the updates without a release, and its dependents keep its published version.
+ */
+export function onlyTestUpdates(step: Pick<PackagePlan, 'reasons' | 'dependencyUpdates'>): boolean {
+  return step.reasons.length > 0 && step.reasons.every((reason) => reason === 'dependency-update') &&
+    step.dependencyUpdates.length > 0 && step.dependencyUpdates.every((update) => update.testOnly === true);
+}
+
 /** Validate the fields consumed by the planner; leave dashboard-only fields alone. */
 function snapshot(value: unknown): DashboardReport {
   if (!object(value) || !text(value.owner) || !text(value.scope) ||
@@ -114,6 +128,8 @@ function snapshot(value: unknown): DashboardReport {
         (pkg.npm.versions !== undefined && !strings(pkg.npm.versions)))) throw invalid();
     if (pkg.revision != null && (!object(pkg.revision) || !STATES.includes(String(pkg.revision.state)) ||
         (pkg.revision.aheadBy != null && (!Number.isInteger(pkg.revision.aheadBy) || Number(pkg.revision.aheadBy) < 0)) ||
+        (pkg.revision.dependencyMergesAhead != null && (!Number.isInteger(pkg.revision.dependencyMergesAhead) ||
+          Number(pkg.revision.dependencyMergesAhead) < 0)) ||
         (pkg.revision.head != null && (!object(pkg.revision.head) || !text(pkg.revision.head.oid))) ||
         (pkg.revision.tag != null && (!object(pkg.revision.tag) || !text(pkg.revision.tag.name) ||
           !nullableText(pkg.revision.tag.oid))))) throw invalid();
@@ -265,13 +281,16 @@ function createPlan(input: unknown, targets: readonly string[], downstream: bool
     });
   }
   function publishedTestBaseline(pkg: DashboardPackage, dep: Dependency, upstream: DashboardPackage): string | null {
-    // A published fixture can break release ordering without changing the dependency graph.
+    // A published fixture can break release ordering without changing the dependency graph. The fixture follows
+    // the newest stable release like any other dependency; only the release planned in this run is out of reach.
     if (!dep.testOnly || dep.kind !== 'dev' || dep.local || pkg.repo === upstream.repo || upstream.errors.length ||
         !upstream.npm?.published || upstream.npm.name !== dep.name || !upstream.npm.versions ||
         !semver.validRange(dep.range) ||
         !dependsOn(upstream, pkg.repo)) return null;
-    return semver.maxSatisfying(upstream.npm.versions.filter((version) =>
-      semver.valid(version) && !semver.prerelease(version)), dep.range);
+    const stable = upstream.npm.versions.filter((version) => semver.valid(version) && !semver.prerelease(version));
+    const latest = upstream.npm.latest;
+    if (latest && stable.includes(latest)) return latest;
+    return stable.sort(semver.rcompare)[0] ?? null;
   }
   function visit(pkg: DashboardPackage): void {
     if (done.has(pkg.repo)) return;
@@ -389,27 +408,27 @@ function planPackage(
   } else if (step.headSha && tag?.oid === step.headSha) {
     step.sourceChanges = 'none';
   } else if (pkg.revision?.state === 'unreleased') {
-    if (pkg.revision.aheadBy != null && pkg.revision.aheadBy > 0) {
+    // Commits that only merged dependency updates without a release (the executor's own, its artifact proven
+    // equal to the published one) are not changes of the package's own.
+    if (pkg.revision.aheadBy != null && pkg.revision.aheadBy > 0 && pkg.revision.dependencyMergesAhead === pkg.revision.aheadBy) {
+      step.sourceChanges = 'none';
+    } else if (pkg.revision.aheadBy != null && pkg.revision.aheadBy > 0) {
       step.sourceChanges = 'ahead';
     } else issue('revision-review', 'タグとHEADが異なりますが、先行コミット数が不明なためソース変更は未判定です。', 'warning');
   }
 
-  // A test-only dependency's release is not a reason to publish. Its update is held here and
-  // applied only when this package is published for another reason.
-  const deferred: {update?: PackagePlan['dependencyUpdates'][number]; issues: (() => void)[]}[] = [];
   for (const dep of (pkg.dependencies ?? []).filter((dep) => dep.family && !keepDependencies)) {
     const upstream = names.get(dep.name)!;
     const baseline = testOnlyBaselines.get(dep.name);
     const upstreamPlan = planned.get(upstream.repo);
-    const held = dep.testOnly ? {issues: [] as (() => void)[]} as (typeof deferred)[number] : null;
-    if (held) deferred.push(held);
-    const later = (record: () => void) => held ? held.issues.push(record) : record();
-    if (baseline) issue('test-only-cycle-baseline', `${dep.name}: 循環するテスト専用依存は公開済み ${baseline} を使い、公開予定版へ伝播しません。`, 'warning');
-    if (!baseline && upstreamPlan?.action === 'blocked') later(() => issue('upstream-blocked', `${dep.name}: 上流の計画に未解決事項があります。`));
-    const plannedRelease = !baseline && isPublishable(upstream) && upstreamPlan !== undefined && upstreamPlan.versionChange !== 'none';
+    if (baseline) issue('test-only-cycle-baseline', `${dep.name}: 循環するテスト専用依存は公開済みの最新版 ${baseline} を使い、この計画の公開予定版へは伝播しません。`, 'warning');
+    if (!baseline && upstreamPlan?.action === 'blocked') issue('upstream-blocked', `${dep.name}: 上流の計画に未解決事項があります。`);
+    // An upstream that only merges test-only updates keeps serving its published version.
+    const plannedRelease = !baseline && isPublishable(upstream) && upstreamPlan !== undefined && upstreamPlan.versionChange !== 'none' &&
+      !onlyTestUpdates(upstreamPlan);
     const version = baseline ?? (plannedRelease ? upstreamPlan?.nextVersion : upstreamPlan?.publishedVersion);
     if (!version || !semver.valid(version)) {
-      later(() => issue('upstream-unavailable', `${dep.name}: 利用できる公開版または公開予定版がありません。`));
+      issue('upstream-unavailable', `${dep.name}: 利用できる公開版または公開予定版がありません。`);
       continue;
     }
     if (referenceOnly || (affected && !affected.has(upstream.repo))) continue;
@@ -425,7 +444,7 @@ function planPackage(
     const match = /^(\^|~)?(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?)$/.exec(range);
     const simple = match && semver.valid(match[2]) ? match : null;
     if (simple && semver.gt(simple[2], version)) {
-      later(() => issue('dependency-ahead', `${dep.name}: 依存指定 ${range} が解析結果の ${version} より新しいため下げられません。`));
+      issue('dependency-ahead', `${dep.name}: 依存指定 ${range} が解析結果の ${version} より新しいため下げられません。`);
       continue;
     }
     if (simple && range === `${simple[1] ?? ''}${version}`) continue;
@@ -440,10 +459,10 @@ function planPackage(
       to = version;
       review('git-to-npm', `${dep.name}: Git参照をnpm版 ${version} に置換する案です。Git固有の変更・配布内容の同等性は未検証です。`);
     }
-    const update = { field, name: dep.name, upstreamRepo: upstream.repo, from: dep.range, to, targetVersion: version, source };
-    if (to === null) later(() => issue('range-review', `${dep.name}: ${dep.kind === 'peer' ? 'peer互換性' : '依存指定'} ${range} → ${version} の変更方法を確認してください。`));
-    if (held) held.update = update;
-    else step.dependencyUpdates.push(update);
+    const update = { field, name: dep.name, upstreamRepo: upstream.repo, from: dep.range, to, targetVersion: version, source,
+      ...(dep.testOnly ? { testOnly: true as const } : {}) };
+    if (to === null) issue('range-review', `${dep.name}: ${dep.kind === 'peer' ? 'peer互換性' : '依存指定'} ${range} → ${version} の変更方法を確認してください。`);
+    step.dependencyUpdates.push(update);
   }
   if (step.dependencyUpdates.length) step.reasons.push('dependency-update');
   // Unreleased commits ride along with a dependency release; under dependenciesOnly they never start one.
@@ -461,12 +480,6 @@ function planPackage(
   const prepared = Boolean(current && published && semver.gt(current, published) && !versions.includes(current));
   if (prepared && !referenceOnly) {
     step.reasons.push('prepared-version');
-  }
-  if (step.reasons.length) {
-    for (const entry of deferred) {
-      if (entry.update) step.dependencyUpdates.push(entry.update);
-      for (const record of entry.issues) record();
-    }
   }
 
   if (step.reasons.length && current) {
@@ -500,7 +513,10 @@ function planPackage(
     }
   }
   // Relaxing pins is a dependency change too; keepDependencies leaves them for the next dependency release.
-  if (step.nextVersion && isPublishable(pkg) && !keepsExactPins(pkg) && !keepDependencies) relaxExactPins(pkg, step, names);
+  // A step with only test-only updates is no release, so its pins wait for the next one.
+  if (step.nextVersion && isPublishable(pkg) && !keepsExactPins(pkg) && !keepDependencies && !onlyTestUpdates(step)) {
+    relaxExactPins(pkg, step, names);
+  }
   if (pkg.github?.isArchived && step.nextVersion) issue('archived', 'アーカイブ済みrepoの変更・公開は計画できません。');
   if (step.issues.some((entry) => entry.severity === 'blocker')) step.action = 'blocked';
   else if (step.nextVersion || step.dependencyUpdates.length) step.action = isPublishable(pkg) ? 'publish' : 'update-only';
@@ -524,6 +540,7 @@ export function formatReleasePlan(plan: ReleasePlan): string {
       `   ソース変更: ${sourceLabels[step.sourceChanges]}`,
       `   version: ${step.currentVersion ?? 'なし'} → ${step.nextVersion ?? step.currentVersion ?? 'なし'} (${step.versionChange}) / npm: ${step.publishedVersion ?? '未公開・対象外'}`,
       `   理由: ${step.reasons.join(', ') || '計画上の変更なし'}`);
+    if (onlyTestUpdates(step)) lines.push('   テスト専用の依存の更新だけ: 版を上げずにmergeし、公開しません。依存元は公開済みの版のまま');
     for (const update of step.dependencyUpdates) {
       lines.push(`   ${update.field}.${update.name}: ${update.from} → ${update.to ?? '要確認'} (対象 ${update.targetVersion}, ${update.source}${update.pinRelaxed ? ', 固定を範囲へ' : ''})`);
     }

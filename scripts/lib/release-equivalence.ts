@@ -8,7 +8,8 @@ import { join, relative, sep } from 'node:path';
  * A step that only follows a dependency update is often rebuilt into the same artifact: the family's
  * bundles embed their own version and the pnpm store path of each bundled dependency, and nothing else
  * changes. Publishing such a version gives users nothing, and every dependent then follows it, so the
- * executor cancels the step instead. These rules decide what "the same" means.
+ * executor merges the dependency updates without a release instead (the version stays, nothing is published).
+ * These rules decide what "the same" means.
  *
  * - `package.json`: compared as data without `version`, `devDependencies` and `gitHead`. A changed
  *   `dependencies`, `peerDependencies` or `optionalDependencies` range is a difference, because it

@@ -285,7 +285,10 @@ for (const { privatePackage, interruption, prepared, withoutNext = false } of li
   } finally { await rm(root, { recursive: true, force: true }); }
 });
 
-for (const changed of [false, true]) test(`a dependency-only step is cancelled when its artifact equals the published one (code changed=${changed})`, async () => {
+const equivalenceCases = [
+  { changed: false, testOnly: false }, { changed: true, testOnly: false }, { changed: false, testOnly: true },
+];
+for (const { changed, testOnly } of equivalenceCases) test(`a dependency-only step merges its updates without a release when its artifact equals the published one (code changed=${changed}, test-only=${testOnly})`, async () => {
   const root = await mkdtemp(join(tmpdir(), 'release-equivalent-'));
   const gitEnv = { GIT_CONFIG_GLOBAL: '/dev/null', GIT_AUTHOR_NAME: 'Release Test', GIT_AUTHOR_EMAIL: 'release@example.invalid', GIT_COMMITTER_NAME: 'Release Test', GIT_COMMITTER_EMAIL: 'release@example.invalid' };
   const git = (args: string[], cwd?: string) => runCommand(['git', ...args], { cwd, env: gitEnv });
@@ -298,6 +301,7 @@ for (const changed of [false, true]) test(`a dependency-only step is cancelled w
       devDependencies: { '@family/editor': editor } }, null, 2) + '\n';
     await writeFile(join(checkout, 'package.json'), manifest('1.0.0', '^0.11.4'));
     await writeFile(join(checkout, 'tool.js'), '// @family/tool 1.0.0\nexport const value = 1;\n');
+    await writeFile(join(checkout, 'README.md'), 'npm install @family/tool@1.0.0\n');
     await git(['add', '.'], checkout); await git(['commit', '-m', 'initial'], checkout);
     const sha = await git(['rev-parse', 'HEAD'], checkout);
     // What the registry serves for 1.0.0.
@@ -308,15 +312,21 @@ for (const changed of [false, true]) test(`a dependency-only step is cancelled w
     const step: PackagePlan = { repo: 'tool', repository: 'family/tool', name: '@family/tool', headSha: sha,
       currentVersion: '1.0.0', publishedVersion: '1.0.0', nextVersion: '1.0.1', versionChange: 'patch',
       sourceChanges: 'none', action: 'publish', reasons: ['dependency-update'], issues: [],
-      dependencyUpdates: [{ field: 'devDependencies', name: '@family/editor', upstreamRepo: 'editor', from: '^0.11.4', to: '^0.11.5', targetVersion: '0.11.5', source: 'published' }] };
+      dependencyUpdates: [{ field: 'devDependencies', name: '@family/editor', upstreamRepo: 'editor', from: '^0.11.4', to: '^0.11.5', targetVersion: '0.11.5', source: 'published',
+        ...(testOnly ? { testOnly: true as const } : {}) }] };
     const profile = { npm: ['fixture-npm'], install: [['fixture-install']], verify: [['fixture-verify']], publish: { mode: 'cli' as const, provenance: false } };
     const entry: ExecutionEntry = { phase: 'preflight' as never };
     const packed: string[] = [];
+    const built: string[] = [];
+    let saves = 0;
     const runner: Runner = async (command, options) => {
       if (command[0] === 'git') return runCommand(command, { ...options, env: gitEnv });
       if (command[0] === 'fixture-install' || command[0] === 'fixture-verify') {
+        const version = options!.env!.RELEASE_VERSION!;
+        assert.equal(JSON.parse(await readFile(join(options!.cwd!, 'package.json'), 'utf8')).version, version);
         if (command[0] === 'fixture-install') {
-          await writeFile(join(options!.cwd!, 'tool.js'), `// @family/tool 1.0.1\nexport const value = ${changed ? 2 : 1};\n`);
+          built.push(version);
+          await writeFile(join(options!.cwd!, 'tool.js'), `// @family/tool ${version}\nexport const value = ${changed ? 2 : 1};\n`);
         }
         return '';
       }
@@ -334,21 +344,54 @@ for (const changed of [false, true]) test(`a dependency-only step is cancelled w
       packed.push(source === published ? 'published' : 'candidate');
       return JSON.stringify([{ filename }]);
     };
+    const state = { schemaVersion: 1 as const, digest: 'c'.repeat(64), entries: { tool: entry } as Record<string, ExecutionEntry> };
     const driver = new GithubNpmReleaseDriver(workspace, { schemaVersion: 1, repositories: { 'family/tool': profile } },
-      { schemaVersion: 1, digest: 'c'.repeat(64), entries: { tool: entry } }, async () => {}, runner);
+      state, async () => { saves++; }, runner);
     await driver.prepared(step, profile, entry);
-    assert.deepEqual(packed, ['published', 'candidate']);
+    assert.equal(entry.cancelled, undefined, 'the dependency updates are never dropped');
     if (changed) {
-      assert.equal(entry.cancelled, undefined);
+      assert.deepEqual(packed, ['published', 'candidate']);
+      assert.equal(entry.withoutRelease, undefined);
       assert.deepEqual(entry.artifactDifferences, ['changed tool.js']);
-      assert(entry.publication, 'a different artifact goes on to publication');
-    } else {
-      assert.match(entry.cancelled!, /公開済みの1\.0\.0と同じ/);
-      assert.equal(entry.keptVersion, '1.0.0', 'dependents are retargeted to the version kept on the registry');
-      assert.deepEqual(entry.artifactDifferences, []);
-      assert.equal(entry.publication, undefined);
+      assert.equal(entry.publication!.title, 'chore(release): prepare @family/tool 1.0.1', 'a different artifact goes on to publication');
+      assert.deepEqual(built, ['1.0.1']);
+      return;
     }
+    if (testOnly) {
+      assert.deepEqual(packed, [], 'test-only updates need no comparison');
+      assert.match(entry.withoutRelease!, /テスト専用の依存の更新だけ/u);
+      assert.deepEqual(built, ['1.0.0'], 'built once, on the current version');
+    } else {
+      assert.deepEqual(packed, ['published', 'candidate']);
+      assert.match(entry.withoutRelease!, /公開済みの1\.0\.0と同じ/u);
+      assert.deepEqual(entry.artifactDifferences, []);
+      assert.deepEqual(built, ['1.0.1', '1.0.0'], 'the release candidate is given up and the merge built on the current version');
+    }
+    assert.equal(entry.keptVersion, '1.0.0', 'dependents are retargeted to the version kept on the registry');
+    assert(saves > 0);
+    // The candidate: the input commit with the dependency updates, on the version already published.
+    assert.equal(await git(['rev-parse', 'HEAD'], checkout), entry.commit);
+    assert.equal(await git(['rev-parse', 'HEAD^'], checkout), sha);
+    assert.equal(await git(['log', '-1', '--format=%s'], checkout), 'chore(deps): update dependencies of @family/tool without a release');
+    assert.equal(await git(['show', 'HEAD:package.json'], checkout) + '\n', manifest('1.0.0', '^0.11.5'));
+    assert.equal(await git(['show', 'HEAD:README.md'], checkout), 'npm install @family/tool@1.0.0', 'no version pin moves');
+    assert.equal(entry.publication!.title, 'chore(deps): update dependencies of @family/tool without a release');
+    assert.match(entry.publication!.body, /版は1\.0\.0のままで、公開しない/u);
+    assert.equal(entry.extraArtifacts, undefined);
     assert(!(await readdir(workspace)).some(name => name.startsWith('compare-')), 'the comparison leaves nothing behind');
+
+    // Nothing is tagged, released or published; npm is never asked.
+    const quiet = new GithubNpmReleaseDriver(workspace, { schemaVersion: 1, repositories: { 'family/tool': profile } },
+      state, async () => {}, async command => { throw new Error(`Unexpected command: ${command.join(' ')}`); });
+    for (const phase of ['tagged', 'released', 'published'] as const) await quiet[phase](step, profile, entry);
+
+    // A dependent that waited for 1.0.1 follows the kept 1.0.0 instead; its range already reaches it.
+    const app: PackagePlan = { ...step, repo: 'app', repository: 'family/app', name: '@family/app', reasons: ['dependency-update'],
+      dependencyUpdates: [{ field: 'dependencies', name: '@family/tool', upstreamRepo: 'tool', from: '^1.0.0', to: '^1.0.1', targetVersion: '1.0.1', source: 'planned' }] };
+    const appEntry: ExecutionEntry = { phase: 'preflight' as never };
+    state.entries.app = appEntry;
+    await quiet.prepared(app, profile, appEntry);
+    assert.match(appEntry.cancelled!, /更新するものがありません/u);
   } finally { await rm(root, { recursive: true, force: true }); }
 });
 
@@ -415,4 +458,36 @@ for (const { declared, lateCheck = false, baseMoved = false } of cases) test(`a 
     assert(saves > 0, 'the accepted local verification is recorded');
   }
   assert(events.indexOf('base') < events.indexOf('merge'), 'the base is confirmed unchanged before merging');
+});
+
+test('a step merged without a release completes on its merge alone: the base carries the current version, npm is not asked', async () => {
+  const input = 'a'.repeat(40), candidate = 'b'.repeat(40), merge = 'c'.repeat(40);
+  const step: PackagePlan = { repo: 'tool', repository: 'family/tool', name: '@family/tool', headSha: input,
+    currentVersion: '1.0.0', publishedVersion: '1.0.0', nextVersion: '1.0.1', versionChange: 'patch',
+    sourceChanges: 'none', action: 'publish', reasons: ['dependency-update'], issues: [], dependencyUpdates: [] };
+  const profile = { install: [['fixture-install']], verify: [['fixture-verify']], publish: { mode: 'tag-workflow' as const, workflow: 'release.yml' } };
+  for (const version of ['1.0.0', '1.0.1']) {
+    const entry: ExecutionEntry = { phase: 'published', base: 'main', branch: 'codex/release/tool-1.0.1-cccccccc', commit: candidate, pr: 7,
+      mergeCommit: merge, withoutRelease: '成果物が公開済みの1.0.0と同じ', keptVersion: '1.0.0' };
+    const asked: string[] = [];
+    const runner: Runner = async command => {
+      asked.push(command.slice(0, 3).join(' '));
+      if (command[0] === 'git') return '';
+      assert.deepEqual(command.slice(0, 4), ['gh', 'api', '--method', 'GET'], 'no npm, tag or release request');
+      const path = command.at(-1)!;
+      if (path === `repos/family/tool/contents/package.json?ref=${merge}`) {
+        return JSON.stringify({ encoding: 'base64', content: Buffer.from(JSON.stringify({ name: '@family/tool', version })).toString('base64') });
+      }
+      if (path === 'repos/family/tool/pulls/7') return JSON.stringify({ merged: true, merge_commit_sha: merge, head: { sha: candidate }, base: { ref: 'main' } });
+      throw new Error(`Unexpected request: ${path}`);
+    };
+    const driver = new GithubNpmReleaseDriver('/unused', { schemaVersion: 1, repositories: { 'family/tool': profile } },
+      { schemaVersion: 1, digest: 'c'.repeat(64), entries: { tool: entry } }, async () => {}, runner);
+    if (version === '1.0.1') {
+      await assert.rejects(driver.complete(step, profile, entry), /name\/version/u, 'a merge that moved the version is not one without a release');
+      continue;
+    }
+    await driver.complete(step, profile, entry);
+    assert(asked.includes('git worktree prune'), 'the task branch is cleaned up as after any merge');
+  }
 });

@@ -265,9 +265,10 @@ npm run --silent bump -- turbowarp-title-menu --json > /tmp/release-plan.json
   理由にならず、版上げの種類も変えません。アプリ（`application: true`、`apps`・`foundation` カテゴリ）
   は完全固定のまま残し、peer とプレリリース版への固定も変えません。
 - package.json の `turbowarpPlus.testOnlyDependencies` に名前を挙げた devDependencies は、
-  テスト専用の依存として扱います。その依存先の公開だけでは、依存元を公開の対象にしません。
-  依存元が別の理由（先行コミット、ほかの依存の更新など）で公開されるときに、範囲が対象版を
-  含まなければ一緒に下限を更新します。同じ宣言は catalog.yaml の各リポジトリの `testOnlyDependencies` にも書けます。
+  テスト専用の依存として扱います。ほかの依存と同じく最新へ更新しますが、テスト専用の依存の
+  更新だけで計画に入った依存元は公開しません。executor が版を上げずに更新を merge し、その依存元の
+  依存元は公開済みの版のままです。循環を作るテスト専用の依存は、公開済みの最新の安定版を使います
+  （`test-only-cycle-baseline`）。同じ宣言は catalog.yaml の各リポジトリの `testOnlyDependencies` にも書けます。
   リポジトリにコミットすると、それ自体が公開の理由になるので、既存のリポジトリには
   catalog.yaml での宣言を使います。devDependencies にない名前や、通常依存・peer にもある
   名前は、collect がエラーとして報告します。

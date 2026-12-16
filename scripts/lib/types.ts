@@ -176,6 +176,11 @@ export interface RevisionStatus {
   tag: { name: string; oid: string | null; committedDate: string | null } | null;
   release: Release | null;
   aheadBy: number | null;
+  /**
+   * How many of the `aheadBy` commits only merged dependency updates without a release (the release executor's
+   * `chore(deps): update dependencies of <name> without a release`). Omitted when the commits could not be listed.
+   */
+  dependencyMergesAhead?: number;
   upstream?: { repository: string; branch: string; head: string; aheadBy: number | null; behindBy: number | null };
 }
 

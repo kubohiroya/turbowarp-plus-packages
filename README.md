@@ -311,9 +311,11 @@ publish to npm. There is no `--apply` option.
   prerelease pins stay exact. Preserve complex ranges that include the target;
   leave unsupported complex ranges, workspace references and aliases blocked.
 - Treat the devDependencies named in package.json `turbowarpPlus.testOnlyDependencies`
-  as test-only. Their releases alone do not make the dependent a publish target;
-  the range is raised, if it excludes the target, when the dependent is published
-  for another reason. The
+  as test-only. They are updated like any other dependency, but a dependent planned
+  only for such updates is not released: the executor merges the updates without
+  changing its version or publishing, and its own dependents keep its published
+  version. A test-only dependency that closes a cycle follows the newest stable
+  published version (`test-only-cycle-baseline`). The
   same declaration can be made as `testOnlyDependencies` for the repository in
   catalog.yaml, which avoids a repository commit that would itself be a reason
   to publish. Collect reports a name that is not a devDependency, or that is

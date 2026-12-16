@@ -51,6 +51,13 @@ export interface ExecutionEntry {
   cancelled?: string;
   /** For a cancelled step: the published version its dependents keep using instead of the cancelled release. */
   keptVersion?: string;
+  /**
+   * Why the step merges its dependency updates without a release: its artifact equals the published version, or
+   * it updates test-only dependencies only. The version stays, nothing is tagged, released or published, and its
+   * dependents keep `keptVersion`. The merge commit is titled so that the next collection does not count it as a
+   * change of the package's own.
+   */
+  withoutRelease?: string;
   /** For a step that only follows dependency updates: how its artifact differs from the published version. */
   artifactDifferences?: string[];
   /** Set when no CI ran on the candidate and the executor's own verification was accepted in its place. */

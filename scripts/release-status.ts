@@ -16,11 +16,12 @@ try {
     const rows = plan.steps.map(step => {
       const entry = state.entries[step.repo];
       return { repository: step.repository, phase: entry?.phase ?? 'pending',
-        status: entry?.error ? 'failed' : entry?.cancelled ? 'cancelled' : entry?.phase === 'complete' ? 'complete' :
+        status: entry?.error ? 'failed' : entry?.cancelled ? 'cancelled' : entry?.phase === 'complete' ? (entry.withoutRelease ? 'merged-without-release' : 'complete') :
           entry?.phase === 'prepared' ? 'approval' : step.dependencyUpdates.some(u => {
             const upstream = state.entries[u.upstreamRepo];
             return upstream && upstream.phase !== 'complete' && !upstream.cancelled;
-          }) ? 'dependency' : 'pending', error: entry?.error, pr: entry?.prUrl, release: entry?.releaseUrl };
+          }) ? 'dependency' : 'pending', error: entry?.error, pr: entry?.prUrl, release: entry?.releaseUrl,
+        ...(entry?.withoutRelease ? { withoutRelease: entry.withoutRelease } : {}) };
     });
     console.log(JSON.stringify({ digest: state.digest, rows }, null, 2));
   }
