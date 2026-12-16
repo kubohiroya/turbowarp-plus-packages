@@ -159,10 +159,13 @@ to the published SB3. The default destination is
 [TurboWarp-Plus-Editor](https://kubohiroya.github.io/turbowarp-plus-editor/).
 Custom extension permission prompts still apply.
 
-For projects distributed in a public source repository, such as the Pura &
-Moko courses, set `demoPath` in `catalog.yaml` to the repository-relative SB3
-path. The collector verifies the URL pinned to the collected default-branch
-commit and uses the same Demo button.
+The Pura & Moko courses set `overrides.<repo>.demoUrl` in `catalog.yaml` to the
+SB3 on each course's GitHub Pages site. Pages serves the course's latest main,
+so after a course update the Demo button opens the new version without waiting
+for the next collection. `demoPath` takes a repository-relative SB3 path and
+opens it pinned to the collected default-branch commit; that URL keeps pointing
+at the old version until the next collection, so do not use it for works that
+should open their latest version.
 
 Tutorial Works and Kamishibai Works use the same Work, Source, and Release table
 and the same GitHub Pages thumbnails as the package list. Open Development info

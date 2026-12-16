@@ -113,9 +113,11 @@ Pages上の `samples/<name>.sb3` を確認します。公開CORSとZIPの先頭�
 既定の起動先は [TurboWarp-Plus-Editor](https://kubohiroya.github.io/turbowarp-plus-editor/) です。
 機能拡張の読み込みに必要な権限確認はTurboWarp-Plus-Editor側で行います。
 
-「プラとモコの講座」など、公開リポジトリでSB3を配布する作品は、
-`catalog.yaml` の `demoPath` にリポジトリ内のパスを指定できます。収集した既定ブランチの
-コミットに固定したURLを検証し、同じ「デモ」ボタンでPlus Editorを開きます。
+「プラとモコの講座」は、`catalog.yaml` の `overrides.<repo>.demoUrl` に各講座のGitHub Pagesに
+ある公開SB3のURLを指定します。Pagesは講座のmainと同じ最新版を配るため、講座を更新すると
+次の収集を待たずに「デモ」ボタンが最新版を開きます。
+`demoPath` にリポジトリ内のパスを指定すると、収集した既定ブランチのコミットに固定したURLを
+開きます。固定したURLは次の収集まで古い版を指すため、最新版を見せる作品には使いません。
 
 「チュートリアル作品」と「紙芝居作品」は、同じ「作品・ソース・リリース」の3列表で表示します。
 GitHub Pagesのサムネイルはパッケージ一覧と共通です。Issue・PR・リビジョン・
