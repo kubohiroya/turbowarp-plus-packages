@@ -72,6 +72,75 @@ test('all target preflights finish before the first prepare', async () => {
   } finally { await rm(root, { recursive: true, force: true }); }
 });
 
+function splitDriver(events: string[], fail: string[] = [], timing?: { inFlight: number; max: number }): ReleaseDriver {
+  const driver = fakeDriver(events) as unknown as Record<string, unknown>;
+  const record = (phase: string) => async (step: PackagePlan) => {
+    if (timing) { timing.inFlight++; timing.max = Math.max(timing.max, timing.inFlight); }
+    await new Promise(done => setTimeout(done, 5));
+    if (timing) timing.inFlight--;
+    events.push(`${step.repo}:${phase}`);
+    if (fail.includes(`${step.repo}:${phase}`)) throw new Error(`${step.repo}: injected ${phase} failure`);
+  };
+  driver.check = record('check');
+  driver.checkout = record('checkout');
+  driver.preflight = async () => { throw new Error('preflight must not run when check and checkout exist'); };
+  return driver as unknown as ReleaseDriver;
+}
+
+function manyTargets(count: number) {
+  const { plan, config } = fixture();
+  const [template] = plan.steps;
+  const steps = Array.from({ length: count }, (_, index) => ({ ...template, repo: `t${index}`, repository: `family/t${index}`,
+    name: `@family/t${index}`, headSha: String(index % 10).repeat(40), dependencyUpdates: [] }));
+  return {
+    plan: { ...plan, steps, order: steps.map(step => step.repo),
+      publishTargets: steps.map(step => ({ repository: step.repository, name: step.name, version: '1.1.0', tag: 'v1.1.0', headSha: step.headSha })) },
+    config: { ...config, repositories: Object.fromEntries(steps.map(step => [step.repository, config.repositories['family/upstream']])) },
+  };
+}
+
+test('every remote check runs, in parallel, before the first checkout is cloned', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'release-check-'));
+  try {
+    const { plan, config } = manyTargets(12);
+    const events: string[] = []; const timing = { inFlight: 0, max: 0 };
+    await executeReleasePlan(plan, config, root, () => splitDriver(events, [], timing), executionDigest(plan, config), undefined, 2);
+    const lastCheck = events.map(e => e.endsWith(':check')).lastIndexOf(true);
+    const firstCheckout = events.findIndex(e => e.endsWith(':checkout'));
+    assert.equal(events.filter(e => e.endsWith(':check')).length, 12);
+    assert(lastCheck < firstCheckout, 'no checkout before every check finished');
+    assert(timing.max > 2, 'checks run more widely than the step concurrency');
+  } finally { await rm(root, { recursive: true, force: true }); }
+});
+
+test('every failed check is reported at once and no checkout is cloned', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'release-check-fail-'));
+  try {
+    const { plan, config } = manyTargets(6);
+    const events: string[] = [];
+    await assert.rejects(executeReleasePlan(plan, config, root, () => splitDriver(events, ['t1:check', 't4:check']), executionDigest(plan, config)),
+      (error: Error) => /2件の対象/u.test(error.message) && /t1: injected/u.test(error.message) && /t4: injected/u.test(error.message));
+    assert.equal(events.filter(e => e.endsWith(':check')).length, 6, 'the other checks still ran');
+    assert(!events.some(e => e.endsWith(':checkout')));
+    const saved = JSON.parse(await readFile(join(root, 'state.json'), 'utf8'));
+    assert.match(saved.entries.t1.error, /injected check/u);
+    assert.match(saved.entries.t4.error, /injected check/u);
+    assert.equal(saved.entries.t0.error, undefined);
+  } finally { await rm(root, { recursive: true, force: true }); }
+});
+
+test('a failed checkout stops further clones before any prepare', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'release-checkout-fail-'));
+  try {
+    const { plan, config } = manyTargets(6);
+    const events: string[] = [];
+    await assert.rejects(executeReleasePlan(plan, config, root, () => splitDriver(events, ['t0:checkout']), executionDigest(plan, config), undefined, 1),
+      /t0: injected checkout/u);
+    assert.deepEqual(events.filter(e => e.endsWith(':checkout')), ['t0:checkout']);
+    assert(!events.some(e => e.endsWith(':prepared')));
+  } finally { await rm(root, { recursive: true, force: true }); }
+});
+
 test('unconfirmed inputs, incomplete profiles and reversed dependency order never execute', async () => {
   const root = await mkdtemp(join(tmpdir(), 'release-input-'));
   try {

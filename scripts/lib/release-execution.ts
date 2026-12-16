@@ -67,6 +67,12 @@ export interface ExecutionState {
 }
 export interface ReleaseDriver {
   preflight(step: PackagePlan, profile: ReleaseProfile, entry: ExecutionEntry): Promise<void>;
+  /**
+   * preflight split in two. When both are present, every target's remote check runs (in parallel) before any
+   * checkout is cloned, so a target overtaken since planning stops the run without cloning the others first.
+   */
+  check?(step: PackagePlan, profile: ReleaseProfile, entry: ExecutionEntry): Promise<void>;
+  checkout?(step: PackagePlan, profile: ReleaseProfile, entry: ExecutionEntry): Promise<void>;
   prepared(step: PackagePlan, profile: ReleaseProfile, entry: ExecutionEntry): Promise<void>;
   pushed(step: PackagePlan, profile: ReleaseProfile, entry: ExecutionEntry): Promise<void>;
   merged(step: PackagePlan, profile: ReleaseProfile, entry: ExecutionEntry): Promise<void>;
@@ -195,6 +201,18 @@ export async function runByDependencies(
   if (waiting.length) throw new Error(`依存先が終わらないため実行できません: ${waiting.map(step => step.repo).join(', ')}`);
 }
 
+/** Remote checks are a few GitHub API calls and npm views each: run this many at once. */
+const PREFLIGHT_CHECK_CONCURRENCY = 8;
+
+/** Run `task` over `items` with at most `limit` at once, in order; stop starting new ones once `stop()` is true. */
+async function eachLimited<T>(items: readonly T[], limit: number, stop: () => boolean, task: (item: T) => Promise<void>): Promise<void> {
+  let next = 0;
+  const worker = async () => {
+    while (next < items.length && !stop()) await task(items[next++]);
+  };
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
+}
+
 export async function executeReleasePlan(
   plan: ReleasePlan, config: ExecutionConfig, workspace: string,
   createDriver: (save: () => Promise<void>, state: ExecutionState) => ReleaseDriver,
@@ -235,16 +253,32 @@ export async function executeReleasePlan(
     for (const step of plan.steps) {
       const entry = Object.hasOwn(state.entries, step.repo) ? state.entries[step.repo] : { phase: 'pending' as const };
       Object.defineProperty(state.entries, step.repo, { value: entry, enumerable: true, writable: true, configurable: true });
-      progress(step.repository, 'preflight');
-      try {
-        await driver.preflight(step, config.repositories[step.repository], entry);
-        delete entry.error;
-      } catch (error) {
-        entry.error = error instanceof Error ? error.message : String(error);
-        await save();
-        throw error;
-      }
     }
+    const preflightStage = async (phase: string, limit: number, stopEarly: boolean,
+      check: (step: ReleasePlan['steps'][number], profile: ReleaseProfile, entry: ExecutionEntry) => Promise<void>) => {
+      const failures: string[] = [];
+      await eachLimited(plan.steps, limit, () => stopEarly && failures.length > 0, async step => {
+        const entry = state.entries[step.repo];
+        progress(step.repository, phase);
+        try {
+          await check(step, config.repositories[step.repository], entry);
+          delete entry.error;
+        } catch (error) {
+          entry.error = error instanceof Error ? error.message : String(error);
+          failures.push(entry.error);
+        }
+      });
+      if (failures.length) {
+        await save();
+        // Every failed check is reported at once, so a single re-plan can address all of them.
+        throw new Error(failures.length === 1 ? failures[0] : `${failures.length}件の対象がpreflightで止まりました。\n${failures.join('\n')}`);
+      }
+    };
+    if (driver.check && driver.checkout) {
+      const check = driver.check.bind(driver), checkout = driver.checkout.bind(driver);
+      await preflightStage('preflight', PREFLIGHT_CHECK_CONCURRENCY, false, check);
+      await preflightStage('checkout', concurrency, true, checkout);
+    } else await preflightStage('preflight', 1, true, driver.preflight.bind(driver));
     await save();
     if (options.prepareOnly || options.selected) {
       for (const step of plan.steps) if (state.entries[step.repo].phase === 'complete' && !state.entries[step.repo].cancelled) {

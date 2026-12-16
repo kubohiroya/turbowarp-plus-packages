@@ -272,6 +272,9 @@ peer/Git/RC変更は従来どおり明示レビューが必要です。レビュ
 ## 実行・再開・完了条件
 
 全対象のmain SHA、契約、npm、Node engine、workflowをpreflightします。
+preflightは2段です。まずGitHubとnpmの照合だけを全対象について8件ずつ並列で行い、どれかが落ちれば、落ちた対象をまとめて報告して、checkoutを1つも作らずに止まります。
+計画のあとに別の作業でmainや公開版が進んだ場合に、それまでのcloneを無駄にせず、1回の再計画で全部に対応できるようにするためです。
+照合がすべて通ってから、専用checkoutのcloneを`--concurrency`の数まで並列で行います。
 依存先の検証・PR/CI/Squash Merge・タグ/Release・公開・provenance/公開元commit/latest/next照合が完了するまで依存元へ進みません。
 依存しあわない対象は並列に進みます。同時に進める数は`--concurrency <n>`で指定します（既定4、`1`で計画の順に直列）。1つが失敗すると新しい対象は始めず、進行中の対象を区切りまで進めてから停止します。並列数は実行結果を変えないので、digestには含めません。
 
