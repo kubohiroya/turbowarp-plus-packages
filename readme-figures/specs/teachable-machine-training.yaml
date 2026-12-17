@@ -1,0 +1,8 @@
+kind: page
+url: https://kubohiroya.github.io/teachable-machine-training/
+alt:
+  en: The Teachable Machine training menu offers pose, image and audio recognition
+  ja: ポーズ・画像・音声の認識モデルを選べる Teachable Machine の学習メニュー
+clip:
+  - selector: ul
+    pad: 8
