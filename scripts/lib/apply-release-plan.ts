@@ -1,3 +1,4 @@
+import { assertAppPolicy, assertWorkManifest } from './kamishibai-release.ts';
 import { execFileSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { lstat, readFile, realpath, rename, rm, writeFile } from 'node:fs/promises';
@@ -34,6 +35,7 @@ export async function applyReleasePlan(plan: ReleasePlan, reposDir: string): Pro
   if (!plan.applyReady || plan.steps.some(step => step.issues.some(issue => issue.requiresReview))) {
     throw new Error('レビューが必要な変更案があるため、ローカル自動適用は行いません。');
   }
+  plan.steps.forEach(assertAppPolicy);
   const parent = await realpath(reposDir);
   const edits: Edit[] = [];
   for (const step of plan.steps) {
@@ -58,6 +60,7 @@ export async function applyReleasePlan(plan: ReleasePlan, reposDir: string): Pro
     if (manifest.name !== step.name || (manifest.version ?? null) !== step.currentVersion) {
       throw new Error(`${step.repo}: package.jsonのname/versionが解析結果と異なります。`);
     }
+    assertWorkManifest(manifest);
     let changed = false;
     for (const update of step.dependencyUpdates) {
       if (!update.to || manifest[update.field]?.[update.name] !== update.from) {

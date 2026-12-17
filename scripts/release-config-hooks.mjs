@@ -43,30 +43,6 @@ if (mode === 'guard') {
   }
   // Only update known version declarations; do not rewrite arbitrary tests or historical releases.
   const repo = marker.repository.split('/')[1];
-  if (repo === 'turbowarp-kamishibai-app') {
-    const path = 'test/fixtures/dsl4/release-pins.json';
-    const pins = JSON.parse(await read(path));
-    pins.release.version = manifest.version;
-    for (const field of ['extensions', 'devDependencies', 'supportDependencies']) {
-      for (const name of Object.keys(pins[field])) {
-        const installed = JSON.parse(await readFile(join(cwd, 'node_modules', name, 'package.json'), 'utf8'));
-        pins[field][name] = installed.version;
-      }
-    }
-    await writeFile(join(cwd, path), JSON.stringify(pins, null, 2) + '\n');
-    const policyPath = 'scripts/sb3/dsl4-release-policy.ts';
-    const policy = await read(policyPath);
-    const match = /^(.*-rc\.)(\d+)$/u.exec(manifest.version);
-    assert(match, 'The checked Kamishibai policy only supports the existing RC series.');
-    await writeFile(join(cwd, policyPath), policy
-      .replace(/dsl4NextReleaseVersion = '[^']+'/u, `dsl4NextReleaseVersion = '${match[1]}${Number(match[2]) + 1}'`)
-      .replace(/dsl4ReleaseBuildDate = '[^']+'/u, `dsl4ReleaseBuildDate = '${new Date().toISOString().slice(0, 10)}'`));
-    const matrixPath = 'test/fixtures/dsl4/artifact-fingerprint-matrix.json';
-    const matrix = JSON.parse(await read(matrixPath));
-    matrix.input.builder.version = manifest.version;
-    matrix.input.appShell.templateVersion = manifest.version;
-    await writeFile(join(cwd, matrixPath), JSON.stringify(matrix, null, 2) + '\n');
-  }
   if (['sb3-toolchain', 'turbowarp-camera-source', 'turbowarp-zxing', 'turbowarp-qr-display'].includes(repo)) {
     const file = 'scripts/check-repo.ts';
     const before = await read(file);
@@ -85,21 +61,8 @@ if (mode === 'guard') {
     }
     if (after !== before) await writeFile(join(cwd, file), after);
   }
-} else if (mode === 'fingerprint') {
-  assert.equal(marker.repository, 'kubohiroya/turbowarp-kamishibai-app');
-  const {createDsl4ArtifactFingerprint} = await import(pathToFileURL(join(cwd, 'dist/builder/index.js')).href);
-  const matrix = JSON.parse(await read('test/fixtures/dsl4/artifact-fingerprint-matrix.json'));
-  const pins = JSON.parse(await read('test/fixtures/dsl4/release-pins.json'));
-  pins.artifactFingerprint.expected = (await createDsl4ArtifactFingerprint(matrix.input)).integrity;
-  await writeFile(join(cwd, 'test/fixtures/dsl4/release-pins.json'), JSON.stringify(pins, null, 2) + '\n');
-} else if (mode === 'cut') {
-  const file = `release-metadata/${manifest.version}.json`;
-  const snapshot = await read(file);
-  // Frozen candidates are verified rather than regenerated on resume.
-  if (snapshot) {
-    assert.equal(JSON.parse(snapshot).version, manifest.version);
-    run(['corepack', 'pnpm', 'run', 'release:dsl4:check']);
-  } else run(['corepack', 'pnpm', 'run', 'release:dsl4:cut']);
+} else if (mode === 'kamishibai') {
+  await prepareKamishibai();
 } else if (mode === 'verify') {
   const {install, commands, files = [], npm = ['npm']} = JSON.parse(argument);
   assert(Array.isArray(install) && Array.isArray(commands) && commands.length);
@@ -145,4 +108,111 @@ if (mode === 'guard') {
   }
 } else {
   throw new Error(`Unknown release config hook: ${mode}`);
+}
+
+async function prepareKamishibai() {
+  const {name, version} = manifest;
+  assert.equal(marker.repository, 'kubohiroya/turbowarp-kamishibai-app');
+  assert.equal(name, '@kubohiroya/turbowarp-kamishibai-app');
+  assert.equal(manifest.publishConfig?.tag, 'latest');
+  assert.match(version, /^4\.0\.(0|[1-9]\d*)$/u);
+  const pnpm = script => run(['corepack', 'pnpm', 'run', script]);
+  const json = async file => JSON.parse(await readFile(join(cwd, file), 'utf8'));
+  const save = (file, value) => writeFile(join(cwd, file), JSON.stringify(value, null, 2) + '\n');
+  const pinsPath = 'test/fixtures/dsl4/release-pins.json';
+  const pins = await json(pinsPath);
+  assert.equal(pins.release.package, name);
+  assert.equal(pins.release.series, '4.0');
+  assert.equal(pins.release.channel, 'latest');
+  const notes = `docs/releases/v${version}.md`;
+  const snapshot = await read(`release-metadata/${version}.json`);
+  if (snapshot !== null) {
+    const frozen = JSON.parse(snapshot);
+    assert.equal(frozen.version, version);
+    assert.equal(frozen.state, 'frozen');
+    assert.equal(pins.release.version, version);
+    assert(await read(notes), 'Missing frozen release notes.');
+    pnpm('release:dsl4:check');
+    return;
+  }
+
+  const previous = JSON.parse(git('show', 'HEAD:package.json'));
+  assert.equal(previous.name, name);
+  const base = JSON.parse(git('show', `HEAD:${pinsPath}`)).release.version;
+  assert.match(base, /^4\.0\.\d+$/u);
+  assert(Number(version.split('.')[2]) > Number(base.split('.')[2]), 'Expected a newer patch.');
+  assert([base, version].includes(previous.version));
+  assert([base, version].includes(pins.release.version));
+  const installed = new Map([['turbowarp-kamishibai-app', version]]);
+  const changes = [];
+  for (const field of ['dependencies', 'devDependencies']) {
+    for (const [pkg, range] of Object.entries(manifest[field])) {
+      if (previous[field][pkg] !== range) changes.push(`- ${pkg}　${previous[field][pkg]} → ${range}`);
+      if (pkg.startsWith('@kubohiroya/') || Object.hasOwn(pins.supportDependencies, pkg)) {
+        const dependency = await json(`node_modules/${pkg}/package.json`);
+        assert.equal(dependency.name, pkg);
+        installed.set(pkg, dependency.version);
+      }
+    }
+  }
+  for (const field of ['extensions', 'devDependencies', 'supportDependencies']) {
+    for (const pkg of Object.keys(pins[field])) {
+      assert(installed.has(pkg), `Missing dependency ${pkg}`);
+      pins[field][pkg] = installed.get(pkg);
+      if (field !== 'supportDependencies') {
+        const range = manifest[field === 'extensions' ? 'dependencies' : field][pkg];
+        assert.equal(range, `^${installed.get(pkg)}`, `Lockfile differs from release pin for ${pkg}`);
+      }
+    }
+  }
+  pins.release.version = version;
+  await save(pinsPath, pins);
+  const contractPath = 'test/fixtures/dsl4/capability-bundle-release-contract.json';
+  const contract = await json(contractPath);
+  contract.standardArtifact.version = contract.releaseLifecycle.recommendedStableVersion = version;
+  for (const item of contract.supportPackages) {
+    assert(installed.has(item.package));
+    item.version = installed.get(item.package);
+  }
+  await save(contractPath, contract);
+  run(['corepack', 'pnpm', 'exec', 'prettier', '--write', contractPath]);
+  const matrixPath = 'test/fixtures/dsl4/artifact-fingerprint-matrix.json';
+  const matrix = await json(matrixPath);
+  matrix.input.builder.version = matrix.input.appShell.templateVersion = version;
+  await save(matrixPath, matrix);
+
+  const edit = async (file, transform) => {
+    const before = await readFile(join(cwd, file), 'utf8');
+    const after = transform(before);
+    if (before !== after) await writeFile(join(cwd, file), after);
+  };
+  await edit('scripts/sb3/dsl4-release-policy.ts', source => source
+    .replace(/dsl4NextReleaseVersion = '[^']+'/u, `dsl4NextReleaseVersion = '4.0.${Number(version.split('.')[2]) + 1}'`)
+    .replace(/dsl4ReleaseBuildDate = '[^']+'/u, `dsl4ReleaseBuildDate = '${new Date().toISOString().slice(0, 10)}'`));
+  await edit('src/builder/constants.ts', source => source.replace(/packageVersion = '[^']+'/u, `packageVersion = '${version}'`));
+  for (const file of ['src/dsl4/runtime-provenance.ts', 'scripts/sb3/dsl4-downloadable-release.ts']) {
+    await edit(file, source => source.replace(/((?:source|package): '([^']+)',\s+version: ')([^']+)'/gu,
+      (line, prefix, pkg) => installed.has(pkg) ? `${prefix}${installed.get(pkg)}'` : line));
+  }
+  await edit('LICENSES.md', source => source.replace(/^(\| (\S+) +\| )(\d+\.\d+\.\d+ +)\|/gmu,
+    (line, prefix, pkg, cell) => installed.has(pkg) ? `${prefix}${installed.get(pkg).padEnd(cell.length)}|` : line));
+  for (const file of ['README.md', 'README.ja.md']) {
+    // Keep the introduction version of each feature in the historical summary.
+    const pattern = new RegExp('(?<![0-9.])' + base.replaceAll('.', '\\.') + '(?![0-9+-]|\\.\\d)', 'gu');
+    await edit(file, source => source.split('\n').map(line =>
+      line.includes('][stable4]') ? line.replace(`[${base}`, `[${version}`) : line.replace(pattern, version)
+    ).join('\n'));
+  }
+  if (await read(notes) === null) {
+    await writeFile(join(cwd, notes), `# ${version} 紙芝居 App\n\nDSL 4.0 系のパッチです。3.2 系の作品は従来の版を維持します。\n\n` +
+      (changes.length ? `## 依存の更新\n\n${changes.join('\n')}\n\n` : '') +
+      `切り戻す場合は、利用側の固定版を ${base} に戻してください。\n`, {flag: 'wx'});
+  }
+
+  pnpm('dsl4:playback-runtime:generate');
+  pnpm('build:lib');
+  const {createDsl4ArtifactFingerprint} = await import(pathToFileURL(join(cwd, 'dist/builder/index.js')).href);
+  pins.artifactFingerprint.expected = (await createDsl4ArtifactFingerprint(matrix.input)).integrity;
+  await save(pinsPath, pins);
+  pnpm('release:dsl4:cut');
 }

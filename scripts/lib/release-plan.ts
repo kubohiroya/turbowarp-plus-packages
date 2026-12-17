@@ -1,3 +1,4 @@
+import { APP_NAME, APP_REPO, assertAppPolicy, followsApp } from './kamishibai-release.ts';
 import { createHash } from 'node:crypto';
 import semver from 'semver';
 import { DEPENDENCY_KINDS } from './dependencies.ts';
@@ -78,7 +79,7 @@ export interface ReleasePlan {
   /** Present only when one downstream plan starts from several roots. */
   targets?: string[];
   /**
-   * Dependents left out because catalog.yaml `releaseHold` says their owner releases them.
+   * Repositories excluded by a catalog hold or the App series policy.
    * Their own dependents are reached only through other updated upstreams.
    */
   held?: { repo: string; reason: string }[];
@@ -164,6 +165,7 @@ export function keepsExactPins(pkg: Pick<DashboardPackage, 'application' | 'cate
 function relaxExactPins(pkg: DashboardPackage, step: PackagePlan, names: Map<string, DashboardPackage>): void {
   for (const dep of (pkg.dependencies ?? []).filter((dep) => dep.family && !dep.local && dep.kind !== 'peer')) {
     const field = FIELDS.find((field) => DEPENDENCY_KINDS[field] === dep.kind)!;
+    if (dep.name === APP_NAME || names.get(dep.name)?.repo === APP_REPO) continue;
     const existing = step.dependencyUpdates.find((update) => update.field === field && update.name === dep.name);
     if (existing) {
       // A prerelease pin stays exact: a caret on it would also admit later prereleases.
@@ -245,8 +247,16 @@ function createPlan(input: unknown, targets: readonly string[], downstream: bool
     if (roots.includes(root)) throw new Error(`起点が重複しています: ${target}`);
     roots.push(root);
   }
-  const affected = downstream || keepDependencies ? new Set(roots.map((root) => root.repo)) : undefined;
-  const held = new Set<string>();
+  // A legacy work can also be reached via the toolchain, or be an explicit root.
+  const protectedWorks = new Map<string, string>();
+  for (const pkg of report.packages) {
+    const pin = pkg.dependencies?.find(dep =>
+      (dep.name === APP_NAME || names.get(dep.name)?.repo === APP_REPO) && !followsApp(dep.range));
+    if (pin) protectedWorks.set(pkg.repo, `紙芝居 App ${pin.range} の作品は版と依存を維持します。`);
+  }
+  const affected = downstream || keepDependencies ?
+    new Set(roots.map(root => root.repo).filter(repo => !protectedWorks.has(repo))) : undefined;
+  const held = new Map<string, string>();
   if (affected && !keepDependencies) {
     const dependents = new Map<string, Set<string>>();
     for (const pkg of report.packages) {
@@ -262,7 +272,8 @@ function createPlan(input: unknown, targets: readonly string[], downstream: bool
     for (const repo of affected) {
       for (const dependent of dependents.get(repo) ?? []) {
         // A dependency release does not bump a held repository; it stays on its published version.
-        if (repos.get(dependent)!.releaseHold) held.add(dependent);
+        const reason = protectedWorks.get(dependent) ?? repos.get(dependent)!.releaseHold;
+        if (reason) held.set(dependent, reason);
         else affected.add(dependent);
       }
     }
@@ -294,6 +305,11 @@ function createPlan(input: unknown, targets: readonly string[], downstream: bool
   }
   function visit(pkg: DashboardPackage): void {
     if (done.has(pkg.repo)) return;
+    const reason = protectedWorks.get(pkg.repo);
+    if (reason) {
+      held.set(pkg.repo, reason);
+      return;
+    }
     if (path.includes(pkg.repo)) {
       throw new Error(`循環依存: ${[...path.slice(path.indexOf(pkg.repo)), pkg.repo].join(' → ')}`);
     }
@@ -327,7 +343,8 @@ function createPlan(input: unknown, targets: readonly string[], downstream: bool
       dependenciesOnly);
     planned.set(pkg.repo, step);
   }
-  const steps = [...planned.values()].filter((step) => !affected || affected.has(step.repo));
+  const steps = [...planned.values()].filter((step) => (!affected || affected.has(step.repo)) &&
+    !(step.action === 'none' && !step.currentVersion && step.repo.startsWith('turbowarp-plus-guides-')));
   return {
     schemaVersion: 1,
     mode: 'plan',
@@ -342,7 +359,7 @@ function createPlan(input: unknown, targets: readonly string[], downstream: bool
     },
     target: roots.map((root) => root.repo).join(', '),
     ...(roots.length > 1 ? { targets: roots.map((root) => root.repo) } : {}),
-    ...(held.size ? { held: [...held].sort(compare).map((repo) => ({ repo, reason: repos.get(repo)!.releaseHold! })) } : {}),
+    ...(held.size ? { held: [...held.keys()].sort(compare).map(repo => ({ repo, reason: held.get(repo)! })) } : {}),
     ready: steps.every((step) => step.action !== 'blocked'),
     applyReady: steps.every((step) => step.action !== 'blocked' && !step.issues.some(issue => issue.requiresReview)),
     order: steps.map((step) => step.repo),
@@ -426,7 +443,8 @@ function planPackage(
     // An upstream that only merges test-only updates keeps serving its published version.
     const plannedRelease = !baseline && isPublishable(upstream) && upstreamPlan !== undefined && upstreamPlan.versionChange !== 'none' &&
       !onlyTestUpdates(upstreamPlan);
-    const version = baseline ?? (plannedRelease ? upstreamPlan?.nextVersion : upstreamPlan?.publishedVersion);
+    const version = baseline ?? (plannedRelease ? upstreamPlan?.nextVersion :
+      upstreamPlan ? upstreamPlan.publishedVersion : upstream.npm?.published ? upstream.npm.latest : null);
     if (!version || !semver.valid(version)) {
       issue('upstream-unavailable', `${dep.name}: 利用できる公開版または公開予定版がありません。`);
       continue;
@@ -448,7 +466,8 @@ function planPackage(
       continue;
     }
     if (simple && range === `${simple[1] ?? ''}${version}`) continue;
-    if (simple?.[1] && semver.satisfies(version, range)) { accept(); continue; }
+    // The App checks the lower bound against each extension embedded in its frozen runtime.
+    if (pkg.repo !== APP_REPO && simple?.[1] && semver.satisfies(version, range)) { accept(); continue; }
     if (!simple && dep.kind !== 'peer' && semver.validRange(range) && semver.satisfies(version, range)) { accept(); continue; }
     let to = simple ? `${simple[1] ?? ''}${version}` : null;
     if (dep.kind === 'peer' && (simple || semver.validRange(range))) {
@@ -497,7 +516,7 @@ function planPackage(
       const dependencyOnly = step.sourceChanges === 'none' &&
         step.reasons.every((reason) => reason === 'dependency-update') &&
         !step.dependencyUpdates.some((update) => update.field === 'peerDependencies');
-      const increment = semver.prerelease(base) ? 'prerelease' : patch || dependencyOnly ? 'patch' : 'minor';
+      const increment = semver.prerelease(base) ? 'prerelease' : pkg.repo === APP_REPO || patch || dependencyOnly ? 'patch' : 'minor';
       // Do not implicitly promote an older RC manifest beyond a stable registry version.
       const implicitPromotion = Boolean(semver.prerelease(current) && !semver.prerelease(base));
       let next = implicitPromotion ? null : semver.inc(base, increment);
@@ -520,6 +539,21 @@ function planPackage(
   if (pkg.github?.isArchived && step.nextVersion) issue('archived', 'アーカイブ済みrepoの変更・公開は計画できません。');
   if (step.issues.some((entry) => entry.severity === 'blocker')) step.action = 'blocked';
   else if (step.nextVersion || step.dependencyUpdates.length) step.action = isPublishable(pkg) ? 'publish' : 'update-only';
+  if (step.action === 'blocked') {
+    if (pkg.repo === APP_REPO) {
+      step.nextVersion = null;
+      step.versionChange = 'none';
+    }
+    return step;
+  }
+  try {
+    assertAppPolicy(step);
+  } catch (error) {
+    issue('kamishibai-series', String(error));
+    step.action = 'blocked';
+    step.nextVersion = null;
+    step.versionChange = 'none';
+  }
   return step;
 }
 

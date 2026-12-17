@@ -63,3 +63,25 @@ test('metadata refresh preserves historical changelog entries and rejects owners
     assert.match(await readFile(join(root, 'scripts/check-repo.ts'), 'utf8'), /version === '0\.18\.0'/);
   } finally { await rm(root, {recursive: true, force: true}); }
 });
+
+test('Kamishibai preparation cannot rewrite an existing snapshot or enter 4.1', async () => {
+  const name = '@kubohiroya/turbowarp-kamishibai-app';
+  const {root, run} = await fixture(name);
+  try {
+    await mkdir(join(root, 'release-metadata'));
+    await mkdir(join(root, 'test/fixtures/dsl4'), {recursive: true});
+    const pins = JSON.stringify({release: {package: name, series: '4.0', channel: 'latest', version: '4.0.2'}});
+    const pinsPath = join(root, 'test/fixtures/dsl4/release-pins.json');
+    await writeFile(pinsPath, pins);
+    for (const version of ['4.0.3', '4.1.0', '4.0.4-rc.1']) {
+      await writeFile(join(root, 'package.json'), JSON.stringify({name, version, publishConfig: {tag: 'latest'}}));
+      const file = join(root, `release-metadata/${version}.json`);
+      const snapshot = JSON.stringify({version, state: 'frozen'});
+      await writeFile(file, snapshot);
+      const result = run('kamishibai', undefined, {RELEASE_VERSION: version});
+      assert.notEqual(result.status, 0);
+      assert.equal(await readFile(file, 'utf8'), snapshot);
+      assert.equal(await readFile(pinsPath, 'utf8'), pins);
+    }
+  } finally { await rm(root, {recursive: true, force: true}); }
+});

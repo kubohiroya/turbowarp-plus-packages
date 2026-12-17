@@ -85,9 +85,18 @@ npm run --silent bump:downstream -- <公開するrepo>... --reconcile --patch --
 npm run --silent bump:downstream -- <依存されているパッケージ>... --patch --dependencies-only --json > /tmp/release-plan.json
 ```
 
-`catalog.yaml` に `releaseHold` がある repo（例：kamishibai-app）は、依存元として伝播しても計画に入れません。
+`catalog.yaml` に `releaseHold` がある repo（例：turbowarp-plus-desktop）は、依存元として伝播しても計画に入れません。
 版は持ち主がリリースごとに決め、依存の更新はその repo の次のリリースに含めます。
 計画の `held` に保留した repo と理由が出ます。その repo だけを通じて届く依存元も計画に入りません。
+
+#### 紙芝居 App と作品の系列
+
+`turbowarp-kamishibai-app` の自動採番は、通常の計画でも `--patch` を付けた計画でも安定版 4.0.x に限定します。先行コミットがあっても 4.0.2 の次は 4.0.3 です。公開済みの番号は飛ばし、準備済みの未公開版も系列を確認します。npm の latest や手元の版が系列外、または手元が latest より古い場合は停止します。保留変更前の収集データは取り直し、手順を `--discover` で再作成してください。
+
+- App に組み込む依存は、ロックファイルと検証用の固定版に合わせて `^` の下限も更新します。実行用の専用 checkout で版記録、リリースノート、ランタイム、フィンガープリントを揃えて SB3 を凍結します。既存の凍結版は `release:dsl4:check` で検証し、上書きしません。
+- 3.2 系の作品や、App の系列が判別できない作品は `held` に入ります。直接指定したときも、ツールなど別の依存から到達したときも、作品の版・依存・生成物は変更しません。4.0 系の完全固定も `^` に緩めません。
+- 自身の版を持たない 4.0 系講座は `update-only` です。App 公開後、タグのコミット、公開 Release の SB3 と凍結記録を照合して `app-release.json` を更新します。講座側の `prepare:app` で実ファイルを検証し、講座を再生成します。講座に新しい版や公開タグは作りません。
+- `bump:downstream --apply` は従来どおり manifest だけの変更です。SB3 や講座の準備には executor を使います。切り戻すには差分を戻して App の `releaseHold` を復元し、再収集します。公開済み成果物は変更しません。
 
 ### 3. 各パッケージの手順を確認する
 

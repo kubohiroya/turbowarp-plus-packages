@@ -1,3 +1,4 @@
+import { APP_REPO, APP_NAME, appPreparation, unversionedCourse } from './kamishibai-release.ts';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
@@ -219,13 +220,29 @@ export function resolveContracts(plan: ReleasePlan, read: ReadSource, overrides?
       const unpublished = metadata.private === true || step.action === 'update-only';
       const workflow = unpublished ? '' : read(step.repository, step.headSha!, '.github/workflows/release.yml');
       const override = overrides?.repositories[step.repository];
-      const profile = profileFromContract(manifest, workflow, override, unpublished);
+      let defaults: Partial<ReleaseProfile> = {};
+      if (unversionedCourse(step)) {
+        assert(metadata.private && metadata.dependencies?.[APP_NAME], '講座の非公開設定と App 依存が必要です。');
+        const checks = ['check:talk', 'check:dsl', 'check:example'].filter(name => metadata.scripts?.[name]);
+        assert(metadata.scripts?.['prepare:app'] && metadata.scripts.build &&
+          metadata.scripts['check:talk'] && metadata.scripts['check:dsl'], '講座の生成・検証手順が不足しています。');
+        defaults = {
+          install: [['npm', 'install', '--package-lock-only', '--ignore-scripts'], ['npm', 'ci', '--ignore-scripts']],
+          prepare: [['npm', 'run', 'prepare:app'], ['npm', 'run', 'build']],
+          verify: checks.map(name => ['npm', 'run', name]),
+        };
+      }
+      const profile = profileFromContract(manifest, workflow, { ...defaults, ...override }, unpublished);
+      if (step.repo === APP_REPO && step.action === 'publish') {
+        assert.equal(metadata.name, APP_NAME);
+        profile.prepare = [appPreparation, ...(profile.prepare ?? [])];
+      }
       if (!profile.pullRequestChecks && read.list) {
         const workflows = read.list(step.repository, step.headSha!, '.github/workflows').filter(file => /\.ya?ml$/u.test(file));
         if (!workflows.some(file => workflowRunsOnReleasePullRequest(read(step.repository, step.headSha!, file)))) profile.pullRequestChecks = 'none';
       }
       assert.equal(metadata.name, step.name, '計画とpackage名が異なります。');
-      assert.equal(metadata.version, step.currentVersion, '計画とpackage版が異なります。');
+      assert.equal(metadata.version ?? null, step.currentVersion, '計画とpackage版が異なります。');
       result.repositories[step.repository] = profile;
       result.contracts.push({ repository: step.repository, sha: step.headSha!, files: {
         'package.json': hash(manifest), ...(workflow ? { '.github/workflows/release.yml': hash(workflow) } : {}),
