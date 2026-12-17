@@ -1,3 +1,4 @@
+import { APP_REPO, appPreparation, assertAppPolicy, unversionedCourse } from './kamishibai-release.ts';
 import { createHash, randomUUID } from 'node:crypto';
 import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
@@ -108,11 +109,13 @@ export function validateExecution(plan: ReleasePlan, config: ExecutionConfig): v
   if (config.workflowTimeoutSeconds !== undefined && (!Number.isInteger(config.workflowTimeoutSeconds) ||
       config.workflowTimeoutSeconds < 1 || config.workflowTimeoutSeconds > 86400)) throw new Error('workflow timeoutが不正です。');
   for (const [index, step] of plan.steps.entries()) {
+    assertAppPolicy(step);
+    const course = unversionedCourse(step);
     if (!repositoryPattern.test(step.repository) || step.repository.split('/')[1] !== step.repo ||
         ['.', '..'].includes(step.repo) || !step.headSha || !shaPattern.test(step.headSha) ||
-        !['none', 'publish', 'update-only'].includes(step.action) || !semver.valid(step.currentVersion) ||
+        !['none', 'publish', 'update-only'].includes(step.action) || (!course && !semver.valid(step.currentVersion)) ||
         !step.name || !/^(@[a-z0-9_.-]+\/)?[a-z0-9_.-]+$/u.test(step.name) ||
-        (step.action !== 'none' && !semver.valid(step.nextVersion)) ||
+        (!course && step.action !== 'none' && !semver.valid(step.nextVersion)) ||
         step.issues.some(issue => issue.severity === 'blocker')) throw new Error(`${step.repo}: 計画が不正です。`);
     if (step.issues.some(issue => issue.requiresReview) && !config.reviewedRepositories?.includes(step.repository)) {
       throw new Error(`${step.repo}: peer/Git/RC等の変更案について reviewedRepositories で明示レビューが必要です。`);
@@ -139,6 +142,10 @@ export function validateExecution(plan: ReleasePlan, config: ExecutionConfig): v
         (profile.artifacts && !profile.artifacts.every(file => typeof file === 'string' && relativeFile(file))) ||
         !profile.publish || !['cli', 'tag-workflow', 'dispatch-workflow'].includes(profile.publish.mode)) {
       throw new Error(`${step.repo}: install/verify/publishを含む実行設定が必要です。`);
+    }
+    if (step.repo === APP_REPO && step.action === 'publish' &&
+        JSON.stringify(profile.prepare?.[0]) !== JSON.stringify(appPreparation)) {
+      throw new Error('紙芝居 App の安定版準備手順が必要です。--discover で計画を作り直してください。');
     }
     if (profile.publish.mode === 'cli') {
       if (config.trustedPublisherOnly) throw new Error(`${step.repo}: Trusted Publisher方式が必要です。`);
