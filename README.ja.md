@@ -31,7 +31,12 @@ Editorの構成: [TurboWarp-Plus-Editorの構成・責務・ライセンスの�
 開発時のみの関係も切り替えて表示できます。中央の箱からパッケージ相関図を開けます。
 「**全カテゴリの依存を一覧**」を開くと、行を利用側、列を依存先としてパッケージの組数を確認できます。
 
-「**パッケージ一覧**」と目次を「**作品**」（紙芝居作品、チュートリアル作品）、
+上部のナビゲーションで、ダッシュボード、紙芝居作品（`kamishibai-works.html`）、
+チュートリアル作品（`courses.html`）を切り替えます。検索と絞り込みは表示中の一覧が対象です。
+ダッシュボードの集計と依存関係図には両方の作品も含みます。相関図の作品へのリンクと
+従来の作品一覧のブックマークは、それぞれの画面に移動します。
+
+「**パッケージ一覧**」と目次を
 「**アプリ・ドキュメント**」（紙芝居、その他）、
 「**エディター**」（エディター、エディター拡張、エディターのテスト基盤）、
 「**ツールチェーン**」（単独で使うツール、組み込み用ツール）、
@@ -204,7 +209,7 @@ npm run icons                     # ブランド素材 -> site/assets/
 npm run collect                   # GitHub + npm  -> data/dashboard.json
 npm run editor:catalog            # 公開npm成果物 -> site/extensions-v1.json
 npm run thumbnails                # スクリーンショット -> site/thumbs/
-npm run render                    # ダッシュボード  -> site/index.html
+npm run render                    # ダッシュボードと作品一覧2画面を site/ に生成
 npm run serve                     # http://localhost:4180/
 ```
 
@@ -375,7 +380,7 @@ jobs:
 [`.github/workflows/pages.yml`](.github/workflows/pages.yml) が `main` への push、
 1 日 1 回のスケジュール、および手動実行でパイプライン全体を回し、`site/` を
 GitHub Pages にデプロイします。生成物はコミットしません。`data/`、
-`site/index.html`、`site/thumbs/` は毎回作り直されます。
+`site/index.html`、`site/kamishibai-works.html`、`site/courses.html`、`site/thumbs/` は毎回作り直されます。
 
 ## ブランド素材
 

@@ -96,7 +96,7 @@ test('lists a work repository once with both DSL editions and the same thumbnail
       }],
     }));
     await promisify(execFile)(process.execPath, ['--import', 'tsx', join(root, 'scripts/render.ts')], { timeout: 10000 });
-    const html = await readFile(join(root, 'site/index.html'), 'utf8');
+    const html = await readFile(join(root, 'site/kamishibai-works.html'), 'utf8');
     const rows = [...html.matchAll(/<tr data-search=[\s\S]*?<\/tr>/gu)].map(match => match[0]);
     assert.equal(rows.length, 0);
     const works = [...html.matchAll(/<tr data-work=[\s\S]*?<\/tr>/gu)].map(match => match[0]);
@@ -126,8 +126,10 @@ test('lists a work repository once with both DSL editions and the same thumbnail
     assert.match(works[1], /id="package-earthquake"/);
     assert.match(works[1], /class="work-release-link" href="https:\/\/example.org\/releases\/v0.1.0"/);
     assert.doesNotMatch(works[1], /Repository releases|配布元のリリース一覧/);
-    assert.match(html, /data-category-link="kamishibai-works"/);
-    assert.match(html, /class="stat"><b>2<\/b>/);
+    const dashboard = await readFile(join(root, 'site/index.html'), 'utf8');
+    assert.match(dashboard, /href="kamishibai-works.html" data-anchors="category-kamishibai-works package-samples work-samples-urashima-4/);
+    assert.doesNotMatch(dashboard, /href="courses.html"|<tr data-work=/);
+    assert.match(dashboard, /class="stat"><b>2<\/b>/);
     const data = JSON.parse(await readFile(join(root, 'data/dashboard.json'), 'utf8'));
     data.packages[0].workspacePackages.push({
       name: 'earthquake', title: 'Old Earthquake', titleJa: '旧作品名',
@@ -141,7 +143,7 @@ test('lists a work repository once with both DSL editions and the same thumbnail
     data.packages[1].revision.release.url = 'javascript:alert(2)';
     await writeFile(join(root, 'data/dashboard.json'), JSON.stringify(data));
     await promisify(execFile)(process.execPath, ['--import', 'tsx', join(root, 'scripts/render.ts')], {timeout: 10000});
-    const updated = await readFile(join(root, 'site/index.html'), 'utf8');
+    const updated = await readFile(join(root, 'site/kamishibai-works.html'), 'utf8');
     const workRows = [...updated.matchAll(/<tr data-work=[\s\S]*?<\/tr>/gu)].map(match => match[0]);
     assert.equal(workRows.length, 2);
     assert.doesNotMatch(workRows.join(''), /javascript:|user:password|Old Earthquake|old-source|old-page/);
@@ -154,7 +156,7 @@ test('lists a work repository once with both DSL editions and the same thumbnail
     data.packages[1].github!.url = 'javascript:alert(3)';
     await writeFile(join(root, 'data/dashboard.json'), JSON.stringify(data));
     await promisify(execFile)(process.execPath, ['--import', 'tsx', join(root, 'scripts/render.ts')], {timeout: 10000});
-    const unsafe = await readFile(join(root, 'site/index.html'), 'utf8');
+    const unsafe = await readFile(join(root, 'site/kamishibai-works.html'), 'utf8');
     const unsafeWorks = [...unsafe.matchAll(/<tr data-work=[\s\S]*?<\/tr>/gu)].map(match => match[0]);
     assert.doesNotMatch(unsafeWorks.join(''), /work-release-link|javascript:|user:password/);
   } finally {
