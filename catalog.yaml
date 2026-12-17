@@ -450,6 +450,8 @@ categories:
     description: Other apps under development, project hosting and shared site infrastructure.
     descriptionJa: 開発中のその他のアプリと、プロジェクト公開サイト・共通サイト基盤。
     packages:
+      - stick-figure-draw
+      - teachable-machine-training
       - turbowarp-camera-calibration-app
       - turbowarp-photogrammetry-app
       - turbowarp-time-space-sync-app
@@ -472,6 +474,8 @@ categories:
 # site is not ours to show, instead of reporting it as down. Repositories
 # left at the default are reported as "unpublished" until they appear on npm,
 # which is intentional: that is a status worth seeing.
+# `pagesUrl` points to an app hosted on another project under the owner's
+# GitHub Pages site. The collector checks that URL and captures its thumbnail.
 # `demoPath` points to an SB3 tracked in this public repository. The collector
 # probes the URL pinned to the collected default-branch commit, which stays on
 # that commit until the next collection. Works that should open their latest
@@ -710,6 +714,21 @@ overrides:
   turbowarp-plus-projects:
     npm: false
     npmReason: {"en": "A collection of project sources; it has no package.json or npm runtime API.", "ja": "プロジェクトのソース集で、package.jsonやnpm用の実行APIはありません。"}
+  stick-figure-draw:
+    label: 棒人間エディタ
+    application: true
+    npm: false
+    pagesUrl: https://kubohiroya.github.io/turbowarp-kamishibai-samples-tekona/ws40/vendor/stick-figure-draw/index.html
+    npmReason: {"en": "The Tekona workshop distributes the editor as a single HTML file.", "ja": "手児奈ワークショップで単一の HTML ファイルとして配布しています。"}
+    description: Drag the joints of a stick figure to create a pose and save it as a PNG.
+    descriptionJa: 棒人間の関節をドラッグしてポーズを作り、PNG 画像として保存できます。
+  teachable-machine-training:
+    label: Teachable Machine Training
+    application: true
+    npm: false
+    npmReason: {"en": "The training app runs directly on GitHub Pages.", "ja": "GitHub Pages で直接使える学習アプリです。"}
+    description: Train pose, image and audio models in your browser for the TurboWarp Teachable Machine extension.
+    descriptionJa: ブラウザでポーズ・画像・音声のモデルを学習し、TurboWarp の Teachable Machine 拡張で使えます。
   turbowarp-camera-calibration-app:
     application: true
     npm: false

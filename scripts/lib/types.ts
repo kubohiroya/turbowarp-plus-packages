@@ -45,6 +45,7 @@ export interface RawCatalog {
     npm?: string | false;
     npmReason?: { en: string; ja: string };
     pages?: false;
+    pagesUrl?: string;
     demoPath?: string;
     demoUrl?: string;
     application?: true;
@@ -73,6 +74,8 @@ export interface CatalogEntry {
   npmReason?: { en: string; ja: string };
   /** False when the repository's Pages site is deliberately not shown. */
   pages: boolean;
+  /** An app hosted on a sibling project's GitHub Pages site. */
+  pagesUrl?: string;
   /** The repository-relative path to a project distributed with its source. */
   demoPath?: string;
   /** A public SB3 URL, checked for CORS and ZIP format during collection. */

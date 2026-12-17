@@ -184,7 +184,11 @@ async function fetchRepositories(owner: string, repoNames: string[]) {
  * deployed by a workflow report null. So we also ask the site itself whether
  * it is serving, which is the thing the dashboard actually claims.
  */
-async function pagesStatus(owner: string, repo: string, discoverFavicon = false): Promise<PagesStatus> {
+async function pagesStatus(owner: string, entry: CatalogEntry): Promise<PagesStatus> {
+  const { repo, pagesUrl } = entry;
+  const discoverFavicon = entry.application === true || entry.category === 'apps';
+  if (pagesUrl) return { enabled: true, url: pagesUrl, ...await checkLive(pagesUrl, discoverFavicon) };
+
   let pages = null;
   try {
     pages = await rest<PagesResponse>(`/repos/${owner}/${repo}/pages`);
@@ -338,7 +342,7 @@ async function main() {
         return null;
       }),
       entry.pages
-        ? pagesStatus(owner, entry.repo, entry.application === true || entry.category === 'apps')
+        ? pagesStatus(owner, entry)
         : Promise.resolve<PagesStatus>({ enabled: false }),
       analyseDependencies(node.packageJson?.text ?? null, { npmToRepo, localProtocols, testOnly: entry.testOnlyDependencies ?? [] }),
     ]);

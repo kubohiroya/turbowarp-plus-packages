@@ -62,6 +62,22 @@ overrides:
   );
 });
 
+test('apps can use another project on the same GitHub Pages host', async () => {
+  const source = (url: unknown, fields = '    application: true') =>
+    `${BASE}\noverrides:\n  shown-site:\n${fields}\n    pagesUrl: ${JSON.stringify(url)}\n`;
+  const url = 'https://example.github.io/workshop/editor/index.html';
+  const app = (await loadCatalog(await catalog(source(url)))).entries[0]!;
+  assert.equal(app.pages, true);
+  assert.equal(app.pagesUrl, url);
+  for (const invalid of [false, 'http://example.github.io/', 'https://example.github.io.evil.test/',
+    'https://user@example.github.io/', 'https://example.github.io:8443/']) {
+    await assert.rejects(loadCatalog(await catalog(source(invalid))), /pagesUrl/);
+  }
+  for (const fields of ['', '    application: true\n    pages: false']) {
+    await assert.rejects(loadCatalog(await catalog(source(url, fields))), /pagesUrl/);
+  }
+});
+
 test('a repository demo path can be set independently of Pages', async () => {
   const entries = (await loadCatalog(await catalog(`${BASE}
 overrides:

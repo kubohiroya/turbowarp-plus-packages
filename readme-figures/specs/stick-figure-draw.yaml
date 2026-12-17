@@ -1,0 +1,10 @@
+kind: page
+url: https://kubohiroya.github.io/turbowarp-kamishibai-samples-tekona/ws40/vendor/stick-figure-draw/index.html
+viewport: [960, 680]
+alt:
+  en: A running stick figure with draggable joints and four pose presets
+  ja: 走る棒人間の関節をドラッグして調整できる編集画面と4種類のポーズ見本
+steps:
+  - clickSelector: "#presets button:last-child"
+clip:
+  - selector: main

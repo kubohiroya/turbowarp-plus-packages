@@ -50,6 +50,9 @@ test('dashboard separates runnable extensions, support and forks without losing 
     assert.deepEqual(categoriesFor('use'), ['kamishibai', 'in-development']);
     assert.match(groups.get('works')!, /チュートリアル作品/);
     const repos = (group: string) => [...groups.get(group)!.matchAll(/<tr [^>]*data-repo="([^"]+)"/g)].map(([, repo]) => repo!);
+    assert.ok(repos('use').includes('stick-figure-draw'));
+    assert.ok(repos('use').includes('teachable-machine-training'));
+    assert.ok(repos('extensions').includes('turbowarp-teachable-machine'));
     assert.equal(repos('extensions').length, 42);
     assert.equal(repos('infrastructure').length, 14);
     assert.equal(repos('forks').length, 5);
