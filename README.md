@@ -32,7 +32,12 @@ development links when needed. Open the package graph from the center box, or
 expand **All category pairs** for a matrix of counts, with users in rows and
 dependencies in columns.
 
-The **Package list** and its table of contents separate **Works** (Kamishibai Works and Tutorial Works),
+Use the top navigation to switch between the dashboard, Kamishibai Works (`kamishibai-works.html`)
+and Tutorial Works (`courses.html`). Search and filters apply to the current list. Dashboard totals
+and dependency diagrams include both collections. Graph links and bookmarks to works in the old
+combined list open the corresponding page.
+
+The **Package list** and its table of contents separate
 **Apps & Documentation** (Kamishibai and Other),
 **Editor** (Editor, Editor Extensions and Editor Test Support),
 **Toolchain** (Standalone Tools and Build Plugins & Tool Libraries), **TurboWarp-Plus Extensions**,
@@ -240,7 +245,7 @@ npm run icons                     # brand assets  -> site/assets/
 npm run collect                   # GitHub + npm  -> data/dashboard.json
 npm run editor:catalog            # published npm -> site/extensions-v1.json
 npm run thumbnails                # screenshots   -> site/thumbs/
-npm run render                    # dashboard     -> site/index.html
+npm run render                    # dashboard and both work lists -> site/
 npm run serve                     # http://localhost:4180/
 ```
 
@@ -442,7 +447,7 @@ See the [dashboard steps](docs/release-executor.md#6-ダッシュボードを更
 [`.github/workflows/pages.yml`](.github/workflows/pages.yml) runs the whole
 pipeline on every push to `main`, once a day on a schedule, and on demand, then
 deploys `site/` to GitHub Pages. Nothing generated is committed: `data/`,
-`site/index.html` and `site/thumbs/` are rebuilt from scratch each run.
+`site/index.html`, `site/kamishibai-works.html`, `site/courses.html` and `site/thumbs/` are rebuilt each run.
 
 ## Brand assets
 

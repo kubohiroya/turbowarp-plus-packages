@@ -85,15 +85,20 @@ test('Demo precedes Issues and opens only available SB3s in TurboWarp-Plus-Edito
         pages: { enabled: true, url: guideUrl, live: false, status: 'building' } },
       {...pkg('story'), category: 'kamishibai', workPageUrl: 'https://example.org/story/'},
     ];
-    const combined = await render();
-    const courseSection = combined.match(/<section data-category="courses"[\s\S]*?<\/section>/)![0];
-    const storySection = combined.match(/<section data-category="kamishibai-works"[\s\S]*?<\/section>/)![0];
+    const dashboard = await render();
+    assert.doesNotMatch(dashboard, /<tr data-work=/);
+    const courses = await readFile(join(root, 'site/courses.html'), 'utf8');
+    const stories = await readFile(join(root, 'site/kamishibai-works.html'), 'utf8');
+    assert.doesNotMatch(courses, /data-work="story"/);
+    assert.doesNotMatch(stories, /data-work="course"/);
+    const courseSection = courses.match(/<section data-category="courses"[\s\S]*?<\/section>/)![0];
+    const storySection = stories.match(/<section data-category="kamishibai-works"[\s\S]*?<\/section>/)![0];
     assert.equal(courseSection.match(/<thead>[\s\S]*?<\/thead>/)![0], storySection.match(/<thead>[\s\S]*?<\/thead>/)![0]);
     assert.match(courseSection, /<table class="work-table">/);
     assert.match(storySection, /<table class="work-table">/);
     const [published, pending] = [...courseSection.matchAll(/<tr data-work=[\s\S]*?<\/tr>/g)].map(match => match[0]);
     assert.equal([...published.matchAll(/<td\b/g)].length, 3);
-    assert.equal([...combined.matchAll(/id="package-course"/g)].length, 1);
+    assert.equal([...courses.matchAll(/id="package-course"/g)].length, 1);
     assert.match(published, /data-repo="course"/);
     assert.match(published, /data-flags="[^"]*issues/);
     assert.match(published, /data-search="[^"]*learn &lt;stories&gt;[^"]*紙芝居の使い方/);

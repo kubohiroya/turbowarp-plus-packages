@@ -3,6 +3,8 @@ node_modules
 release-config.json
 data/
 site/index.html
+site/kamishibai-works.html
+site/courses.html
 site/extensions-v1.json
 site/thumbs/
 # Rasterised from site/assets/*.svg by scripts/icons.ts at build time.
