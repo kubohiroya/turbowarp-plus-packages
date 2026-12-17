@@ -40,6 +40,10 @@ test('dashboard separates runnable extensions, support and forks without losing 
     });
     assert.equal(result.status, 0, result.stderr);
     const html = await readFile(join(root, 'site/index.html'), 'utf8');
+    for (const repo of ['stick-figure-draw', 'teachable-machine-training']) {
+      const row = html.split(`data-repo="${repo}"`)[1]?.split('</tr>')[0];
+      assert.ok(row?.includes(`>${repo}</a>`), `Missing package name for ${repo}`);
+    }
     const list = html.slice(html.indexOf('<section id="package-list"'), html.indexOf('</main>'));
     const groups = new Map([...list.matchAll(/<div class="package-group" data-package-group="([^"]+)"[\s\S]*?(?=<div class="package-group"|$)/g)]
       .map(([body, id]) => [id, body]));
