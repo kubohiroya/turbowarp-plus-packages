@@ -42,6 +42,13 @@ export async function loadCatalog(path = 'catalog.yaml'): Promise<Catalog> {
       if (override.pages !== undefined && override.pages !== false) {
         throw new Error(`${path}: "pages" for "${repo}" may only be false`);
       }
+      if (override.pagesUrl !== undefined) {
+        const url = typeof override.pagesUrl === 'string' ? URL.parse(override.pagesUrl) : null;
+        if (!override.application || override.pages === false || !url || url.username || url.password ||
+          url.origin !== `https://${raw.owner.toLowerCase()}.github.io` || url.protocol !== 'https:') {
+          throw new Error(`${path}: "pagesUrl" for "${repo}" requires an app with Pages enabled and an HTTPS URL on ${raw.owner}.github.io`);
+        }
+      }
       if (override.demoPath !== undefined && (typeof override.demoPath !== 'string' ||
         !/^(?:[\w-][\w.-]*\/)*[\w-][\w.-]*\.sb3$/.test(override.demoPath))) {
         throw new Error(`${path}: "demoPath" for "${repo}" must be a repository-relative SB3 path`);
@@ -104,6 +111,7 @@ export async function loadCatalog(path = 'catalog.yaml'): Promise<Catalog> {
         ...(override.application ? { application: true as const } : {}),
         npm: override.npm === false ? null : (override.npm ?? `${scope}/${repo}`),
         pages: override.pages !== false,
+        ...(override.pagesUrl ? { pagesUrl: override.pagesUrl } : {}),
         ...(override.workPageUrl ? { workPageUrl: override.workPageUrl } : {}),
         ...(override.workTitle ? { workTitle: override.workTitle } : {}),
         ...(workspace ? { workspacePackages: workspace } : {}),
