@@ -25,6 +25,8 @@ concurrency:
 
 jobs:
   build:
+    outputs:
+      pages_artifact: ${{ steps.pages-artifact.outputs.name }}
     # Pinned rather than ubuntu-latest: `playwright install --with-deps` only
     # knows the system packages for Ubuntu 20.04, 22.04 and 24.04, so the
     # migration of ubuntu-latest to Ubuntu 26 would break the icon and
@@ -91,8 +93,16 @@ jobs:
 
       - uses: actions/configure-pages@v6
 
+      # A re-run can leave artifacts from earlier attempts in the same run.
+      # Give each successful build a distinct Pages artifact; a deploy-only retry
+      # reuses the build job's output instead of guessing its own attempt number.
+      - name: Set Pages artifact name
+        id: pages-artifact
+        run: echo "name=github-pages-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
+
       - uses: actions/upload-pages-artifact@v5
         with:
+          name: ${{ steps.pages-artifact.outputs.name }}
           path: site
 
   deploy:
@@ -105,3 +115,5 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: ${{ needs.build.outputs.pages_artifact }}
