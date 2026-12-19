@@ -412,6 +412,7 @@ categories:
       - turbowarp-plus-guides-intro
       - turbowarp-plus-guides-functions
       - turbowarp-plus-guides-git
+      - turbowarp-plus-guides-vibe-coding
       - turbowarp-plus-guides-extension-authoring
       - turbowarp-plus-guides-pair-programming
       - turbowarp-plus-guides-debugging
@@ -521,6 +522,15 @@ overrides:
     npm: false
     npmReason: *courseDistribution
     demoUrl: https://kubohiroya.github.io/turbowarp-plus-guides-git/work/git-4.0.sb3
+  turbowarp-plus-guides-vibe-coding:
+    label: バイブコーディング
+    description: Explore AI-assisted creation, project changes, tests and review in fifteen interactive lessons.
+    descriptionJa: AIとの創作・要求の言語化・作品変更・検証・レビューを15単元で学びます。
+    npm: false
+    npmReason:
+      en: The course is distributed as SB3 and built by the guide repository's GitHub Actions workflow.
+      ja: 講座のSB3は専用教材リポジトリのGitHub Actionsで生成・配布します。
+    demoUrl: https://kubohiroya.github.io/turbowarp-plus-guides-vibe-coding/work/vibe-coding-4.0.sb3
   turbowarp-plus-guides-extension-authoring:
     label: 機能拡張づくり
     description: Design and test a small custom block.
