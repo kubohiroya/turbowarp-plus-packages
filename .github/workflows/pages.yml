@@ -15,16 +15,18 @@ on:
         type: string
 
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     outputs:
       pages_artifact: ${{ steps.pages-artifact.outputs.name }}
     # Pinned rather than ubuntu-latest: `playwright install --with-deps` only
@@ -70,6 +72,20 @@ jobs:
 
       - name: Generate the Editor extension catalog
         run: npm run editor:catalog
+
+      - name: Read the previous deployment for extension trust
+        run: bash scripts/restore-extension-trust.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Append verified extension builds to the trust history
+        run: npm run editor:trust -- --publish
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: extension-trust-${{ github.run_attempt }}
+          path: site/extension-trust-v1.json
+          if-no-files-found: error
 
       - name: Restore thumbnail snapshots
         uses: actions/cache@v6
