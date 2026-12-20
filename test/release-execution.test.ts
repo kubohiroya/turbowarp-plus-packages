@@ -200,6 +200,16 @@ test('release CLI dry-run prints approved actions and performs no writes or exte
     assert.equal(result.status, 0, result.stderr);
     const preview = JSON.parse(result.stdout);
     assert.equal(preview.mode, 'dry-run'); assert.equal(preview.digest, executionDigest(plan, config));
+    assert.deepEqual(preview.buildDelay, {delayMs: 0});
+    const delayed = spawnSync(process.execPath, [...args, '--delay', '30s', '--max-delay', '180s'],
+      {encoding: 'utf8', timeout: 10000});
+    assert.equal(delayed.status, 0, delayed.stderr);
+    assert.deepEqual(JSON.parse(delayed.stdout).buildDelay, {delayMs: 30000, maxDelayMs: 180000});
+    assert.equal(JSON.parse(delayed.stdout).digest, preview.digest);
+    const invalid = spawnSync(process.execPath, [...args, '--prepare', '--delay', '30s', '--max-delay', '1s'],
+      {encoding: 'utf8', timeout: 10000});
+    assert.equal(invalid.status, 1);
+    assert.match(invalid.stderr, /--max-delay/);
     assert.deepEqual(preview.steps.map((step: { repository: string }) => step.repository), ['family/upstream', 'family/downstream']);
     assert.deepEqual((await readdir(root)).sort(), ['config.json', 'plan.json']);
     const rejected = spawnSync(process.execPath, [...args, '--execute', '--confirm', 'incorrect'], { encoding: 'utf8' });

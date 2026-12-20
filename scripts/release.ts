@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { errorMessage } from './lib/errors.ts';
+import { parseBuildDelay, sleepBeforeBuild } from './lib/release-delay.ts';
 import { coordinateBump } from './lib/bump-requests.ts';
 import { defaultLockDir } from './lib/release-io.ts';
 import { requiresTrust } from './lib/release-pages.ts';
@@ -13,13 +14,16 @@ import type { ReleasePlan } from './lib/release-plan.ts';
 import { localContractReader, pullRequestCheckNotices, resolveContracts, trustedConfig } from './lib/release-contract.ts';
 import { createBundle, verifyBundle } from './lib/release-candidates.ts';
 
-const HELP = `使い方: pnpm release --plan <plan.json> --workspace <専用dir> [--discover --repos-dir <repo群の親dir>]
+const HELP = `使い方: npm run release -- --plan <plan.json> --workspace <専用dir> [--discover --repos-dir <repo群の親dir>]
 
 既定はdry-run。入力・依存順・全対象の実行設定を検証し、操作とdigestを表示します。
 --execute --confirm <digest>  dry-runと同じplan/configを実行・途中から再開
 --discover --repos-dir <dir>  既存package.json/workflowを入力SHAから解決（導入中は既定OFF）
 --config <file>              明示設定、またはdiscoverに対する例外
 --resolved <dry-run.json>    保存したdry-runの実効設定を再利用（再解決しない）
+--delay <時間>               最後の要求から新規ビルドの準備まで待つ（既定0秒、例 30s）
+--max-delay <時間>           最初の受付からの上限（例 180s、省略時は上限なし）
+                             単位は ms・s・m・h、単位なしは秒。待機中の同じ方針の要求を統合
 --concurrency <n>            依存先が終わった対象を同時にn件まで進める（既定4。1で従来どおり直列）
 --reference-dir <dir>        <dir>/<repo名>に既存のcheckoutがあれば、専用checkoutのcloneでそのオブジェクトを借りる
                              （git clone --reference-if-able。既存checkoutは読むだけで変更しない）
@@ -39,6 +43,7 @@ try {
     plan: { type: 'string' }, config: { type: 'string' }, workspace: { type: 'string' },
     execute: { type: 'boolean' }, confirm: { type: 'string' }, help: { type: 'boolean' },
     discover: { type: 'boolean' }, 'repos-dir': { type: 'string' }, resolved: { type: 'string' },
+    delay: { type: 'string' }, 'max-delay': { type: 'string' },
     concurrency: { type: 'string' }, 'reference-dir': { type: 'string' },
     prepare: { type: 'boolean' }, candidates: { type: 'string' }, 'lock-dir': { type: 'string' },
   } });
@@ -50,6 +55,7 @@ try {
         (values.discover && !values['repos-dir']) || (!values.discover && values['repos-dir']) ||
         (!values.discover && !values.config && !values.resolved) ||
         (values.concurrency !== undefined && !/^[1-9][0-9]*$/u.test(values.concurrency))) throw new Error(HELP);
+    const timing = parseBuildDelay(values.delay, values['max-delay']);
     const plan = JSON.parse(await readFile(values.plan, 'utf8')) as ReleasePlan;
     let config: ExecutionConfig;
     if (values.resolved) {
@@ -63,7 +69,7 @@ try {
     }
     const digest = executionDigest(plan, config);
     if (!values.execute && !values.prepare) console.log(JSON.stringify({
-      mode: 'dry-run', digest, workspace: resolve(values.workspace),
+      mode: 'dry-run', digest, workspace: resolve(values.workspace), buildDelay: timing,
       effectiveConfig: config,
       notices: pullRequestCheckNotices(config),
       phases: PHASES.slice(1),
@@ -94,6 +100,9 @@ try {
         if (values.prepare) return createBundle(plan, config, workspace, state);
         const done = plan.steps.every(s => state.entries[s.repo].phase === 'complete' || state.entries[s.repo].cancelled);
         return {mode: done ? 'complete' : 'partial', digest, state};
+      }, undefined, timing, async ms => {
+        console.error(`ビルド前の要求を受付中（次の期限まで ${ms} ms）`);
+        await sleepBeforeBuild(ms);
       });
       console.log(JSON.stringify(result, null, 2));
     }
