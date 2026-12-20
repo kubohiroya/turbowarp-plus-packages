@@ -1,4 +1,4 @@
-import { APP_NAME, APP_REPO, assertAppPolicy, assertWorkManifest, publishedAppSnapshot, unversionedCourse } from './kamishibai-release.ts';
+import { APP_REPO, assertAppPolicy, assertWorkManifest, unversionedCourse } from './kamishibai-release.ts';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -215,7 +215,7 @@ export class GithubNpmReleaseDriver implements ReleaseDriver {
       assert.equal(await this.git(step, 'remote', 'get-url', 'origin'), `https://github.com/${step.repository}.git`);
       const manifest = JSON.parse(await readFile(join(this.path(step), 'package.json'), 'utf8'));
       assert.equal(manifest.name, step.name);
-      assertWorkManifest(manifest);
+      assertWorkManifest(manifest, step.repo);
       if (unversionedCourse(step)) assert.equal(manifest.private, true);
       if (step.action === 'publish') assert(!manifest.private, 'private packageはnpm公開しません。');
       assert([step.currentVersion, versionOf(step)].includes(manifest.version ?? null), 'ローカル版が計画と一致しません。');
@@ -292,21 +292,10 @@ export class GithubNpmReleaseDriver implements ReleaseDriver {
       const path = join(cwd, 'package.json');
       const before = await readFile(path, 'utf8');
       const manifest = JSON.parse(before);
-      assertWorkManifest(manifest);
+      assertWorkManifest(manifest, step.repo);
       for (const change of updates) {
         assert([change.from, change.to].includes(manifest[change.field]?.[change.name]), '依存指定が解析時から変わっています。');
         manifest[change.field][change.name] = change.to;
-      }
-      if (unversionedCourse(step)) {
-        const update = updates.find(change => change.name === APP_NAME);
-        assert(update && manifest.private && !manifest.version);
-        const file = join(cwd, 'app-release.json');
-        const previous = JSON.parse(await readFile(file, 'utf8'));
-        assert([update.from, update.to].includes(previous.version), '講座が参照する App 版が計画と異なります。');
-        const snapshot = await publishedAppSnapshot(update.targetVersion, path => this.api(path),
-          update.source === 'planned' ? this.state.entries[APP_REPO].mergeCommit : undefined);
-        assert.equal(previous.repository, snapshot.repository);
-        await writeFile(file, JSON.stringify(snapshot, null, 2) + '\n');
       }
       if (version) manifest.version = version;
       const newline = before.includes('\r\n') ? '\r\n' : '\n';
@@ -401,7 +390,7 @@ export class GithubNpmReleaseDriver implements ReleaseDriver {
 
   private publication(step: PackagePlan, profile: ReleaseProfile, entry: ExecutionEntry) {
     const checks = profile.pullRequestChecks === 'none' ? '\nPR CI: このrepoにはPRで動くworkflowがありません。上記の検証をPRの検証として扱い、baseが入力SHAのままであることを確かめてmergeします。' : '';
-    const summary = unversionedCourse(step) ? `${step.name}の紙芝居 App 依存と講座を更新する。` : entry.withoutRelease
+    const summary = unversionedCourse(step) ? `${step.name}の講座依存を更新する。紙芝居 App の固定版は維持する。` : entry.withoutRelease
       ? `${step.name}の依存を更新する。版は${this.version(step)}のままで、公開しない。\n\n理由: ${entry.withoutRelease}`
       : `${step.name}を${versionOf(step)}へ更新する。`;
     entry.publication ??= {

@@ -1,5 +1,5 @@
 import { isExtensionPackage } from './extension-catalog.ts';
-import { APP_NAME, APP_REPO, assertAppPolicy, followsApp } from './kamishibai-release.ts';
+import { APP_NAME, APP_REPO, assertAppPolicy, followsApp, isRuntimeWork, stablePatch } from './kamishibai-release.ts';
 import { createHash } from 'node:crypto';
 import semver from 'semver';
 import { DEPENDENCY_KINDS } from './dependencies.ts';
@@ -249,12 +249,23 @@ function createPlan(input: unknown, targets: readonly string[], downstream: bool
     if (roots.includes(root)) throw new Error(`起点が重複しています: ${target}`);
     roots.push(root);
   }
-  // A legacy work can also be reached via the toolchain, or be an explicit root.
+  // A work's runtime is selected by its author. Remove just this dependency from
+  // traversal and version planning, keeping the original snapshot for its digest.
+  const runtimePins = new Map<string, string>();
   const protectedWorks = new Map<string, string>();
+  const isApp = (dep: Dependency) => dep.name === APP_NAME || names.get(dep.name)?.repo === APP_REPO;
   for (const pkg of report.packages) {
-    const pin = pkg.dependencies?.find(dep =>
-      (dep.name === APP_NAME || names.get(dep.name)?.repo === APP_REPO) && !followsApp(dep.range));
-    if (pin) protectedWorks.set(pkg.repo, `紙芝居 App ${pin.range} の作品は版と依存を維持します。`);
+    for (const dep of pkg.dependencies ?? []) {
+      if (!isApp(dep)) continue;
+      if (isRuntimeWork(pkg.repo) && stablePatch(dep.range)) runtimePins.set(pkg.repo, dep.range);
+      else if (isRuntimeWork(pkg.repo) || !followsApp(dep.range)) {
+        protectedWorks.set(pkg.repo, `紙芝居 App ${dep.range} の作品は版と依存を維持します。`);
+      }
+    }
+  }
+  function dependenciesOf(pkg: DashboardPackage) {
+    const deps = pkg.dependencies ?? [];
+    return runtimePins.has(pkg.repo) ? deps.filter(dep => !isApp(dep)) : deps;
   }
   const affected = downstream || keepDependencies ?
     new Set(roots.map(root => root.repo).filter(repo => !protectedWorks.has(repo))) : undefined;
@@ -263,7 +274,7 @@ function createPlan(input: unknown, targets: readonly string[], downstream: bool
     const dependents = new Map<string, Set<string>>();
     for (const pkg of report.packages) {
       if (!pkg.dependencies) throw new Error(`${pkg.repo}: 依存一覧がなく、依存元を確定できません。`);
-      for (const dep of (pkg.dependencies ?? []).filter((dep) => dep.family)) {
+      for (const dep of dependenciesOf(pkg).filter((dep) => dep.family)) {
         const upstream = names.get(dep.name);
         if (!upstream) continue; // The ordered traversal rejects missing selected upstreams.
         const entries = dependents.get(upstream.repo) ?? new Set<string>();
@@ -280,6 +291,11 @@ function createPlan(input: unknown, targets: readonly string[], downstream: bool
       }
     }
   }
+  if (downstream && !keepDependencies && affected?.has(APP_REPO)) {
+    for (const [repo, version] of runtimePins) {
+      if (!affected.has(repo) && !held.has(repo)) held.set(repo, `紙芝居 App ${version} を維持します。変更には pin:kamishibai を使います。`);
+    }
+  }
   const ordered: DashboardPackage[] = [];
   const done = new Set<string>();
   const path: string[] = [];
@@ -288,7 +304,7 @@ function createPlan(input: unknown, targets: readonly string[], downstream: bool
     if (pkg.repo === target) return true;
     if (seen.has(pkg.repo)) return false;
     seen.add(pkg.repo);
-    return (pkg.dependencies ?? []).some((dep) => {
+    return dependenciesOf(pkg).some((dep) => {
       const upstream = dep.family ? names.get(dep.name) : undefined;
       return upstream ? dependsOn(upstream, target, seen) : false;
     });
@@ -316,7 +332,7 @@ function createPlan(input: unknown, targets: readonly string[], downstream: bool
       throw new Error(`循環依存: ${[...path.slice(path.indexOf(pkg.repo)), pkg.repo].join(' → ')}`);
     }
     path.push(pkg.repo);
-    const dependencies = (pkg.dependencies ?? []).filter((dep) => dep.family)
+    const dependencies = dependenciesOf(pkg).filter((dep) => dep.family)
       .sort((a, b) => compare(a.name, b.name) || compare(a.kind, b.kind));
     for (const dep of dependencies) {
       const upstream = names.get(dep.name);
@@ -332,7 +348,7 @@ function createPlan(input: unknown, targets: readonly string[], downstream: bool
     }
     path.pop();
     done.add(pkg.repo);
-    ordered.push(pkg);
+    ordered.push(runtimePins.has(pkg.repo) ? {...pkg, dependencies: dependenciesOf(pkg)} : pkg);
   }
   for (const root of roots) visit(root);
   if (affected) {

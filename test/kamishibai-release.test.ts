@@ -66,18 +66,43 @@ test('legacy works stay untouched even as roots or via a second dependency, and 
   }
 });
 
-test('discovery prepares the stable App before build and does not invent a course version', async () => {
-  const course = pkg('turbowarp-plus-guides-intro', '1.0.0', dep('4.0.2'));
+test('App releases leave work runtimes fixed in both directions, including multi-root plans', () => {
+  const course = pkg('turbowarp-plus-guides-intro', '1.0.0', dep('4.0.1'));
+  const story = pkg('turbowarp-kamishibai-samples-tekona', '1.0.0', dep('4.0.2'));
+  const data = report(pkg(APP_REPO, '4.0.2'), course, story);
+  const before = structuredClone(data);
+  const plan = createDownstreamReleasePlan(data, APP_REPO);
+  assert.deepEqual(plan.order, [APP_REPO]);
+  assert.equal(plan.steps[0].nextVersion, '4.0.3');
+  assert.deepEqual(plan.held?.map(h => h.repo), [story.repo, course.repo]);
+  for (const work of [story,course]) {
+    assert.deepEqual(createReleasePlan(data, work.repo).order, [work.repo]);
+    const mixed = createDownstreamReleasePlan(data, [APP_REPO, work.repo], {reconcile: true});
+    assert.deepEqual(mixed.steps.find(s => s.repo === work.repo)?.dependencyUpdates, []);
+  }
+  assert.deepEqual(data, before);
+  for (const range of ['latest', '^4.0.1', '4.0.x', '3.2.5']) {
+    course.dependencies = [dep(range)];
+    assert.throws(() => assertWorkManifest({name: course.repo, dependencies: {[APP_NAME]: range}}), /維持/);
+    assert.deepEqual(createReleasePlan(data, course.repo).order, []);
+  }
+});
+
+test('other course dependencies can move, but an old App update is refused before execution or apply', async () => {
+  const tool = pkg('tool', '1.0.0');
+  const course = pkg('turbowarp-plus-guides-intro', '1.0.0', dep('4.0.2'), dep('1.0.0', '@kubohiroya/tool'));
   course.manifest = { name: course.repo, private: true, version: null, license: null };
   course.npm = { name: null, published: false, notAPackage: true };
-  const plan = createDownstreamReleasePlan(report(pkg(APP_REPO, '4.0.2'), course), APP_REPO);
-  const [app, guide] = plan.steps;
+  const data = report(pkg(APP_REPO, '4.0.2'), tool, course);
+  const plan = createDownstreamReleasePlan(data, [APP_REPO, 'tool']);
+  const [app, , guide] = plan.steps;
+  assert.deepEqual(guide.dependencyUpdates.map(u => u.name), [tool.manifest!.name]);
   const cfg = resolveContracts(plan, (repository, _, file) => {
     if (repository === guide.repository) return JSON.stringify({
       name: guide.name, private: true, dependencies: { [APP_NAME]: '4.0.2' },
       scripts: { 'prepare:app': 'setup', build: 'build', 'check:talk': 'talk', 'check:dsl': 'dsl' },
     });
-    if (file === 'package.json') return JSON.stringify({ name: APP_NAME, version: '4.0.2',
+    if (file === 'package.json') return JSON.stringify({ name: repository === app.repository ? APP_NAME : tool.manifest!.name, version: repository === app.repository ? '4.0.2' : '1.0.0',
       packageManager: 'pnpm@11.28.8', scripts: { build: 'site', 'verify:release': 'verify' } });
     return "on: { push: { tags: ['v*'] } }\njobs:\n  publish:\n    permissions: { id-token: write }\n    steps:\n      - run: npm publish\n";
   });
@@ -88,15 +113,16 @@ test('discovery prepares the stable App before build and does not invent a cours
   assert.deepEqual(cfg.repositories[guide.repository].verify, [['npm', 'run', 'check:talk'], ['npm', 'run', 'check:dsl']]);
   for (const mutate of [
     () => { app.nextVersion = '4.1.0'; },
-    () => { guide.dependencyUpdates[0].from = '3.2.5'; },
-    () => { guide.dependencyUpdates[0].to = '^4.0.3'; },
+    () => { guide.dependencyUpdates.push({field: 'dependencies', name: APP_NAME, upstreamRepo: APP_REPO,
+      from: '4.0.2', to: '4.0.3', targetVersion: '4.0.3', source: 'planned'}); },
+    () => { guide.dependencyUpdates[0].name = APP_NAME; },
   ]) {
     const copy = structuredClone(plan.steps);
     mutate();
     assert.throws(() => validateExecution(plan, cfg), /紙芝居 App/);
     await assert.rejects(applyReleasePlan(plan, '/nonexistent'), /紙芝居 App/);
     Object.assign(app, copy[0]);
-    Object.assign(guide, copy[1]);
+    Object.assign(guide, copy[2]);
   }
   cfg.repositories[app.repository].prepare = [];
   assert.throws(() => validateExecution(plan, cfg), /準備手順/);
@@ -122,6 +148,9 @@ test('course snapshot requires a published stable App, matching source commit an
   assert.deepEqual((await publishedAppSnapshot(version, get, sha)).artifact, artifact);
   await assert.rejects(publishedAppSnapshot(version, get, 'd'.repeat(40)));
   await assert.rejects(publishedAppSnapshot('3.2.5', get));
+  release.assets[0].browser_download_url = url.replace('download/v' + version, 'latest/download');
+  await assert.rejects(publishedAppSnapshot(version, get), /公開 SB3/);
+  release.assets[0].browser_download_url = url;
   release.draft = true;
   await assert.rejects(publishedAppSnapshot(version, get), /公開安定版/);
   release.draft = false;
