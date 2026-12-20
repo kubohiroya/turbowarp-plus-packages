@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
 import {mkdtemp, rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {test, type TestContext} from 'node:test';
 import {coordinateBump, enqueueBump} from '../scripts/lib/bump-requests.ts';
+import {parseBuildDelay} from '../scripts/lib/release-delay.ts';
 import {createDownstreamReleasePlan, createReleasePlan, type ReleasePlan} from '../scripts/lib/release-plan.ts';
 import {executeReleasePlan, executionDigest, PHASES, type ExecutionConfig, type ReleaseDriver} from '../scripts/lib/release-execution.ts';
 import {hash, readJson, writeJson} from '../scripts/lib/release-io.ts';
@@ -162,4 +164,125 @@ test('an interrupted Pages dispatch is recovered once, and the exact version mus
     return JSON.stringify({workflow_runs: [{id: 75}]});
   }, get);
   assert.equal(reused, 75);
+});
+
+test('delay units and timer limits are validated before admission', () => {
+  assert.deepEqual(parseBuildDelay(), {delayMs: 0});
+  assert.deepEqual(parseBuildDelay('0s'), {delayMs: 0});
+  assert.deepEqual(parseBuildDelay('30', '3m'), {delayMs: 30000, maxDelayMs: 180000});
+  assert.deepEqual(parseBuildDelay('50ms', '1h'), {delayMs: 50, maxDelayMs: 3600000});
+  for (const bad of ['-1', '1.5s', '2m30s', '', '2147483648ms', '1d']) {
+    assert.throws(() => parseBuildDelay(bad), /--delay/);
+  }
+  assert.throws(() => parseBuildDelay('2m', '119s'), /--max-delay/);
+});
+
+test('one initial delay, no wait on resume or zero, and a duplicate resets the timer up to the cap', async t => {
+  const {dir, work, locks} = await setup(t);
+  let now = 0;
+  t.mock.method(Date, 'now', () => now);
+  const runs: number[] = [];
+  const execute = async () => { runs.push(now); return 'done'; };
+  const waits: number[] = [];
+  const timing = parseBuildDelay('30s', '60s');
+  const result = await coordinateBump(plan, digest, work, locks, execute, refresh, timing, async ms => {
+    const wake = now + ms;
+    waits.push(ms);
+    if (waits.length <= 2) {
+      now = waits.length * 20000;
+      const duplicate = await coordinateBump(plan, digest, work, locks, execute);
+      assert(typeof duplicate !== 'string' && duplicate.mode === 'queued');
+      assert.equal(duplicate.waitUntil, Math.min(60000, now + 30000));
+    }
+    now = wake;
+  });
+  assert.equal(result, 'done');
+  assert.deepEqual(waits, [30000, 20000, 10000]);
+  assert.deepEqual(runs, [60000]);
+  const noWait = async () => assert.fail('unexpected delay');
+  await coordinateBump(plan, digest, work, locks, execute, refresh, timing, noWait);
+  await coordinateBump(plan, digest, join(dir, 'zero'), locks, execute, refresh, parseBuildDelay('0'), noWait);
+  assert.deepEqual(runs, [60000, 60000, 60000]);
+});
+
+test('waiting joins distinct roots, including disjoint steps, before any build and refreshes once', async t => {
+  const {dir, work, locks} = await setup(t);
+  const file = join(dir, 'plan.json');
+  await writeJson(file, plan);
+  const status = () => {
+    const out = spawnSync(process.execPath, ['--import', 'tsx', 'scripts/release-status.ts',
+      '--workspace', work, '--plan', file], {encoding: 'utf8'});
+    assert.equal(out.status, 0, out.stderr);
+    return JSON.parse(out.stdout);
+  };
+  let now = 0, refreshes = 0;
+  t.mock.method(Date, 'now', () => now);
+  const isolated = createDownstreamReleasePlan(report(), 'turbowarp-independent');
+  const never = async () => assert.fail('old plan started');
+  const result = await coordinateBump(plan, digest, work, locks, never, async command => {
+    refreshes++;
+    return refresh(command);
+  }, parseBuildDelay('30s', '180s'), async ms => {
+    const wake = now + ms;
+    if (now === 0) {
+      now = 20000;
+      const next = await coordinateBump(other, executionDigest(other, config), work, locks, never);
+      assert(next.mode === 'queued');
+      assert.equal(next.waitUntil, 50000);
+    } else if (now === 30000) {
+      now = 40000;
+      const added = await coordinateBump(isolated, hash(isolated), join(dir, 'other'), locks, never);
+      assert(added.mode === 'queued');
+      assert.equal(added.waitUntil, 70000);
+      const pending = status();
+      assert.equal(pending.status, 'waiting');
+      assert.equal(pending.requests.waiting.until, 70000);
+      now = 45000;
+      await assert.rejects(enqueueBump({...plan, patch: true}, locks), /方針/);
+    }
+    now = wake;
+  });
+  assert.equal(now, 70000);
+  assert.equal(status().status, 'replanned');
+  assert.equal(refreshes, 1);
+  assert(result.mode === 'replanned');
+  const next = await readJson(result.plan);
+  assert.deepEqual(next.targets, ['turbowarp-a','turbowarp-b','turbowarp-independent']);
+  assert.equal(next.supersedes, digest);
+});
+
+test('interrupted wait releases admission and preserves requests for immediate replan on resume', async t => {
+  const {work, locks} = await setup(t);
+  const never = async () => assert.fail('old plan started');
+  const timing = parseBuildDelay('30s');
+  await assert.rejects(coordinateBump(plan, digest, work, locks, never, refresh, timing, async () => {
+    await enqueueBump(other, locks);
+    throw Error('cancelled');
+  }), /cancelled/);
+  assert.equal((await readJson(join(work, 'bump-requests.json'))).waiting, undefined);
+  await assert.rejects(enqueueBump(plan, locks), /重複する実行はありません/);
+  await assert.rejects(coordinateBump(other, hash(other), work, locks, never), /別の計画/);
+  const result = await coordinateBump(plan, digest, work, locks, never, refresh, timing, never);
+  assert(result.mode === 'replanned');
+  assert.deepEqual(result.roots, ['turbowarp-a','turbowarp-b']);
+});
+
+test('a queued retry completes a failed trust check without delay before replanning', async t => {
+  const {work, locks} = await setup(t);
+  const log: string[] = [];
+  let checks = 0;
+  const execute = (yieldRequested: () => Promise<boolean>) => executeReleasePlan(plan, config, work,
+    () => driver(log), digest, undefined, 1, {lockDir: locks, yieldRequested, confirmTrust: async () => {
+      if (++checks === 1) {
+        await enqueueBump(other, locks);
+        throw Error('missing variant');
+      }
+      return 321;
+    }});
+  await assert.rejects(coordinateBump(plan, digest, work, locks, execute, refresh), /missing variant/);
+  const result = await coordinateBump(plan, digest, work, locks, execute, refresh, parseBuildDelay('30s'),
+    async () => assert.fail('delayed trust check'));
+  assert('mode' in result && result.mode === 'replanned');
+  assert.equal(checks, 2);
+  assert.equal(log.filter(e => e === 'turbowarp-a:published').length, 1);
 });
