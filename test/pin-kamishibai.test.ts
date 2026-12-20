@@ -16,6 +16,12 @@ const artifact = {filename: 'kamishibai-4.0.103.sb3', size: bytes.length,
   url: 'https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/download/v4.0.103/kamishibai-4.0.103.sb3',
   sha256: createHash('sha256').update(bytes).digest('hex')};
 const download: typeof fetch = async url => {
+  const urls = ['playback', 'narrative-authoring'].map(profile =>
+    'https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-kamishibai-app@' + version +
+    '/dist/builder/generated/dsl4-' + profile + '-runtime-extension.js');
+  if (String(url).endsWith('/extension-trust-v1.json')) return Response.json({schemaVersion: 1,
+    extensions: urls.map(url => ({url, extensionId: 'kubohiroyakamishibai4', sha256: artifact.sha256}))});
+  if (urls.includes(String(url))) return new Response(bytes);
   assert.equal(url, artifact.url);
   return new Response(bytes);
 };
@@ -48,6 +54,7 @@ async function fixture(t: TestContext) {
       dependencies: {[APP_NAME]: repo === course ? '4.0.88' : '3.2.5'}}));
     await writeFile(join(root,repo,'app-release.json'), JSON.stringify({repository:'kubohiroya/' + APP_REPO, version:'4.0.88'}));
   }
+  await writeFile(join(root,story,'runtime-assets.json'), '{}');
   await writeFile(join(root,course,'package-lock.json'), '{}');
   return {root, read: async (repo: string, name = 'app-release.json') => JSON.parse(await readFile(join(root,repo,name),'utf8'))};
 }
@@ -69,7 +76,9 @@ test('only an explicit application changes one course, including its exact lock 
 test('a story can change its 4.0 base while leaving the independent 3.2 builder untouched', async t => {
   const {root, read} = await fixture(t);
   const result = await pinKamishibai(root, story, version, true, run, download);
-  assert.deepEqual(result.files, [join(root,story,'app-release.json')]);
+  assert.deepEqual(result.files, [join(root,story,'app-release.json'), join(root,story,'runtime-assets.json')]);
+  assert.equal((await read(story,'runtime-assets.json')).playback.sha256, artifact.sha256);
+  assert.deepEqual((await pinKamishibai(root, story, version, true, run, download)).files, []);
   assert.equal((await read(story)).version, version);
   assert.equal((await read(story,'package.json')).dependencies[APP_NAME], '3.2.5');
   assert.equal((await read(course)).version, '4.0.88');
@@ -89,4 +98,16 @@ test('aliases, ranges, wrong targets, modified bytes and lock failures never cha
   assert.equal((await read(course)).version, '4.0.88');
   assert.equal((await read(course,'package.json')).dependencies[APP_NAME], '4.0.88');
   assert.deepEqual(await read(course,'package-lock.json'), {});
+});
+
+test('a missing or incorrect runtime cannot advance a work pin', async t => {
+  const {root, read} = await fixture(t);
+  for (const response of [Response.json({schemaVersion:1, extensions:[]}), new Response('changed')]) {
+    const fetchAsset: typeof fetch = url =>
+      String(url).endsWith(response.headers.get('content-type') === 'application/json' ? 'trust-v1.json' : 'playback-runtime-extension.js')
+        ? Promise.resolve(response) : download(url);
+    await assert.rejects(pinKamishibai(root, story, version, true, run, fetchAsset));
+    assert.equal((await read(story)).version, '4.0.88');
+    assert.deepEqual(await read(story,'runtime-assets.json'), {});
+  }
 });

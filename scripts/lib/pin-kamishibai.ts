@@ -6,6 +6,7 @@ import {join} from 'node:path';
 import {isDeepStrictEqual} from 'node:util';
 import {applyEdits, type Edit} from './apply-release-plan.ts';
 import {APP_NAME, APP_REPO, isRuntimeWork, publishedAppSnapshot, stablePatch} from './kamishibai-release.ts';
+import {runtimeReference} from './kamishibai-loader.ts';
 import {runCommand, type Runner} from './release-driver.ts';
 
 async function input(path: string): Promise<Edit> {
@@ -29,6 +30,28 @@ async function courseLock(manifest: Edit, lock: Edit, version: string, run: Runn
   } finally {
     await rm(cwd, {recursive: true, force: true});
   }
+}
+
+// Resolve trust once during an explicit pin. Opening or rebuilding a work never selects a newer release.
+async function runtimeAssets(version: string, download: typeof fetch) {
+  const response = await download('https://kubohiroya.github.io/turbowarp-plus-packages/extension-trust-v1.json',
+    {signal: AbortSignal.timeout(30000)});
+  assert(response.ok, '公式の信頼履歴を取得できません。');
+  const history = await response.json() as {schemaVersion: number; extensions: {
+    url: string; sha256: string; extensionId: string;
+  }[]};
+  assert.equal(history.schemaVersion, 1);
+  const entries = await Promise.all((['playback', 'narrative'] as const).map(async profile => {
+    const {source: {url}, id} = runtimeReference(version, profile, '0'.repeat(64));
+    const matches = history.extensions.filter(item => item.url === url && item.extensionId === id);
+    assert.equal(matches.length, 1, '信頼履歴で配布物を特定できません。' + url);
+    const asset = await download(url, {signal: AbortSignal.timeout(60000), redirect: 'error'});
+    assert(asset.ok, '公式ランタイムを取得できません。' + url);
+    const sha256 = createHash('sha256').update(new Uint8Array(await asset.arrayBuffer())).digest('hex');
+    assert.equal(sha256, matches[0].sha256, '公式ランタイムが信頼履歴と一致しません。' + url);
+    return [profile, {url, sha256}] as const;
+  }));
+  return Object.fromEntries(entries);
 }
 
 export async function pinKamishibai(reposDir: string, repo: string, version: string, apply = false,
@@ -70,6 +93,16 @@ export async function pinKamishibai(reposDir: string, repo: string, version: str
       manifest.after = JSON.stringify(pkg, null, 2) + '\n';
       await courseLock(manifest, lock, version, run);
       edits.push(manifest, lock);
+    }
+  }
+  if (!course) {
+    const lock = await input(join(dir, 'runtime-assets.json'));
+    const assets = await runtimeAssets(version, download);
+    if (previous.version === version) {
+      assert(isDeepStrictEqual(JSON.parse(lock.before), assets), '同じ版のランタイム記録が異なります。');
+    } else {
+      lock.after = JSON.stringify(assets, null, 2) + '\n';
+      edits.push(lock);
     }
   }
   if (apply) await applyEdits(edits);

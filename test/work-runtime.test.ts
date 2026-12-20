@@ -79,3 +79,17 @@ test('verifies the playback SB3 and Web files independently against their playba
   assert.deepEqual(await publishedWorkRuntime(workProject, playbackFixtures(sb3Bytes.toUpperCase())), {web: '4.0.74'});
   assert.deepEqual(await publishedWorkRuntime(workProject, playbackFixtures(sb3Bytes, webBytes.toUpperCase())), {sb3: '4.0.74'});
 });
+
+test('checks the loader download while keeping the packaged Web input linked to the original', async () => {
+  const compact = 'loader download';
+  const run = (inputSha256: string, bytes: string) => publishedWorkRuntime(project, async input => {
+    if (String(input) === base + 'dsl4-artifacts.lock.json') {
+      return Response.json({runtime, output: sb3,
+        deliveries: {[sb3.path]: {...artifact(sb3.path, compact), inputSha256}}});
+    }
+    return fixtures({input: sb3, output}, bytes)(input);
+  });
+  assert.deepEqual(await run(sb3.sha256, compact), {sb3: runtime.version, web: runtime.version});
+  assert.deepEqual(await run(sb3.sha256, sb3Bytes), {web: runtime.version});
+  assert.deepEqual(await run('0'.repeat(64), compact), {web: runtime.version});
+});

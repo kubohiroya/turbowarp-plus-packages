@@ -93,8 +93,13 @@ export async function publishedWorkRuntime(projectUrl: string, fetchImpl = fetch
     webInput.path === sb3.path && webInput.sha256 === sb3.sha256 && webInput.size === sb3.size;
   const webVersion = runtimeVersion(web?.runtime) ??
     (linkedWeb || (bundledWeb === web && webInput === undefined && webArtifact) ? version : undefined);
+  // A packaged Web player still refers to the original, hash-checked build input.
+  const delivery = record(record(generation.deliveries)?.[filename ?? '']);
+  const delivered = artifact(delivery);
+  const download = generation.deliveries === undefined ? sb3 :
+    delivered && delivered.path === filename && sb3 && delivery?.inputSha256 === sb3.sha256 ? delivered : undefined;
   const [sb3Verified, webVerified] = await Promise.all([
-    sb3 && version ? verified(project, sb3, fetchImpl) : false,
+    download && version ? verified(project, download, fetchImpl) : false,
     webArtifact && webVersion && webArtifact.path.endsWith('/index.html')
       ? verified(new URL(webArtifact.path, base), webArtifact, fetchImpl) : false,
   ]);

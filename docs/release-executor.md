@@ -108,8 +108,12 @@ npm run pin:kamishibai -- turbowarp-plus-guides-kamishibai-authoring \
 
 1. `--repos-dir` の直下にある `turbowarp-plus-guides-*` または `turbowarp-kamishibai-samples-*` を1件指定します。版は安定版 4.0 系の完全な番号です。`latest`、範囲、RC は指定できません。
 2. 公開タグのコミット、凍結記録、版付き Release URL、GitHub の資産情報とダウンロードした SB3 のサイズ・SHA-256 を照合します。既定では対象のファイルを変更しません。講座では一時ディレクトリで npm のロックを生成します。
-3. 変更する場合だけ同じコマンドに `--apply` を付けます。ローカルの `app-release.json` と、講座の場合は `package.json` と `package-lock.json` が対象です。紙芝居作品が別に持つ 3.2 系のビルダーは維持します。
-4. 対象リポジトリで差分を確認し、固定した版を使って再生成・検証します。講座では `npm ci --ignore-scripts`、`npm run prepare:app`、`npm run build` と各講座のチェックを実行します。作品の公開前に、埋め込んだ JavaScript の SHA-256 が公式の信頼履歴にあることを確認します。
+3. 変更する場合だけ同じコマンドに `--apply` を付けます。ローカルの `app-release.json` と、講座の場合は `package.json` と `package-lock.json` が対象です。紙芝居作品では公式の信頼履歴にある再生用・編集用の版付き JS と実際に取得したバイト列を照合し、同じ操作で `runtime-assets.json` を更新します。独立した旧系列のビルダーは維持します。
+4. 対象リポジトリで差分を確認し、固定した版を使って再生成・検証します。講座では `npm ci --ignore-scripts`、`npm run prepare:app`、`npm run build` と各講座のチェックを実行します。作品の公開前に、SB3 の `turboWarpPlus.extensions` に記録した版付き URL と SHA-256 の組が公式の信頼履歴にあることを確認します。
+
+各リポジトリの `scripts/kamishibai-loader.ts` は本リポジトリの `scripts/lib/kamishibai-loader.ts` と同一に保ちます。Plus Loader は `remote-cacheable` に指定した版を読み込みます。作品ページの `latest/` は作品を配布するための経路です。ランタイムを決める際には使用しません。
+
+既存の版付き SB3 を入力にする場合は、元の生成記録と Web 版の入力ハッシュを維持し、配布用の変換結果を `deliveries` に記録します。台本から直接生成する場合は、配布する SB3 自体を生成記録に残します。独自拡張の権限を紙芝居の信頼記録で許可することはありません。
 
 このコマンドは作品の再生成・コミット・公開を行いません。切り戻す場合は対象の固定記録と生成物を一緒に直前の検証済みの状態に戻します。公開済みのリリースは上書きしません。
 
