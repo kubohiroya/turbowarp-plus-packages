@@ -25,3 +25,17 @@ export async function lockRepositories(directory: string, repositories: string[]
   } catch (error) { for (const path of held) await rm(path, { recursive: true }); throw error; }
   return async () => { for (const path of held) await rm(path, { recursive: true }); };
 }
+
+/** Never take over a live lock or silently remove one left by a crash. */
+export async function withLock<T>(path: string, task: () => Promise<T>, timeoutMs = 10000): Promise<T> {
+  const deadline = Date.now() + timeoutMs;
+  for (;;) {
+    try { await mkdir(path); break; }
+    catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== 'EEXIST' || Date.now() >= deadline) throw error;
+      await new Promise(resolve => setTimeout(resolve, Math.min(1000, Math.max(25, timeoutMs / 200))));
+    }
+  }
+  try { return await task(); }
+  finally { await rm(path, {recursive: true}); }
+}

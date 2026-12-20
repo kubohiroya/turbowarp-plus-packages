@@ -3,6 +3,9 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { errorMessage } from './lib/errors.ts';
+import { coordinateBump } from './lib/bump-requests.ts';
+import { defaultLockDir } from './lib/release-io.ts';
+import { requiresTrust } from './lib/release-pages.ts';
 import { GithubNpmReleaseDriver } from './lib/release-driver.ts';
 import { executeReleasePlan, executionDigest, PHASES } from './lib/release-execution.ts';
 import type { ExecutionConfig } from './lib/release-execution.ts';
@@ -28,6 +31,7 @@ const HELP = `使い方: pnpm release --plan <plan.json> --workspace <専用dir>
 実行時は専用checkoutで依存/version更新、install/prepare/verify、commit/push、
 PR/CI/Squash Merge、タグ/Release、npm公開（tarballは扱わない）、provenance/公開元commit/latest/next照合を対象ごとに実行。
 依存先の完了確認前にはその対象へ進みません。依存しあわない対象は並列に進みます。state.jsonと成果物をworkspaceへ保存します。
+公式拡張の安定版はPages配信・公開信頼履歴の照合を含みます。重複要求は統合し、新しい計画を再承認するまで公開しません。
 既存の利用者checkoutは変更しません。外部公開は--execute指定時のみ行います。`;
 
 try {
@@ -66,22 +70,32 @@ try {
       steps: plan.steps.map(step => ({
         repository: step.repository, action: step.action, inputSha: step.headSha,
         version: step.nextVersion ?? step.publishedVersion ?? step.currentVersion,
+        ...(requiresTrust(step) ? {verifyPagesTrust: true} : {}),
         dependencies: step.dependencyUpdates, profile: config.repositories[step.repository],
       })),
       note: 'ネットワーク・ファイル更新・外部公開は未実行です。実行時にmain/npm/契約を再確認します。--resolvedでこの出力を指定すると同じ実効設定で再開できます。',
     }, null, 2));
     else {
       const bundle = values.candidates ? await verifyBundle(plan, config, values.workspace, values.candidates, values.confirm!) : undefined;
-      const state = await executeReleasePlan(plan, config, values.workspace,
-        (save, state) => new GithubNpmReleaseDriver(values.workspace!, config, state, save, undefined, undefined,
-          { referenceDir: values['reference-dir'], verifyOnly: values.prepare }), bundle || values.prepare ? digest : values.confirm!,
-        (repository, phase) => console.error(`[${repository}] ${phase}`), Number(values.concurrency ?? 4), {
-          prepareOnly: values.prepare, lockDir: values['lock-dir'] ?? new URL('../data/release-locks', import.meta.url).pathname,
-          ...(bundle ? { selected: bundle.candidates.map(c => c.repo), beforeRun: async () => {
-            await verifyBundle(plan, config, values.workspace!, values.candidates!, values.confirm!);
-          } } : {}),
-        });
-      console.log(JSON.stringify(values.prepare ? await createBundle(plan, config, values.workspace, state) : { mode: 'complete', digest, state }, null, 2));
+      if (!bundle && !values.prepare && values.confirm !== digest) throw new Error('実行digestが一致しません。');
+      const workspace = values.workspace;
+      const lockDir = values['lock-dir'] ?? defaultLockDir;
+      const result = await coordinateBump(plan, digest, workspace, lockDir, async yieldRequested => {
+        const state = await executeReleasePlan(plan, config, workspace,
+          (save, state) => new GithubNpmReleaseDriver(values.workspace!, config, state, save, undefined, undefined,
+            { referenceDir: values['reference-dir'], verifyOnly: values.prepare }), bundle || values.prepare ? digest : values.confirm!,
+          (repository, phase) => console.error(`[${repository}] ${phase}`), Number(values.concurrency ?? 4), {
+            prepareOnly: values.prepare, lockDir, yieldRequested,
+            ...(bundle ? { selected: bundle.candidates.map(c => c.repo), beforeRun: async () => {
+              await verifyBundle(plan, config, values.workspace!, values.candidates!, values.confirm!);
+            } } : {}),
+          });
+        if (await yieldRequested()) return {mode: 'yielding'};
+        if (values.prepare) return createBundle(plan, config, workspace, state);
+        const done = plan.steps.every(s => state.entries[s.repo].phase === 'complete' || state.entries[s.repo].cancelled);
+        return {mode: done ? 'complete' : 'partial', digest, state};
+      });
+      console.log(JSON.stringify(result, null, 2));
     }
   }
 } catch (error) {

@@ -3,7 +3,8 @@ import { createHash, randomUUID } from 'node:crypto';
 import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import semver from 'semver';
-import { lockRepositories } from './release-io.ts';
+import { requiresTrust, confirmExtension } from './release-pages.ts';
+import { defaultLockDir, lockRepositories } from './release-io.ts';
 import type { PackagePlan, ReleasePlan } from './release-plan.ts';
 
 export type Command = string[];
@@ -45,6 +46,8 @@ export interface ExecutionEntry {
   workflowRun?: number;
   dispatchStartedAt?: string;
   publishStartedAt?: string;
+  pushStarted?: true;
+  trustRun?: number;
   publishAccepted?: boolean;
   extraArtifacts?: { path: string; sha256: string }[];
   dispatchHeadSha?: string;
@@ -233,7 +236,8 @@ export async function executeReleasePlan(
   confirmation: string,
   progress: (repository: string, phase: string) => void = () => {},
   concurrency = 1,
-  options: { prepareOnly?: boolean; selected?: string[]; lockDir?: string; beforeRun?: () => Promise<void> } = {},
+  options: { prepareOnly?: boolean; selected?: string[]; lockDir?: string; beforeRun?: () => Promise<void>;
+    yieldRequested?: () => Promise<boolean>; confirmTrust?: typeof confirmExtension } = {},
 ): Promise<ExecutionState> {
   if (!Number.isInteger(concurrency) || concurrency < 1) throw new Error('並列数は1以上の整数が必要です。');
   const digest = executionDigest(plan, config);
@@ -268,11 +272,14 @@ export async function executeReleasePlan(
       const entry = Object.hasOwn(state.entries, step.repo) ? state.entries[step.repo] : { phase: 'pending' as const };
       Object.defineProperty(state.entries, step.repo, { value: entry, enumerable: true, writable: true, configurable: true });
     }
+    const mayYield = (entry: ExecutionEntry) => !entry.pushStarted && !entry.pr &&
+      (entry.phase === 'pending' || entry.phase === 'prepared');
     const preflightStage = async (phase: string, limit: number, stopEarly: boolean,
       check: (step: ReleasePlan['steps'][number], profile: ReleaseProfile, entry: ExecutionEntry) => Promise<void>) => {
       const failures: string[] = [];
       await eachLimited(plan.steps, limit, () => stopEarly && failures.length > 0, async step => {
         const entry = state.entries[step.repo];
+        if (mayYield(entry) && await options.yieldRequested?.()) return;
         progress(step.repository, phase);
         try {
           await check(step, config.repositories[step.repository], entry);
@@ -304,6 +311,7 @@ export async function executeReleasePlan(
         }
       }
       for (const step of plan.steps) if (step.action === 'none' && state.entries[step.repo].phase !== 'complete') {
+        if (await options.yieldRequested?.()) continue;
         await driver.complete(step, config.repositories[step.repository], state.entries[step.repo]);
         state.entries[step.repo].phase = 'complete';
         await save();
@@ -333,6 +341,12 @@ export async function executeReleasePlan(
         else for (const phase of PHASES.slice(PHASES.indexOf(entry.phase) + 1)) {
           if (options.prepareOnly && PHASES.indexOf(phase) > 1) break;
           if (phase === 'pending') continue;
+          if (mayYield(entry) && await options.yieldRequested?.()) return;
+          if (phase === 'pushed' && step.action !== 'none') {
+            // After this point even an uncertain push must be reconciled by this execution.
+            entry.pushStarted = true;
+            await save();
+          }
           progress(step.repository, phase);
           await driver[phase](step, profile, entry);
           delete entry.error;
@@ -340,6 +354,13 @@ export async function executeReleasePlan(
             progress(step.repository, 'cancelled');
             await save();
             break;
+          }
+          if (phase === 'complete' && requiresTrust(step) && !entry.withoutRelease) {
+            progress(step.repository, 'extension-trust');
+            const locks = options.lockDir ?? defaultLockDir;
+            await mkdir(locks, {recursive: true});
+            entry.trustRun = await (options.confirmTrust ?? confirmExtension)(
+              step, directory, locks, digest, config.workflowTimeoutSeconds);
           }
           entry.phase = phase;
           await save();
@@ -350,6 +371,10 @@ export async function executeReleasePlan(
         throw error;
       }
     });
+    if (await options.yieldRequested?.()) {
+      const started = Object.values(state.entries).some(e => !e.cancelled && e.phase !== 'complete' && !mayYield(e));
+      if (started) throw new Error('公開開始済みの対象を元の承認で完了してから再計画します。');
+    }
     return state;
   } finally {
     try { await unlock(); }

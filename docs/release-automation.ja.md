@@ -33,6 +33,29 @@ npm run release -- --plan /tmp/chain-01/plan.json \
 終わったら再び `--prepare` で次の対象へ進みます。
 候補を作った workspace では、従来の計画 digest で承認を省略できません。
 
+### 同時に届いた bump 要求
+
+`release --execute` または `release --prepare` の対象リポジトリが別の実行と重なるときは、同じ方向・採番・依存更新方針の要求を先行 workspace の `bump-requests.json` にまとめます。独立した実行は並列のままです。同じ計画の再送は重複を除きます。別方針、複数の実行にまたがる重複、途中から再開する実行同士の競合はエラーになります。各実行の状態を確認し、別の計画への承認流用を避けます。
+
+計画を見るだけの `bump` と `bump:downstream` は進行中のリリースに影響しません。起点を明示的に追加するときは、先行実行と同じ方向とオプションを指定します。
+
+```sh
+npm run bump:downstream -- turbowarp-kamishibai-app --patch --queue
+```
+
+- `queued` は受付結果です。重複する実行がないときは通常の計画から開始します。`--apply` はローカル専用で、`--queue` と併用できません。
+- 先行処理は着手前と push 前に要求を確認します。実行中の検証は終了まで待ち、push を開始した対象は PR、マージ、公開、照合まで進めます。プロセスの強制終了やロックの横取りはしません。
+- `replanned` は先行側が最新の GitHub と npm の情報を再収集し、全起点を統合した状態です。収集中の追加要求があれば再収集します。完了済みの上流は新しい公開状態を使います。元の計画はここで終了します。
+- 出力された `replan/plan.json` を確認し、新しい workspace で dry-run と承認をやり直します。旧 digest、候補、例外設定は自動適用しません。収集に失敗した場合は元の実行を同じ条件で再開します。
+- `partial` は候補の一部だけが完了した状態です。`release:status` で各対象の進捗、要求と配信番号を確認できます。
+
+```sh
+npm run --silent release -- --plan /tmp/chain-01/execution/replan/plan.json \
+  --workspace /tmp/chain-02 --discover --repos-dir ~/Dev > /tmp/chain-02-preview.json
+```
+
+共通の `--lock-dir` を使う実行同士で統合します。異なるマシンにまたがる調停は行いません。異常終了した場合は実行が停止したことを確認し、workspace の要求と状態を保存してから対応するロックと `active-bumps` の登録を確認します。
+
 ### AI 分担
 
 ```sh
@@ -56,7 +79,8 @@ npm run release:finish -- --plan /tmp/chain-01/plan.json \
   --execute --confirm <計画digest>
 ```
 
-反映には全対象の完了と、Pages 起動の承認が必要です。
+公式拡張の安定版は `release --execute` の中で Pages 配信と[信頼履歴の照合](../trust/README.md)まで行います。dry-run で `verifyPagesTrust` を確認し、配信を含む範囲で承認してください。
+追加でダッシュボード全体を反映する `release:finish` には全対象の完了と、Pages 起動の承認が必要です。
 未完了なら同じコマンドで確認し直します。dispatch は繰り返しません。
 失敗した run を再実行する場合は、記録を確認してから行います。
 Pages の新しい input が main に入ってから使います。

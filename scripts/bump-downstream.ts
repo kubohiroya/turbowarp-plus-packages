@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { applyReleasePlan } from './lib/apply-release-plan.ts';
+import { enqueueBump } from './lib/bump-requests.ts';
 import { errorMessage } from './lib/errors.ts';
 import { createDownstreamReleasePlan, formatReleasePlan } from './lib/release-plan.ts';
 
@@ -19,6 +20,7 @@ const HELP = `使い方: npm run bump:downstream -- <npm名またはrepo名>... 
 --dependencies-only    依存の更新がある対象だけを公開する。先行コミットだけの対象（起点を含む）は公開しない
 --apply                ローカルのpackage.jsonへ依存指定とversionを適用
 --repos-dir <親dir>     --apply時に必須。<親dir>/<repo名>が各checkout
+--queue  重複する実行に再計画を要求する（--lock-dir で共通ロックを指定）
 --help                 この説明を表示
 
 適用前に全対象のHEAD SHA・name/version・依存指定・作業ツリーを確認します。
@@ -30,7 +32,7 @@ try {
   const { values, positionals } = parseArgs({
     allowPositionals: true,
     options: {
-      data: { type: 'string' }, json: { type: 'boolean' }, help: { type: 'boolean' },
+      queue: { type: 'boolean' }, 'lock-dir': { type: 'string' }, data: { type: 'string' }, json: { type: 'boolean' }, help: { type: 'boolean' },
       apply: { type: 'boolean' }, 'repos-dir': { type: 'string' },
       reconcile: { type: 'boolean' }, patch: { type: 'boolean' }, 'keep-dependencies': { type: 'boolean' }, 'dependencies-only': { type: 'boolean' },
     },
@@ -39,6 +41,7 @@ try {
     console.log(HELP);
   } else {
     if (positionals.length === 0 || positionals.some((name) => !name)) throw new Error(HELP);
+    if (values.queue && values.apply) throw new Error('--queueと--applyは併用できません。');
     if (Boolean(values.apply) !== Boolean(values['repos-dir'])) {
       throw new Error('--applyと--repos-dirは同時に指定してください。');
     }
@@ -54,6 +57,8 @@ try {
     if (!plan.ready || (values.apply && !plan.applyReady)) {
       console.log(values.json ? JSON.stringify(plan, null, 2) : formatReleasePlan(plan));
       process.exitCode = 2;
+    } else if (values.queue) {
+      console.log(JSON.stringify(await enqueueBump(plan, values['lock-dir'])));
     } else if (values.apply) {
       const files = await applyReleasePlan(plan, values['repos-dir']!);
       console.log(values.json ? JSON.stringify({ mode: 'apply', plan, files }, null, 2) :

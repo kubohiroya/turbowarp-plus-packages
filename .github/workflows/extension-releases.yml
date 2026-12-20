@@ -1,19 +1,15 @@
 name: Check official extension releases
 
 on:
-  schedule:
-    - cron: '2-57/5 * * * *'
   workflow_dispatch:
   workflow_run:
     workflows: ['Collect and publish the dashboard']
     types: [completed]
     branches: [main]
 
-permissions: {}
-
-concurrency:
-  group: extension-releases-${{ github.event_name }}
-  cancel-in-progress: false
+permissions:
+  contents: read
+  actions: read
 
 jobs:
   check:
@@ -22,11 +18,6 @@ jobs:
       (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-24.04
     timeout-minutes: 6
-    permissions:
-      contents: read
-      actions: read
-    outputs:
-      changed: ${{ steps.registry.outputs.changed }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -43,26 +34,5 @@ jobs:
           run=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/pages.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].id')
           [[ "$run" =~ ^[0-9]+$ ]]
           echo "TW_PLUS_DEPLOYMENT=$run" >> "$GITHUB_ENV"
-      - name: Verify live builds and compare stable npm releases
-        id: registry
+      - name: Verify live builds and trust history
         run: node --import tsx scripts/check-extension-releases.ts
-
-  refresh:
-    needs: check
-    # A failed registry request must not block a different package's known update.
-    # Post-deployment checks report drift; only the next poll can retry it.
-    if: >-
-      ${{ !cancelled() && github.event_name != 'workflow_run' && needs.check.outputs.changed == 'true' }}
-    runs-on: ubuntu-24.04
-    timeout-minutes: 2
-    permissions:
-      actions: write
-    steps:
-      - name: Request the existing main Pages build unless one is already pending
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          active=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/pages.yml/runs?branch=main&per_page=10" --jq '[.workflow_runs[] | select(.status != "completed")] | length')
-          if [[ "$active" == 0 ]]; then
-            gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main -f "release_id=extensions-$GITHUB_RUN_ID"
-          fi
