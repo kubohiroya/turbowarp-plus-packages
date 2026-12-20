@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import semver from 'semver';
+import {setTimeout as wait} from 'node:timers/promises';
 import {isExtensionPackage, type CatalogState, type EditorCatalog} from './extension-catalog.ts';
 import {publishedBuilds, readTrustHistory, type TrustHistory} from './extension-trust.ts';
-import {pool} from './github.ts';
+
 import type {DashboardPackage} from './types.ts';
 
 export interface ReleaseSnapshot {
@@ -46,25 +46,30 @@ export function verifyDeployment(expected: ReleaseSnapshot, catalog: EditorCatal
   assert.equal(digest(history), expected.historyDigest, 'Stale or incomplete trust history');
 }
 
-// Registry metadata can only request a fresh collection. It can never add a digest.
-export async function changedReleases({versions}: ReleaseSnapshot, get = fetch) {
-  const failures: string[] = [];
-  const results = await pool(Object.entries(versions), 5, async ([name, previous]) => {
-    assert(/^@kubohiroya\/turbowarp-[a-z0-9-]+$/.test(name), 'Unexpected official package: ' + name);
+export async function readDeployment(run: string, get = fetch, retries = 4) {
+  for (let attempt = 0; ; attempt++) {
     try {
-      const response = await get('https://registry.npmjs.org/' + name.replace('/', '%2f') + '/latest',
-        {signal: AbortSignal.timeout(10000), cache: 'no-store'});
-      if (response.status === 404 && previous === null) return;
-      if (!response.ok) throw new Error('HTTP ' + response.status);
-      const data = await response.json();
-      assert(data.name === name && semver.valid(data.version) === data.version && typeof data.version === 'string',
-        'Invalid published package');
-      if (!data.deprecated && !semver.prerelease(data.version) && data.version !== previous) {
-        return name + '@' + data.version;
-      }
+      const read = async (file: string) => {
+        const response = await get(`https://kubohiroya.github.io/turbowarp-plus-packages/${file}?run=${run}&attempt=${attempt}`,
+          {cache: 'no-store', signal: AbortSignal.timeout(15000)});
+        assert(response.ok, file + ': HTTP ' + response.status);
+        return response.json();
+      };
+      const [snapshot, catalog, history]: [ReleaseSnapshot, EditorCatalog, TrustHistory] =
+        await Promise.all([read('extension-releases-v1.json'), read('extensions-v1.json'), read('extension-trust-v1.json')]);
+      assert.equal(snapshot.run, run, 'Pages has not served the expected release yet');
+      verifyDeployment(snapshot, catalog, history);
+      return {snapshot, catalog, history};
     } catch (error) {
-      failures.push(name + ': ' + String(error));
+      if (attempt >= retries) throw error;
+      await wait(15000);
     }
-  });
-  return {changes: results.filter(Boolean), failures};
+  }
+}
+
+export function verifyRelease({snapshot, catalog}: Awaited<ReturnType<typeof readDeployment>>, name: string, version: string) {
+  assert.equal(snapshot.versions[name], version, name + ': 安定版が配信に反映されていません。');
+  const entries = catalog.extensions.filter(item => item.package === name);
+  assert(entries.length > 0 && entries.every(item => item.version === version),
+    name + '@' + version + ': 公式拡張の掲載が見つかりません。');
 }

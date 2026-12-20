@@ -158,7 +158,9 @@ private などの `update-only` は merge までです。
 
 ### 6. ダッシュボードを更新する
 
-各パッケージの公開が終わったら、この repo の Actions で
+新しい計画で公式拡張の安定版を公開すると、実行器がこの repo の Pages 配信と信頼履歴の照合を行います。対象版の照合が済むまで、下流へ進みません。[重複要求の取り扱いと再計画](release-automation.ja.md#同時に届いた-bump-要求)も確認してください。
+
+個別リポジトリから直接公開した場合など、追加の配信が必要なときは、この repo の Actions で
 **Collect and publish the dashboard**（`pages.yml`）を起動します。
 
 ```sh

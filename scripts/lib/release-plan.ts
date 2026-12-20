@@ -1,3 +1,4 @@
+import { isExtensionPackage } from './extension-catalog.ts';
 import { APP_NAME, APP_REPO, assertAppPolicy, followsApp } from './kamishibai-release.ts';
 import { createHash } from 'node:crypto';
 import semver from 'semver';
@@ -45,6 +46,7 @@ export interface SatisfiedDependency {
 }
 
 export interface PackagePlan {
+  officialExtension?: true;
   repo: string;
   repository: string;
   name: string | null;
@@ -196,8 +198,8 @@ function familyGitReference(range: string, owner: string, repo: string): boolean
 }
 
 /** Pure snapshot planning: no API requests, repository writes or release commands. */
-export function createReleasePlan(input: unknown, target: string, options: PlanOptions = {}): ReleasePlan {
-  return createPlan(input, [target], false, options.reconcile ?? false, options.patch ?? false, options.keepDependencies ?? false,
+export function createReleasePlan(input: unknown, target: string | readonly string[], options: PlanOptions = {}): ReleasePlan {
+  return createPlan(input, typeof target === 'string' ? [target] : target, false, options.reconcile ?? false, options.patch ?? false, options.keepDependencies ?? false,
     options.dependenciesOnly ?? false);
 }
 
@@ -386,6 +388,7 @@ function planPackage(
 ): PackagePlan {
   const referenceOnly = affected !== undefined && !affected.has(pkg.repo);
   const step: PackagePlan = {
+    ...(isExtensionPackage(pkg) && !pkg.editorCatalogHold && !pkg.github?.isArchived ? {officialExtension: true} : {}),
     repo: pkg.repo, repository: `${owner}/${pkg.repo}`, name: packageName(pkg),
     headSha: pkg.revision?.head?.oid ?? null,
     currentVersion: pkg.manifest?.version ?? null,

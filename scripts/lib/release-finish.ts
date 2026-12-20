@@ -1,13 +1,14 @@
 import assert from 'node:assert/strict';
+import semver from 'semver';
 import { join } from 'node:path';
-import { readJson, writeJson, lockRepositories, defaultLockDir, hash } from './release-io.ts';
+import { readJson, writeJson, lockRepositories, defaultLockDir, withLock } from './release-io.ts';
 import { runCommand } from './release-driver.ts';
 import type { Runner } from './release-driver.ts';
 import type { ReleasePlan } from './release-plan.ts';
 import type { ExecutionConfig, ExecutionState } from './release-execution.ts';
 import { executionDigest } from './release-execution.ts';
-
-const repository = 'kubohiroya/turbowarp-plus-packages';
+import { pagesRun, repository, requiresTrust } from './release-pages.ts';
+import { readDeployment, verifyRelease } from './extension-releases.ts';
 const page = 'https://kubohiroya.github.io/turbowarp-plus-packages/';
 export async function finish(plan: ReleasePlan, config: ExecutionConfig, workspace: string, confirmation: string,
   run: Runner = runCommand, get: typeof fetch = fetch) {
@@ -20,25 +21,8 @@ export async function finish(plan: ReleasePlan, config: ExecutionConfig, workspa
     assert(plan.steps.every(s => !state.entries[s.repo]?.error &&
       (state.entries[s.repo]?.phase === 'complete' || state.entries[s.repo]?.cancelled)), '未完了の対象があります。');
     const path = join(workspace, 'dashboard.json');
-    let record: { digest: string; startedAt: string; run?: number; complete?: boolean };
-    try { record = await readJson(path); assert.equal(record.digest, digest); }
-    catch (e) {
-      if ((e as NodeJS.ErrnoException).code !== 'ENOENT') throw e;
-      record = { digest, startedAt: new Date().toISOString() };
-      await writeJson(path, record);
-      // Intent is durable before dispatch: uncertain dispatches are inspected, never sent twice.
-      await run(['gh', 'workflow', 'run', 'pages.yml', '--repo', repository, '--ref', 'main', '-f', `release_id=${digest}`]);
-    }
-    if (!record.run) {
-      const response = JSON.parse(await run(['gh', 'api', '--method', 'GET',
-        `repos/${repository}/actions/workflows/pages.yml/runs?event=workflow_dispatch&per_page=100`]));
-      const runs = response.workflow_runs.filter((r: any) => r.display_title === `Dashboard ${digest}` && Date.parse(r.created_at) >= Math.floor(Date.parse(record.startedAt)/1000)*1000 && r.head_branch === 'main');
-      assert.equal(runs.length, 1, 'Pages runを一意に特定できません。再dispatchせず記録を確認してください。');
-      record.run = runs[0].id;
-      await writeJson(path, record);
-    }
-    const result = JSON.parse(await run(['gh', 'api', '--method', 'GET', `repos/${repository}/actions/runs/${record.run}`]));
-    assert(result.status === 'completed' && result.conclusion === 'success', 'Pagesは未完了または失敗です。同じコマンドで確認を再開してください。');
+    const record = await withLock(join(defaultLockDir, 'pages-publication'), () => pagesRun(path, digest, run));
+    const deployment = await readDeployment(String(record.run), get);
     const response = await get(page, { cache: 'no-store' });
     assert(response.ok, '公開ページを取得できません。');
     const html = await response.text();
@@ -48,6 +32,10 @@ export async function finish(plan: ReleasePlan, config: ExecutionConfig, workspa
       const row = new RegExp(`<tr[^>]*data-repo="${name}"[^>]*data-npm-version="([^"]*)"`).exec(html);
       // A step merged without a release keeps serving its published version.
       const expected = state.entries[step.repo].withoutRelease ? state.entries[step.repo].keptVersion : step.nextVersion;
+      if (!state.entries[step.repo].withoutRelease && (requiresTrust(step) ||
+          (step.name && Object.hasOwn(deployment.snapshot.versions, step.name) && !semver.prerelease(step.nextVersion!)))) {
+        verifyRelease(deployment, step.name!, expected!);
+      }
       assert.equal(row?.[1], expected, `${step.repo}: 公開ページの版が一致しません。`);
     }
     record.complete = true;

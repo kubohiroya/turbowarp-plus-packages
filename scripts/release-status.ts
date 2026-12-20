@@ -20,9 +20,12 @@ try {
           entry?.phase === 'prepared' ? 'approval' : step.dependencyUpdates.some(u => {
             const upstream = state.entries[u.upstreamRepo];
             return upstream && upstream.phase !== 'complete' && !upstream.cancelled;
-          }) ? 'dependency' : 'pending', error: entry?.error, pr: entry?.prUrl, release: entry?.releaseUrl,
+          }) ? 'dependency' : 'pending', error: entry?.error, pr: entry?.prUrl, release: entry?.releaseUrl, trustRun: entry?.trustRun,
         ...(entry?.withoutRelease ? { withoutRelease: entry.withoutRelease } : {}) };
     });
-    console.log(JSON.stringify({ digest: state.digest, rows }, null, 2));
+    const requests = await readJson(join(v.workspace, 'bump-requests.json')).catch(error => {
+      if (error.code !== 'ENOENT') throw error;
+    });
+    console.log(JSON.stringify({ digest: state.digest, rows, requests }, null, 2));
   }
 } catch (e) { console.error(errorMessage(e)); process.exitCode = 1; }

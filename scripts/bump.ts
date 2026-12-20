@@ -2,6 +2,7 @@
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
+import { enqueueBump } from './lib/bump-requests.ts';
 import { errorMessage } from './lib/errors.ts';
 import { createReleasePlan, formatReleasePlan } from './lib/release-plan.ts';
 
@@ -14,6 +15,7 @@ const HELP = `使い方: npm run bump -- <npm名またはrepo名> [--data <解�
 --patch                安定版の互換更新をpatch採番する（RC系列は維持）
 --reconcile  GitHub/npm不一致も新規リリース対象にし、依存元へ版を伝播
 --keep-dependencies  依存指定を変えず、起点だけを公開する（文書だけの変更など）
+--queue  重複する実行に再計画を要求する（--lock-dir で共通ロックを指定）
 --help   この説明を表示
 
 ネットワークアクセス・対象repoの変更・公開操作は行いません。
@@ -22,7 +24,7 @@ const HELP = `使い方: npm run bump -- <npm名またはrepo名> [--data <解�
 try {
   const { values, positionals } = parseArgs({
     allowPositionals: true,
-    options: { data: { type: 'string' }, json: { type: 'boolean' }, help: { type: 'boolean' }, reconcile: { type: 'boolean' }, patch: { type: 'boolean' },
+    options: { queue: { type: 'boolean' }, 'lock-dir': { type: 'string' }, data: { type: 'string' }, json: { type: 'boolean' }, help: { type: 'boolean' }, reconcile: { type: 'boolean' }, patch: { type: 'boolean' },
       'keep-dependencies': { type: 'boolean' } },
   });
   if (values.help) {
@@ -38,7 +40,8 @@ try {
     }
     const plan = createReleasePlan(JSON.parse(source), positionals[0], { reconcile: values.reconcile, patch: values.patch,
       keepDependencies: values['keep-dependencies'] });
-    console.log(values.json ? JSON.stringify(plan, null, 2) : formatReleasePlan(plan));
+    if (values.queue) console.log(JSON.stringify(await enqueueBump(plan, values['lock-dir'])));
+    else console.log(values.json ? JSON.stringify(plan, null, 2) : formatReleasePlan(plan));
     if (!plan.ready) process.exitCode = 2;
   }
 } catch (error) {
