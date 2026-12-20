@@ -1,4 +1,4 @@
-import { APP_REPO, APP_NAME, appPreparation, unversionedCourse } from './kamishibai-release.ts';
+import { APP_REPO, APP_NAME, appPreparation, stablePatch, unversionedCourse } from './kamishibai-release.ts';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
@@ -222,7 +222,7 @@ export function resolveContracts(plan: ReleasePlan, read: ReadSource, overrides?
       const override = overrides?.repositories[step.repository];
       let defaults: Partial<ReleaseProfile> = {};
       if (unversionedCourse(step)) {
-        assert(metadata.private && metadata.dependencies?.[APP_NAME], '講座の非公開設定と App 依存が必要です。');
+        assert(metadata.private && stablePatch(metadata.dependencies?.[APP_NAME]), '講座の非公開設定と紙芝居 App の完全固定が必要です。');
         const checks = ['check:talk', 'check:dsl', 'check:example'].filter(name => metadata.scripts?.[name]);
         assert(metadata.scripts?.['prepare:app'] && metadata.scripts.build &&
           metadata.scripts['check:talk'] && metadata.scripts['check:dsl'], '講座の生成・検証手順が不足しています。');

@@ -5,7 +5,7 @@ import { lstat, readFile, realpath, rename, rm, writeFile } from 'node:fs/promis
 import { basename, dirname, join } from 'node:path';
 import type { ReleasePlan } from './release-plan.ts';
 
-interface Edit {
+export interface Edit {
   path: string;
   before: string;
   after: string;
@@ -60,7 +60,7 @@ export async function applyReleasePlan(plan: ReleasePlan, reposDir: string): Pro
     if (manifest.name !== step.name || (manifest.version ?? null) !== step.currentVersion) {
       throw new Error(`${step.repo}: package.jsonのname/versionが解析結果と異なります。`);
     }
-    assertWorkManifest(manifest);
+    assertWorkManifest(manifest, step.repo);
     let changed = false;
     for (const update of step.dependencyUpdates) {
       if (!update.to || manifest[update.field]?.[update.name] !== update.from) {
@@ -81,6 +81,11 @@ export async function applyReleasePlan(plan: ReleasePlan, reposDir: string): Pro
       edits.push({ path, before, after, mode: stat.mode & 0o777 });
     }
   }
+  return applyEdits(edits);
+}
+
+/** Roll back earlier edits if a later file changed during preparation. */
+export async function applyEdits(edits: Edit[]): Promise<string[]> {
   const applied: Edit[] = [];
   try {
     for (const edit of edits) {

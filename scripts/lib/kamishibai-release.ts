@@ -11,6 +11,10 @@ export function stablePatch(version: string | null): version is string {
   return !!version && semver.valid(version) === version && /^4\.0\.\d+$/u.test(version);
 }
 
+export function isRuntimeWork(repo: string): boolean {
+  return /^(?:turbowarp-plus-guides-|turbowarp-kamishibai-samples-)[a-z0-9][a-z0-9-]*$/u.test(repo);
+}
+
 // Only follow unambiguous references to the stable series. Mixed ranges and aliases need review.
 export function followsApp(range: string): boolean {
   return /^(?:[~^]?4\.0\.(?:0|[1-9]\d*|x|\*)|4\.0)$/u.test(range.trim()) ||
@@ -34,6 +38,9 @@ export function assertAppPolicy(step: PackagePlan): void {
   }
   for (const update of step.dependencyUpdates) {
     if (update.upstreamRepo !== APP_REPO && update.name !== APP_NAME) continue;
+    if (isRuntimeWork(step.repo)) {
+      throw new Error(`${step.repo}: 紙芝居 App の変更は pin:kamishibai で作品と版を指定してください。`);
+    }
     const prefix = /^[~^]/u.exec(update.from.trim())?.[0] ?? '';
     if (!followsApp(update.from) || !stablePatch(update.targetVersion) ||
         update.to !== prefix + update.targetVersion || semver.gt(semver.minVersion(update.from)!, update.targetVersion)) {
@@ -44,10 +51,11 @@ export function assertAppPolicy(step: PackagePlan): void {
 
 type DependencyField = 'dependencies' | 'devDependencies' | 'optionalDependencies' | 'peerDependencies';
 
-export function assertWorkManifest(manifest: { name: string } & Partial<Record<DependencyField, Record<string, string>>>): void {
+export function assertWorkManifest(manifest: { name: string } & Partial<Record<DependencyField, Record<string, string>>>,
+  repo = manifest.name): void {
   for (const field of ['dependencies', 'devDependencies', 'optionalDependencies', 'peerDependencies'] as const) {
     const range = manifest[field]?.[APP_NAME];
-    if (range !== undefined && !followsApp(range)) throw new Error(`${manifest.name}: 紙芝居 App ${range} を使う作品は維持します。`);
+    if (range !== undefined && (isRuntimeWork(repo) ? !stablePatch(range) : !followsApp(range))) throw new Error(`${manifest.name}: 紙芝居 App ${range} を使う作品は維持します。`);
   }
 }
 
@@ -55,7 +63,7 @@ export function assertWorkManifest(manifest: { name: string } & Partial<Record<D
 export function unversionedCourse(step: PackagePlan): boolean {
   return step.repo.startsWith('turbowarp-plus-guides-') && step.action === 'update-only' &&
     step.currentVersion === null && step.publishedVersion === null && step.nextVersion === null &&
-    step.dependencyUpdates.some(update => update.name === APP_NAME);
+    step.dependencyUpdates.length > 0;
 }
 
 /** The course's prepare:app verifies the downloaded bytes against this snapshot. */
