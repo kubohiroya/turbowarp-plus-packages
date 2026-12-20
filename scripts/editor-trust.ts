@@ -1,4 +1,5 @@
 import {readFile, writeFile} from 'node:fs/promises';
+import {snapshot, verifyDeployment} from './lib/extension-releases.ts';
 import {extendTrustHistory, installableCatalog, publishedBuilds, readTrustHistory} from './lib/extension-trust.ts';
 
 const json = async (file: string) => JSON.parse(await readFile(new URL(`../${file}`, import.meta.url), 'utf8'));
@@ -26,6 +27,12 @@ if (process.argv.includes('--publish')) {
 }
 const distribution = installableCatalog(catalog, [...(previous?.revoked ?? []), ...revoked]);
 const history = extendTrustHistory(distribution, generation, restored, revoked, previous);
+if (generation !== 'local') {
+  const releases = snapshot((await json('data/dashboard.json')).packages,
+    await json('data/extension-catalog-state.json'), distribution, history);
+  verifyDeployment(releases, distribution, history);
+  await writeFile(new URL('../site/extension-releases-v1.json', import.meta.url), JSON.stringify(releases) + '\n');
+}
 if (distribution !== catalog) {
   await writeFile(new URL('../site/extensions-v1.json', import.meta.url), `${JSON.stringify(distribution, null, 2)}\n`);
 }
