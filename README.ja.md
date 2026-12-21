@@ -116,7 +116,7 @@ Pages上の `samples/<name>.sb3` を確認します。公開CORSとZIPの先頭�
 反映は次回のデータ収集時です。
 起動先は `catalog.yaml` の `site.demoEditorUrl`、読み込むSB3は `project_url` で渡します。
 既定の起動先は [TurboWarp-Plus-Editor](https://kubohiroya.github.io/turbowarp-plus-editor/) です。
-機能拡張の読み込みに必要な権限確認はTurboWarp-Plus-Editor側で行います。
+[公式カタログ掲載の機能拡張](docs/editor-extension-catalog.md#公式機能拡張の権限確認)は、実行時の権限確認が不要です。
 
 「プラとモコの講座」は、`catalog.yaml` の `overrides.<repo>.demoUrl` に各講座のGitHub Pagesに
 ある公開SB3のURLを指定します。Pagesは講座のmainと同じ最新版を配るため、講座を更新すると
