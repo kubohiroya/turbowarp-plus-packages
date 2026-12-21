@@ -1,7 +1,26 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import type { DashboardWorkspacePackage, DemoProject, PagesStatus, WorkspacePackageCatalog } from './types.ts';
 import { publishedWorkRuntime } from './work-runtime.ts';
 
 const TIMEOUT_MS = 15_000;
+const sourceRoot = 'https://kubohiroya.github.io/';
+const demoRoot = sourceRoot + 'turbowarp-plus-packages/demos/';
+const pins: Record<string, {sha256: string}> = JSON.parse(
+  readFileSync(new URL('../../demos/lock.json', import.meta.url), 'utf8'),
+);
+
+// These files ship with this dashboard, so the remote URL may not exist on the first deployment.
+function pinnedDemo(projectUrl: string, title: string): DemoProject | undefined {
+  if (!projectUrl.startsWith(sourceRoot)) return;
+  const path = projectUrl.slice(sourceRoot.length);
+  if (!Object.hasOwn(pins, path)) return;
+  const bytes = readFileSync(new URL('../../site/demos/' + path, import.meta.url));
+  if (createHash('sha256').update(bytes).digest('hex') !== pins[path]!.sha256) {
+    throw new Error('Pinned demo does not match demos/lock.json: ' + path);
+  }
+  return { projectUrl: demoRoot + path, title };
+}
 
 export async function publishedProject(projectUrl: string, title: string): Promise<DemoProject | null> {
   const url = URL.parse(projectUrl);
@@ -59,7 +78,7 @@ export async function publishedDemo(manifestText: string | null | undefined, pag
     if (!sample || typeof sample.name !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(sample.name)) continue;
     const projectUrl = new URL(`samples/${sample.name}.sb3`, base).href;
     const title = typeof sample.title === 'string' && sample.title.trim() ? sample.title : sample.name;
-    const demo = await publishedProject(projectUrl, title);
+    const demo = pinnedDemo(projectUrl, title) ?? await publishedProject(projectUrl, title);
     if (demo) return demo;
   }
   return null;

@@ -155,10 +155,10 @@ The default theme follows the OS (auto); set `<html data-theme="light">` or
 `dark` to pin it, and use `auto` or remove the attribute to follow the OS again.
 
 Demo discovery reads each repository's `samples/manifest.json` (`samples` entries
-with a `name` and optional `title`) and checks `samples/<name>.sb3` on its GitHub
-Pages site. Only downloadable ZIP files with public CORS access get a
-**Demo** button with a play icon;
-the first available sample is used. Changes appear on the next collection run.
+with a `name` and optional `title`). For [pinned demos](demos/README.md), it checks
+the SHA-256 of the SB3 shipped with this dashboard. For other samples it checks
+`samples/<name>.sb3` on the repository's Pages site for public CORS access and a ZIP
+signature. The **Demo** button opens the first available sample.
 The Editor URL is `site.demoEditorUrl` in `catalog.yaml`, and `project_url` points
 to the published SB3. The default destination is
 [TurboWarp-Plus-Editor](https://kubohiroya.github.io/turbowarp-plus-editor/).

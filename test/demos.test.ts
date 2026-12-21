@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test, type TestContext } from 'node:test';
 import { publishedDemo, publishedProject, publishedRepositoryDemo, publishedWorkspaceDemos } from '../scripts/lib/demos.ts';
 
@@ -117,4 +118,35 @@ test('workspace works verify their own DSL project and do not borrow a collectio
   });
   assert.deepEqual((await publishedWorkspaceDemos(works, config, {enabled: true, live: true, url: PAGE}))
     .map(work => work.demo?.projectUrl ?? null), [urls[0], null, null]);
+});
+
+test('the 38 pinned Plus demos ship locally with the expected bytes and source titles', async (t) => {
+  const calls = mockFetch(t, {});
+  const pins = JSON.parse(readFileSync(new URL('../demos/lock.json', import.meta.url), 'utf8'));
+  assert.equal(Object.keys(pins).length, 38);
+  for (const path of Object.keys(pins)) {
+    assert.match(path, /^turbowarp-[a-z0-9-]+\/samples\/[a-z0-9-]+\.sb3$/);
+    const [repo, , file] = path.split('/');
+    const manifest = JSON.stringify({ samples: [{name: file!.slice(0, -4), title: 'Original'}] });
+    assert.deepEqual(await publishedDemo(manifest, {enabled: true, url: 'https://kubohiroya.github.io/' + repo}), {
+      projectUrl: 'https://kubohiroya.github.io/turbowarp-plus-packages/demos/' + path, title: 'Original',
+    });
+  }
+  assert.deepEqual(calls, []);
+});
+
+test('a similarly named demo on another host and an unchanged official demo keep their source URLs', async (t) => {
+  const paths = [
+    'https://example.org/turbowarp-text-lines/samples/lines-to-list.sb3',
+    'https://kubohiroya.github.io/turbowarp-asset-cache/samples/show-cached-svg.sb3',
+  ];
+  const calls = mockFetch(t, Object.fromEntries(paths.map(path => [path,
+    new Response(ZIP, {headers: {'access-control-allow-origin': '*'}})])));
+  for (const path of paths) {
+    const [base, file] = path.split('/samples/');
+    const name = file!.slice(0, -4);
+    assert.deepEqual(await publishedDemo(JSON.stringify({samples: [{name}]}), {enabled: true, url: base}),
+      {projectUrl: path, title: name});
+  }
+  assert.deepEqual(calls, paths);
 });
