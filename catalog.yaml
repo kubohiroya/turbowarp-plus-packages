@@ -416,6 +416,7 @@ categories:
       - turbowarp-plus-guides-extension-authoring
       - turbowarp-plus-guides-pair-programming
       - turbowarp-plus-guides-debugging
+      - turbowarp-plus-guides-refactoring
       - turbowarp-plus-guides-state-design
       - turbowarp-plus-guides-events
       - turbowarp-plus-guides-playtesting
@@ -573,6 +574,13 @@ overrides:
     npm: false
     npmReason: *courseDistribution
     demoUrl: https://kubohiroya.github.io/turbowarp-plus-guides-playtesting/work/playtesting-4.0.sb3
+  turbowarp-plus-guides-refactoring:
+    label: リファクタリング
+    description: Keep the visible behavior and reshape a star game in small, checked steps.
+    descriptionJa: 動きを保ったまま、確かめ方を先に用意して星集めの作品を小さく整えます。
+    npm: false
+    npmReason: *courseDistribution
+    demoUrl: https://kubohiroya.github.io/turbowarp-plus-guides-refactoring/work/refactoring-4.0.sb3
   turbowarp-plus-guides-remix:
     label: リミックスと再利用
     description: Reuse a star script and document dependencies and credits.
