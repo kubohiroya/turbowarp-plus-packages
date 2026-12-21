@@ -7,7 +7,7 @@ import type { Runner } from './release-driver.ts';
 import type { ReleasePlan } from './release-plan.ts';
 import type { ExecutionConfig, ExecutionState } from './release-execution.ts';
 import { executionDigest } from './release-execution.ts';
-import { pagesRun, repository, requiresTrust } from './release-pages.ts';
+import { pagesRun, repository, requiresDistribution } from './release-pages.ts';
 import { readDeployment, verifyRelease } from './extension-releases.ts';
 const page = 'https://kubohiroya.github.io/turbowarp-plus-packages/';
 export async function finish(plan: ReleasePlan, config: ExecutionConfig, workspace: string, confirmation: string,
@@ -32,7 +32,7 @@ export async function finish(plan: ReleasePlan, config: ExecutionConfig, workspa
       const row = new RegExp(`<tr[^>]*data-repo="${name}"[^>]*data-npm-version="([^"]*)"`).exec(html);
       // A step merged without a release keeps serving its published version.
       const expected = state.entries[step.repo].withoutRelease ? state.entries[step.repo].keptVersion : step.nextVersion;
-      if (!state.entries[step.repo].withoutRelease && (requiresTrust(step) ||
+      if (!state.entries[step.repo].withoutRelease && (requiresDistribution(step) ||
           (step.name && Object.hasOwn(deployment.snapshot.versions, step.name) && !semver.prerelease(step.nextVersion!)))) {
         verifyRelease(deployment, step.name!, expected!);
       }

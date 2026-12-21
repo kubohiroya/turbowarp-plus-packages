@@ -11,7 +11,6 @@ import {executeReleasePlan, executionDigest, PHASES, type ExecutionConfig, type 
 import {hash, readJson, writeJson} from '../scripts/lib/release-io.ts';
 import {confirmExtension} from '../scripts/lib/release-pages.ts';
 import type {Runner} from '../scripts/lib/release-driver.ts';
-import {extendTrustHistory} from '../scripts/lib/extension-trust.ts';
 import type {EditorCatalog} from '../scripts/lib/extension-catalog.ts';
 
 async function setup(t: TestContext) {
@@ -67,7 +66,7 @@ test('concurrent overlapping executions drain pushes, save all roots, collect ag
       const results = await Promise.all([submit(1), submit(2)]);
       assert(results.every(r => r.mode === 'queued'));
       await assert.rejects(enqueueBump({...other, patch: true}, locks), /方針/);
-    }), digest, undefined, 2, {lockDir: locks, yieldRequested, confirmTrust: async () => 321}), refresh);
+    }), digest, undefined, 2, {lockDir: locks, yieldRequested, confirmDistribution: async () => 321}), refresh);
   assert('mode' in result && result.mode === 'replanned');
   const next: ReleasePlan = await readJson(result.plan);
   assert.deepEqual(next.targets, ['turbowarp-a','turbowarp-b']);
@@ -113,18 +112,18 @@ test('a late arrival during collection invalidates the first snapshot; independe
     ['turbowarp-a','turbowarp-b','turbowarp-consumer']);
 });
 
-test('trust failure keeps the upstream published but incomplete; resume never publishes again', async t => {
+test('distribution failure keeps the upstream published but incomplete; resume never publishes again', async t => {
   const {work, locks} = await setup(t);
   const log: string[] = [];
   let fail = true;
   const execute = () => executeReleasePlan(plan, config, work, () => driver(log), digest, undefined, 2,
-    {lockDir: locks, confirmTrust: async () => { if (fail) throw Error('missing variant'); return 321; }});
+    {lockDir: locks, confirmDistribution: async () => { if (fail) throw Error('missing variant'); return 321; }});
   await assert.rejects(execute(), /missing variant/);
   assert.equal((await readJson(join(work, 'state.json'))).entries['turbowarp-a'].phase, 'published');
   assert(!log.includes('turbowarp-consumer:prepared'));
   fail = false;
   const state = await execute();
-  assert.equal(state.entries['turbowarp-a'].trustRun, 321);
+  assert.equal(state.entries['turbowarp-a'].distributionRun, 321);
   assert.equal(log.filter(e => e === 'turbowarp-a:published').length, 1);
   assert.equal(state.entries['turbowarp-consumer'].phase, 'complete');
 });
@@ -146,12 +145,11 @@ test('an interrupted Pages dispatch is recovered once, and the exact version mus
   };
   let version = '1.0.0';
   const get: typeof fetch = async url => {
-    const catalog: EditorCatalog = {schemaVersion: 1, generatedAt: 'now', extensions: [{
+    const catalog: EditorCatalog = {schemaVersion: 1, revoked: [], generatedAt: 'now', extensions: [{
       id: 'a', name: 'a', package: step.name!, repository: step.repository, dependencies: [], version, sha256: 'a'.repeat(64),
       url: 'https://cdn.jsdelivr.net/npm/' + step.name + '@' + version + '/dist/a.js'}]};
-    const history = extendTrustHistory(catalog, '75', [], []);
-    const snapshot = {run: '75', versions: {[step.name!]: version}, catalogDigest: hash(catalog), historyDigest: hash(history)};
-    return Response.json(String(url).includes('releases-v1') ? snapshot : String(url).includes('trust-v1') ? history : catalog);
+    const snapshot = {run: '75', versions: {[step.name!]: version}, catalogDigest: hash(catalog)};
+    return Response.json(String(url).includes('releases-v1') ? snapshot : catalog);
   };
   const check = () => confirmExtension(step, dir, dir, digest, 0, run, get);
   await assert.rejects(check(), /connection lost/);
@@ -267,12 +265,12 @@ test('interrupted wait releases admission and preserves requests for immediate r
   assert.deepEqual(result.roots, ['turbowarp-a','turbowarp-b']);
 });
 
-test('a queued retry completes a failed trust check without delay before replanning', async t => {
+test('a queued retry completes a failed distribution check without delay before replanning', async t => {
   const {work, locks} = await setup(t);
   const log: string[] = [];
   let checks = 0;
   const execute = (yieldRequested: () => Promise<boolean>) => executeReleasePlan(plan, config, work,
-    () => driver(log), digest, undefined, 1, {lockDir: locks, yieldRequested, confirmTrust: async () => {
+    () => driver(log), digest, undefined, 1, {lockDir: locks, yieldRequested, confirmDistribution: async () => {
       if (++checks === 1) {
         await enqueueBump(other, locks);
         throw Error('missing variant');
@@ -281,7 +279,7 @@ test('a queued retry completes a failed trust check without delay before replann
     }});
   await assert.rejects(coordinateBump(plan, digest, work, locks, execute, refresh), /missing variant/);
   const result = await coordinateBump(plan, digest, work, locks, execute, refresh, parseBuildDelay('30s'),
-    async () => assert.fail('delayed trust check'));
+    async () => assert.fail('delayed distribution check'));
   assert('mode' in result && result.mode === 'replanned');
   assert.equal(checks, 2);
   assert.equal(log.filter(e => e === 'turbowarp-a:published').length, 1);

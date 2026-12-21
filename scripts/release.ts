@@ -6,7 +6,7 @@ import { errorMessage } from './lib/errors.ts';
 import { parseBuildDelay, sleepBeforeBuild } from './lib/release-delay.ts';
 import { coordinateBump } from './lib/bump-requests.ts';
 import { defaultLockDir } from './lib/release-io.ts';
-import { requiresTrust } from './lib/release-pages.ts';
+import { requiresDistribution } from './lib/release-pages.ts';
 import { GithubNpmReleaseDriver } from './lib/release-driver.ts';
 import { executeReleasePlan, executionDigest, PHASES } from './lib/release-execution.ts';
 import type { ExecutionConfig } from './lib/release-execution.ts';
@@ -35,7 +35,7 @@ const HELP = `使い方: npm run release -- --plan <plan.json> --workspace <専�
 実行時は専用checkoutで依存/version更新、install/prepare/verify、commit/push、
 PR/CI/Squash Merge、タグ/Release、npm公開（tarballは扱わない）、provenance/公開元commit/latest/next照合を対象ごとに実行。
 依存先の完了確認前にはその対象へ進みません。依存しあわない対象は並列に進みます。state.jsonと成果物をworkspaceへ保存します。
-公式拡張の安定版はPages配信・公開信頼履歴の照合を含みます。重複要求は統合し、新しい計画を再承認するまで公開しません。
+公式拡張の安定版はPages配信・版付き配布物の照合を含みます。重複要求は統合し、新しい計画を再承認するまで公開しません。
 既存の利用者checkoutは変更しません。外部公開は--execute指定時のみ行います。`;
 
 try {
@@ -76,7 +76,7 @@ try {
       steps: plan.steps.map(step => ({
         repository: step.repository, action: step.action, inputSha: step.headSha,
         version: step.nextVersion ?? step.publishedVersion ?? step.currentVersion,
-        ...(requiresTrust(step) ? {verifyPagesTrust: true} : {}),
+        ...(requiresDistribution(step) ? {verifyPagesDistribution: true} : {}),
         dependencies: step.dependencyUpdates, profile: config.repositories[step.repository],
       })),
       note: 'ネットワーク・ファイル更新・外部公開は未実行です。実行時にmain/npm/契約を再確認します。--resolvedでこの出力を指定すると同じ実効設定で再開できます。',

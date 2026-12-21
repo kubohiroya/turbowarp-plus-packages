@@ -30,7 +30,7 @@ try {
             entry?.phase === 'prepared' ? 'approval' : step.dependencyUpdates.some(u => {
               const upstream = state.entries[u.upstreamRepo];
               return upstream && upstream.phase !== 'complete' && !upstream.cancelled;
-            }) ? 'dependency' : 'pending', error: entry?.error, pr: entry?.prUrl, release: entry?.releaseUrl, trustRun: entry?.trustRun,
+            }) ? 'dependency' : 'pending', error: entry?.error, pr: entry?.prUrl, release: entry?.releaseUrl, distributionRun: entry?.distributionRun,
           ...(entry?.withoutRelease ? { withoutRelease: entry.withoutRelease } : {}) };
       });
       console.log(JSON.stringify({ digest: state.digest, rows, requests }, null, 2));

@@ -12,7 +12,7 @@ EditorのPlus一覧は、Pagesで配信する次のJSONをHTTPSで取得しま�
 Pages workflowおよび `build` / `build:no-thumbnails` に組み込み、ダッシュボードと
 同じ `site/` を配信します。生成物はコミットしません。
 
-新規導入用の一覧を生成した後、`npm run editor:trust` が照合専用の `site/extension-trust-v1.json` を生成します。過去の配信分と明示的な取り消しを保持します。[信頼履歴の復元・更新・検証・切り戻し](../trust/README.md)を参照してください。
+一覧の生成後に `npm run editor:distribution` で失効済みの配布物を除き、版付き URL と SHA-256 を検査します。[版固定と配布の検証](../trust/README.md)を参照してください。
 
 パッケージの依存更新は[手順書](release-executor.md)を参照してください。
 

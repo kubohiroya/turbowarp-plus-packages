@@ -106,11 +106,10 @@ test('Pages uncertain dispatch is not repeated; resume checks the same run and p
     };
     await assert.rejects(finish(plan,config,dir,digest,run),/未完了/);
     done=true;
-    const catalog = {schemaVersion: 1, extensions: []};
-    const history = {schemaVersion: 1, run: '123', extensions: [], buildCount: 0, revoked: [{sha256: 'a'.repeat(64), reason: 'test'}]};
-    const snapshot = {run: '123', versions: {}, catalogDigest: hash(catalog), historyDigest: hash(history)};
+    const catalog = {schemaVersion: 1, revoked: [], extensions: []};
+    const snapshot = {run: '123', versions: {}, catalogDigest: hash(catalog)};
     const get=(async(url: Parameters<typeof fetch>[0]) => String(url).includes('.json') ?
-      Response.json(String(url).includes('releases-v1') ? snapshot : String(url).includes('trust-v1') ? history : catalog) : new Response('<time datetime="9999-01-01T00:00:00Z"></time><tr data-repo="a" data-npm-version="1.1.0"><tr data-repo="b" data-npm-version="1.1.0">')) as typeof fetch;
+      Response.json(String(url).includes('releases-v1') ? snapshot : catalog) : new Response('<time datetime="9999-01-01T00:00:00Z"></time><tr data-repo="a" data-npm-version="1.1.0"><tr data-repo="b" data-npm-version="1.1.0">')) as typeof fetch;
     await finish(plan,config,dir,digest,run,get);
     assert.equal(dispatches,1);
     await assert.rejects(finish(plan,config,dir,'wrong',run,get));

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {setTimeout as wait} from 'node:timers/promises';
 import {isExtensionPackage, type CatalogState, type EditorCatalog} from './extension-catalog.ts';
-import {publishedBuilds, readTrustHistory, type TrustHistory} from './extension-trust.ts';
+import {publishedBuilds} from './extension-distribution.ts';
 
 import type {DashboardPackage} from './types.ts';
 
@@ -10,13 +10,12 @@ export interface ReleaseSnapshot {
   run: string;
   versions: Record<string, string | null>;
   catalogDigest: string;
-  historyDigest: string;
 }
 
 const digest = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
 export function snapshot(packages: DashboardPackage[], state: CatalogState, catalog: EditorCatalog,
-  history: TrustHistory): ReleaseSnapshot {
+  run: string): ReleaseSnapshot {
   const versions: ReleaseSnapshot['versions'] = {};
   for (const pkg of packages) {
     const name = pkg.npm?.name;
@@ -30,20 +29,17 @@ export function snapshot(packages: DashboardPackage[], state: CatalogState, cata
   for (const entry of catalog.extensions) {
     assert.equal(versions[entry.package], entry.version, 'Release snapshot mismatch: ' + entry.package);
   }
-  return {run: history.run, versions, catalogDigest: digest(catalog), historyDigest: digest(history)};
+  return {run, versions, catalogDigest: digest(catalog)};
 }
 
-export function verifyDeployment(expected: ReleaseSnapshot, catalog: EditorCatalog, value: unknown) {
-  const history = readTrustHistory(value, expected.run);
-  const listed = new Map(history.extensions.map(build => [build.url, build]));
-  const revoked = new Set(history.revoked.map(row => row.sha256));
-  for (const {url, sha256, extensionId} of publishedBuilds(catalog, expected.run)) {
-    const entry = listed.get(url);
-    assert(entry && entry.sha256 === sha256 && entry.extensionId === extensionId && !revoked.has(sha256),
-      'Unverified catalog build: ' + url);
-  }
+export function verifyDeployment(expected: ReleaseSnapshot, catalog: EditorCatalog) {
   assert.equal(digest(catalog), expected.catalogDigest, 'Stale or incomplete distribution catalog');
-  assert.equal(digest(history), expected.historyDigest, 'Stale or incomplete trust history');
+  assert(Array.isArray(catalog.revoked) && catalog.revoked.every(value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value)),
+    'Invalid revocation policy');
+  const denied = new Set(catalog.revoked);
+  for (const {url, sha256} of publishedBuilds(catalog, expected.run)) {
+    assert(!denied.has(sha256), 'Revoked extension build: ' + url);
+  }
 }
 
 export async function readDeployment(run: string, get = fetch, retries = 4) {
@@ -55,11 +51,11 @@ export async function readDeployment(run: string, get = fetch, retries = 4) {
         assert(response.ok, file + ': HTTP ' + response.status);
         return response.json();
       };
-      const [snapshot, catalog, history]: [ReleaseSnapshot, EditorCatalog, TrustHistory] =
-        await Promise.all([read('extension-releases-v1.json'), read('extensions-v1.json'), read('extension-trust-v1.json')]);
+      const [snapshot, catalog]: [ReleaseSnapshot, EditorCatalog] =
+        await Promise.all([read('extension-releases-v1.json'), read('extensions-v1.json')]);
       assert.equal(snapshot.run, run, 'Pages has not served the expected release yet');
-      verifyDeployment(snapshot, catalog, history);
-      return {snapshot, catalog, history};
+      verifyDeployment(snapshot, catalog);
+      return {snapshot, catalog};
     } catch (error) {
       if (attempt >= retries) throw error;
       await wait(15000);

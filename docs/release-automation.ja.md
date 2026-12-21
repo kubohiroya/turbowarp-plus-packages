@@ -41,7 +41,7 @@ npm run release -- --plan /tmp/chain-01/plan.json \
   --prepare --delay 30s --max-delay 180s
 ```
 
-新しい workspace の最初の `--prepare` または `--execute` で指定します。入力と承認を確認して受付を開始し、最後の受付から `--delay` が経過するまでビルド準備を待ちます。期限に達したときだけ待機時間を再確認します。再開時や各パッケージの処理、公開後の信頼履歴の照合には待機を追加しません。
+新しい workspace の最初の `--prepare` または `--execute` で指定します。入力と承認を確認して受付を開始し、最後の受付から `--delay` が経過するまでビルド準備を待ちます。期限に達したときだけ待機時間を再確認します。再開時や各パッケージの処理、公開後の配布カタログと版の照合には待機を追加しません。
 
 - 省略または `--delay 0` で即時開始します。時間は非負整数の ms、s、m、h で、単位省略時は秒です。指定できる最大値は 2147483647 ms です。
 - `--max-delay` は最初の受付からの待機上限です。`--delay` 以上を指定します。省略すると、要求が届き続ける間は待ち続けます。
@@ -103,7 +103,7 @@ npm run release:finish -- --plan /tmp/chain-01/plan.json \
   --execute --confirm <計画digest>
 ```
 
-公式拡張の安定版は `release --execute` の中で Pages 配信と[信頼履歴の照合](../trust/README.md)まで行います。dry-run で `verifyPagesTrust` を確認し、配信を含む範囲で承認してください。
+公式拡張の安定版は `release --execute` の中で Pages 配信と[配布カタログと版の照合](../trust/README.md)まで行います。dry-run で `verifyPagesDistribution` を確認し、配信を含む範囲で承認してください。
 追加でダッシュボード全体を反映する `release:finish` には全対象の完了と、Pages 起動の承認が必要です。
 未完了なら同じコマンドで確認し直します。dispatch は繰り返しません。
 失敗した run を再実行する場合は、記録を確認してから行います。

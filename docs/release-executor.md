@@ -95,7 +95,7 @@ npm run --silent bump:downstream -- <依存されているパッケージ>... --
 
 - App に組み込む依存は、ロックファイルと検証用の固定版に合わせて `^` の下限も更新します。実行用の専用 checkout で版記録、リリースノート、ランタイム、フィンガープリントを揃えて SB3 を凍結します。既存の凍結版は `release:dsl4:check` で検証し、上書きしません。
 - 紙芝居作品と講座で使うランタイムは、開発者が作品ごとに選びます。`bump`、`bump:downstream`、待機中の要求をまとめた再計画から App の自動更新を外します。ほかの依存を更新するときにも、固定した App は維持します。旧系列や系列が不明な作品は引き続き保留します。
-- App のリリース時には公式ビルドを信頼履歴に登録し、公開結果を照合します。過去の作品は埋め込み済みのコードを使い続けます。App 更新を含む以前の作品向け計画は `release` と `bump:downstream --apply` が拒否するので、計画を作り直してください。
+- App のリリース時には版付きの配布物を確認します。既存の作品は開発者が採用した版を使い続けます。App 更新を含む以前の作品向け計画は `release` と `bump:downstream --apply` が拒否するので、計画を作り直してください。
 
 #### 開発者が1作品のランタイムを変更する
 
@@ -108,8 +108,8 @@ npm run pin:kamishibai -- turbowarp-plus-guides-kamishibai-authoring \
 
 1. `--repos-dir` の直下にある `turbowarp-plus-guides-*` または `turbowarp-kamishibai-samples-*` を1件指定します。版は安定版 4.0 系の完全な番号です。`latest`、範囲、RC は指定できません。
 2. 公開タグのコミット、凍結記録、版付き Release URL、GitHub の資産情報とダウンロードした SB3 のサイズ・SHA-256 を照合します。既定では対象のファイルを変更しません。講座では一時ディレクトリで npm のロックを生成します。
-3. 変更する場合だけ同じコマンドに `--apply` を付けます。ローカルの `app-release.json` と、講座の場合は `package.json` と `package-lock.json` が対象です。紙芝居作品では公式の信頼履歴にある再生用・編集用の版付き JS と実際に取得したバイト列を照合し、同じ操作で `runtime-assets.json` を更新します。独立した旧系列のビルダーは維持します。
-4. 対象リポジトリで差分を確認し、固定した版を使って再生成・検証します。講座では `npm ci --ignore-scripts`、`npm run prepare:app`、`npm run build` と各講座のチェックを実行します。作品の公開前に、SB3 の `turboWarpPlus.extensions` に記録した版付き URL と SHA-256 の組が公式の信頼履歴にあることを確認します。
+3. 変更する場合だけ同じコマンドに `--apply` を付けます。ローカルの `app-release.json` と、講座の場合は `package.json` と `package-lock.json` が対象です。紙芝居作品では指定した npm アーカイブの SHA-512 を検証し、再生用・編集用の JS が版付き CDN の配信内容とバイト単位で一致することを確認して、同じ操作で `runtime-assets.json` を更新します。独立した旧系列のビルダーは維持します。
+4. 対象リポジトリで差分を確認し、固定した版を使って再生成・検証します。講座では `npm ci --ignore-scripts`、`npm run prepare:app`、`npm run build` と各講座のチェックを実行します。作品の公開前に、SB3 の `turboWarpPlus.extensions` に記録した版付き URL と SHA-256 の組が固定した公式配布物と一致することを確認します。
 
 各リポジトリの `scripts/kamishibai-loader.ts` は本リポジトリの `scripts/lib/kamishibai-loader.ts` と同一に保ちます。Plus Loader は `remote-cacheable` に指定した版を読み込みます。作品ページの `latest/` は作品を配布するための経路です。ランタイムを決める際には使用しません。
 
@@ -177,7 +177,7 @@ private などの `update-only` は merge までです。
 
 ### 6. ダッシュボードを更新する
 
-新しい計画で公式拡張の安定版を公開すると、実行器がこの repo の Pages 配信と信頼履歴の照合を行います。対象版の照合が済むまで、下流へ進みません。[重複要求の取り扱いと再計画](release-automation.ja.md#同時に届いた-bump-要求)も確認してください。
+新しい計画で公式拡張の安定版を公開すると、実行器がこの repo の Pages 配信と配布カタログと版の照合を行います。対象版の照合が済むまで、下流へ進みません。[重複要求の取り扱いと再計画](release-automation.ja.md#同時に届いた-bump-要求)も確認してください。
 
 個別リポジトリから直接公開した場合など、追加の配信が必要なときは、この repo の Actions で
 **Collect and publish the dashboard**（`pages.yml`）を起動します。
