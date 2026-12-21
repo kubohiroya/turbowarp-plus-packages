@@ -1770,7 +1770,7 @@ async function main() {
       packages: report.packages.filter(isKamishibaiWork),
     },
     {
-      id: 'courses', icon: 'courses', title: courses?.title ?? 'Tutorial Works', titleJa: courses?.titleJa ?? 'チュートリアル作品',
+      id: 'courses', icon: 'courses', title: courses?.title ?? 'Tutorial Works', titleJa: courses?.titleJa ?? '講座作品',
       description: courses?.description ?? '', descriptionJa: courses?.descriptionJa ?? courses?.description ?? '',
       packages: byCategory.get('courses') ?? [],
     },

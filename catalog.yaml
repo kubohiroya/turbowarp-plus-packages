@@ -405,7 +405,7 @@ categories:
   # Includes: the published Pura and Moko courses opened in Plus Editor.
   - id: courses
     title: Tutorial Works
-    titleJa: チュートリアル作品
+    titleJa: 講座作品
     description: Interactive courses for Scratch users, from using Plus Editor to making a Kamishibai story.
     descriptionJa: Scratchユーザー向けの体験講座。Plus Editorの使い方から紙芝居の制作まで学べます。
     packages:
