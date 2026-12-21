@@ -6,9 +6,12 @@ import { executionDigest, PHASES } from './release-execution.ts';
 import { runCommand } from './release-driver.ts';
 import type { Runner } from './release-driver.ts';
 import { readJson, writeJson } from './release-io.ts';
+import { verifyExtensionDependencies } from './release-extension-dependencies.ts';
+import type { KnownExtensions } from './extension-catalog.ts';
 
 export async function createChain(options: { workspace: string; data?: string; roots: string[]; upstream?: boolean;
-  reconcile?: boolean; patch?: boolean; keepDependencies?: boolean; dependenciesOnly?: boolean; config?: string; referenceDir?: string }, run: Runner = runCommand) {
+  reconcile?: boolean; patch?: boolean; keepDependencies?: boolean; dependenciesOnly?: boolean; config?: string; referenceDir?: string;
+  extensionCatalog?: string; newExtensionIds?: string[]; loadCatalog?: (source: string) => Promise<KnownExtensions> }, run: Runner = runCommand) {
   // Exclusive creation prevents accidental reuse, including after an interrupted run.
   await mkdir(options.workspace);
   try {
@@ -32,8 +35,12 @@ export async function createChain(options: { workspace: string; data?: string; r
     }
     const { localContractReader } = await import('./release-contract.ts');
     const config = resolveContracts(plan, localContractReader(sources), options.config ? await readJson(options.config) : undefined);
+    const extensionDependencies = await verifyExtensionDependencies(plan, localContractReader(sources), {
+      ...(options.extensionCatalog ? { catalog: options.extensionCatalog } : {}),
+      newExtensionIds: options.newExtensionIds ?? [], ...(options.loadCatalog ? { load: options.loadCatalog } : {}),
+    });
     const preview = { mode: 'dry-run', digest: executionDigest(plan, config), effectiveConfig: config,
-      notices: pullRequestCheckNotices(config), phases: PHASES.slice(1), steps: plan.steps, workspace: join(options.workspace, 'execution') };
+      notices: pullRequestCheckNotices(config), extensionDependencies, phases: PHASES.slice(1), steps: plan.steps, workspace: join(options.workspace, 'execution') };
     await writeJson(join(options.workspace, 'preview.json'), preview);
     await writeJson(join(options.workspace, 'result.json'), { mode: 'ready', digest: preview.digest });
     return preview;

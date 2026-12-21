@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { test, type TestContext } from 'node:test';
 import assert from 'node:assert/strict';
-import { extensionHeader, extensionDocsURL, extensionAuthor, extensionDisplayName, catalogEntryPresentation, assembleEditorCatalog, publishedExtension, publishedExtensions, collectEditorCatalog, excludeIncompatible, isExtensionPackage, type CatalogState, type EditorExtension } from '../scripts/lib/extension-catalog.ts';
+import { extensionHeader, extensionDocsURL, extensionAuthor, extensionDisplayName, catalogEntryPresentation, assembleEditorCatalog, publishedExtension, publishedExtensions, collectEditorCatalog, excludeIncompatible, isExtensionPackage, knownExtensions, unknownDependencyIds, declaredDependencyWarnings, type CatalogState, type EditorExtension } from '../scripts/lib/extension-catalog.ts';
 import type {DashboardPackage, DashboardReport} from '../scripts/lib/types.ts';
 const entry = (id: string): EditorExtension => ({id, name: id, package: `@owner/${id}`, version: '1.2.3', url: `https://cdn.test/${id}.js`, sha256: '0'.repeat(64), repository: 'https://github.com/owner/repo', dependencies: []});
 
@@ -704,4 +704,22 @@ test('a declared package that cannot be read right now keeps every entry it publ
   assert.equal(catalog.extensions[0]!.variants!.length, 1);
   assert.deepEqual(state.published.map(record => record.declaredDependencies), [[], []]);
   assert.deepEqual(carriedOver.map(({package: name}) => name), ['@owner/kamishibai']);
+});
+
+test('declared dependency IDs are checked against a catalog by the same rule the build enforces', () => {
+  const known = knownExtensions({extensions: [{id: 'base', package: '@owner/base'}]});
+  assert.deepEqual([...known.packages], ['@owner/base']);
+  assert.deepEqual(unknownDependencyIds(['base', 'typo', 'typo'], known.ids), ['typo']);
+  assert.throws(() => knownExtensions({extensions: [{id: 'base'}]}), /Invalid extension catalog entry/);
+  assert.throws(() => knownExtensions({}), /no extensions/);
+  const manifest = (dependencies: string[]) => JSON.stringify({name: '@owner/parent',
+    turbowarpExtension: {catalog: [{artifact: 'dist/parent.js', dependencies}]}});
+  assert.deepEqual(declaredDependencyWarnings(manifest(['base']), known), []);
+  assert.deepEqual(declaredDependencyWarnings(manifest(['typo']), known),
+    ['extension dependency typo is not in the official catalog (turbowarpExtension.catalog[].dependencies)']);
+  assert.deepEqual(declaredDependencyWarnings(null, known), []);
+  assert.match(declaredDependencyWarnings(JSON.stringify({turbowarpExtension: {catalog: [{artifact: 'x'}]}}), known)[0], /invalid/);
+  // The build itself refuses the same declaration.
+  assert.throws(() => assembleEditorCatalog('t', [{entry: entry('parent'), manifest: {}, declaredDependencies: ['typo']}]),
+    /Missing extension dependency: parent requires typo/);
 });

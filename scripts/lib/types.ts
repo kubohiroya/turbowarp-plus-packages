@@ -279,6 +279,11 @@ export interface DashboardPackage {
   unsandboxed?: UnsandboxedRequirement;
   /** package.json names the extensions this package publishes (`turbowarpExtension.catalog`). */
   extensionCatalog?: true;
+  /**
+   * Declared extension dependency IDs (default branch) that the official catalog does not list.
+   * A warning, not a collection error: a new extension published alongside is not listed yet.
+   */
+  extensionDependencyWarnings?: string[];
   /** Repositories whose required declarations are inherited by this app or extension. */
   unsandboxedRequiredBy?: string[];
   demo?: DemoProject | null;

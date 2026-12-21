@@ -140,6 +140,8 @@ npm run --silent release -- --plan /tmp/release-plan.json --workspace /tmp/famil
 出力の `steps` と `effectiveConfig` を確認します。`digest` は、その内容を固定する識別子です。
 `notices` に出る repo は、PR で CI が動きません。executor の検証を PR の検証として扱う経路で進みます（[PR CI がない repo](#pr-ciがないrepo)）。
 不足している SHA は各 repo で fetch します。dry-run は自分で fetch しません。
+`extensionDependencies` は、公開する拡張が依存として宣言した拡張 ID を公式カタログと照合した結果です。
+存在しない ID があると、dry-run はリポジトリ名と ID を挙げて止まります（[拡張の依存IDの照合](#拡張の依存idの照合)）。
 peer・Git・RC がある場合は、[例外設定](#例外明示config移行)の `reviewedRepositories` にレビュー済みの repo を記載し、
 `--config <例外ファイル>` を付けて dry-run を作り直します。
 この段階では対象 repo や外部を変更しません。
@@ -210,6 +212,7 @@ main への push と毎日の定期実行でも動きます。
 - [例外・明示config・移行](#例外明示config移行)
 - [実行・再開・完了条件](#実行再開完了条件)
 - [段階導入・切戻し](#段階導入切戻し)
+- [拡張の依存IDの照合](#拡張の依存idの照合)
 - [本家追従](#本家追従turbowarp-plus-editor)
 
 通常は中央 config 不要です。導入中なので `--discover` は明示します。
@@ -380,6 +383,37 @@ discoverは、入力SHAの`.github/workflows/*.yml`を読み、リリースPRの
 準備済みの版をmainへmerge済みで入力SHAそのものを候補にする場合（上記）も、main CIのcheckが現れなければ同じく手元の検証を採用して記録します。
 
 `pullRequestChecks`のないrepoでcheckが1件も現れないまま時間切れになったときは、PR CIを追加するか例外に宣言して再計画するよう案内を出します。
+
+## 拡張の依存IDの照合
+
+拡張パッケージは、一緒に読み込む拡張を `package.json` の `turbowarpExtension.catalog[].dependencies` に拡張 ID で宣言します。
+宣言した ID が公式カタログ（`extensions-v1.json`）にないと、公開後に Pages の `npm run editor:catalog` が
+`Missing extension dependency` で失敗し、ほかの拡張のカタログ反映まで止まります。
+2026-12-21 に structured-data 0.13.1 が `kubohiroyayamljson` を `kubohiroyamljson` と書き誤ったまま公開され、この状態になりました。
+
+そこで `--discover` の dry-run（`release:chain` の準備も同じ）は、公開する（`action: publish`）各対象について、
+入力 SHA の `package.json` から宣言を読み、公式カタログの ID と照合します。
+判定は `editor:catalog` の組み立てと同じ関数（`scripts/lib/extension-catalog.ts` の `unknownDependencyIds`）です。
+
+- 同じ計画で再公開する拡張は、すでに公式カタログにあるので、そのまま通ります。
+- 存在しない ID があれば、`リポジトリ名: ID` を挙げて止まります。npm への公開も、PR・push も始まりません。
+- 宣言の形が不正な場合や、公式カタログを読めない場合も止まります。照合を飛ばして進むことはしません。
+- 依存を宣言した対象がなければ、公式カタログは読みません。照合した対象は dry-run 出力の `extensionDependencies.checked` に出ます。
+- `--resolved` で保存済みの dry-run から実行するときは、作成時の照合結果を使い、照合し直しません。`--config` だけ（`--discover` なし）の場合は宣言を読まないので照合しません。
+
+止まったときの直し方：
+
+1. 表示された ID を、依存先の拡張の実際の ID（ビルドしたヘッダーの `id`、公式カタログの `id`）と見比べます。
+2. 書き誤りなら、その repo の `package.json` を直して main へ merge します。
+3. 収集し直して新しい計画を作り、dry-run をやり直します。古い計画の入力 SHA には誤りが残っています。
+
+公式カタログにまだない拡張を、同じ計画で初めて公開し、それに依存する場合は、その拡張の ID を `--new-extension-id <id>` で明示します（複数指定できます）。
+この指定は、公式カタログにないパッケージを公開する計画でだけ受け付けます。既存パッケージだけの計画で書き誤りを通すことはできません。
+照合に使うカタログは `--extension-catalog <ファイルかURL>` で差し替えられます（既定は公式の `extensions-v1.json`）。
+
+`npm run collect` も、各 repo の既定ブランチの `package.json` を公式カタログと照合します。
+存在しない ID は `extensionDependencyWarnings` として `data/dashboard.json` に残し、`warning <repo>: …` と表示します。
+新しい拡張を一緒に公開する途中でも出るので、収集エラーにはせず警告にとどめます。
 
 ## 段階導入・切戻し
 

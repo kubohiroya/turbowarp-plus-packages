@@ -13,6 +13,8 @@ import type { ExecutionConfig } from './lib/release-execution.ts';
 import type { ReleasePlan } from './lib/release-plan.ts';
 import { localContractReader, pullRequestCheckNotices, resolveContracts, trustedConfig } from './lib/release-contract.ts';
 import { createBundle, verifyBundle } from './lib/release-candidates.ts';
+import { verifyExtensionDependencies } from './lib/release-extension-dependencies.ts';
+import type { DependencyCheckSummary } from './lib/release-extension-dependencies.ts';
 
 const HELP = `使い方: npm run release -- --plan <plan.json> --workspace <専用dir> [--discover --repos-dir <repo群の親dir>]
 
@@ -20,6 +22,8 @@ const HELP = `使い方: npm run release -- --plan <plan.json> --workspace <専�
 --execute --confirm <digest>  dry-runと同じplan/configを実行・途中から再開
 --discover --repos-dir <dir>  既存package.json/workflowを入力SHAから解決（導入中は既定OFF）
 --config <file>              明示設定、またはdiscoverに対する例外
+--extension-catalog <file|URL>  discoverで依存の拡張IDを照合するカタログ（既定は公式のextensions-v1.json）
+--new-extension-id <id>      この計画で初めて公開する拡張のID（複数可）。依存IDの照合でカタログにあるものとして扱う
 --resolved <dry-run.json>    保存したdry-runの実効設定を再利用（再解決しない）
 --delay <時間>               最後の要求から新規ビルドの準備まで待つ（既定0秒、例 30s）
 --max-delay <時間>           最初の受付からの上限（例 180s、省略時は上限なし）
@@ -46,6 +50,7 @@ try {
     delay: { type: 'string' }, 'max-delay': { type: 'string' },
     concurrency: { type: 'string' }, 'reference-dir': { type: 'string' },
     prepare: { type: 'boolean' }, candidates: { type: 'string' }, 'lock-dir': { type: 'string' },
+    'extension-catalog': { type: 'string' }, 'new-extension-id': { type: 'string', multiple: true },
   } });
   if (values.help) console.log(HELP);
   else {
@@ -53,6 +58,8 @@ try {
         (values.prepare && values.execute) || (values.candidates && !values.execute) ||
         (values.resolved && (values.config || values.discover || values['repos-dir'])) ||
         (values.discover && !values['repos-dir']) || (!values.discover && values['repos-dir']) ||
+        (!values.discover && (values['extension-catalog'] || values['new-extension-id'])) ||
+        values['new-extension-id']?.some(id => !/^[a-zA-Z0-9]+$/u.test(id)) ||
         (!values.discover && !values.config && !values.resolved) ||
         (values.concurrency !== undefined && !/^[1-9][0-9]*$/u.test(values.concurrency))) throw new Error(HELP);
     const timing = parseBuildDelay(values.delay, values['max-delay']);
@@ -67,11 +74,21 @@ try {
       const overrides = values.config ? JSON.parse(await readFile(values.config, 'utf8')) as ExecutionConfig : undefined;
       config = values.discover ? resolveContracts(plan, localContractReader(values['repos-dir']!), overrides) : trustedConfig(overrides!);
     }
+    // Before anything is published: a declared extension ID the catalog cannot satisfy fails the
+    // catalog build after the package is already on npm. A --resolved preview was checked when made.
+    let extensionDependencies: DependencyCheckSummary | undefined;
+    if (values.discover) {
+      extensionDependencies = await verifyExtensionDependencies(plan, localContractReader(values['repos-dir']!), {
+        ...(values['extension-catalog'] ? { catalog: values['extension-catalog'] } : {}),
+        newExtensionIds: values['new-extension-id'] ?? [],
+      });
+    }
     const digest = executionDigest(plan, config);
     if (!values.execute && !values.prepare) console.log(JSON.stringify({
       mode: 'dry-run', digest, workspace: resolve(values.workspace), buildDelay: timing,
       effectiveConfig: config,
       notices: pullRequestCheckNotices(config),
+      ...(extensionDependencies ? { extensionDependencies } : {}),
       phases: PHASES.slice(1),
       steps: plan.steps.map(step => ({
         repository: step.repository, action: step.action, inputSha: step.headSha,
@@ -79,7 +96,7 @@ try {
         ...(requiresDistribution(step) ? {verifyPagesDistribution: true} : {}),
         dependencies: step.dependencyUpdates, profile: config.repositories[step.repository],
       })),
-      note: 'ネットワーク・ファイル更新・外部公開は未実行です。実行時にmain/npm/契約を再確認します。--resolvedでこの出力を指定すると同じ実効設定で再開できます。',
+      note: 'ファイル更新・外部公開は未実行です（ネットワークは依存IDの照合で公式カタログを読むときだけ使います）。実行時にmain/npm/契約を再確認します。--resolvedでこの出力を指定すると同じ実効設定で再開できます。',
     }, null, 2));
     else {
       const bundle = values.candidates ? await verifyBundle(plan, config, values.workspace, values.candidates, values.confirm!) : undefined;

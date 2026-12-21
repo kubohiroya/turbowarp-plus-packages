@@ -33,6 +33,7 @@ import { publishedDemo, publishedKamishibaiWorkDemo, publishedProject, published
 import { inheritedUnsandboxedRequirements, extensionUnsandboxed, declaresExtensionCatalog } from './lib/sandbox.ts';
 import { fixedEditorBuildDependency } from './lib/build-dependencies.ts';
 import { workspacePackages } from './lib/workspace-packages.ts';
+import { declaredDependencyWarnings, readKnownExtensions } from './lib/extension-catalog.ts';
 
 interface PagesResponse {
   html_url?: string;
@@ -293,6 +294,11 @@ async function main() {
 
   console.log(`collecting ${repoNames.length} packages for ${owner}`);
   const repositories = await fetchRepositories(owner, repoNames);
+  // Only for warnings: a catalog that cannot be read now costs the check, not the collection.
+  const officialExtensions = readKnownExtensions().catch((error) => {
+    console.warn(`extension dependency IDs not checked: ${errorMessage(error)}`);
+    return null;
+  });
 
   const packages = await pool(catalog.entries, 6, async (entry) => {
     const node = repositories.get(entry.repo);
@@ -334,7 +340,12 @@ async function main() {
     record.descriptions = describe(node, entry);
     record.icon = blockIcon(node);
     record.unsandboxed = extensionUnsandboxed(node.extensionConfig?.text, node.viteConfig?.text);
-    if (declaresExtensionCatalog(node.packageJson?.text)) record.extensionCatalog = true;
+    if (declaresExtensionCatalog(node.packageJson?.text)) {
+      record.extensionCatalog = true;
+      const known = await officialExtensions;
+      const warnings = known ? declaredDependencyWarnings(node.packageJson?.text, known) : [];
+      if (warnings.length) record.extensionDependencyWarnings = warnings;
+    }
 
     const [revision, pages, deps] = await Promise.all([
       revisionStatus(owner, entry.repo, node).catch((error) => {
@@ -439,6 +450,9 @@ async function main() {
       `${packages.filter((p) => p.icon).length} with a block icon, ${failed.length} with errors`,
   );
   for (const p of failed) console.warn(`  ${p.repo}: ${p.errors.join('; ')}`);
+  for (const p of packages) {
+    if (p.extensionDependencyWarnings) console.warn(`  warning ${p.repo}: ${p.extensionDependencyWarnings.join('; ')}`);
+  }
 }
 
 await main();
