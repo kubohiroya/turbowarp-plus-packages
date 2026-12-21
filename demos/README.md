@@ -18,7 +18,17 @@ python3 demos/pin.py turbowarp-text-lines/samples/lines-to-list.sb3 \
   /tmp/lines-to-list.sb3 /tmp/extensions-v1.json kubohiroyatextlines=0.8.3
 ```
 
-3. 固定記録と生成した SB3 を一緒に変更します。元作品と素材、ブロック、拡張以外の設定が一致することを確認し、`node --import tsx --test test/demos.test.ts test/render-demos.test.ts` を実行します。
-4. 新規ブラウザーでデモから作品を開き、権限確認なしで読み込まれ、使用する拡張が登録されることを確認します。
+3. 開いたときの画面を整えます。各スプライトとステージのスクリプトを、エディターの「きれいにする」と同じ位置に並べ、ステージのコードタブを自由配置で選んだ状態にします。画面の状態は Plus Editor が読む `tw-plus/workspace.json` に保存します。座標は、ローカルでビルドした TurboWarp 系エディター（`editor.html` を含むフォルダ）で各ターゲットに「きれいにする」を実行して取得します。
+
+```sh
+python3 demos/initial-view.py --prepare /tmp/demos-loadable
+node demos/clean-up-positions.mjs ../scratch-gui/build /tmp/demos-loadable > /tmp/positions.json
+python3 demos/initial-view.py /tmp/positions.json
+```
+
+   `--prepare` は全件の読み込み用コピーを作ります。1件だけ更新するときは、そのコピーだけを残したフォルダを渡します。`initial-view.py` は座標を反映し、`lock.json` の `sha256` を更新します。
+
+4. 固定記録と生成した SB3 を一緒に変更します。元作品と素材、ブロック、拡張以外の設定が一致することを確認し、`node --import tsx --test test/demos.test.ts test/render-demos.test.ts` を実行します。
+5. 新規ブラウザーでデモから作品を開き、権限確認なしで読み込まれ、使用する拡張が登録され、ステージの自由配置が選ばれていることを確認します。
 
 切り戻す場合は、対象の固定記録と SB3 を同じコミットから復元します。元の配布元へのリンクに戻す場合は、対象の固定記録とこのサイトの配布用 SB3 を一緒に削除します。
