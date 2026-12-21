@@ -162,7 +162,7 @@ the first available sample is used. Changes appear on the next collection run.
 The Editor URL is `site.demoEditorUrl` in `catalog.yaml`, and `project_url` points
 to the published SB3. The default destination is
 [TurboWarp-Plus-Editor](https://kubohiroya.github.io/turbowarp-plus-editor/).
-Custom extension permission prompts still apply.
+TurboWarp Plus Editor skips execution prompts for [official Plus catalog extensions](docs/editor-extension-catalog.md#公式機能拡張の権限確認). Other custom extensions may still require approval.
 
 The Pura & Moko courses set `overrides.<repo>.demoUrl` in `catalog.yaml` to the
 SB3 on each course's GitHub Pages site. Pages serves the course's latest main,

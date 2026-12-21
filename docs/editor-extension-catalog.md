@@ -16,11 +16,24 @@ Pages workflowおよび `build` / `build:no-thumbnails` に組み込み、ダッ
 
 パッケージの依存更新は[手順書](release-executor.md)を参照してください。
 
+## 公式機能拡張の権限確認
+
+**Plus Editor は、プラスファミリーの公式カタログ（`extensions-v1.json`）に掲載されている機能拡張について、利用者に実行の権限確認を求めません。**
+作品が使う拡張がすべて自動許可の対象なら、初回も再読み込み時も「すべて有効にして実行」の操作は不要です。
+
+- 公式の配布 URL で版を固定した作品は、カタログに掲載された同じ配布経路の旧版も対象です。カタログの掲載版が更新されても、作品の依存先は変えず、版の違いだけで再確認を求めません。
+- 作品に埋め込まれたコードも、掲載された公式配布物と同一であれば対象です。拡張名や ID の自己申告だけでは公式配布物とは判定しません。コード署名や過去の信頼履歴は要求しません。
+- 作品独自の拡張など、別途確認が必要な拡張を併用すると、作品全体の確認画面に公式拡張も表示されることがあります。公式拡張の自動許可は維持されます。
+- カメラやマイクなどの利用時にブラウザーが求める許可は別に扱います。カタログ掲載によってこれらの利用を許可することはありません。
+
+配布元の照合と失効時の扱いは[起動時の確認](../trust/README.md#起動時の確認)に従います。関連する作業は [Issue #234](https://github.com/kubohiroya/turbowarp-plus-packages/issues/234) を参照してください。
+
 ## JSON契約（v1）
 
 ```json
 {
   "schemaVersion": 1,
+  "revoked": [],
   "generatedAt": "2026-10-28T00:00:00.000Z",
   "categories": [
     {"id": "data", "title": "Data & Documents", "titleJa": "データ・ドキュメント"}
@@ -54,13 +67,14 @@ Pages workflowおよび `build` / `build:no-thumbnails` に組み込み、ダッ
 | `schemaVersion` | 数値の `1`。互換性のない変更は新しい版とURLに分けます。 |
 | `generatedAt` | 元のdashboard収集日時（ISO 8601）。 |
 | `categories` | `catalog.yaml` 由来のカテゴリ定義。`{id, title, titleJa?}` を収集結果の順序で保持します。説明文は含めません。 |
+| `revoked` | 公開時に付与する失効済みの SHA-256 の配列です。該当するコードは旧版も含めて実行を拒否します。 |
 | `extensions` | 読み込み可能な機能拡張の配列。配列順は依存順を保証しません。 |
 | `id` / `name` | `id` は公開JS先頭の宣言コメント由来で、英数字かつ一意です。`name` は同コメント由来の表示名を、下記のファミリー表示規則で整えます。 |
 | `version` / `package` | npm公開版の完全固定バージョンとパッケージ名。`package` はnpmのパッケージページへのリンクにも使用できます。 |
 | `repository` | 対象リポジトリのHTTPS URL。 |
 | `docsURL` | Pages APIで確認した公開ドキュメントのHTTPS URL。`pages.enabled` / `pages.live` がtrueでHTTP 200を確認できた場合だけ付与します。 |
 | `url` | 完全固定npm版の読み込み用JSのHTTPS URL。 |
-| `sha256` | `url` が返す JS のバイト列の SHA-256（小文字16進64桁）。既存作品の信頼判定には別途配信する履歴を使います。 |
+| `sha256` | `url` が返す JS のバイト列の SHA-256（小文字16進64桁）。公式配布物と読み込むコードの内容を照合するために使います。 |
 | `variants` | 同じ版が提供する別ビルドの `{url, sha256}` の配列。 |
 | `category` | `categories[].id` を参照するカテゴリID。新たに生成する全機能拡張に付与します。 |
 | `description` / `descriptions` | 既定の説明とロケール別説明。宣言コメントを優先し、日本語がなければ同じnpm版の `README.ja.md` の要約を使用します。 |
@@ -80,8 +94,7 @@ Pages workflowおよび `build` / `build:no-thumbnails` に組み込み、ダッ
 表示名を補います。ヘッダーのURL・文字列形式authorに埋め込まれたURL・GitHubプロフィール
 の推測URLは使いません。HTTP/HTTPS以外・相対URL・資格情報付きURLは出力しません。
 リンクがなければ製作者名だけを表示できます。
-要求モードが不明でもサンドボックス不要とは推定しません。読み込み時の権限確認は
-Editorが引き続き行います。
+実行確認の省略とサンドボックスの設定は別に扱います。`unsandboxed` が `unknown` の場合、サンドボックス外での実行が必須とは推定しません。
 
 `categories` と各機能拡張の `category` はv1への後方互換な追加です。
 旧Editorは追加フィールドを無視して従来の一覧を表示できます。カテゴリ未対応の旧JSONも
