@@ -4,14 +4,14 @@
       "kubohiroya3dsceneruntime": "0.9.2",
       "turbowarpaframe": "0.14.4"
     },
-    "sha256": "077520292a1bbec153ffb9f235ef35759360d30f7dbe2c41056af88e040a41f5",
+    "sha256": "1082a1401beb7be2d4d163d945870097c861b80e9fd51005aa0875c4cbd3b97b",
     "sourceSHA256": "08ab403e2b8b26c704536c6006857852d10905059a3e326fb41fc405b7279811"
   },
   "turbowarp-aframe/samples/move-one-cube.sb3": {
     "extensions": {
       "turbowarpaframe": "0.14.4"
     },
-    "sha256": "22f678df3b8ed28969408090dc1a17de9561b51d68cdcd241bea4300751338fd",
+    "sha256": "c6d250b8b1a07e89611115dfae2741167801c0d2581de1234e8128e14d7a89c5",
     "sourceSHA256": "f2383b38e162aaeda60d923a7490e5d836656a7c68cb97a03f05fbde9a8651f6"
   },
   "turbowarp-ar/samples/manual-ar-target.sb3": {
@@ -19,21 +19,21 @@
       "kubohiroyaar": "0.10.3",
       "turbowarpaframe": "0.14.4"
     },
-    "sha256": "2daf6ffb405a5dd73978e05f612463133ffe8c8b4fc391789c47eb46528d6324",
+    "sha256": "ba7e7a36f34e974df7d3d0630bcb2f274d1efd5ae6cd45ea2c78b72d57cc24bb",
     "sourceSHA256": "3da90ec15a7803a60cf7f86bf131206a7f8df6f5a23516e211c181c9630b8bee"
   },
   "turbowarp-async-input/samples/wait-for-space.sb3": {
     "extensions": {
       "kubohiroyaasyncinput": "0.16.0"
     },
-    "sha256": "89b5065b48bc7f1f6d860efeab832ab3feaccefc5c54899ded20bcbef87b1e00",
+    "sha256": "1c13ab18eba7bd9d7aa3a3ef7ada5800cef7f16af0f77c44dc99241ce024fe03",
     "sourceSHA256": "0eea69e88c279c3bc9a127fdc116aa2d4bf6fc1c1bd2f3372519e9a0f6ca9d53"
   },
   "turbowarp-binary-data/samples/utf8-byte-count.sb3": {
     "extensions": {
       "kubohiroyabinarydata": "0.7.2"
     },
-    "sha256": "2a0dd4c865a573a7cfd3c9cb5527f0aa52ece70926a964863ff4dda2ace0a161",
+    "sha256": "162e2666c49ab4086b56cdb15c8f75ba1ebc85ae30443a6bf9529c9f1bc323bb",
     "sourceSHA256": "5c77578a725a1adc9401496fdfb2a59cc193d70b060e5b57304bd590c68fc755"
   },
   "turbowarp-camera-calibration/samples/capture-calibration-board.sb3": {
@@ -41,161 +41,161 @@
       "kubohiroyacameracalibration": "0.21.4",
       "kubohiroyacamerasource": "0.26.2"
     },
-    "sha256": "2428fee4efd7b9e797d4a5955d2f3b622884db28f1ee26820556c9b8919578e1",
+    "sha256": "14fb132233fd847281dcb1974b87950acd6ab11ef74147f62e453a880300ee82",
     "sourceSHA256": "042daf1836a789dd5ccde9227bd512469aa1677a9b371d23699b80e3637d968a"
   },
   "turbowarp-cloudflare-worker/samples/generate-hello-worker.sb3": {
     "extensions": {
       "kubohiroyacloudflareworker": "0.9.5"
     },
-    "sha256": "2a6347492db3336f8cfc013b8179b7d10204bfaba82aa1f8297bd52c35432365",
+    "sha256": "51a348b9e2b1ed0a6e798e77fb27acaa6df2893f6d70e1948ea2d778cc2cf1e4",
     "sourceSHA256": "738f2900d74b77c887d0d80ba60b4111ac770207b4932e60294e88093af08edc"
   },
   "turbowarp-diagnostic-overlay/samples/show-and-clear-diagnostic.sb3": {
     "extensions": {
       "kubohiroyadiagnosticoverlay": "0.11.4"
     },
-    "sha256": "0ee2518be00f30ad5e34b57fc91862ea2f8b9f71545fe925c768cae45aa56077",
+    "sha256": "2f2a57dc5f2796c6aeb63d54b4ab3534f77004954444f8d9a72b879be8a5daa6",
     "sourceSHA256": "51ab2d145ea715a1f6b0a048b66cd173f6766b99013746e1e96ee9e10cfa60d1"
   },
   "turbowarp-document-data/samples/replace-document-text.sb3": {
     "extensions": {
       "kubohiroyadocumentdata": "0.9.0"
     },
-    "sha256": "43eb5185c5e38abddcc5c333dd98d0ce0bc5aafe2e9fa2c6fe912fc823000165",
+    "sha256": "3fce02cde4c692385649323499d054c2481aa0af518282548b7fa312ae6042bb",
     "sourceSHA256": "8e7e3f653338461003f13d794566e95ef7cec6824835a7919be18a21486225d8"
   },
   "turbowarp-extended-notification/samples/wait-for-notification.sb3": {
     "extensions": {
       "kubohiroyaextendednotification": "0.8.2"
     },
-    "sha256": "fd1702c4f3b1bdceb4c2f07ad12cbe4770c78e56073e95e365aa7715bc3653d6",
+    "sha256": "c279fc7dec6788e7cbb0d243fbf4df2f0d14da8241b0a0a03099aacffdb5016a",
     "sourceSHA256": "c0a973b2ed9b6d3bdcc8c99b29606e775f79d54cb625f0a78c759dd21dc3f8af"
   },
   "turbowarp-extension-template/samples/hello-world.sb3": {
     "extensions": {
       "kubohiroyaexampleextension": "0.13.4"
     },
-    "sha256": "9f9726db9c796f8e575d9eb2a545d5b32081a0e4138baec262fb76c29cc48859",
+    "sha256": "6be5db89d057fee5fb403197fb3a1dd997027b3cb3ece46a6270a7e437f54525",
     "sourceSHA256": "11b8497c5b3e1b32c5e9590b8c0ddced49d7904403f3ff5344aa1c0e8cea049b"
   },
   "turbowarp-html/samples/build-html-card.sb3": {
     "extensions": {
       "kubohiroyahtml": "0.7.1"
     },
-    "sha256": "7491db6c005d201174948aeb00600c6c8e463f6a863522679b1e055c13b71451",
+    "sha256": "01e1f6c747c05f5728741b8396f8c0f873e8d2ada0fa43471e5183c4bdd1ef27",
     "sourceSHA256": "6818a9c2f29515e66acef1ec3c5ce3eceb3d3bb3ebde85a39ba2b621f1a3e6ab"
   },
   "turbowarp-http-server/samples/respond-hello-http.sb3": {
     "extensions": {
       "kubohiroyaturbowarphttpserver": "0.7.6"
     },
-    "sha256": "8a34ed2a9b0a3c8692f9db374580a517f44136bbbf4161bc24d9da8586df8e28",
+    "sha256": "785ff9e9a6fb070c5eaf38f29ff55a42707a5f78d0fbcd35f77a79dcecec041c",
     "sourceSHA256": "d669fc35c9d05afed4dd79da5afb96ad4ef05461c1ab29f195e8e3606af72ca2"
   },
   "turbowarp-jotai-adapter/samples/atom-value-and-plan.sb3": {
     "extensions": {
       "kubohiroyajotaiadapter": "0.9.5"
     },
-    "sha256": "b4682a4939090602e2e879e7153467685b32092345b46d03a0eb4062044a22ee",
+    "sha256": "16441ab50714895a757f26b31dc2516717c2111ef1970acdad7938f3257e8df4",
     "sourceSHA256": "1f2e8c14add6fdce7c2279eea32314e20d7fc86b2f97c9f0d856ce2773271c51"
   },
   "turbowarp-kvs/samples/save-and-read-score.sb3": {
     "extensions": {
       "kubohiroyakvs": "0.7.3"
     },
-    "sha256": "83c0213509c1d003bf6de83ad05ae3b61787d70cd27ae20de367936bf0273cda",
+    "sha256": "109cc2c14fa079271cda7552031cebc980fe4e421a71dd1818ae35cb52ae7597",
     "sourceSHA256": "65fa4eea44ed6e75c8609c20fab31f183d841a2b3af142fbb4f08cf57033b7e4"
   },
   "turbowarp-markdown/samples/build-markdown-card.sb3": {
     "extensions": {
       "kubohiroyamarkdown": "0.8.3"
     },
-    "sha256": "3b13f6ceab0000ab042a78ebc74f2d76de2cbcfcde7b03bf9857c194b4323ab8",
+    "sha256": "1d09c03fab89bff19e06cbe6d4ae8582e287991f5888a000dabe210d1b7ac654",
     "sourceSHA256": "f5ae0dc7a0456b734094be7dfd0dcd840015cfb7663e8644c9a8f40bae89913a"
   },
   "turbowarp-named-data/samples/registry-availability.sb3": {
     "extensions": {
       "kubohiroyanameddata": "0.9.1"
     },
-    "sha256": "326b70081c2c9655526752ab08395acf145353347c99bdc490bd1a909eddda16",
+    "sha256": "72300b4b10d9ca2c0525532c732dd09c2c96d42b6a2b5f163169bf8136b0831f",
     "sourceSHA256": "7295c0e99425539d7ffdb3485961b83adc7094e11f242bfe829cfafebcd73111"
   },
   "turbowarp-named-functions/samples/call-greeting-function.sb3": {
     "extensions": {
       "kubohiroyanamedfunctions": "0.6.4"
     },
-    "sha256": "d91dc7fe9ebfbead4073fe7605c1c8a98945944e99a694b742d6ce9774b275f4",
+    "sha256": "3c85a187afad608701e75ea1c8ffb8caeefd1f21a4b6b4f203576163c54d9988",
     "sourceSHA256": "1b9d5f063c5199d6583de2068b8a5b3832a31bfac4d296acaa17daf7ebe463c1"
   },
   "turbowarp-openai-realtime-api/samples/relay-text-reply.sb3": {
     "extensions": {
       "kubohiroyaopenairealtime": "0.7.3"
     },
-    "sha256": "d0cde671289aa7d200140951d99e507646bc319a893b95c93965887d470c2167",
+    "sha256": "29a6c81010fa11e6e6013c74e07e5dd1af74e53c4a988fd053cb267ca4011646",
     "sourceSHA256": "317b3ecbdc72119cae152964767a5a102dc309563925539fda705ccf4a8b95ea"
   },
   "turbowarp-qr-display/samples/show-and-hide-qr.sb3": {
     "extensions": {
       "kubohiroyaqrdisplay": "0.8.3"
     },
-    "sha256": "09c777783c52e3393bf85a7048d50f784c5fe5a45b273ee82500d7985d0503be",
+    "sha256": "ad60e9b9bdbab10387c6707c98a3f2d545d70b950b668a5dfa3fee6223395b28",
     "sourceSHA256": "9670c13717d496557abde5ed7ed70849d67587f639884d619b9874450d299bee"
   },
   "turbowarp-react-islands/samples/describe-counter-island.sb3": {
     "extensions": {
       "kubohiroyareactislands": "0.9.4"
     },
-    "sha256": "6b9fc509e12868d57be1181be3a57ab45d178194c69856c9daf8246b96fa0c71",
+    "sha256": "2139bd3fa8ab345b272d226377f1bd6904756b6930795adaa90bc90652927631",
     "sourceSHA256": "742c81003ae4fed4f6345fa063412e373f064e6a4d7e9de0e12fd7d1abdafe19"
   },
   "turbowarp-realtime-motion-capture/samples/pose-protocol-roundtrip.sb3": {
     "extensions": {
       "kubohiroyarealtimemotioncapture": "0.14.0"
     },
-    "sha256": "aa58e16e9db9ebb01b45d9ee885281bca5d700c02187f131a455baa1483a8214",
+    "sha256": "23ee425ac5fefcde868d660c65c336d2baef663a56b865a4dacf72802b1d4a15",
     "sourceSHA256": "5a51c92a8abc0de4957bdeec7e9275f4dab502c811873dc8abf1e5ba9904469c"
   },
   "turbowarp-runtime-expression/samples/condition-score-gate.sb3": {
     "extensions": {
       "kubohiroyaruntimeexpression": "0.13.2"
     },
-    "sha256": "dedd6f8fcd611ca011fdc6437f5ede92a20835266859aa25089906b43230eccb",
+    "sha256": "7ce9f5172d920a14fed3f5b8ae80feacd98a4facfd3cdb2820d34b6e78b0a39d",
     "sourceSHA256": "6886de61ff2024393f3703cdd9ddc55364fe9e0130fb78f95315eba4b1c82e7e"
   },
   "turbowarp-sesame/samples/read-device-status.sb3": {
     "extensions": {
       "kubohiroyasesame": "0.6.2"
     },
-    "sha256": "ed4d1d2b431b1fb6e8eb68f979181e0f91cc763d54cd111c65a7cb16d549707b",
+    "sha256": "3475508b00a02950ce9a4a87fb25dafdbb0201c6543476fc7a7e29be14bbc49c",
     "sourceSHA256": "8e4406841740cfc019e95b0d80e5cc39e602caa3738dfaeb38504df73665919e"
   },
   "turbowarp-structured-data/samples/edit-json-profile.sb3": {
     "extensions": {
       "kubohiroyastructureddata": "0.13.0"
     },
-    "sha256": "99d5ce1c3d99414996fb6be85810803475eefac13f8ca89728c4884bf3061357",
+    "sha256": "2d1bf996d37233cb170b91241ae5f72529219a1c5b698aa74be3791ceceb43f7",
     "sourceSHA256": "1443068e2978934d24f36579dcdcaa002bb9c4b6b0b6be2a6e822f92057cdd7e"
   },
   "turbowarp-svg-text/samples/style-hello-text.sb3": {
     "extensions": {
       "kubohiroyasvgtext": "0.18.0"
     },
-    "sha256": "aebb384d6122d3f4a12a7df20ad39a22eeea9d2664f46f797eddd1be12f84cbd",
+    "sha256": "f13f422b35672d1e1370761f605cb5d4f5ec06a9af02b4317f20765a96d1c12a",
     "sourceSHA256": "ea68df20fa32fd80334cf05788e649894e70519aae14219d1e3a5b25ee47acd6"
   },
   "turbowarp-teachable-machine/samples/recognize-two-labels.sb3": {
     "extensions": {
       "kubohiroyatm": "4.6.1"
     },
-    "sha256": "1dedffebb9be3f72ca97073a4fc7eea6e67bdca696768dd686d20f49ac6a123a",
+    "sha256": "6817d30f5ce44d661cb35a4ef8229d9a934d4f85cb1ce1420bef6cd8b9498cb1",
     "sourceSHA256": "64f30279ce0726b8f88d12f31486b8da2811472acb2956852321cd4cbc6946f9"
   },
   "turbowarp-text-lines/samples/lines-to-list.sb3": {
     "extensions": {
       "kubohiroyatextlines": "0.8.3"
     },
-    "sha256": "ba7a8dfea6d34ea5f48300195a7b28ef98a65e3428869e92ce640ca710511b08",
+    "sha256": "7833ef7773e2a17ab156681d00f084a588b8cfd57008fc5a636429ad9d4774d0",
     "sourceSHA256": "15e6bcdc0b0ec3fe1e4d3e15169f869ef9b09a96253d3900296eedffd9dbe5b4"
   },
   "turbowarp-time-space-sync/samples/optical-pattern-observation.sb3": {
@@ -203,35 +203,35 @@
       "kubohiroyacamerasource": "0.26.2",
       "kubohiroyatimespacesync": "0.8.5"
     },
-    "sha256": "a74b8a793eca09a98ac217fc9275dd0fc02036220221d9a883b63a10a197ac6e",
+    "sha256": "8323ccff2a843d1c651b09eba4998f082f7c3e2d1d1913634801a0317c04339b",
     "sourceSHA256": "664666c693deb8093de1a86cd55164ffec46e7aa4d8689737a646eaf7e885135"
   },
   "turbowarp-title-menu/samples/choose-menu-action.sb3": {
     "extensions": {
       "kubohiroyaturbowarptitlemenu": "0.11.2"
     },
-    "sha256": "b7abc316382e010976dda4b7ec98f3d717ca1db54b031ecf6a393fdb2e3b6593",
+    "sha256": "830a3546573ae52afbd2ca8b431729f5fb3958de7c996257e5a03d5c3367c9cd",
     "sourceSHA256": "4c5536dfcdac437b6c09442729b40a92bbf0a62de8d3e31dac0ea3154ed7b30e"
   },
   "turbowarp-uuid/samples/generate-and-check-uuid.sb3": {
     "extensions": {
       "kubohiroyauuid": "0.6.1"
     },
-    "sha256": "6805b0b5af77b953115055b009bb16ee5226b9d9509f84c50ee4609397d3f15c",
+    "sha256": "6f4fe33e94e75c2a4c0bafa213c979dd7c0c6d13624a1a5cea202b039bf8d71e",
     "sourceSHA256": "114681411c9a45f61ca861231fe85e6fac8e1c3ee28172d8db68b63adb44a6d9"
   },
   "turbowarp-voice-chat/samples/one-turn-voice-chat.sb3": {
     "extensions": {
       "kubohiroyavoicechat": "0.6.2"
     },
-    "sha256": "4101dab71aaa188992fb46aec587a9b3b2c46c8b8f96318da0a7c10f8d6280bf",
+    "sha256": "a57d70fb1907b7845bde4f1a7476fb9c6b7d41f7bf981fe0cf25f95c61d7b77a",
     "sourceSHA256": "92b5277ea414e3a5334e1039255b417982f3000813b9e6acf83cd694f73ae3ec"
   },
   "turbowarp-web-speech/samples/speak-one-sentence.sb3": {
     "extensions": {
       "kubohiroyawebspeech": "0.6.2"
     },
-    "sha256": "744ffb606377c6b0beaaa71ea07c9354dfcd3b288b7a13342bef87cb7d62993e",
+    "sha256": "a1ae8a37d516e40aa17113674edf1cc7ce49ccf5cced5c24a2bb32295de5e2c7",
     "sourceSHA256": "0b8244996c06b8c58542ea63bb9e15ca19fba1e995c499e10aeacc73771f71a8"
   },
   "turbowarp-webrtc-qrcode-pairing/samples/pair-two-devices.sb3": {
@@ -241,28 +241,28 @@
       "kubohiroyawebrtcqrcodepairing": "0.8.0",
       "kubohiroyazxing": "0.12.0"
     },
-    "sha256": "4939b54f9138f559701469b00617e7a71f9f1df535c3eb9a2ada807f10006e15",
+    "sha256": "f3881b0fe7bb58cccd99094b7485ecc02fd4591cc6a41b6c98f117b2e013da9a",
     "sourceSHA256": "517bc0d13fa5f4e77548c5e4d68b9b95c1a97d834926d54c6fbea5a1cc38724d"
   },
   "turbowarp-webrtc/samples/two-tab-ping.sb3": {
     "extensions": {
       "kubohiroyawebrtc": "0.9.2"
     },
-    "sha256": "1a7c98a136402ca4b4f8fc012d8220a446386b7b426ac905d6979ef6962f40ec",
+    "sha256": "74b7e44e5fdd884a937ef1b3cba40d8d60e10eb58d73df7aaa1c63a6bc49e7fb",
     "sourceSHA256": "3d56975f578fd6505bf28ef5ba1832dad936d887e1958ad91ea41a8f26833e03"
   },
   "turbowarp-webusb-pasori/samples/read-one-nfc-idm.sb3": {
     "extensions": {
       "kubohiroyawebusbpasori": "0.8.2"
     },
-    "sha256": "4924b19f0a82fb0727aef7d4b0ab1f1639f2239b6423f913935cdd019e94381f",
+    "sha256": "e16723e7c31e21a94c2e8970a0d6471b8c78f71e8e21df32f71a488e4dea4909",
     "sourceSHA256": "d070a323888c4e879a98db9952465acbb8ce3b3a459303e4166869097f2c9009"
   },
   "turbowarp-yaml-json/samples/yaml-json-roundtrip.sb3": {
     "extensions": {
       "kubohiroyayamljson": "0.12.5"
     },
-    "sha256": "17ec968a771f8acd795ba8b23e1be78ef42875926088c5bdce2dbdc4879f6830",
+    "sha256": "e5b72e2f24a1accda99c194583c83d838929e0579c2b13d37247f9c4d2851229",
     "sourceSHA256": "62319a88b114c0581246f35bda66d430874bda7f71fc6c2d2cc48e0f3089989b"
   },
   "turbowarp-zxing/samples/read-one-qr.sb3": {
@@ -270,7 +270,7 @@
       "kubohiroyacamerasource": "0.26.2",
       "kubohiroyazxing": "0.12.0"
     },
-    "sha256": "5faa78ccf44e2f313097062bbfe722bd00be860ec0d30a6f02b4e9cd6e63fe2e",
+    "sha256": "6bc84fdad126fcc53f5cae051f3820d58646b84008837ef8fe0fff00516d114b",
     "sourceSHA256": "d69575fc88630e76973f9f25b98b74b9fcab119646535dc52558e7163262e50a"
   }
 }
