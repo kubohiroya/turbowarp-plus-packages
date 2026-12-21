@@ -47,7 +47,7 @@ export async function pagesRun(path: string, digest: string, run: Runner, timeou
   }
 }
 
-export function requiresTrust(step: PackagePlan) {
+export function requiresDistribution(step: PackagePlan) {
   return Boolean(step.officialExtension && step.action === 'publish' && step.nextVersion && !semver.prerelease(step.nextVersion));
 }
 

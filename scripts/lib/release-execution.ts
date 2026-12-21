@@ -3,7 +3,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import semver from 'semver';
-import { requiresTrust, confirmExtension } from './release-pages.ts';
+import { requiresDistribution, confirmExtension } from './release-pages.ts';
 import { defaultLockDir, lockRepositories } from './release-io.ts';
 import type { PackagePlan, ReleasePlan } from './release-plan.ts';
 
@@ -47,7 +47,7 @@ export interface ExecutionEntry {
   dispatchStartedAt?: string;
   publishStartedAt?: string;
   pushStarted?: true;
-  trustRun?: number;
+  distributionRun?: number;
   publishAccepted?: boolean;
   extraArtifacts?: { path: string; sha256: string }[];
   dispatchHeadSha?: string;
@@ -237,7 +237,7 @@ export async function executeReleasePlan(
   progress: (repository: string, phase: string) => void = () => {},
   concurrency = 1,
   options: { prepareOnly?: boolean; selected?: string[]; lockDir?: string; beforeRun?: () => Promise<void>;
-    yieldRequested?: () => Promise<boolean>; confirmTrust?: typeof confirmExtension } = {},
+    yieldRequested?: () => Promise<boolean>; confirmDistribution?: typeof confirmExtension } = {},
 ): Promise<ExecutionState> {
   if (!Number.isInteger(concurrency) || concurrency < 1) throw new Error('並列数は1以上の整数が必要です。');
   const digest = executionDigest(plan, config);
@@ -355,11 +355,11 @@ export async function executeReleasePlan(
             await save();
             break;
           }
-          if (phase === 'complete' && requiresTrust(step) && !entry.withoutRelease) {
-            progress(step.repository, 'extension-trust');
+          if (phase === 'complete' && requiresDistribution(step) && !entry.withoutRelease) {
+            progress(step.repository, 'extension-distribution');
             const locks = options.lockDir ?? defaultLockDir;
             await mkdir(locks, {recursive: true});
-            entry.trustRun = await (options.confirmTrust ?? confirmExtension)(
+            entry.distributionRun = await (options.confirmDistribution ?? confirmExtension)(
               step, directory, locks, digest, config.workflowTimeoutSeconds);
           }
           entry.phase = phase;

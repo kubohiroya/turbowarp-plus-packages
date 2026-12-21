@@ -15,7 +15,6 @@ on:
         type: string
 
 permissions:
-  actions: read
   contents: read
   pages: write
   id-token: write
@@ -73,19 +72,8 @@ jobs:
       - name: Generate the Editor extension catalog
         run: npm run editor:catalog
 
-      - name: Read the previous deployment for extension trust
-        run: bash scripts/restore-extension-trust.sh
-        env:
-          GH_TOKEN: ${{ github.token }}
-
-      - name: Append verified extension builds to the trust history
-        run: npm run editor:trust -- --publish
-
-      - uses: actions/upload-artifact@v7
-        with:
-          name: extension-trust-${{ github.run_attempt }}
-          path: site/extension-trust-v1.json
-          if-no-files-found: error
+      - name: Verify current releases and apply revocations
+        run: npm run editor:distribution -- --publish
 
       - name: Restore thumbnail snapshots
         uses: actions/cache@v6

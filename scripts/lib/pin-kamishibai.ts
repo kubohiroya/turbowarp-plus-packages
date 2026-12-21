@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {lstat, mkdtemp, readFile, realpath, rm, writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
@@ -6,6 +7,7 @@ import {join} from 'node:path';
 import {isDeepStrictEqual} from 'node:util';
 import {applyEdits, type Edit} from './apply-release-plan.ts';
 import {APP_NAME, APP_REPO, isRuntimeWork, publishedAppSnapshot, stablePatch} from './kamishibai-release.ts';
+import {validateRevocations} from './extension-distribution.ts';
 import {runtimeReference} from './kamishibai-loader.ts';
 import {runCommand, type Runner} from './release-driver.ts';
 
@@ -32,23 +34,30 @@ async function courseLock(manifest: Edit, lock: Edit, version: string, run: Runn
   }
 }
 
-// Resolve trust once during an explicit pin. Opening or rebuilding a work never selects a newer release.
+// Use only the verified npm archive. Stream selected files to stdout, never unpack or execute the package.
 async function runtimeAssets(version: string, download: typeof fetch) {
-  const response = await download('https://kubohiroya.github.io/turbowarp-plus-packages/extension-trust-v1.json',
-    {signal: AbortSignal.timeout(30000)});
-  assert(response.ok, '公式の信頼履歴を取得できません。');
-  const history = await response.json() as {schemaVersion: number; extensions: {
-    url: string; sha256: string; extensionId: string;
-  }[]};
-  assert.equal(history.schemaVersion, 1);
+  const registry = 'https://registry.npmjs.org/';
+  const get = async (url: string) => {
+    const response = await download(url, {signal: AbortSignal.timeout(60000), redirect: 'error', credentials: 'omit'});
+    assert(response.ok, '公式配布物を取得できません。' + url);
+    return response;
+  };
+  const metadata = await (await get(registry + APP_NAME.replace('/', '%2f') + '/' + version)).json();
+  assert.equal(metadata.name, APP_NAME);
+  assert.equal(metadata.version, version);
+  const url = registry + APP_NAME + '/-/turbowarp-kamishibai-app-' + version + '.tgz';
+  assert.equal(metadata.dist.tarball, url);
+  const archive = Buffer.from(await (await get(url)).arrayBuffer());
+  assert.equal('sha512-' + createHash('sha512').update(archive).digest('base64'), metadata.dist.integrity,
+    'npm 配布物の完全性を確認できません。');
+  const revoked = validateRevocations(JSON.parse(await readFile(new URL('../../trust/revocations.json', import.meta.url), 'utf8')));
   const entries = await Promise.all((['playback', 'narrative'] as const).map(async profile => {
-    const {source: {url}, id} = runtimeReference(version, profile, '0'.repeat(64));
-    const matches = history.extensions.filter(item => item.url === url && item.extensionId === id);
-    assert.equal(matches.length, 1, '信頼履歴で配布物を特定できません。' + url);
-    const asset = await download(url, {signal: AbortSignal.timeout(60000), redirect: 'error'});
-    assert(asset.ok, '公式ランタイムを取得できません。' + url);
-    const sha256 = createHash('sha256').update(new Uint8Array(await asset.arrayBuffer())).digest('hex');
-    assert.equal(sha256, matches[0].sha256, '公式ランタイムが信頼履歴と一致しません。' + url);
+    const {source: {url}} = runtimeReference(version, profile, '0'.repeat(64));
+    const path = url.split('@' + version + '/')[1]!;
+    const bytes = execFileSync('tar', ['-xzOf', '-', 'package/' + path], {input: archive, maxBuffer: 16 * 1024 * 1024});
+    const sha256 = createHash('sha256').update(bytes).digest('hex');
+    assert(bytes.length && !revoked.has(sha256), '失効済みか空の配布物です。');
+    assert(bytes.equals(Buffer.from(await (await get(url)).arrayBuffer())), 'npm と配信先の内容が異なります。' + url);
     return [profile, {url, sha256}] as const;
   }));
   return Object.fromEntries(entries);

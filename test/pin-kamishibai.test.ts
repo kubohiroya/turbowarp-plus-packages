@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {mkdir, mkdtemp, readFile, realpath, rm, writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
@@ -15,12 +16,22 @@ const bytes = 'published test asset';
 const artifact = {filename: 'kamishibai-4.0.103.sb3', size: bytes.length,
   url: 'https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/download/v4.0.103/kamishibai-4.0.103.sb3',
   sha256: createHash('sha256').update(bytes).digest('hex')};
+const fixtureDir = await mkdtemp(join(tmpdir(), 'pin-npm-'));
+const files = join(fixtureDir, 'package/dist/builder/generated');
+await mkdir(files, {recursive: true});
+for (const name of ['playback', 'narrative-authoring']) await writeFile(join(files, 'dsl4-' + name + '-runtime-extension.js'), bytes);
+const archive = execFileSync('tar', ['-czf', '-', 'package'], {cwd: fixtureDir});
+await rm(fixtureDir, {recursive: true});
+const tarball = 'https://registry.npmjs.org/' + APP_NAME + '/-/turbowarp-kamishibai-app-' + version + '.tgz';
 const download: typeof fetch = async url => {
   const urls = ['playback', 'narrative-authoring'].map(profile =>
     'https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-kamishibai-app@' + version +
     '/dist/builder/generated/dsl4-' + profile + '-runtime-extension.js');
-  if (String(url).endsWith('/extension-trust-v1.json')) return Response.json({schemaVersion: 1,
-    extensions: urls.map(url => ({url, extensionId: 'kubohiroyakamishibai4', sha256: artifact.sha256}))});
+  if (url === 'https://registry.npmjs.org/' + APP_NAME.replace('/', '%2f') + '/' + version) {
+    return Response.json({name: APP_NAME, version, dist: {tarball,
+      integrity: 'sha512-' + createHash('sha512').update(archive).digest('base64')}});
+  }
+  if (url === tarball) return new Response(new Uint8Array(archive));
   if (urls.includes(String(url))) return new Response(bytes);
   assert.equal(url, artifact.url);
   return new Response(bytes);
@@ -102,10 +113,10 @@ test('aliases, ranges, wrong targets, modified bytes and lock failures never cha
 
 test('a missing or incorrect runtime cannot advance a work pin', async t => {
   const {root, read} = await fixture(t);
-  for (const response of [Response.json({schemaVersion:1, extensions:[]}), new Response('changed')]) {
+  for (const suffix of ['/' + version, '.tgz', 'playback-runtime-extension.js', 'narrative-authoring-runtime-extension.js']) {
     const fetchAsset: typeof fetch = url =>
-      String(url).endsWith(response.headers.get('content-type') === 'application/json' ? 'trust-v1.json' : 'playback-runtime-extension.js')
-        ? Promise.resolve(response) : download(url);
+      String(url).endsWith(suffix)
+        ? Promise.resolve(new Response('changed')) : download(url);
     await assert.rejects(pinKamishibai(root, story, version, true, run, fetchAsset));
     assert.equal((await read(story)).version, '4.0.88');
     assert.deepEqual(await read(story,'runtime-assets.json'), {});

@@ -44,6 +44,7 @@ export interface EditorCategory {
   titleJa?: string;
 }
 export interface EditorCatalog {
+  revoked?: string[];
   schemaVersion: 1;
   generatedAt: string;
   categories?: EditorCategory[];
