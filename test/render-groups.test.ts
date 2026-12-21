@@ -55,7 +55,7 @@ test('dashboard separates runnable extensions, support and forks without losing 
     const stories = await readFile(join(root, 'site/kamishibai-works.html'), 'utf8');
     const courses = await readFile(join(root, 'site/courses.html'), 'utf8');
     assert.match(stories, /<h1[^>]*><span lang="en">Kamishibai Works<\/span><span lang="ja">紙芝居作品/);
-    assert.match(courses, /<h1[^>]*><span lang="en">Tutorial Works<\/span><span lang="ja">チュートリアル作品/);
+    assert.match(courses, /<h1[^>]*><span lang="en">Tutorial Works<\/span><span lang="ja">講座作品/);
     for (const [file, page] of [['index', html], ['kamishibai-works', stories], ['courses', courses]]) {
       const nav = page.match(/<nav class="page-nav"[\s\S]*?<\/nav>/)![0];
       assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(([, href]) => href),
