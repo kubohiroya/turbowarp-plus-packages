@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
 import semver from 'semver';
 import { pool } from './github.ts';
 import { errorMessage } from './errors.ts';
@@ -287,6 +288,71 @@ export function declaredCatalog(manifest: PublishedManifest): DeclaredCatalogExt
   });
 }
 
+/** Where the Editor reads the family's catalog from; what has already been published there. */
+export const OFFICIAL_EXTENSION_CATALOG_URL = 'https://kubohiroya.github.io/turbowarp-plus-packages/extensions-v1.json';
+
+/** The extension IDs a catalog provides, and the npm packages that provide them. */
+export interface KnownExtensions {
+  ids: ReadonlySet<string>;
+  packages: ReadonlySet<string>;
+}
+
+/** The IDs and packages of an `extensions-v1.json`, checked for the fields this needs. */
+export function knownExtensions(catalog: unknown): KnownExtensions {
+  const extensions = (catalog as {extensions?: unknown} | null)?.extensions;
+  if (!Array.isArray(extensions)) throw new Error('Invalid extension catalog: no extensions');
+  const ids = new Set<string>();
+  const packages = new Set<string>();
+  for (const item of extensions as {id?: unknown; package?: unknown}[]) {
+    if (typeof item?.id !== 'string' || typeof item.package !== 'string') throw new Error('Invalid extension catalog entry');
+    ids.add(item.id);
+    packages.add(item.package);
+  }
+  return {ids, packages};
+}
+
+/** Read a catalog from a URL (the official one by default) or a local file. */
+export async function readKnownExtensions(source = OFFICIAL_EXTENSION_CATALOG_URL, signal?: AbortSignal): Promise<KnownExtensions> {
+  const text = /^https?:\/\//.test(source) ? await (await request(source, {signal})).text() : await readFile(source, 'utf8');
+  try {
+    return knownExtensions(JSON.parse(text));
+  } catch (error) {
+    throw new Error(`${source}: ${errorMessage(error)}`);
+  }
+}
+
+/** Every extension ID a package declares its extensions need, in `turbowarpExtension.catalog[].dependencies`. */
+export function declaredDependencyIds(manifest: PublishedManifest): string[] {
+  return [...new Set((declaredCatalog(manifest) ?? []).flatMap(item => item.dependencies ?? []))];
+}
+
+/**
+ * The dependency IDs that name no extension in `known`.
+ *
+ * The one rule the catalog build enforces and the release dry-run checks in advance: a declared
+ * dependency must be an extension the catalog lists, or the build that would list it fails.
+ */
+export function unknownDependencyIds(dependencies: Iterable<string>, known: ReadonlySet<string>): string[] {
+  return [...new Set([...dependencies].filter(id => !known.has(id)))];
+}
+
+/**
+ * Warnings for a repository's package.json (as on its default branch) whose declared dependency
+ * IDs the catalog does not list. Publishing it as it is would fail the next catalog build, unless
+ * the missing extension is published for the first time alongside it.
+ */
+export function declaredDependencyWarnings(packageJsonText: string | null | undefined, known: KnownExtensions): string[] {
+  if (!packageJsonText) return [];
+  let ids: string[];
+  try {
+    ids = declaredDependencyIds(JSON.parse(packageJsonText) as PublishedManifest);
+  } catch (error) {
+    return [`extension catalog declaration: ${errorMessage(error)}`];
+  }
+  return unknownDependencyIds(ids, known.ids).map(id =>
+    `extension dependency ${id} is not in the official catalog (turbowarpExtension.catalog[].dependencies)`);
+}
+
 async function readPublishedExtensions(pkg: DashboardPackage, allowPrerelease: boolean, signal: AbortSignal): Promise<PublishedExtension[]> {
   const name = pkg.npm!.name!;
   const version = await publishedVersion(name, pkg.npm!.latest!, allowPrerelease, signal);
@@ -469,9 +535,8 @@ export function assembleEditorCatalog(
   const visited = new Set<string>();
   const byId = new Map(extensions.map(entry => [entry.id, entry]));
   for (const entry of extensions) {
-    for (const dependency of entry.dependencies) {
-      if (!byId.has(dependency)) throw new Error(`Missing extension dependency: ${entry.id} requires ${dependency}`);
-    }
+    const [missing] = unknownDependencyIds(entry.dependencies, new Set(byId.keys()));
+    if (missing) throw new Error(`Missing extension dependency: ${entry.id} requires ${missing}`);
   }
   const visit = (id: string) => {
     if (visiting.has(id)) throw new Error(`Cyclic extension dependency: ${id}`);
