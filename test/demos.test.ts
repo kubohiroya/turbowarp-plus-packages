@@ -120,10 +120,10 @@ test('workspace works verify their own DSL project and do not borrow a collectio
     .map(work => work.demo?.projectUrl ?? null), [urls[0], null, null]);
 });
 
-test('the 38 pinned Plus demos ship locally with the expected bytes and source titles', async (t) => {
+test('the 31 pinned Plus demos ship locally with the expected bytes and source titles', async (t) => {
   const calls = mockFetch(t, {});
   const pins = JSON.parse(readFileSync(new URL('../demos/lock.json', import.meta.url), 'utf8'));
-  assert.equal(Object.keys(pins).length, 38);
+  assert.equal(Object.keys(pins).length, 31);
   for (const path of Object.keys(pins)) {
     assert.match(path, /^turbowarp-[a-z0-9-]+\/samples\/[a-z0-9-]+\.sb3$/);
     const [repo, , file] = path.split('/');
@@ -133,6 +133,24 @@ test('the 38 pinned Plus demos ship locally with the expected bytes and source t
     });
   }
   assert.deepEqual(calls, []);
+});
+
+test('demos of extensions behind startup flags keep their source samples, which set the flags', async (t) => {
+  const pins = JSON.parse(readFileSync(new URL('../demos/lock.json', import.meta.url), 'utf8'));
+  const sources = ['binary-data/samples/utf8-byte-count', 'document-data/samples/replace-document-text',
+    'named-data/samples/registry-availability', 'realtime-motion-capture/samples/pose-protocol-roundtrip',
+    'structured-data/samples/edit-json-profile', 'time-space-sync/samples/optical-pattern-observation',
+    'webrtc-qrcode-pairing/samples/pair-two-devices'].map(path => `https://kubohiroya.github.io/turbowarp-${path}.sb3`);
+  for (const source of sources) assert.equal(pins[source.slice('https://kubohiroya.github.io/'.length)], undefined);
+  const calls = mockFetch(t, Object.fromEntries(sources.map(source => [source,
+    new Response(ZIP, {headers: {'access-control-allow-origin': '*'}})])));
+  for (const source of sources) {
+    const [base, file] = source.split('/samples/');
+    const name = file!.slice(0, -4);
+    assert.deepEqual(await publishedDemo(JSON.stringify({samples: [{name}]}), {enabled: true, url: base}),
+      {projectUrl: source, title: name});
+  }
+  assert.deepEqual(calls, sources);
 });
 
 test('a similarly named demo on another host and an unchanged official demo keep their source URLs', async (t) => {

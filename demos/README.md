@@ -2,6 +2,13 @@
 
 [Issue #237](https://github.com/kubohiroya/turbowarp-plus-packages/issues/237) で、拡張の実行確認が表示された38件のデモを版固定しました。配布元の SB3 と各拡張の npm パッケージは変更しません。
 
+このうち次の7件は固定を外し、配布元の SB3 を使います。これらの拡張は、起動時のフラグ（`BINARY_DATA_MVP` など）を立てないとブロックを登録しません。元作品は拡張の JS を「読み込む間だけフラグを立てる」包みに入れて同梱しています。公式の npm 配布物に置き換えるとこの包みが外れ、ブロックが未定義になります。各拡張は、この包み付きのビルド（`dist/*.startup-flags.js`）を同じ版の `variants` として公開し、公式カタログにハッシュを載せています。そのため、元作品はカタログに載った版である限り、Plus Editor で権限確認なしに開けます。拡張の新版を出したら、元作品もその版の包み付きビルドで作り直します。
+
+- binary-data、document-data、named-data、structured-data
+- realtime-motion-capture、webrtc-qrcode-pairing、time-space-sync
+
+起動時のフラグが必要な拡張は版固定の対象にしません。新たに加える場合は、拡張側で包み付きのビルドを `variants` として公開します。
+
 ## 配布方法
 
 [固定記録](lock.json)のキーは `https://kubohiroya.github.io/` からの相対パスです。登録されたデモは、このサイトの `site/demos/` 以下の同じパスから配布します。各項目には元作品の `sourceSHA256`、配布用 SB3 の `sha256`、拡張 ID ごとの固定版を記録します。サイトの収集処理は配布用 SB3 のハッシュを照合します。カタログの更新やサイトの定期ビルドで固定版は変更されません。
