@@ -231,8 +231,8 @@
     "extensions": {
       "kubohiroyawebspeech": "0.6.2"
     },
-    "sha256": "a1ae8a37d516e40aa17113674edf1cc7ce49ccf5cced5c24a2bb32295de5e2c7",
-    "sourceSHA256": "0b8244996c06b8c58542ea63bb9e15ca19fba1e995c499e10aeacc73771f71a8"
+    "sha256": "746cf9320bf48bf90f39f5313df936e5824e9ee1e2aa5765aa168cb8d1619010",
+    "sourceSHA256": "544ec974e8b2e0267788cbad2def7a35320b42758dc712b3bd6d22065d7aa1c0"
   },
   "turbowarp-webrtc-qrcode-pairing/samples/pair-two-devices.sb3": {
     "extensions": {
