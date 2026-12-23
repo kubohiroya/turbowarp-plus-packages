@@ -64,7 +64,7 @@ test('dashboard separates runnable extensions, support and forks without losing 
     const stories = await readFile(join(root, 'site/kamishibai-works.html'), 'utf8');
     const courses = await readFile(join(root, 'site/courses.html'), 'utf8');
     assert.match(stories, /<h1[^>]*><span lang="en">Kamishibai Works<\/span><span lang="ja">紙芝居作品/);
-    assert.match(courses, /<h1[^>]*><span lang="en">Tutorial Works<\/span><span lang="ja">講座作品/);
+    assert.match(courses, /<h1[^>]*><span lang="en">Courses<\/span><span lang="ja">講座一覧/);
     for (const [file, page] of [['dashboard', html], ['kamishibai-works', stories], ['courses', courses]]) {
       assert.match(page, /data-filter="stale-family".*更新あり（ファミリー内）/);
       assert.match(page, /data-filter="stale-external".*更新あり（ファミリー外）/);
@@ -86,13 +86,16 @@ test('dashboard separates runnable extensions, support and forks without losing 
     assert.deepEqual(workRepos(courses), packages.filter(pkg => pkg.category === 'courses').map(pkg => pkg.repo));
     assert.match(html, /data-anchors="category-courses package-turbowarp-plus-guides-intro/);
     const repos = (group: string) => [...groups.get(group)!.matchAll(/<tr [^>]*data-repo="([^"]+)"/g)].map(([, repo]) => repo!);
-    assert.ok(repos('use').includes('stick-figure-draw'));
-    assert.ok(repos('use').includes('teachable-machine-training'));
+    assert.ok(repos('infrastructure').includes('stick-figure-draw'));
+    assert.ok(repos('infrastructure').includes('teachable-machine-training'));
     assert.ok(repos('extensions').includes('turbowarp-teachable-machine'));
     assert.equal(repos('extensions').length, 43);
-    assert.equal(repos('infrastructure').length, 15);
-    assert.ok(repos('infrastructure').includes('turbowarp-plus-curriculum'));
-    assert.equal(repos('forks').length, 5);
+    assert.equal(repos('infrastructure').length, 16);
+    assert.ok(!repos('infrastructure').includes('turbowarp-plus-curriculum'));
+    assert.doesNotMatch(html,/data-repo="turbowarp-plus-curriculum"|data-category="education"/);
+    assert.match(groups.get('infrastructure')!,/補助ツール/);
+    assert.equal(repos('forks').length, 6);
+    assert.ok(repos('forks').includes('rubygana'));
     for (const repo of ['turbowarp-title-menu', 'turbowarp-runtime-expression', 'turbowarp-named-data',
       'turbowarp-named-functions', 'turbowarp-jotai-adapter', 'turbowarp-react-islands', 'turbowarp-diagnostic-overlay']) {
       assert.ok(repos('extensions').includes(repo), repo);
@@ -107,7 +110,7 @@ test('dashboard separates runnable extensions, support and forks without losing 
     assert.ok(repos('toolchain').includes('turbowarp-app-template'));
     const rows = [...groups.keys()].flatMap(repos).concat(workRepos(stories), workRepos(courses),
       [...stories.matchAll(/class="practice-file" id="package-([^"]+)"/g)].map(([, repo]) => repo));
-    assert.equal(rows.length, packages.length - 1);
+    assert.equal(rows.length, packages.length - 2);
     assert.equal(new Set(rows).size, rows.length);
     assert.ok(workRepos(stories).includes('turbowarp-kamishibai-samples-urashima'));
     assert.ok(!repos('use').includes('turbowarp-kamishibai-samples-urashima'));

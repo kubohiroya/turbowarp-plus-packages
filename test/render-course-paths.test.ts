@@ -9,9 +9,9 @@ import type {DashboardReport} from '../scripts/lib/types.ts';
 
 const groups = ['entry', 'foundation', 'science', 'development', 'creative', 'evaluate', 'publish'];
 const ids = ['intro', 'functions', 'algorithms', 'git', 'kamishibai-authoring', 'playtesting', 'distribution'];
-const route = () => ({schema: 1, groups: groups.map((id, i) => ({
+const route = () => ({schema: 2, groups: groups.map((id, i) => ({
   id, title: {ja: '領域 ' + id, en: id},
-  courses: [{id: ids[i]!, titleEn: 'Course ' + ids[i], after: i ? [ids[i - 1]!] : []}],
+  courses: [{id: ids[i]!, titleEn: 'Course ' + ids[i], kind:'course', level:'foundation', units:6, tags:[{ja:'教材',en:'material'}], after: i ? [ids[i - 1]!] : []}],
 }))});
 
 test('course-level flow uses the published snapshot, shows each course exactly once, and stays separate from filters', async () => {
@@ -19,7 +19,7 @@ test('course-level flow uses the published snapshot, shows each course exactly o
   const repo = (id: string) => 'turbowarp-plus-guides-' + id;
   const report: DashboardReport = {
     generatedAt: new Date().toISOString(), owner: 'test', scope: '@test', site: {},
-    categories: [{id: 'courses', title: 'Tutorial Works'}],
+    categories: [{id: 'courses', title: 'Courses', titleJa: '講座一覧'}],
     packages: ids.map((id, i) => ({repo: repo(id), label: '講座 ' + id, category: 'courses', note: null,
       errors: [], pages: {enabled: true, live: i !== 6, url: 'https://example.test/' + id + '/'}})),
   };
@@ -40,17 +40,13 @@ test('course-level flow uses the published snapshot, shows each course exactly o
     const page = await readFile(join(root, 'site/courses.html'), 'utf8');
     assert.match(page, /id="recommended-learning-paths"/);
     assert.match(page, /推奨学習経路/);
-    assert.match(page, /Recommended learning paths \(7 courses\)/);
-    assert.match(page, /7講座の推奨学習経路/);
-    // The two branches both start at the introduction; creative work does not
-    // sit underneath the foundation or require either specialization.
-    const foundationLane = page.indexOf('class="path-lane path-lane-foundation" data-path-start="intro"');
-    const creativeLane = page.indexOf('class="path-lane path-lane-creative" data-path-start="intro"');
-    assert.ok(foundationLane >= 0 && creativeLane > foundationLane);
-    assert.ok(page.indexOf('data-path-group="foundation"') > foundationLane);
-    assert.ok(page.indexOf('data-path-group="development"') < creativeLane);
-    assert.ok(page.indexOf('data-path-group="creative"') > creativeLane);
-    assert.ok(page.indexOf('data-path-group="evaluate"') > creativeLane);
+    assert.match(page, /Recommended learning paths/);
+    assert.match(page, /全7講座・0体験教材/);
+    assert.match(page, /class="course-graph"/);
+    assert.deepEqual([...page.matchAll(/data-course-from="([^"]+)" data-course-to="([^"]+)"/g)].map(m=>[m[1],m[2]]), ids.slice(1).map((id,i)=>[ids[i],id]));
+    assert.match(page, /id="course-group"/);
+    assert.match(page, /id="course-level"/);
+    assert.match(page, /id="course-sort"/);
     assert.match(page, /href="curriculum\/index.html#paths"/);
     assert.match(page, /href="#category-courses"/);
     for (const [i, id] of ids.entries()) {
@@ -61,16 +57,16 @@ test('course-level flow uses the published snapshot, shows each course exactly o
     assert.deepEqual([...page.matchAll(/data-path-course="([^"]+)"/g)].map(m => m[1]), ids);
     assert.deepEqual([...page.matchAll(/<tr data-work="([^"]+)"/g)].map(m => m[1]), ids.map(repo));
     assert.doesNotMatch(await readFile(join(root, 'site/dashboard.html'), 'utf8'), /id="recommended-learning-paths"/);
-    assert.ok(page.indexOf('id="recommended-learning-paths"') < page.indexOf('id="q"'));
+    assert.ok(page.indexOf('id="recommended-learning-paths"') > page.indexOf('id="q"'));
     assert.ok(!page.match(/<section class="course-paths"[^>]*data-category=/));
 
-    // The count and within-group levels must follow the snapshot, not a fixed
+    // The count and global ranks must follow the snapshot, not a fixed
     // course count or source array order. A new design course can appear before
     // another development course that recommends it.
     const expanded = route();
     const component = 'component-design';
     expanded.groups[3]!.courses[0]!.after = [component];
-    expanded.groups[3]!.courses.push({id: component, titleEn: 'Reusable components', after: ['functions']});
+    expanded.groups[3]!.courses.push({id: component, titleEn: 'Reusable components', kind:'course', level:'intermediate', units:15, tags:[{ja:'設計',en:'Design'}], after: ['functions']});
     report.packages.push({repo: repo(component), label: '再利用のための部品づくり', category: 'courses',
       note: null, errors: [], pages: {enabled: true, live: true, url: 'https://example.test/component/'}});
     await writeFile(join(root, 'data/dashboard.json'), JSON.stringify(report));
@@ -78,13 +74,24 @@ test('course-level flow uses the published snapshot, shows each course exactly o
     const expandedRun = render();
     assert.equal(expandedRun.status, 0, expandedRun.stderr);
     const expandedPage = await readFile(join(root, 'site/courses.html'), 'utf8');
-    assert.match(expandedPage, /8講座の推奨学習経路/);
-    const development = expandedPage.slice(expandedPage.indexOf('data-path-group="development"'),
-      expandedPage.indexOf('data-path-group="creative"'));
-    assert.match(development, /data-path-level="0"[\s\S]*data-path-course="component-design"[\s\S]*data-path-level="1"[\s\S]*data-path-course="git"/);
-    assert.match(development, /href="#learning-course-component-design"/);
+    assert.match(expandedPage, /全8講座・0体験教材/);
+    assert.match(expandedPage, /data-course-from="component-design" data-course-to="git"/);
+    assert.match(expandedPage, /data-course-id="component-design"[^>]*data-course-level="intermediate"[^>]*data-course-units="15"/);
     report.packages.pop();
     await writeFile(join(root, 'data/dashboard.json'), JSON.stringify(report));
+
+    const withActivity = route();
+    withActivity.groups[0]!.courses.unshift({id:'programming', titleEn:'First programming', kind:'activity',
+      level:'beginner', tags:[{ja:'変数',en:'Variables'}], repoId:'intro', path:'programming/',
+      titleJa:'はじめてのプログラミング', description:{ja:'40分',en:'40 minutes'}, minutes:40, activities:5, after:[]} as any);
+    withActivity.groups[0]!.courses[1]!.after=['programming'];
+    await setData(withActivity);
+    const activityRun=render(); assert.equal(activityRun.status,0,activityRun.stderr);
+    const activity=await readFile(join(root,'site/courses.html'),'utf8');
+    assert.match(activity,/全7講座・1体験教材/);
+    assert.match(activity,/data-path-course="programming" href="https:\/\/example.test\/intro\/programming\/"/);
+    assert.match(activity,/data-work="activity-programming"/);
+    assert.match(activity,/data-course-from="programming" data-course-to="intro"/);
 
     // Drift and malformed recommendations must fail, not silently hide a newly published lecture.
     const stale = route();

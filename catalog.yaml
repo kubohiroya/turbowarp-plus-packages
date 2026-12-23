@@ -32,11 +32,12 @@ localProtocols: [file:, link:, workspace:, portal:, patch:]
 
 # Choosing a category. Every package belongs to exactly one. Ask these in order
 # and stop at the first "yes":
-#   1. Is it a GitHub fork of an upstream TurboWarp repository
-#      (scratch-gui, scratch-vm and the like)?                      -> forks
+#   1. Is it a GitHub fork of an upstream repository
+#      used by the TurboWarp Plus family?                      -> forks
 #   2. Is it part of the Pura and Moko course series?             -> courses
 #      Is it the Kamishibai app, its guides, samples or navigation? -> kamishibai
-#   3. Is it another non-editor app, documentation site or shared
+#   3. Is it a browser helper for preparing assets or models?      -> auxiliary-tools
+#      Is it another non-editor app, documentation site or shared
 #      documentation infrastructure still under development?       -> in-development
 #   4. Is it a standalone project-development command?             -> toolchain
 #      Is it a shared SB3 storage-format contract or library?       -> project-formats
@@ -199,14 +200,15 @@ categories:
   - id: forks
     title: Upstream Forks
     titleJa: 上流のフォーク
-    description: Forks of the TurboWarp editor, VM, renderer, audio engine and fonts.
-    descriptionJa: TurboWarp のエディター・VM・レンダラー・音声エンジン・フォントのフォーク。
+    description: Forks of upstream projects used by TurboWarp Plus, including TurboWarp components and rubygana.
+    descriptionJa: TurboWarp のエディター・VM・レンダラー・音声エンジン・フォント、および rubygana などの上流プロジェクトのフォーク。
     packages:
       - scratch-gui
       - scratch-vm
       - scratch-render
       - scratch-audio
       - scratch-render-fonts
+      - rubygana
 
   # Includes: DOM shell primitives, runtime adapters, and the title and
   #   application menu chrome and live reload control used to host the TurboWarp
@@ -414,10 +416,10 @@ categories:
       - turbowarp-plus-curriculum
 
   - id: courses
-    title: Tutorial Works
-    titleJa: 講座作品
-    description: Interactive courses for Scratch users, from using Plus Editor to making a Kamishibai story.
-    descriptionJa: Scratchユーザー向けの体験講座。Plus Editorの使い方から紙芝居の制作まで学べます。
+    title: Courses
+    titleJa: 講座一覧
+    description: Learn programming, computer science and software development through interactive courses and short activities.
+    descriptionJa: プログラミングの入門から情報科学・ソフトウェア開発・作品制作まで、講座と体験教材で学べます。
     packages:
       - turbowarp-plus-guides-intro
       - turbowarp-plus-guides-functions
@@ -456,6 +458,16 @@ categories:
       - turbowarp-kamishibai-samples-my-urashima
       - turbowarp-kamishibai-site-navigation
 
+  # Asset/model authoring helpers, not end-user works or runtime extensions.
+  - id: auxiliary-tools
+    title: Auxiliary Tools
+    titleJa: 補助ツール
+    description: Browser tools for preparing assets and machine-learning models for projects.
+    descriptionJa: 作品で使う素材や機械学習モデルを準備するためのブラウザ上の補助ツール。
+    packages:
+      - stick-figure-draw
+      - teachable-machine-training
+
   # Includes: other apps, project hosting and shared documentation infrastructure.
   # Excludes: editor distributions (-> foundation), app templates (-> shell)
   #   and each package's own README and API docs, which stay with the package.
@@ -465,8 +477,6 @@ categories:
     description: Other apps under development, project hosting and shared site infrastructure.
     descriptionJa: 開発中のその他のアプリと、プロジェクト公開サイト・共通サイト基盤。
     packages:
-      - stick-figure-draw
-      - teachable-machine-training
       - turbowarp-camera-calibration-app
       - turbowarp-photogrammetry-app
       - turbowarp-time-space-sync-app
@@ -528,7 +538,7 @@ overrides:
       en: This guide is a static site.
       ja: 教員・学習者向けの静的サイトです。
   turbowarp-plus-guides-intro:
-    label: Plus Editor紹介
+    label: プラとモコのPlusエディター案内
     description: Explore the Plus Editor in 56 short interactive chapters.
     descriptionJa: Plus Editorの機能を、56の短い章から選んで体験します。
     npm: false
@@ -704,6 +714,12 @@ overrides:
     npm: false
     npmReason: {"en": "An upstream source mirror; font sources are consumed by the GUI build.", "ja": "上流ソースのミラーです。フォントはGUIのビルドで取り込みます。"}
     descriptionJa: TurboWarp の描画用フォント scratch-render-fonts のフォーク。
+  rubygana:
+    npm: false
+    pages: false
+    description: Fork of big-stream/rubygana, a furigana annotation tool for text, HTML and Markdown.
+    descriptionJa: big-stream/rubygana のフォーク。テキスト・HTML・Markdownの漢字にふりがなを付けるツール。
+    npmReason: {"en": "An upstream source fork, not a separately published TurboWarp Plus npm package.", "ja": "上流ソースのフォークで、独自npmパッケージとしては公開していません。"}
   turbowarp-plus-desktop:
     npm: false
     releaseHold: >-

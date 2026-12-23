@@ -267,59 +267,36 @@ td.name .pkg .icon svg { width: 100%; height: 100%; display: block; }
 .course-paths h2 { font-size: 23px; margin: 0; }
 .course-paths details > summary { cursor: pointer; font-size: 14px; font-weight: 600; margin-top: 10px; }
 .course-paths details > p { color: var(--muted); margin: 8px 0 16px; font-size: 14px; }
-.path-group { border: 1px solid var(--border); border-radius: 10px; padding: 12px; min-width: 0; background: var(--bg); }
-.path-group h3 { font-size: 16px; line-height: 1.4; margin: 0 0 8px; }
-.path-group-note { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
-.path-group-entry, .path-group-evaluate, .path-group-publish { max-width: 720px; margin-inline: auto; }
-.path-group-science { border-top: 3px solid var(--accent); }
-.path-group-development { border-top: 3px solid var(--runtime-edge); }
-.path-group-creative { border-top: 3px solid var(--ok-fg); }
-.path-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 184px), 1fr)); gap: 8px; padding: 0; margin: 0; list-style: none; }
-.path-lane, .path-track { min-width: 0; }
-.path-lane { display: flex; flex-direction: column; gap: 0; }
-.path-lanes { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; align-items: start; }
-.path-lane-label { text-align: center; font-size: 13px; font-weight: 650; color: var(--muted); margin: 0 0 8px; }
-.path-lane .path-cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 144px), 1fr)); }
-.path-track .path-cards { grid-template-columns: minmax(0, 1fr); }
-.path-levels > .path-arrow { font-size: 17px; line-height: 25px; }
-.path-group-entry, .path-group-foundation, .path-group-evaluate, .path-group-publish { border-top: 3px solid var(--accent); }
-.path-lane-creative .path-lane-label { color: var(--ok-fg); }
-.path-lane-creative .path-arrow { color: var(--ok-fg); }
-.path-lanes, .path-tracks { position: relative; }
-@media (min-width: 1001px) {
-  .path-lanes::before, .path-tracks::before { content: ''; position: absolute; top: 0; border-top: 1px solid var(--accent); pointer-events: none; }
-  .path-lanes::before { left: 33%; right: 16.5%; }
-  .path-tracks::before { left: 25%; right: 25%; }
-  .path-lane > .path-arrow, .path-track > .path-arrow { line-height: 30px; }
-}
-
-.path-course { min-width: 0; list-style: none; border: 1px solid var(--border); border-radius: 8px; padding: 10px; background: var(--panel); overflow-wrap: anywhere; scroll-margin-top: 20px; }
-.path-course:target { outline: 2px solid var(--accent); outline-offset: 2px; }
-.path-course-link { display: inline-block; font-weight: 650; font-size: 15px; line-height: 1.4; }
-.path-course-link:focus-visible, .path-after a:focus-visible, .path-footer a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.path-after, .path-note { display: block; color: var(--muted); margin-top: 6px; font-size: 12.5px; line-height: 1.5; }
-.path-after a { text-decoration: underline; text-underline-offset: 2px; }
-.path-arrow { text-align: center; font-size: 21px; line-height: 29px; color: var(--accent); font-weight: 600; }
-.path-split-label { margin: 12px 0 0; text-align: center; font-size: 13px; font-weight: 650; color: var(--muted); }
-.path-tracks { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: start; }
-.path-join { margin: 12px 0 0; text-align: center; font-size: 13px; font-weight: 650; color: var(--muted); }
-.path-join .path-arrow { margin: 2px 0 4px; }
+ .course-graph-scroll { overflow: auto; max-width: 100%; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); margin-top: 12px; }
+.course-graph { display: block; max-width: none; }
+.course-graph-scroll.is-fit .course-graph { width:100%; height:auto; }
+.course-graph-tools { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-top:8px; }
+.course-graph-tools button { font:inherit; color:var(--text); background:var(--panel); border:1px solid var(--border); border-radius:6px; padding:6px 10px; cursor:pointer; }
+.course-node rect { fill: var(--panel); stroke: var(--accent); stroke-width: 1.6; }
+.course-node[data-kind="activity"] rect { stroke-dasharray: 5 3; }
+.course-node[data-group="science"] rect { stroke: var(--runtime-edge); }
+.course-node[data-group="creative"] rect { stroke: var(--ok-fg); }
+.course-node-label { height: 100%; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; font: 600 13px/1.3 system-ui,sans-serif; overflow-wrap:anywhere; }
+.course-node-label small { color: var(--muted); font-weight:400; margin-top:5px; }
+.course-node:has(a:hover) rect,.course-node:has(a:focus-visible) rect,.course-node.is-related rect { stroke-width:3; }
+.course-node.is-unmatched { opacity:.4; }
+.course-edge { fill:none; stroke:var(--muted); stroke-width:1.3; opacity:.72; }
+.course-edge.is-related { stroke:var(--accent); stroke-width:3; opacity:1; }
+#course-arrow path { fill:var(--muted); }
+.course-graph-caption { color:var(--muted); font-size:13px; }
+.course-relationships { font-size:14px; padding-left:1.5rem; }
+.course-relationships small { display:block; color:var(--muted); }
 .path-footer { border-top: 1px solid var(--border); margin-top: 18px; padding-top: 12px; }
-.path-footer a { font-weight: 600; }
-.path-footer small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 4px; }
-@media (max-width: 1000px) {
-  .path-lanes { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .path-lane + .path-lane { border-top: 1px dashed var(--border); padding-top: 12px; }
-  .path-lane > .path-arrow { display: none; }
-}
-@media (max-width: 700px) {
-  .course-paths { padding: 14px; }
-  .course-paths h2 { font-size: 20px; }
-  .path-tracks { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .path-track > .path-arrow { display: none; }
-  .path-tracks { margin-top: 8px; }
-  .path-group { padding: 10px; }
-}
+.course-controls { display:flex; flex-wrap:wrap; gap:8px 12px; align-items:end; }
+.course-controls label { display:flex; flex-direction:column; gap:3px; font-size:12px; }
+.course-controls select,.course-controls button { font:inherit; color:var(--text); background:var(--panel); border:1px solid var(--border); border-radius:6px; padding:7px 8px; max-width:100%; }
+.course-metadata { display:flex; flex-wrap:wrap; gap:4px; margin:8px 0; font-size:12px; font-weight:400; }
+.course-metadata span { border:1px solid var(--border); padding:2px 6px; border-radius:5px; }
+.course-metadata span[lang] { border:0; padding:0; }
+.course-resources { font-size:13px; font-weight:400; padding-left:20px; margin:8px 0; }
+.course-controls button { cursor:pointer; }
+@media (max-width:700px) { .course-paths { padding:14px; } .course-paths h2 { font-size:20px; } .toolbar:has(.course-controls) { position:static; } }
+
 
 .work-filters summary { cursor: pointer; font-size: 13px; color: var(--muted); }
 .work-filters[open] { flex-basis: 100%; }
@@ -672,6 +649,7 @@ function setLang(lang) {
       ? (lang === 'ja' ? 'TurboWarp-Plus-Editorで紙芝居を開く' : 'Open story in TurboWarp-Plus-Editor')
       : (lang === 'ja' ? 'TurboWarp-Plus-Editorでデモを開く' : 'Open demo in TurboWarp-Plus-Editor');
   }
+  for (const option of document.querySelectorAll('.course-controls option')) option.textContent = option.dataset[lang];
   if (header) header.setAttribute('site-lang', lang);
   try { localStorage.setItem('lang', lang); } catch (e) {}
 }
@@ -681,14 +659,33 @@ function apply() {
   const active = filters.filter((f) => f.checked).map((f) => f.dataset.filter);
 
   let matching = 0;
+  const selected=(id)=>document.getElementById(id)?.value || '';
+  const courseRows=[...document.querySelectorAll('tr[data-course-id]')];
+  const matchedCourses=new Set();
+  if(courseRows.length){
+    const order=selected('course-sort');
+    const locale=document.documentElement.lang;
+    const collator=new Intl.Collator(locale,{numeric:true});
+    const suggested=(a,b)=>Number(a.dataset.courseRank)-Number(b.dataset.courseRank)||Number(a.dataset.courseOrder)-Number(b.dataset.courseOrder);
+    courseRows.sort((a,b)=>{
+      if(order==='title') return collator.compare(a.dataset[locale==='ja'?'courseTitleJa':'courseTitleEn'],b.dataset[locale==='ja'?'courseTitleJa':'courseTitleEn'])||suggested(a,b);
+      if(order==='units-asc'||order==='units-desc'){
+        if(!a.dataset.courseUnits||!b.dataset.courseUnits) return Number(!a.dataset.courseUnits)-Number(!b.dataset.courseUnits)||suggested(a,b);
+        return (Number(a.dataset.courseUnits)-Number(b.dataset.courseUnits))*(order==='units-asc'?1:-1)||suggested(a,b);
+      }
+      return suggested(a,b);
+    });
+    for(const row of courseRows)row.parentElement.append(row);
+  }
   for (const section of categorySections) {
     let shown = 0;
     for (const row of section.querySelectorAll('tbody tr')) {
-      const visible = [row, ...row.querySelectorAll('.practice-file')].some((item) =>
+      const metadataMatch = !row.dataset.courseId || ['Group','Level','Kind'].every(key=>!selected('course-'+key.toLowerCase())||row.dataset['course'+key]===selected('course-'+key.toLowerCase())) && (!selected('course-tag')||JSON.parse(row.dataset.courseTags).includes(selected('course-tag')));
+      const visible = metadataMatch && [row, ...row.querySelectorAll('.practice-file')].some((item) =>
         (!needle || item.dataset.search.includes(needle)) &&
         active.every((flag) => item.dataset.flags.split(' ').includes(flag)));
       row.hidden = !visible;
-      if (visible) shown++;
+      if (visible) { shown++; if(row.dataset.courseId)matchedCourses.add(row.dataset.courseId); }
     }
     section.hidden = shown === 0;
     matching += shown;
@@ -702,6 +699,7 @@ function apply() {
   for (const group of document.querySelectorAll('.toc-group')) {
     group.hidden = ![...group.querySelectorAll('li')].some((item) => !item.hidden);
   }
+  for(const node of document.querySelectorAll('[data-course-node]')) node.classList.toggle('is-unmatched', !matchedCourses.has(node.dataset.courseNode));
   updateCurrentCategory();
   document.getElementById('view-status').textContent = document.documentElement.lang === 'ja'
     ? matching + ' 件が一致' : matching + (document.querySelector('[data-work]') ? ' items match' : ' packages match');
@@ -913,6 +911,32 @@ showExternal.addEventListener('change', () => {
   }
 });
 search.addEventListener('input', apply);
+for(const control of document.querySelectorAll('.course-controls select')) control.addEventListener('change',apply);
+document.getElementById('course-reset')?.addEventListener('click',()=>{
+  search.value=''; for(const f of filters)f.checked=false; for(const select of document.querySelectorAll('.course-controls select'))select.selectedIndex=0; apply();
+});
+const courseGraph=document.querySelector('.course-graph');
+if(courseGraph){
+  const fit=document.getElementById('course-fit');
+  fit?.addEventListener('click',()=>{
+    const fitted=courseGraph.parentElement.classList.toggle('is-fit');
+    fit.setAttribute('aria-pressed',String(fitted));
+    fit.innerHTML=fitted?'<span lang="en">Full-size graph</span><span lang="ja">原寸で表示</span>':'<span lang="en">Fit entire graph</span><span lang="ja">全体を表示</span>';
+  });
+  const highlight=(id)=>{
+    const related=new Set(id?[id]:[]);
+    for(const edge of courseGraph.querySelectorAll('.course-edge')){
+      const active=Boolean(id && [edge.dataset.courseFrom,edge.dataset.courseTo].includes(id));
+      edge.classList.toggle('is-related',active);
+      if(active){related.add(edge.dataset.courseFrom);related.add(edge.dataset.courseTo);}
+    }
+    for(const node of courseGraph.querySelectorAll('[data-course-node]')) node.classList.toggle('is-related',related.has(node.dataset.courseNode));
+  };
+  courseGraph.addEventListener('mouseover',e=>highlight(e.target.closest('[data-course-node]')?.dataset.courseNode));
+  courseGraph.addEventListener('mouseleave',()=>highlight());
+  courseGraph.addEventListener('focusin',e=>highlight(e.target.closest('[data-course-node]')?.dataset.courseNode));
+  courseGraph.addEventListener('focusout',()=>highlight());
+}
 for (const f of filters) f.addEventListener('change', apply);
 document.addEventListener('turbowarp-plus:language', (event) => {
   setLang(event.detail.lang);
@@ -1136,6 +1160,7 @@ function sandboxBadge(pkg: DashboardPackage) {
 const categoryIconPaths: Record<string, string> = {
   toolchain: 'M4 6h16M4 12h16M4 18h16M8 4v4m8 2v4m-6 2v4',
   'toolchain-components': 'm12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5',
+  'auxiliary-tools': 'M14 6l4 4M5 19l3-1 12-12-3-3L5 15z',
   'project-formats': 'M6 3h8l4 4v14H6zM14 3v5h4M9 12h6v6H9z',
   'host-ui': 'M3 4h14v12H3zM3 8h14M8 16v4h13V9h-4',
   foundation: 'M3 4h18v13H3zM8 21h8m-4-4v4M3 8h18',
@@ -1198,127 +1223,178 @@ function workRuntime(demo?: DemoProject | null): string {
 }
 
 type CoursePathText = {en: string; ja: string};
-type CoursePathNode = {id: string; titleEn: string; after: string[]; note?: CoursePathText};
+type CourseLevel = 'beginner' | 'foundation' | 'intermediate' | 'advanced';
+type CoursePathLink = {title: CoursePathText; path: string; units?: number};
+type CoursePathNode = {
+  id: string; titleEn: string; titleJa?: string; after: string[]; note?: CoursePathText;
+  kind: 'course' | 'activity'; level: CourseLevel; tags: CoursePathText[];
+  links?: CoursePathLink[]; units?: number; repoId?: string; path?: string;
+  description?: CoursePathText; minutes?: number; activities?: number;
+};
 type CoursePathGroup = {id: string; title: CoursePathText; note?: CoursePathText; courses: CoursePathNode[]};
 type CoursePathData = {schema: number; groups: CoursePathGroup[]};
-
-/** Render the reviewed course-level overview exported by curriculum, not the unit-level routes.
- *  The dashboard supplies live course URLs and Japanese catalog labels. */
-function coursePathOverview(data: CoursePathData, packages: DashboardPackage[]): string {
+type DirectoryEntry = {node: CoursePathNode; group: CoursePathGroup; pkg: DashboardPackage; title: CoursePathText; url: string | undefined; rank: number; order: number};
+const courseLevels: Record<CourseLevel, CoursePathText> = {
+  beginner: {en:'Beginner', ja:'はじめて'},
+  foundation: {en:'Foundation', ja:'基礎'},
+  intermediate: {en:'Intermediate', ja:'発展'},
+  advanced: {en:'Advanced', ja:'応用'},
+};
+const courseKinds: Record<CoursePathNode['kind'], CoursePathText> = {
+  course: {en:'Course', ja:'講座'},
+  activity: {en:'Short activity', ja:'短時間体験'},
+};
+const localText = (value: CoursePathText) => t(esc(value.en), esc(value.ja));
+const courseBase = (pkg: DashboardPackage) => pkg.pages?.enabled && pkg.pages.live === true
+  ? publicHttps(pkg.pages.url ?? pkg.github?.homepageUrl) : undefined;
+function courseLink(pkg: DashboardPackage, path: string): string | undefined {
+  const base = courseBase(pkg);
+  if (!base || !path || /(^\/|[:\\\s]|(?:^|\/)\.\.(?:\/|$))/.test(path)) return undefined;
+  return new URL(path, base.replace(/\/?$/, '/')).href;
+}
+function courseDirectory(data: CoursePathData, packages: DashboardPackage[]) {
   const order = ['entry', 'foundation', 'science', 'development', 'creative', 'evaluate', 'publish'];
-  if (data.schema !== 1 || !Array.isArray(data.groups) || data.groups.map(g => g.id).join('/') !== order.join('/'))
+  if (data.schema !== 2 || !Array.isArray(data.groups) || data.groups.map(g => g.id).join('/') !== order.join('/'))
     throw new Error('Unsupported curriculum course-paths schema or group order');
   const catalog = new Map(packages.map(pkg => [pkg.repo.replace(/^turbowarp-plus-guides-/, ''), pkg]));
-  const nodes = new Map<string, CoursePathNode>();
-  const text = (value: CoursePathText) => {
-    if (!value || typeof value.en !== 'string' || !value.en.trim() || typeof value.ja !== 'string' || !value.ja.trim())
-      throw new Error('Course-path labels must be bilingual');
-    return t(esc(value.en), esc(value.ja));
-  };
+  const entries = new Map<string, DirectoryEntry>();
+  const validText = (v: CoursePathText | undefined) => Boolean(v && typeof v.en === 'string' && v.en.trim() && typeof v.ja === 'string' && v.ja.trim());
   for (const group of data.groups) {
-    if (!Array.isArray(group.courses) || !group.courses.length) throw new Error('Empty course-path group: ' + group.id);
+    if (!validText(group.title) || !group.courses?.length) throw new Error('Invalid course group: ' + group.id);
     for (const node of group.courses) {
-      if (typeof node.id !== 'string' || !/^[a-z0-9-]+$/.test(node.id) || nodes.has(node.id) ||
-          typeof node.titleEn !== 'string' || !node.titleEn.trim() || !Array.isArray(node.after) ||
-          node.after.some(id => typeof id !== 'string') || new Set(node.after).size !== node.after.length)
+      if (!/^[a-z0-9-]+$/.test(node.id) || entries.has(node.id) || !node.titleEn?.trim() ||
+          !Array.isArray(node.after) || new Set(node.after).size !== node.after.length ||
+          !Object.hasOwn(courseLevels, node.level) || !Object.hasOwn(courseKinds,node.kind) ||
+          !node.tags?.length || !node.tags.every(validText))
         throw new Error('Invalid or duplicate course-path node: ' + node.id);
-      nodes.set(node.id, node);
+      const pkg = catalog.get(node.kind === 'activity' ? node.repoId ?? '' : node.id);
+      if (!pkg) throw new Error('Course-path/catalog mismatch: ' + node.id);
+      const title = {en: node.titleEn, ja: node.titleJa ?? pkg.workTitle?.ja ?? pkg.label};
+      if (node.kind === 'activity' ? !node.path || !validText(node.description) || !node.minutes || !node.activities : !Number.isInteger(node.units) || node.units! < 1)
+        throw new Error('Invalid course size: ' + node.id);
+      const url = node.kind === 'activity' ? courseLink(pkg,node.path!) : publicHttps(pkg.workPageUrl) ?? courseBase(pkg);
+      entries.set(node.id, {node, group, pkg, title, url, rank:-1, order:entries.size});
     }
   }
-  const missing = [...catalog.keys()].filter(id => !nodes.has(id));
-  const unexpected = [...nodes.keys()].filter(id => !catalog.has(id));
-  if (missing.length || unexpected.length)
-    throw new Error(`Course-path/catalog mismatch: missing [${missing.join(', ')}], unexpected [${unexpected.join(', ')}]`);
-  for (const node of nodes.values()) for (const prior of node.after) {
-    if (!nodes.has(prior) || prior === node.id) throw new Error(`Invalid course-path recommendation: ${node.id} → ${prior}`);
-  }
-  // Recheck the graph at the integration boundary; never present a circular recommendation.
-  const visiting = new Set<string>(), visited = new Set<string>();
-  const visit = (id: string) => {
+  const missing = [...catalog.keys()].filter(id => entries.get(id)?.node.kind !== 'course');
+  if (missing.length) throw new Error('Course-path/catalog mismatch: missing ' + missing.join(', '));
+  const visiting = new Set<string>();
+  const rank = (id: string): number => {
+    const entry = entries.get(id);
+    if (!entry) throw new Error('Invalid course-path recommendation: ' + id);
     if (visiting.has(id)) throw new Error('Cyclic course-path recommendation: ' + id);
-    if (visited.has(id)) return;
+    if (entry.rank >= 0) return entry.rank;
     visiting.add(id);
-    for (const prior of nodes.get(id)!.after) visit(prior);
-    visiting.delete(id); visited.add(id);
+    entry.rank = entry.node.after.length ? 1 + Math.max(...entry.node.after.map(rank)) : 0;
+    visiting.delete(id);
+    return entry.rank;
   };
-  for (const id of nodes.keys()) visit(id);
-
-  const label = (id: string) => t(esc(nodes.get(id)!.titleEn), esc(catalog.get(id)!.workTitle?.ja ?? catalog.get(id)!.label));
-  const card = (node: CoursePathNode) => {
-    const pkg = catalog.get(node.id)!;
-    const url = publicHttps(pkg.workPageUrl) ??
-      (pkg.pages?.enabled && pkg.pages.live === true ? publicHttps(pkg.pages.url ?? pkg.github?.homepageUrl) : undefined);
-    // Do not invent a link to an unavailable Pages site. The existing course table has its status/source.
-    const link = url ?? '#package-' + pkg.repo;
-    return `<li class="path-course" id="learning-course-${esc(node.id)}">
-      <a class="path-course-link" data-path-course="${esc(node.id)}" href="${esc(link)}">${label(node.id)}</a>
-      ${url ? '' : `<small class="path-note">${t('See course status below', '公開状況は一覧を確認')}</small>`}
-      ${node.after.length ? `<small class="path-after">${t('Suggested first:', '先に学ぶとよい講座：')} ${node.after.map(prior =>
-        `<a href="#learning-course-${esc(prior)}">${label(prior)}</a>`).join(' · ')}</small>` : ''}
-      ${node.note ? `<small class="path-note">${text(node.note)}</small>` : ''}
-    </li>`;
+  for (const id of entries.keys()) rank(id);
+  const sorted = [...entries.values()].sort((a,b)=>a.rank-b.rank || a.order-b.order);
+  const href = (entry:DirectoryEntry) => entry.url ?? '#package-' + (entry.node.kind === 'activity' ? 'activity-' + entry.node.id : entry.pkg.repo);
+  // Subdivide long edges into routing slots on intermediate layers. Stable
+  // barycentre sweeps reduce crossings, and routing slots keep edges clear of cards.
+  type Slot = {id:string; entry?:DirectoryEntry; x:number;y:number;h:number; linksIn:Slot[];linksOut:Slot[]};
+  const layers: Slot[][] = [];
+  const slots = new Map<string,Slot>();
+  const slot = (id:string, layer:number, entry?:DirectoryEntry) => {
+    const s:Slot={id,entry,x:0,y:0,h:entry?76:14,linksIn:[],linksOut:[]};
+    (layers[layer] ??= []).push(s); return s;
   };
-  const arrow = '<div class="path-arrow" aria-hidden="true">↓</div>';
-  const group = (id: string) => {
-    const g = data.groups.find(g => g.id === id)!;
-    // Courses in the same group appear in rows ordered by their declared
-    // recommendations. Independent courses share a row; the source graph
-    // and the explicit linked recommendations below each card remain authoritative.
-    const local = new Set(g.courses.map(node => node.id));
-    const levels = new Map<string, number>();
-    const rank = (node: CoursePathNode): number => {
-      const existing = levels.get(node.id);
-      if (existing !== undefined) return existing;
-      const prior = node.after.filter(dep => local.has(dep));
-      const value = prior.length ? 1 + Math.max(...prior.map(dep => rank(nodes.get(dep)!))) : 0;
-      levels.set(node.id, value);
-      return value;
-    };
-    const rows: CoursePathNode[][] = [];
-    for (const node of g.courses) (rows[rank(node)] ??= []).push(node);
-    return `<section class="path-group path-group-${id}" data-path-group="${id}" aria-labelledby="path-heading-${id}">
-      <h3 id="path-heading-${id}">${text(g.title)}</h3>
-      ${g.note ? `<p class="path-group-note">${text(g.note)}</p>` : ''}
-      <div class="path-levels">${rows.map((row, level) => `<ul class="path-cards" data-path-level="${level}">${row.map(card).join('')}</ul>`).join(arrow)}</div>
-    </section>`;
+  for (const e of sorted) slots.set(e.node.id,slot(e.node.id,e.rank,e));
+  const edges:{from:string;to:string;route:Slot[]}[]=[];
+  for (const e of sorted) for (const prior of e.node.after) {
+    const start=slots.get(prior)!; const target=slots.get(e.node.id)!;
+    const route=[start];
+    for(let r=entries.get(prior)!.rank+1;r<e.rank;r++) route.push(slot(prior+'--'+e.node.id+'--'+r,r));
+    route.push(target);
+    for(let i=1;i<route.length;i++){route[i-1]!.linksOut.push(route[i]!); route[i]!.linksIn.push(route[i-1]!);}
+    edges.push({from:prior,to:e.node.id,route});
+  }
+  const positions=()=>new Map(layers.flatMap(layer=>layer.map((s,i)=>[s,i/Math.max(1,layer.length-1)] as const)));
+  for(let pass=0;pass<6;pass++){
+    const forwards=pass%2===0; const sequence=forwards?layers:[...layers].reverse();
+    for(const layer of sequence){
+      const pos=positions();
+      const weight=(s:Slot)=>{const adj=forwards?s.linksIn:s.linksOut;return adj.length?adj.reduce((n,a)=>n+pos.get(a)!,0)/adj.length:pos.get(s)!;};
+      layer.sort((a,b)=>weight(a)-weight(b));
+    }
+  }
+  const w=224,gap=80,pad=20,vgap=12;
+  const heights=layers.map(layer=>layer.reduce((h,s)=>h+s.h+vgap,0)-vgap);
+  const height=Math.max(...heights)+pad*2; const width=(layers.length-1)*(w+gap)+w+2*pad;
+  layers.forEach((layer,i)=>{let y=(height-heights[i]!)/2; for(const s of layer){s.x=pad+i*(w+gap);s.y=y+s.h/2;y+=s.h+vgap;}});
+  const centerX=(s:Slot)=>s.x+w/2;
+  const portY=(s:Slot, other:Slot, out:boolean)=>{
+    const adjacent=[...(out?s.linksOut:s.linksIn)].sort((a,b)=>a.y-b.y);
+    return s.y+(adjacent.indexOf(other)-(adjacent.length-1)/2)*Math.min(9,54/Math.max(1,adjacent.length));
   };
-  return `<section class="course-paths" id="recommended-learning-paths" aria-labelledby="course-path-heading">
-    <header class="path-header">
-      <h2 id="course-path-heading">${t(`Recommended learning paths (${nodes.size} courses)`, `${nodes.size}講座の推奨学習経路`)}</h2>
-      <a href="#category-courses">${t('All courses', '講座一覧へ')}</a>
-    </header>
-    <details class="path-details" open><summary>${t('Show / collapse the map', '流れ図を表示・折りたたむ')}</summary>
-    <p>${t('Start with the introduction, then learn the foundations or begin making a project directly. Combine the routes and return to the foundations whenever needed. Arrows show broad recommendations; each course links to its suggested earlier courses, not mandatory prerequisites.',
-      '入門から基礎を学ぶ経路と、すぐに作品を作る経路に進めます。目的に合わせて併用し、必要な基礎に戻りましょう。矢印は大まかな推奨順です。各講座の「先に学ぶとよい講座」は必須の履修条件ではありません。')}</p>
-    ${group('entry')}
-    <div class="path-split-label">${t('Two ways to start — choose or combine', '入門から目的に合わせて選択・併用')}</div>
-    <div class="path-lanes">
-      <div class="path-lane path-lane-foundation" data-path-start="intro">
-        ${arrow}
-        <p class="path-lane-label">${t('From introduction: learn program design', '入門から：プログラムの基礎を学ぶ')}</p>
-        ${group('foundation')}
-        <div class="path-split-label">${t('Choose or combine specializations', '専門分野を選択・併用')}</div>
-        <div class="path-tracks">
-          ${['science', 'development'].map(id => `<div class="path-track">${arrow}${group(id)}</div>`).join('')}
-        </div>
-      </div>
-      <div class="path-lane path-lane-creative" data-path-start="intro">
-        ${arrow}
-        <p class="path-lane-label">${t('From introduction: start creating directly', '入門から直接：作品を作り始める')}</p>
-        ${group('creative')}
-      </div>
-    </div>
-    <div class="path-join">${t('From any route, test a working draft and improve it', 'どの経路でも、作品ができたら試して改善する')}${arrow}</div>
-    ${group('evaluate')}
-    ${arrow}
-    ${group('publish')}
-    </details>
-    <footer class="path-footer">
-      <a href="curriculum/index.html#paths">${t('Unit-level learning paths, teaching plans and curriculum alignment (JA)', '単元別の学習経路・授業設計・教育課程との対応')}</a>
-      <small>${t('The course map is an overview. Curriculum provides detailed unit sequences, assessment and evidence.',
-        'この図は講座全体の案内です。単元の選択、到達目標・評価課題・根拠はカリキュラムで確認できます。')}</small>
-    </footer>
-  </section>`;
+  const paths=edges.map(edge=>{
+    let d='';
+    edge.route.forEach((s,i)=>{
+      if(i===edge.route.length-1)return;
+      const next=edge.route[i+1]!;
+      const x1=s.entry?s.x+w:centerX(s), y1=s.entry?portY(s,next,true):s.y;
+      const x2=next.entry?next.x:centerX(next), y2=next.entry?portY(next,s,false):next.y;
+      const mid=(x1+x2)/2;
+      d+=(i?' ':'M'+x1+' '+y1+' ')+'C'+mid+' '+y1+' '+mid+' '+y2+' '+x2+' '+y2;
+    });
+    return `<path class="course-edge" data-course-from="${esc(edge.from)}" data-course-to="${esc(edge.to)}" d="${d}" marker-end="url(#course-arrow)"><title>${esc(entries.get(edge.from)!.title.ja)} → ${esc(entries.get(edge.to)!.title.ja)}</title></path>`;
+  }).join('');
+  const cards=sorted.map(e=>{
+    const s=slots.get(e.node.id)!;
+    return `<g class="course-node" data-course-node="${esc(e.node.id)}" data-group="${esc(e.group.id)}" data-kind="${e.node.kind}" id="learning-course-${esc(e.node.id)}">
+      <rect x="${s.x}" y="${s.y-s.h/2}" width="${w}" height="${s.h}" rx="9"/>
+      <foreignObject x="${s.x+8}" y="${s.y-s.h/2+4}" width="${w-16}" height="${s.h-8}"><div xmlns="http://www.w3.org/1999/xhtml" class="course-node-label">
+      <a data-path-course="${esc(e.node.id)}" href="${esc(href(e))}">${localText(e.title)}</a>
+      <small>${localText(e.group.title)} · ${localText(e.node.kind==='activity'?{en:e.node.minutes+' min',ja:e.node.minutes+'分'}:{en:e.node.units+' units',ja:e.node.units+'単元'})}</small></div></foreignObject></g>`;
+  }).join('');
+  const count=sorted.filter(e=>e.node.kind==='course').length, activities=sorted.length-count;
+  const graph=`<section class="course-paths" id="recommended-learning-paths" aria-labelledby="course-path-heading">
+  <header class="path-header"><h2 id="course-path-heading">${t('Recommended learning paths', '推奨学習経路')}</h2><a href="#category-courses">${t('Go to course list', '講座一覧へ')}</a></header>
+  <p class="course-graph-caption">${t(count+' courses and '+activities+' short activities. Arrows point from suggested earlier learning to later learning, not compulsory prerequisites. Select a node to open its course.','全'+count+'講座・'+activities+'体験教材。矢印は先に学ぶとよい教材から次へ向かう推奨順です。必須条件ではありません。講座名を選ぶと直接開きます。')}</p>
+  <details class="path-details" open><summary>${t('Learning order graph','学習順序の有向グラフ')}</summary>
+  <div class="course-graph-tools"><button type="button" id="course-fit" aria-pressed="false">${t('Fit entire graph','全体を表示')}</button><small>${t('Left to right: earlier → later','左から右へ：先に学ぶ → 次に学ぶ')}</small></div><div class="course-graph-scroll" tabindex="0" role="region" aria-label="Learning paths / 推奨学習経路"><svg class="course-graph" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">
+    <defs><marker id="course-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z"/></marker></defs>${paths}${cards}</svg></div>
+  <p class="course-graph-caption">${t('Scroll horizontally to explore all paths. Filters highlight matching entries without removing their learning connections.','横にスクロールして全体を確認できます。絞り込みでは該当教材を強調し、学びのつながりは残します。')}</p>
+  </details>
+  <details><summary>${t('Learning relationships in text','推奨順を文字で確認')}</summary><ul class="course-relationships">${sorted.map(e=>`<li><a href="${esc(href(e))}">${localText(e.title)}</a> — ${e.node.after.length?t('Suggested first: ', '先に学ぶとよい教材：')+e.node.after.map(p=>`<a href="${esc(href(entries.get(p)!))}">${localText(entries.get(p)!.title)}</a>`).join(' · '):t('Start here','ここから始められる')}${e.node.note?`<small>${localText(e.node.note)}</small>`:''}</li>`).join('')}</ul></details>
+  <footer class="path-footer"><a href="curriculum/index.html#paths">${t('Unit-level paths, teaching plans and curriculum alignment (JA)','単元別の学習経路・授業設計・教育課程との対応')}</a></footer></section>`;
+  const option=(value:string,label:CoursePathText)=>`<option value="${esc(value)}" data-en="${esc(label.en)}" data-ja="${esc(label.ja)}">${esc(label.en)}</option>`;
+  const select=(id:string,label:CoursePathText,options:string)=>`<label>${localText(label)}<select id="${id}">${options}</select></label>`;
+  const all = option('',{en:'All',ja:'すべて'});
+  const tags = new Map(sorted.flatMap(e=>e.node.tags.map(tag=>[tag.en,tag] as const)));
+  const controls=`<div class="course-controls">
+  ${select('course-group',{en:'Topic',ja:'分野'},all+data.groups.map(g=>option(g.id,g.title)).join(''))}
+  ${select('course-level',{en:'Level',ja:'学習段階'},all+Object.entries(courseLevels).map(([k,v])=>option(k,v)).join(''))}
+  ${select('course-tag',{en:'Keyword',ja:'キーワード'},all+[...tags].sort(([a],[b])=>a.localeCompare(b)).map(([key,tag])=>option(key,tag)).join(''))}
+  ${select('course-kind',{en:'Format',ja:'教材の種類'},all+Object.entries(courseKinds).map(([k,v])=>option(k,v)).join(''))}
+  ${select('course-sort',{en:'Sort by',ja:'並べ替え'},option('recommended',{en:'Suggested order',ja:'推奨学習順'})+option('title',{en:'Title',ja:'講座名'})+option('units-asc',{en:'Fewest units first',ja:'単元数が少ない順'})+option('units-desc',{en:'Most units first',ja:'単元数が多い順'}))}
+  <button type="button" id="course-reset">${t('Reset','リセット')}</button>
+  </div>`;
+  return {entries,sorted,graph,controls};
+}
+function courseMetadata(entry:DirectoryEntry) {
+  const n=entry.node;
+  return `<div class="course-metadata">${[entry.group.title,courseLevels[n.level],courseKinds[n.kind],n.kind==='activity'?{en:n.minutes+' min · '+n.activities+' activities',ja:n.minutes+'分・'+n.activities+'活動'}:{en:n.units+' units',ja:n.units+'単元'}].map(label=>`<span>${localText(label)}</span>`).join('')}</div>
+  <div class="work-description">${n.tags.map(localText).join(' · ')}</div>
+  ${n.note?`<p class="work-description">${localText(n.note)}</p>`:''}
+  ${n.links?.length?`<ul class="course-resources">${n.links.map(link=>{const url=courseLink(entry.pkg,link.path);return `<li>${url?`<a href="${esc(url)}">${localText(link.title)}</a>`:localText(link.title)}${link.units?` <small>(${t(link.units+' units',link.units+'単元')})</small>`:''}</li>`;}).join('')}</ul>`:''}`;
+}
+function directoryAttrs(e:DirectoryEntry) {
+  return `data-course-id="${e.node.id}" data-course-group="${e.group.id}" data-course-level="${e.node.level}" data-course-kind="${e.node.kind}" data-course-tags="${esc(JSON.stringify(e.node.tags.map(tag=>tag.en)))}" data-course-rank="${e.rank}" data-course-order="${e.order}" data-course-units="${e.node.units??''}" data-course-title-en="${esc(e.title.en)}" data-course-title-ja="${esc(e.title.ja)}"`;
+}
+function directorySearch(e:DirectoryEntry) {
+  return [e.title.en,e.title.ja,e.group.title.en,e.group.title.ja,courseLevels[e.node.level].ja,courseLevels[e.node.level].en,
+    ...e.node.tags.flatMap(tag=>[tag.en,tag.ja]),...e.node.links?.flatMap(link=>[link.title.en,link.title.ja])??[],
+    e.node.description?.en,e.node.description?.ja,e.node.note?.en,e.node.note?.ja].filter(Boolean).join(' ').toLowerCase();
+}
+function activityRow(e:DirectoryEntry) {
+  const n=e.node;
+  return `<tr data-work="activity-${n.id}" data-search="${esc(directorySearch(e))}" data-flags="" ${directoryAttrs(e)} id="package-activity-${n.id}" tabindex="-1">
+  <td class="work-name">${e.url?`<a class="work-page-link" href="${esc(e.url)}">${localText(e.title)}</a>`:localText(e.title)}
+  <div class="work-description">${localText(n.description!)}</div>${courseMetadata(e)}</td>
+  <td>${e.pkg.github?.url?`<a href="${esc(e.pkg.github.url)}">${t('Source','ソース')}</a>`:'—'}</td><td>—</td></tr>`;
 }
 
 function workDevelopment(pkg: DashboardPackage): string {
@@ -1350,14 +1426,15 @@ function practiceFile(pkg: DashboardPackage, editorUrl: string): string {
   </div>`;
 }
 
-function workTable(packages: DashboardPackage[], editorUrl: string, thumbs: ReadonlyMap<string, Thumbnail>): string {
+function workTable(packages: DashboardPackage[], editorUrl: string, thumbs: ReadonlyMap<string, Thumbnail>, directory?: ReturnType<typeof courseDirectory>): string {
   const repositories = new Set(packages.map(({repo}) => repo));
   const rows = packages.filter(pkg => !pkg.practiceFor).map((pkg) => {
     const practice = packages.filter(file => file.practiceFor === pkg.repo).map(file => practiceFile(file, editorUrl)).join('');
     const course = pkg.category === 'courses';
+    const entry = directory?.entries.get(pkg.repo.replace(/^turbowarp-plus-guides-/, ''));
     const editions = (pkg.workspacePackages ?? []).filter(({name}) => !repositories.has(name));
-    const title = pkg.workTitle?.en ?? pkg.label;
-    const titleJa = pkg.workTitle?.ja ?? pkg.label;
+    const title = entry?.title.en ?? pkg.workTitle?.en ?? pkg.label;
+    const titleJa = entry?.title.ja ?? pkg.workTitle?.ja ?? pkg.label;
     const titleHtml = title === titleJa ? esc(title) : t(esc(title), esc(titleJa));
     const pagesUrl = pkg.pages?.enabled ? publicHttps(pkg.pages.url ?? pkg.github?.homepageUrl) : undefined;
     const workUrl = publicHttps(pkg.workPageUrl) ?? (course && pkg.pages?.live !== true ? undefined : pagesUrl);
@@ -1371,9 +1448,9 @@ function workTable(packages: DashboardPackage[], editorUrl: string, thumbs: Read
     const releaseUrl = release ?? releasesUrl?.href;
     const releaseLabel = release ? t('Release', 'リリース') : t('Releases', 'リリース一覧');
     const {en = '', ja = ''} = pkg.descriptions ?? {};
-    const search = [pkg.repo, title, titleJa, en, ja, pkg.npm?.name, pkg.category,
+    const search = [pkg.repo, title, titleJa, en, ja, pkg.npm?.name, pkg.category, entry ? directorySearch(entry) : '',
       ...editions.flatMap(({name, title, titleJa}) => [name, title, titleJa])].filter(Boolean).join(' ').toLowerCase();
-    const parts = pkg.pages?.live === true && ['turbowarp-plus-guides-parallel', 'turbowarp-plus-guides-algorithms'].includes(pkg.repo)
+    const parts = !entry && pkg.pages?.live === true && ['turbowarp-plus-guides-parallel', 'turbowarp-plus-guides-algorithms'].includes(pkg.repo)
       ? '<div class="work-description">' + ['01–05', '06–10', '11–15'].map((range, i) =>
         `<a href="https://kubohiroya.github.io/${pkg.repo}/talk-lessons/index.html#p${i + 1}">${t('Part ' + (i + 1), ['前編','中編','後編'][i]!)} ${range}</a>`).join(' · ') + '</div>'
       : '';
@@ -1389,8 +1466,8 @@ function workTable(packages: DashboardPackage[], editorUrl: string, thumbs: Read
     const demo = pkg.demo ? demoCell(pkg, editorUrl, true) : '';
     const guide = course ? pagesCell(pkg, undefined) : '';
     const thumbnail = pagesUrl ? pageThumbnail(pagesUrl, thumbs.get(pkg.repo), titleJa) : '';
-    return `<tr data-work="${esc(pkg.repo)}" data-search="${esc(search)}" data-repo="${esc(pkg.repo)}" data-npm-version="${esc(pkg.npm?.latest ?? '')}" data-flags="${esc(flagsFor(pkg).join(' '))}" id="package-${esc(pkg.repo)}" tabindex="-1">
-      <td class="work-name">${thumbnail ? `<div>${thumbnail}</div>` : ''}${workUrl ? `<a class="work-page-link" href="${esc(workUrl)}">${titleHtml}</a>` : titleHtml}${description}${parts}
+    return `<tr data-work="${esc(pkg.repo)}" ${entry ? directoryAttrs(entry) : ''} data-search="${esc(search)}" data-repo="${esc(pkg.repo)}" data-npm-version="${esc(pkg.npm?.latest ?? '')}" data-flags="${esc(flagsFor(pkg).join(' '))}" id="package-${esc(pkg.repo)}" tabindex="-1">
+      <td class="work-name">${thumbnail ? `<div>${thumbnail}</div>` : ''}${workUrl ? `<a class="work-page-link" href="${esc(workUrl)}">${titleHtml}</a>` : titleHtml}${description}${parts}${entry ? courseMetadata(entry) : ''}
         ${course || editions.length ? '' : workRuntime(pkg.demo)}${editionList}
         ${demo || guide ? `<div class="work-actions">${demo}${guide}</div>` : ''}${workDevelopment(pkg)}${practice}</td>
       <td>${sourceUrl ? `<a class="work-source-link" href="${esc(sourceUrl)}">${t('Source', 'ソース')}</a>` : '—'}</td>
@@ -1398,8 +1475,8 @@ function workTable(packages: DashboardPackage[], editorUrl: string, thumbs: Read
     </tr>`;
   }).join('\n');
   return `<div class="panel"><table class="work-table">
-    <thead><tr><th class="work-name">${t('Work', '作品')}</th><th>${t('Source', 'ソース')}</th><th>${t('Release', 'リリース')}</th></tr></thead>
-    <tbody>${rows}</tbody>
+    <thead><tr><th class="work-name">${directory ? t('Course / activity', '講座・体験教材') : t('Work', '作品')}</th><th>${t('Source', 'ソース')}</th><th>${t('Release', 'リリース')}</th></tr></thead>
+    <tbody>${rows}${directory ? directory.sorted.filter(e=>e.node.kind==='activity').map(activityRow).join('') : ''}</tbody>
   </table></div>`;
 }
 
@@ -1902,6 +1979,10 @@ function relationshipDiagram(report: DashboardReport, categoryId: string, freshn
 
 async function main() {
   const report = JSON.parse(await readFile(DATA, 'utf8')) as DashboardReport;
+  // Curriculum has its own dedicated page. Retain it in the collected catalog
+  // for maintenance, but do not present it as a development/runtime package.
+  report.packages = report.packages.filter(pkg=>pkg.category!=='education');
+  report.categories = report.categories.filter(category=>category.id!=='education');
   const catalogSource = await readFile(join(ROOT, 'catalog.yaml'), 'utf8').catch(() => null);
   const catalogHash = catalogSource === null ? null : createHash('sha256').update(catalogSource).digest('hex');
   const catalogMatches = Boolean(catalogHash && report.catalog?.sha256 === catalogHash);
@@ -1984,7 +2065,7 @@ async function main() {
       packages: report.packages.filter(isKamishibaiWork),
     },
     {
-      id: 'courses', icon: 'courses', title: courses?.title ?? 'Tutorial Works', titleJa: courses?.titleJa ?? '講座作品',
+      id: 'courses', icon: 'courses', title: courses?.title ?? 'Courses', titleJa: courses?.titleJa ?? '講座一覧',
       description: courses?.description ?? '', descriptionJa: courses?.descriptionJa ?? courses?.description ?? '',
       packages: byCategory.get('courses') ?? [],
     },
@@ -2034,11 +2115,11 @@ async function main() {
     },
     {
       id: 'infrastructure', title: t('Development & Runtime Support', '開発・実行基盤'),
-      description: t('Extension development APIs and templates, app runtime support and helper libraries.', '拡張開発用のAPI・テンプレート、アプリの実行基盤、補助ライブラリ。'),
+      description: t('Extension development APIs and templates, app runtime support, helper libraries and auxiliary tools.', '拡張開発用のAPI・テンプレート、アプリの実行基盤、補助ライブラリ・補助ツール。'),
     },
     {
       id: 'forks', title: t('Upstream Forks', '上流フォーク'),
-      description: t('Upstream TurboWarp sources used to build the editor and runtime.', 'エディターや実行環境の構築に使うTurboWarp上流ソースのフォーク。'),
+      description: t('Upstream source forks used in the TurboWarp Plus family.', 'TurboWarp Plusで利用する上流プロジェクトのフォーク。'),
     },
   ].map((group) => ({...group, categories: visibleCategories.flatMap((category) => {
     if (category.id === 'courses') return [];
@@ -2126,7 +2207,7 @@ ${packages.map((pkg) => row(pkg, thumbs.get(pkg.repo), editorUrl)).join('\n')}
         `package-${pkg.repo}`, ...(pkg.workspacePackages ?? []).map(edition => `work-${edition.name}`),
       ])] : null;
       const active = id === current ? ' aria-current="page"' : '';
-      const targets = anchors ? ` data-anchors="${esc(anchors.join(' '))}"` : '';
+      const targets = anchors ? ` data-anchors="${esc(anchors.join(' '))}"` : id==='curriculum/index' && current==='dashboard' ? ' data-anchors="category-education package-turbowarp-plus-curriculum"' : '';
       const count = packages ? `<small>${packages.filter(pkg => !pkg.practiceFor).length}</small>` : '';
       return `<a href="${id}.html"${active}${targets}>${categoryIcon(icon)}${label}${count}</a>`;
     };
@@ -2241,14 +2322,14 @@ ${report.categories.filter((category) => byCategory.get(category.id)?.length).ma
     // Source is the curriculum snapshot built by the Pages workflow. Standalone local
     // render/test fixtures may omit it; publication explicitly requires the export.
     const overviewFile = join(SITE, 'curriculum', 'v1', 'course-paths.json');
-    const recommended = page.id === 'courses' && await exists(overviewFile)
-      ? coursePathOverview(JSON.parse(await readFile(overviewFile, 'utf8')) as CoursePathData, page.packages) : '';
+    const directory = page.id === 'courses' && await exists(overviewFile)
+      ? courseDirectory(JSON.parse(await readFile(overviewFile, 'utf8')) as CoursePathData, page.packages) : undefined;
     const list = `<main id="package-list">
 ${freshness}
-${recommended}
-${toolbar(`<details class="work-filters"><summary>${t('Development filters', '開発情報で絞り込む')}</summary><div>${filters}</div></details>`)}
+${toolbar(`${directory?.controls ?? ''}<details class="work-filters"><summary>${t('Development filters', '開発情報で絞り込む')}</summary><div>${filters}</div></details>`)}
+${directory ? directory.graph : ''}
 <section data-category="${page.id}" id="category-${page.id}" tabindex="-1">
-  ${workTable(page.packages, report.site?.demoEditorUrl ?? DEFAULT_DEMO_EDITOR, thumbs)}
+  ${workTable(page.packages, report.site?.demoEditorUrl ?? DEFAULT_DEMO_EDITOR, thumbs, directory)}
 </section>
 </main>`;
     await writeFile(join(SITE, `${page.id}.html`), pageHtml(list, page));
