@@ -385,7 +385,7 @@ jobs:
 [`.github/workflows/pages.yml`](.github/workflows/pages.yml) が `main` への push、
 1 日 1 回のスケジュール、および手動実行でパイプライン全体を回し、`site/` を
 GitHub Pages にデプロイします。生成物はコミットしません。`data/`、
-`site/dashboard.html`、`site/kamishibai-works.html`、`site/courses.html`、`site/thumbs/` は毎回作り直されます。
+`site/dashboard.html`、`site/demos-v1.json`（共通ヘッダの「エディターで試す」が読むデモ一覧）、`site/kamishibai-works.html`、`site/courses.html`、`site/thumbs/` は毎回作り直されます。
 
 ## ブランド素材
 

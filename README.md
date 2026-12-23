@@ -451,7 +451,7 @@ See the [dashboard steps](docs/release-executor.md#6-ダッシュボードを更
 [`.github/workflows/pages.yml`](.github/workflows/pages.yml) runs the whole
 pipeline on every push to `main`, once a day on a schedule, and on demand, then
 deploys `site/` to GitHub Pages. Nothing generated is committed: `data/`,
-`site/dashboard.html`, `site/kamishibai-works.html`, `site/courses.html` and `site/thumbs/` are rebuilt each run.
+`site/dashboard.html`, `site/demos-v1.json` (the demos behind the family header's "Try it in the editor"), `site/kamishibai-works.html`, `site/courses.html` and `site/thumbs/` are rebuilt each run.
 
 ## Brand assets
 

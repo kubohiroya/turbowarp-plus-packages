@@ -2018,6 +2018,13 @@ ${report.categories.filter((category) => byCategory.get(category.id)?.length).ma
     ${relationshipDiagram(report, category.id, cycles.some((cycle) => cycle.includes(category.id)) ? freshness + cycleWarning : freshness, provenance)}
   </div>
 </dialog>`).join('\n')}`;
+  // The family header reads this for its "Try it in the editor" button, so a site
+  // gets one as soon as its demo is published. Only demos that the collection
+  // could download are here; courses and works have their own ways in.
+  const demos = Object.fromEntries(report.packages
+    .filter(pkg => pkg.demo && URL.parse(pkg.demo.projectUrl)?.protocol === 'https:' && pkg.category !== 'courses' && pkg.category !== 'kamishibai')
+    .map(pkg => [pkg.repo, { projectUrl: pkg.demo!.projectUrl, title: pkg.demo!.title }]));
+  await writeFile(join(SITE, 'demos-v1.json'), JSON.stringify({ schemaVersion: 1, demos }) + '\n');
   // site/index.html is the hand-written entry page; it forwards the dashboard's old bookmarks here.
   await writeFile(join(SITE, 'dashboard.html'), pageHtml(dashboard));
   for (const page of workPages) {

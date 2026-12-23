@@ -6,6 +6,7 @@ site/dashboard.html
 site/kamishibai-works.html
 site/courses.html
 site/extensions-v1.json
+site/demos-v1.json
 site/extension-releases-v1.json
 site/thumbs/
 # Rasterised from site/assets/*.svg by scripts/icons.ts at build time.
