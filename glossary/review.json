@@ -773,6 +773,24 @@
       "kana": "ぶろっくていぎ",
       "definition": "作品の中で複数の手順をひとまとめにし、名前を付けて呼び出せるようにする機能。",
       "reviewed": "ad44275cdfedf52f83c82908ffc500631e114fa46e121d576af987c6c2dd9c21"
+    },
+    "GitHub Actions": {
+      "key": "intro-github-actions",
+      "kana": "ぎっとはぶあくしょんず",
+      "definition": "GitHub上で、pushやプルリクエストなどをきっかけに検査やリリースの処理を自動で動かす機能です。",
+      "reviewed": "b621e0972e0cc08851999c4e1db56c36cfdca505463c5c911639e81f37980031"
+    },
+    "GitHub Pages": {
+      "key": "intro-github-pages",
+      "kana": "ぎっとはぶぺーじず",
+      "definition": "GitHubのリポジトリからWebページを公開するサービスです。",
+      "reviewed": "142f946057f1bda090874c991839dac9daecda8f1ec5d0aeed0c4a927a64ed11"
+    },
+    "YAML": {
+      "key": "intro-yaml",
+      "kana": "やむる",
+      "definition": "設定やデータを、字下げと「名前: 値」の形で書くテキスト形式です。",
+      "reviewed": "e0ae246a48c132c638d5197c867e8a86fde6a295e57b84719fe604ac7df91d2b"
     }
   }
 }

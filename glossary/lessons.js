@@ -1,5 +1,5 @@
 const form=document.querySelector('form');
-const {q,course}=form.elements;
+const {q,course,path}=form.elements;
 const item=form.elements.namedItem('item');
 const fold=s=>s.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/[\s・ー_-]/g,'');
 const cards=[...document.querySelectorAll('article')].map(el=>{
@@ -8,26 +8,34 @@ const cards=[...document.querySelectorAll('article')].map(el=>{
     criteria:el.dataset.items.split(' '),details:el.querySelector('details')};
 });
 const params=new URLSearchParams(location.search);
-for(const field of [q,course,item])field.value=params.get(field.name)||'';
+for(const field of [q,course,item,path])field.value=params.get(field.name)||'';
 let key=params.get('term');
 if(key){
   const term=cards.flatMap(c=>c.terms).find(t=>t.pair.dataset.key===key);
   if(term)q.value=term.pair.firstChild.textContent;
   else key=null;
 }
+const container=document.querySelector('main');
+let activePath='';
 function apply(){
+  if(activePath!==path.value){
+    activePath=path.value;
+    const order=el=>Number(el.querySelector('a[href="curriculum/#path-'+activePath+'"]')?.dataset.step||Infinity);
+    const ordered=activePath?[...cards].sort((a,b)=>order(a.el)-order(b.el)):cards;
+    for(const {el} of ordered)container.append(el);
+  }
   const words=q.value.trim().split(/\s+/).map(fold).filter(Boolean);
   let count=0;
   for(const {el,terms,text,criteria,details} of cards){
     const criterion=item.value && criteria.includes(item.value);
-    el.hidden=!!((course.value && course.value!==el.dataset.course) ||
+    el.hidden=!!((path.value && !el.dataset.paths.split(' ').includes(path.value)) || (course.value && course.value!==el.dataset.course) ||
       (item.value && !criterion && item.value!==el.dataset.status) ||
       (key?!terms.some(t=>t.pair.dataset.key===key):!words.every(w=>text.includes(w))));
     if(el.hidden)continue;
     count++;
     for(const t of terms)t.pair.classList.toggle('hit',key?t.pair.dataset.key===key:words.some(w=>t.text.includes(w)));
     if(details){
-      details.open=!!criterion || ['対応候補','対応未設定'].includes(item.value);
+      details.open=!!criterion || item.value==='対応未設定';
       for(const li of details.querySelectorAll('li'))li.hidden=!!criterion && !li.dataset.match.split(' ').includes(item.value);
     }
   }
@@ -36,7 +44,7 @@ function apply(){
   const next=new URL(location.href);
   next.search='';
   if(key)next.searchParams.set('term',key);
-  for(const field of [course,item,q])if(field.value && !(key && field===q))next.searchParams.set(field.name,field.value);
+  for(const field of [course,item,path,q])if(field.value && !(key && field===q))next.searchParams.set(field.name,field.value);
   if(next.href!==location.href)history.replaceState(null,'',next);
 }
 form.addEventListener('submit',e=>e.preventDefault());
