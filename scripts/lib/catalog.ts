@@ -91,6 +91,11 @@ export async function loadCatalog(path = 'catalog.yaml'): Promise<Catalog> {
         }
       }
       const workspace = override.workspacePackages;
+      if (override.practiceFor !== undefined && (category.id !== 'kamishibai' || !override.workPageUrl ||
+        !override.workTitle || !category.packages?.includes(override.practiceFor) ||
+        !overrides[override.practiceFor]?.workPageUrl || overrides[override.practiceFor]?.practiceFor !== undefined)) {
+        throw new Error(`${path}: practiceFor for "${repo}" must reference a top-level Kamishibai work`);
+      }
       if (override.workTitle !== undefined && (!override.workPageUrl ||
         !override.workTitle || typeof override.workTitle.en !== 'string' || !override.workTitle.en.trim() ||
         typeof override.workTitle.ja !== 'string' || !override.workTitle.ja.trim())) {
@@ -120,6 +125,7 @@ export async function loadCatalog(path = 'catalog.yaml'): Promise<Catalog> {
         pages: override.pages !== false,
         ...(override.pagesUrl ? { pagesUrl: override.pagesUrl } : {}),
         ...(override.workPageUrl ? { workPageUrl: override.workPageUrl } : {}),
+        ...(override.practiceFor ? { practiceFor: override.practiceFor } : {}),
         ...(override.workTitle ? { workTitle: override.workTitle } : {}),
         ...(workspace ? { workspacePackages: workspace } : {}),
         ...(override.demoPath ? { demoPath: override.demoPath } : {}),

@@ -2,4 +2,4 @@ allowBuilds:
   esbuild: true
 
 minimumReleaseAgeExclude:
-  - '@kubohiroya/turbowarp-extension-manifest@0.6.0'
+  - '@kubohiroya/turbowarp-extension-manifest@0.10.2'

@@ -167,7 +167,7 @@ a:hover { text-decoration: underline; }
 .package-group > header p { margin: 0; color: var(--muted); font-size: 13px; }
 .nowrap { white-space: nowrap; }
 #package-list section[data-category] { scroll-margin-top: calc(var(--toolbar-height, 160px) + 16px); }
-#package-list tr[id], #package-list .work-editions li[id] { scroll-margin-top: calc(var(--toolbar-height, 160px) + 16px); }
+#package-list tr[id], #package-list .work-editions li[id], #package-list .practice-file[id] { scroll-margin-top: calc(var(--toolbar-height, 160px) + 16px); }
 #package-list tr:focus { outline: 2px solid var(--accent); outline-offset: -2px; }
 .graph-jump { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 28px; height: 28px; border: 1px solid var(--border); border-radius: 5px; color: var(--accent); background: var(--panel); vertical-align: middle; }
 .graph-jump:hover, .graph-jump:focus-visible { border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: 1px; }
@@ -256,6 +256,7 @@ td.name .pkg .icon svg { width: 100%; height: 100%; display: block; }
 .work-table .page-thumbnail { display: inline-block; max-width: 100%; margin-bottom: 6px; }
 .work-table .thumb { max-width: 100%; height: auto; aspect-ratio: 8 / 5; }
 .work-description { color: var(--muted); font-size: 12.5px; font-weight: 400; margin-top: 4px; }
+.practice-file { margin-top: 12px; padding: 10px 0 0 12px; border-top: 1px solid var(--border); }
 .work-editions { display: flex; flex-wrap: wrap; gap: 8px 20px; list-style: none; margin: 8px 0 0; padding: 0; }
 .work-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; font-weight: 400; }
 .work-table .demo-play { white-space: normal; }
@@ -599,7 +600,7 @@ a:focus-visible, button:focus-visible, select:focus-visible, summary:focus-visib
   .page-nav a { padding: 8px; gap: 4px; }
   .page-nav .category-icon { display: none; }
   .toolbar { position: static; }
-  #package-list section[data-category], #package-list tr[id], #package-list .work-editions li[id] { scroll-margin-top: 16px; }
+  #package-list section[data-category], #package-list tr[id], #package-list .work-editions li[id], #package-list .practice-file[id] { scroll-margin-top: 16px; }
   .package-group > header { padding: 14px; }
   .package-group > header h3 { font-size: 21px; }
   .dialog-body { padding: 12px; }
@@ -683,11 +684,9 @@ function apply() {
   for (const section of categorySections) {
     let shown = 0;
     for (const row of section.querySelectorAll('tbody tr')) {
-      const haystack = row.dataset.search;
-      const flags = row.dataset.flags.split(' ');
-      const visible =
-        (!needle || haystack.includes(needle)) &&
-        active.every((flag) => flags.includes(flag));
+      const visible = [row, ...row.querySelectorAll('.practice-file')].some((item) =>
+        (!needle || item.dataset.search.includes(needle)) &&
+        active.every((flag) => item.dataset.flags.split(' ').includes(flag)));
       row.hidden = !visible;
       if (visible) shown++;
     }
@@ -1322,9 +1321,39 @@ function coursePathOverview(data: CoursePathData, packages: DashboardPackage[]):
   </section>`;
 }
 
+function workDevelopment(pkg: DashboardPackage): string {
+  return `<details class="work-details"><summary>${t('Development info', '開発情報')}</summary><dl>
+      <div><dt>${t('Issues', 'Issue')}</dt><dd>${issuesCell(pkg)}</dd></div>
+      <div><dt>${t('PRs', 'PR')}</dt><dd>${pullsCell(pkg)}</dd></div>
+      <div><dt>${t('Revision', 'リビジョン')}</dt><dd>${revisionCell(pkg)}</dd></div>
+      <div><dt>GitHub Pages</dt><dd>${pagesCell(pkg, undefined)}</dd></div>
+      <div><dt>npm</dt><dd>${npmCell(pkg)}</dd></div>
+      <div><dt>${t('Upstream dependencies', '上流依存')}</dt><dd>${depsCell(pkg)}</dd></div>
+    </dl></details>`;
+}
+
+function practiceFile(pkg: DashboardPackage, editorUrl: string): string {
+  const title = esc(pkg.workTitle?.en ?? pkg.label);
+  const href = publicHttps(pkg.workPageUrl);
+  const source = publicHttps(pkg.github?.url);
+  const release = publicHttps(pkg.revision?.release?.url) ?? (source ? source + '/releases' : undefined);
+  const search = [pkg.repo, pkg.workTitle?.en, pkg.workTitle?.ja, pkg.descriptions?.en, pkg.descriptions?.ja].join(' ').toLowerCase();
+  return `<div class="practice-file" id="package-${esc(pkg.repo)}" tabindex="-1" data-repo="${esc(pkg.repo)}"
+      data-search="${esc(search)}" data-flags="${esc(flagsFor(pkg).join(' '))}">
+    ${t('Practice file', '実習用ファイル')} · ${href ? `<a href="${esc(href)}">${title}</a>` : title}
+    ${workRuntime(pkg.demo)}
+    <div class="work-actions">
+      ${pkg.demo ? demoCell(pkg, editorUrl, true) : ''}
+      ${source ? `<a href="${esc(source)}">${t('Source', 'ソース')}</a>` : ''}
+      ${release ? `<a href="${esc(release)}">${t('Release', 'リリース')}</a>` : ''}
+    </div>${workDevelopment(pkg)}
+  </div>`;
+}
+
 function workTable(packages: DashboardPackage[], editorUrl: string, thumbs: ReadonlyMap<string, Thumbnail>): string {
   const repositories = new Set(packages.map(({repo}) => repo));
-  const rows = packages.map((pkg) => {
+  const rows = packages.filter(pkg => !pkg.practiceFor).map((pkg) => {
+    const practice = packages.filter(file => file.practiceFor === pkg.repo).map(file => practiceFile(file, editorUrl)).join('');
     const course = pkg.category === 'courses';
     const editions = (pkg.workspacePackages ?? []).filter(({name}) => !repositories.has(name));
     const title = pkg.workTitle?.en ?? pkg.label;
@@ -1349,14 +1378,6 @@ function workTable(packages: DashboardPackage[], editorUrl: string, thumbs: Read
         `<a href="https://kubohiroya.github.io/${pkg.repo}/talk-lessons/index.html#p${i + 1}">${t('Part ' + (i + 1), ['前編','中編','後編'][i]!)} ${range}</a>`).join(' · ') + '</div>'
       : '';
     const description = en || ja ? `<div class="work-description">${ja && ja !== en ? t(esc(en), esc(ja)) : esc(en || ja)}</div>` : '';
-    const development = `<details class="work-details"><summary>${t('Development info', '開発情報')}</summary><dl>
-      <div><dt>${t('Issues', 'Issue')}</dt><dd>${issuesCell(pkg)}</dd></div>
-      <div><dt>${t('PRs', 'PR')}</dt><dd>${pullsCell(pkg)}</dd></div>
-      <div><dt>${t('Revision', 'リビジョン')}</dt><dd>${revisionCell(pkg)}</dd></div>
-      <div><dt>GitHub Pages</dt><dd>${pagesCell(pkg, undefined)}</dd></div>
-      <div><dt>npm</dt><dd>${npmCell(pkg)}</dd></div>
-      <div><dt>${t('Upstream dependencies', '上流依存')}</dt><dd>${depsCell(pkg)}</dd></div>
-    </dl></details>`;
     const editionList = editions.length ? `<ul class="work-editions">${editions.map((edition) => {
       const label = edition.title === edition.titleJa ? esc(edition.title) : t(esc(edition.title), esc(edition.titleJa));
       const href = publicHttps(edition.pageUrl);
@@ -1371,7 +1392,7 @@ function workTable(packages: DashboardPackage[], editorUrl: string, thumbs: Read
     return `<tr data-work="${esc(pkg.repo)}" data-search="${esc(search)}" data-repo="${esc(pkg.repo)}" data-npm-version="${esc(pkg.npm?.latest ?? '')}" data-flags="${esc(flagsFor(pkg).join(' '))}" id="package-${esc(pkg.repo)}" tabindex="-1">
       <td class="work-name">${thumbnail ? `<div>${thumbnail}</div>` : ''}${workUrl ? `<a class="work-page-link" href="${esc(workUrl)}">${titleHtml}</a>` : titleHtml}${description}${parts}
         ${course || editions.length ? '' : workRuntime(pkg.demo)}${editionList}
-        ${demo || guide ? `<div class="work-actions">${demo}${guide}</div>` : ''}${development}</td>
+        ${demo || guide ? `<div class="work-actions">${demo}${guide}</div>` : ''}${workDevelopment(pkg)}${practice}</td>
       <td>${sourceUrl ? `<a class="work-source-link" href="${esc(sourceUrl)}">${t('Source', 'ソース')}</a>` : '—'}</td>
       <td>${releaseUrl ? `<a class="work-release-link" href="${esc(releaseUrl)}">${releaseLabel}</a>` : '—'}</td>
     </tr>`;
@@ -1445,8 +1466,8 @@ const STAT_LABELS = [
   ['open issues', '未クローズ issue'],
   ['open pull requests', '未クローズ PR'],
   ['unreleased commits', '未リリースあり'],
-  ['behind our own upstreams', '自前上流が stale'],
-  ['behind third-party upstreams', '他社上流が stale'],
+  ['outdated dependencies within the family', 'ファミリー内の依存に更新あり'],
+  ['outdated dependencies outside the family', 'ファミリー外の依存に更新あり'],
   ['with local upstreams', 'ローカル参照あり'],
 ];
 
@@ -1454,8 +1475,8 @@ const FILTERS = [
   ['issues', 'open issues', 'issue あり'],
   ['unreleased', 'unreleased', '未リリース'],
   ['unpublished', 'not on npm', 'npm 未公開'],
-  ['stale-family', 'stale (ours)', 'stale（自前）'],
-  ['stale-external', 'stale (third-party)', 'stale（他社）'],
+  ['stale-family', 'outdated (within family)', '更新あり（ファミリー内）'],
+  ['stale-external', 'outdated (outside family)', '更新あり（ファミリー外）'],
   ['local', 'local upstream', 'ローカル参照'],
 ];
 
@@ -2106,7 +2127,7 @@ ${packages.map((pkg) => row(pkg, thumbs.get(pkg.repo), editorUrl)).join('\n')}
       ])] : null;
       const active = id === current ? ' aria-current="page"' : '';
       const targets = anchors ? ` data-anchors="${esc(anchors.join(' '))}"` : '';
-      const count = packages ? `<small>${packages.length}</small>` : '';
+      const count = packages ? `<small>${packages.filter(pkg => !pkg.practiceFor).length}</small>` : '';
       return `<a href="${id}.html"${active}${targets}>${categoryIcon(icon)}${label}${count}</a>`;
     };
     return `<nav class="page-nav" aria-label="Dashboard / ダッシュボード">
@@ -2175,8 +2196,8 @@ ${content}
   };
 
   const filters = `${filterBoxes}
-  <label><input type="checkbox" id="external"> ${t('show external deps', '他社依存も表示')}</label>
-  <span class="legend">${t('💀 local reference · ⚠️ stale range', '💀 ローカル参照 ・ ⚠️ stale')}</span>`;
+  <label><input type="checkbox" id="external"> ${t('show all dependencies outside the family', 'ファミリー外の依存もすべて表示')}</label>
+  <span class="legend">${t('💀 local reference · ⚠️ outdated range', '💀 ローカル参照 ・ ⚠️ 更新あり')}</span>`;
   const toolbar = (controls: string) => `<div class="toolbar">
   <label class="sr-only" for="q">${t('Filter by name or description', '名前や説明で絞り込み')}</label>
   <input id="q" type="search" placeholder="Filter by name or description…" autocomplete="off" aria-describedby="view-status">
