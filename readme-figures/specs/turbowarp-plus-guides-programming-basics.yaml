@@ -1,0 +1,10 @@
+kind: demo
+project: https://kubohiroya.github.io/turbowarp-plus-guides-programming-basics/work/first-project-4.0.sb3
+alt:
+  en: "Pura and Moko introduce the first programming basics lesson"
+  ja: "プラとモコがプログラミング入門の第1単元を始める"
+steps:
+  - flag: true
+  - wait: 4000
+clip:
+  - stage: [0, 0, 480, 360]

@@ -424,6 +424,7 @@ categories:
     descriptionJa: プログラミングの入門から情報科学・ソフトウェア開発・作品制作まで、講座と体験教材で学べます。
     packages:
       - turbowarp-plus-guides-intro
+      - turbowarp-plus-guides-programming-basics
       - turbowarp-plus-guides-functions
       - turbowarp-plus-guides-git
       - turbowarp-plus-guides-vibe-coding
@@ -567,6 +568,15 @@ overrides:
       en: The course is distributed as an SB3 in its GitHub repository.
       ja: 講座のSB3は各講座のGitHubリポジトリで配布しています。
     demoUrl: https://kubohiroya.github.io/turbowarp-plus-guides-intro/work/plus-library-4.0.sb3
+  turbowarp-plus-guides-programming-basics:
+    label: プラとモコのScratch／TurboWarp Plusプログラミング入門
+    description: Build, test and improve a small project with standard Scratch blocks in sixteen units.
+    descriptionJa: 標準Scratchブロックを使い、全16単元で自分の作品を作って試し、改善します。
+    npm: false
+    npmReason:
+      en: The course is distributed as editable SB3 projects on GitHub Pages.
+      ja: GitHub Pagesで学習用の編集可能なSB3を配布します。
+    demoUrl: https://kubohiroya.github.io/turbowarp-plus-guides-programming-basics/work/first-project-4.0.sb3
   turbowarp-plus-guides-functions:
     label: 関数
     description: Learn responsibilities, inputs, outputs and tests by extracting small blocks.

@@ -1,892 +1,910 @@
 {
-  "aliases": {
-    "拡張": "機能拡張",
-    "版管理": "バージョン管理",
-    "資格情報": "認証情報",
-    "並行": "並行処理",
-    "帽子": "ハットブロック",
-    "ハット（ハットブロック）": "ハットブロック",
-    "sandbox": "サンドボックス",
-    "競合（conflict）": "競合（コンフリクト）",
-    "push（プッシュ）": "プッシュ（push）",
-    "プッシュ": "プッシュ（push）",
-    "fetch（フェッチ）": "フェッチ（fetch）",
-    "pull（プル）": "プル（pull）",
-    "PR": "PR（プルリクエスト）",
-    "CI": "CI（シーアイ）",
-    "クローン": "クローン（スプライトの分身）",
-    "メッセージ（送る・受け取る）": "メッセージ",
-    "定義": "定義（関数の定義）",
-    "専用変数": "スプライト変数（スプライト専用の変数）",
-    "復元": "復元（この版に戻す）",
-    "書き換え": "書き込み",
-    "再現方法": "再現手順",
-    "dynamic": "動的割当",
-    "依存": "依存関係",
-    "パレット": "パレット（ブロックパレット）",
-    "ハット": "ハットブロック"
+ "aliases": {
+  "拡張": "機能拡張",
+  "版管理": "バージョン管理",
+  "資格情報": "認証情報",
+  "並行": "並行処理",
+  "帽子": "ハットブロック",
+  "ハット（ハットブロック）": "ハットブロック",
+  "sandbox": "サンドボックス",
+  "競合（conflict）": "競合（コンフリクト）",
+  "push（プッシュ）": "プッシュ（push）",
+  "プッシュ": "プッシュ（push）",
+  "fetch（フェッチ）": "フェッチ（fetch）",
+  "pull（プル）": "プル（pull）",
+  "PR": "PR（プルリクエスト）",
+  "CI": "CI（シーアイ）",
+  "クローン": "クローン（スプライトの分身）",
+  "メッセージ（送る・受け取る）": "メッセージ",
+  "定義": "定義（関数の定義）",
+  "専用変数": "スプライト変数（スプライト専用の変数）",
+  "復元": "復元（この版に戻す）",
+  "書き換え": "書き込み",
+  "再現方法": "再現手順",
+  "dynamic": "動的割当",
+  "依存": "依存関係",
+  "パレット": "パレット（ブロックパレット）",
+  "ハット": "ハットブロック"
+ },
+ "senses": {
+  "git/init": "初期化（Git）",
+  "debugging/initialize": "初期化（状態）",
+  "events/reset": "初期化（状態）",
+  "state-design/initialize": "初期化（状態）",
+  "git/main": "main（Git）",
+  "intro/main": "main（Git）",
+  "parallel/main": "main（並列処理の比較用）",
+  "extension-authoring/id": "id（機能拡張）",
+  "parallel/id": "ID（処理の依頼）",
+  "intro/scratch-stage": "ステージ（作品）",
+  "kamishibai-authoring/stage": "ステージ（作品）",
+  "parallel/frame": "frame（画面更新の間隔）",
+  "intro/frame": "フレーム（実行の単位）",
+  "refactoring/scratch-stage": "ステージ（作品）",
+  "algorithms/initialization": "初期化（状態）"
+ },
+ "entries": {
+  "Issue": {
+   "key": "intro-issue",
+   "kana": "いしゅー",
+   "definition": "やることや不具合を書いて番号を付け、GitHub上で管理するための記録です。",
+   "reviewed": "88841660cd6dbd0544a1d8ca33b849671e3dfc734e26446690bae8a6ff380a2b"
   },
-  "senses": {
-    "git/init": "初期化（Git）",
-    "debugging/initialize": "初期化（状態）",
-    "events/reset": "初期化（状態）",
-    "state-design/initialize": "初期化（状態）",
-    "git/main": "main（Git）",
-    "intro/main": "main（Git）",
-    "parallel/main": "main（並列処理の比較用）",
-    "extension-authoring/id": "id（機能拡張）",
-    "parallel/id": "ID（処理の依頼）",
-    "intro/scratch-stage": "ステージ（作品）",
-    "kamishibai-authoring/stage": "ステージ（作品）",
-    "parallel/frame": "frame（画面更新の間隔）",
-    "intro/frame": "フレーム（実行の単位）",
-    "refactoring/scratch-stage": "ステージ（作品）",
-    "algorithms/initialization": "初期化（状態）"
+  "HTML": {
+   "key": "intro-html",
+   "kana": "えいちてぃーえむえる",
+   "definition": "Webページを書くための言語、またはその形式のファイルです。ブラウザーで開けます。",
+   "reviewed": "fe7f9bb56084aa505c2e54e1cbc608f1d22ef5e7637d72ced3f2324543de0cd6"
   },
-  "entries": {
-    "Issue": {
-      "key": "intro-issue",
-      "kana": "いしゅー",
-      "definition": "やることや不具合を書いて番号を付け、GitHub上で管理するための記録です。",
-      "reviewed": "88841660cd6dbd0544a1d8ca33b849671e3dfc734e26446690bae8a6ff380a2b"
-    },
-    "HTML": {
-      "key": "intro-html",
-      "kana": "えいちてぃーえむえる",
-      "definition": "Webページを書くための言語、またはその形式のファイルです。ブラウザーで開けます。",
-      "reviewed": "fe7f9bb56084aa505c2e54e1cbc608f1d22ef5e7637d72ced3f2324543de0cd6"
-    },
-    "AIエージェント": {
-      "key": "intro-ai-agent",
-      "kana": "えーあいえーじぇんと",
-      "definition": "指示を受け、許可された範囲で道具を使い、ファイルの編集やテストなどの作業を進めるAIです。",
-      "reviewed": "5fe616da17bee03954e36ba5e0a316ab99ac3c3749b6b5bef8492088054d0287"
-    },
-    "API": {
-      "key": "intro-api",
-      "kana": "えーぴーあい",
-      "definition": "プログラムが別のプログラムやサービスの機能を呼び出すための窓口です。",
-      "reviewed": "861cd98d5a871c59461ba6d9ad724b51fe8c8796682c546406b6b77f1e961533",
-      "also": [
-        "Application Programming Interface"
-      ]
-    },
-    "SB3": {
-      "key": "intro-sb3",
-      "kana": "えすびーすりー",
-      "definition": "ブロックや画像、音などを一つにまとめて保存するScratchの作品ファイル形式です。拡張子は .sb3 です。",
-      "reviewed": "95314c527b78b3d8777ae064f0d352d35192ff32b0d62206ec298b148b7087af",
-      "also": [
-        ".sb3"
-      ]
-    },
-    "OPFS": {
-      "key": "intro-opfs",
-      "kana": "おーぴーえふえす",
-      "definition": "ブラウザーの中に用意された、Webページ専用のファイル保存領域です。「ブラウザーに保存したフォルダ」はここに置かれます。",
-      "reviewed": "bf8a7b6ac36442566d54cbbefe9a726e82cb03b7e83b673e2ed2295c616a127f"
-    },
-    "オリジン": {
-      "key": "intro-web-origin",
-      "kana": "おりじん",
-      "definition": "Webページの出どころ（サイト）の単位です。同じオリジンのウィンドウ同士はデータを受け渡しやすくなります。",
-      "reviewed": "bfabd17476ac7ed27c7ae59e13f1ecb0e35e3d7aefc7b6f766fd9362e7d40a73",
-      "also": [
-        "origin"
-      ]
-    },
-    "origin": {
-      "key": "intro-origin",
-      "kana": "おりじん",
-      "definition": "Gitでリポジトリをクローンしたとき、取得元のリモートに通常付く名前です。",
-      "reviewed": "3dc62210fbc3110b342f63c3d06e324b64f43dbdd7dd4b4780eb5ab43b5c0c7c"
-    },
-    "関数": {
-      "key": "intro-function",
-      "kana": "かんすう",
-      "definition": "ひとまとまりの処理に名前を付け、必要なところから呼び出せるようにしたものです。引数を受け取ったり、結果を返したりするものもあります。",
-      "reviewed": "f845ca18e704d1cbf7155b7a6b46dc1bc8a9723c194dac973f2283a3829f140e"
-    },
-    "期待値": {
-      "key": "intro-expected-value",
-      "kana": "きたいち",
-      "definition": "テストで、操作の前に「こうなるはず」と決めておく値です。実際の値と比べて確かめます。",
-      "reviewed": "54484264ce6ecc6eb3368389ca66e62030b9896542226e3b19fc992a1312ee3a"
-    },
-    "Git": {
-      "key": "intro-git",
-      "kana": "ぎっと",
-      "definition": "作品の版を履歴として記録・管理する道具です。",
-      "reviewed": "46cb8be11ea248fa27b683e2d1840c7c237202c04e12d07da79eead62849c052",
-      "also": [
-        "ギット"
-      ]
-    },
-    "GitHub": {
-      "key": "intro-github",
-      "kana": "ぎっとはぶ",
-      "definition": "Git のリポジトリをインターネット上で保管・共有するサービスです。",
-      "reviewed": "c80ff7ade8814fa3d19844a37dfca7359cdccb927852522da12570873da58728"
-    },
-    "機能拡張": {
-      "key": "intro-extension",
-      "kana": "きのうかくちょう",
-      "definition": "エディターに新しいブロックや機能を追加する仕組みです。画面によっては「拡張機能」と表示されます。",
-      "reviewed": "d6b6df4d394d39caea0001b045c5ab1f236bfaa730c1704c9a1e31b4074754e9",
-      "also": [
-        "拡張機能",
-        "かくちょうきのう"
-      ]
-    },
-    "競合（コンフリクト）": {
-      "key": "intro-conflict",
-      "kana": "きょうごう",
-      "definition": "同じ場所に別々の変更があり、どちらを残すか自動では決められない状態です。",
-      "reviewed": "131d42eff3a3d3e60cc8d0165d3631ba5a6185fc216a855067b4eebe22e47651",
-      "also": [
-        "conflict",
-        "こんふりくと"
-      ]
-    },
-    "グローバル変数": {
-      "key": "intro-global-variable",
-      "kana": "ぐろーばるへんすう",
-      "definition": "ステージが持ち、すべてのスプライトから使える変数です。",
-      "reviewed": "9377e0dfe956cafab051495ea488a20006821f7cff6e701874fbd09811a2500e"
-    },
-    "クローン（スプライトの分身）": {
-      "key": "intro-sprite-clone",
-      "kana": "くろーん",
-      "definition": "実行中にスプライトから作られる複製です。同じコードで動きますが、スプライト専用の変数は個別の値を持てます。",
-      "reviewed": "b8604213bddaae758443f8eaa4020904e609c345b3cc69942ad00dcc74cc5a92",
-      "also": [
-        "スプライトのクローン"
-      ]
-    },
-    "権限": {
-      "key": "intro-permission",
-      "kana": "けんげん",
-      "definition": "何をしてよいかの許可です。リポジトリを見る・書き込む・管理する許可や、カメラなどを使う許可があります。",
-      "reviewed": "95416fa2ac24f1c8cdcaf3a48c4c00e64581208d7ab327aaead61bde782cbd2f"
-    },
-    "公開版とGitHub接続付きのエディター": {
-      "key": "intro-published-editor",
-      "kana": "こうかいばん",
-      "definition": "公開版はGitHub Pagesで誰でも開けるエディターです。GitHub接続付きのエディターは、GitHubのリポジトリを直接開いたり作ったりできる版です。",
-      "reviewed": "9411687c956d8179540830b8171e81459f9e9623203021682861a4bced17fa78"
-    },
-    "公開範囲": {
-      "key": "intro-visibility",
-      "kana": "こうかいはんい",
-      "definition": "作品やリポジトリを誰が見られるかを示す範囲です。全員に公開する場合と、許可した人だけに見せる場合があります。",
-      "reviewed": "bc87e6a3cb535f8294307f485e050654d2197e6b9fbcf8398ad2c6f204fccb2f"
-    },
-    "コード": {
-      "key": "intro-code",
-      "kana": "こーど",
-      "definition": "コンピューターにしてほしい処理を、文字やブロックで表したものです。",
-      "reviewed": "efec395b8ef7c40a20bd288283cd66f79330239c19b4add016ddb162ca74b5af"
-    },
-    "コスチューム": {
-      "key": "intro-costume",
-      "kana": "こすちゅーむ",
-      "definition": "スプライトの見た目となる絵です。1つのスプライトが複数のコスチュームを持てます。",
-      "reviewed": "8fb0d7b1b28bf2bf0f25de6c50f187127b254efc34671fb55ce2cb3a15511e03"
-    },
-    "コミット": {
-      "key": "intro-commit",
-      "kana": "こみっと",
-      "definition": "作品の状態をGitの履歴に一つの版として記録することです。その記録自体もコミットと呼びます。",
-      "reviewed": "cf2329c4694aecf8998f8fb1d5eb4b2e94fc9b1c687b694a3d0b2aaa5bdefaec"
-    },
-    "コミットID": {
-      "key": "intro-commit-id",
-      "kana": "こみっとあいでぃー",
-      "definition": "Gitのコミットを一つずつ見分けるための英数字の列です。",
-      "reviewed": "b08d61f5d016b008c70cc6f0e5d4f42765b5d14329583d25680232f3201df5ec"
-    },
-    "コミットメッセージ": {
-      "key": "intro-commit-message",
-      "kana": "こみっとめっせーじ",
-      "definition": "コミットに付ける、何を変えたかの説明文です。",
-      "reviewed": "c7f361a0f8a62efc5bd0af69ef97395f8c9aee314c9906ad745e443addd55484"
-    },
-    "作業ツリー": {
-      "key": "intro-working-tree",
-      "kana": "さぎょうつりー",
-      "definition": "Gitで管理する手元のフォルダにある、現在のファイルの状態です。まだファイルに保存していない編集は含みません。",
-      "reviewed": "61b4579976be445f5b0c3f18fe1234c1e6ea01a05b36939afe1181edc2f1f883"
-    },
-    "作者名とメール": {
-      "key": "intro-author",
-      "kana": "さくしゃめいとめーる",
-      "definition": "作品やコミットの作者を示す名前とメールアドレスです。Gitで記録する情報はGitHubのログイン名とは別に設定できます。",
-      "reviewed": "53644c2ecb66be1189936621b7435fca0fb91bbc5074db5f8fe1e726096e7039"
-    },
-    "作品フォルダ": {
-      "key": "intro-project-folder",
-      "kana": "さくひんふぉるだ",
-      "definition": "作品を1つのファイルではなく、フォルダの中の複数のファイルとして保存したものです。",
-      "reviewed": "12c8264ce568723e1e60b01298d83fda942f0d32bbba7a7db7234c4ee026245c"
-    },
-    "差分": {
-      "key": "intro-diff",
-      "kana": "さぶん",
-      "definition": "二つの版や状態を比べたときに、追加・削除・変更された部分です。",
-      "reviewed": "837424398411b5a746afce883ba372fe51c40a46f581868c7e767b673fea74d1"
-    },
-    "サンドボックス": {
-      "key": "intro-sandbox",
-      "kana": "さんどぼっくす",
-      "definition": "機能拡張のコードを作品やエディターから切り離して動かす、守られた実行場所です。サンドボックスなしで動かす機能拡張は、作品やエディターのデータにアクセスできます。",
-      "reviewed": "7a98b4993904e8dad00dfc29c99a4f43712ba7db4c8c3a63cbcdca727e8a8dea"
-    },
-    "CI（シーアイ）": {
-      "key": "intro-ci",
-      "kana": "しーあい",
-      "definition": "変更をこまめに統合し、ビルドやテストを自動で行って問題を早く見つける開発方法です。",
-      "reviewed": "a8ca513e9d70d7831fd805d9fd7945a1250bbdf256bf3e51eff5e526ea6459d0",
-      "also": [
-        "継続的インテグレーション",
-        "Continuous Integration"
-      ]
-    },
-    "JSON": {
-      "key": "intro-json",
-      "kana": "じぇいそん",
-      "definition": "データを文字で書き表すための書き方の一つです。作品データ（project.source.json）もこの形式です。",
-      "reviewed": "71f0ce4e0340b875b23ceb2943f2c893c5bce354b89a9ba1366acc061cf80be0",
-      "also": [
-        "JavaScript Object Notation"
-      ]
-    },
-    "識別子": {
-      "key": "intro-identifier",
-      "kana": "しきべつし",
-      "definition": "プログラムの中で、ブロックや変数などを見分けるために付けられた名前や記号です。",
-      "reviewed": "c0c63a0843c3ba37b73aafa0c9ab0fdac396310d7ca08bf05bd55d4a7914e33b"
-    },
-    "実行画面": {
-      "key": "intro-run-screen",
-      "kana": "じっこうがめん",
-      "definition": "作品を動かして表示する画面（ステージ）です。",
-      "reviewed": "714536855929ba90742c16b21f5dfa48fe8066514f22b48bf8bc65f165ab3fa3"
-    },
-    "初期値": {
-      "key": "intro-initial-value",
-      "kana": "しょきち",
-      "definition": "変数や設定に最初に入っている値です。たとえばゲーム開始時の得点を0にします。",
-      "reviewed": "c8fc48747c78bee2ae3e5ccdcee20ec5cdab3cce0763a7074c4f900f3520e65b"
-    },
-    "スカッシュ": {
-      "key": "intro-squash",
-      "kana": "すかっしゅ",
-      "definition": "複数のコミットの変更をまとめて、一つの新しいコミットにすることです。",
-      "reviewed": "75236112d87f5bd72b68c9bf87d76a1b565a1bcfb350577a1989658fe07b6991"
-    },
-    "スクリプト": {
-      "key": "intro-script",
-      "kana": "すくりぷと",
-      "definition": "つながったひとかたまりのブロックの列です。コードはいくつかのスクリプトでできています。",
-      "reviewed": "38a69e5bd45514a573d9e83f9c5ef28f59ff74acd67b68d359fa405dd91cee58"
-    },
-    "ステージ（作品）": {
-      "key": "intro-scratch-stage",
-      "kana": "すてーじ",
-      "definition": "作品が動いて表示される舞台の領域です。背景を持ち、スプライトはこの上で動きます。",
-      "reviewed": "7e72b3caec259e9c4b3420c282cd098f8509fcccb4d6c43203c7097d9412cc93"
-    },
-    "スプライト": {
-      "key": "intro-sprite",
-      "kana": "すぷらいと",
-      "definition": "ステージの上で動くキャラクターや物です。スプライトごとにコードや絵・音を持ちます。",
-      "reviewed": "0e5ac964d12c7ab89f5693884256de7879621d86005cd1a5d560ab2d31f9a90a"
-    },
-    "スプライト変数（スプライト専用の変数）": {
-      "key": "intro-sprite-variable",
-      "kana": "すぷらいとへんすう",
-      "definition": "1つのスプライトだけが使える変数です。クローンはそれぞれ自分の値を持ちます。",
-      "reviewed": "570df0d46be59763717075a2978b471dcddfce93de20cd190da0134f0db6b0eb"
-    },
-    "スレッド": {
-      "key": "intro-thread",
-      "kana": "すれっど",
-      "definition": "同時に動いている処理の流れ1本1本のことです。Scratch では、動いている各スクリプトがこれに当たります。",
-      "reviewed": "35ede9875ef76caa0e3712c2c09987e9ae51dc0c48a34aa929f9028e94c060d5"
-    },
-    "素材": {
-      "key": "intro-asset",
-      "kana": "そざい",
-      "definition": "スプライトやステージが持つ絵（コスチューム・背景）や音のことです。",
-      "reviewed": "4ba0e1f9f72c0f59261b652f65371cc763bb909460b9254bdda807b833d69e12"
-    },
-    "台本": {
-      "key": "intro-lesson-script",
-      "kana": "だいほん",
-      "definition": "どの絵を見せ、誰が何を言い、どの場面に進むかを記したものです。プラとモコの会話も台本で進行します。",
-      "reviewed": "27c301cc4ef1590aca76f8b8765812e31fa995133ba2aad12d6c68f5f8319b31"
-    },
-    "タグ": {
-      "key": "intro-tag",
-      "kana": "たぐ",
-      "definition": "特定のコミットに付ける、v1.0.0のような名札です。",
-      "reviewed": "0f922d10b9452316a9d3de0c26ffe4b2e825b1be065d6f7aa111293ea09c559c"
-    },
-    "追跡": {
-      "key": "intro-tracking",
-      "kana": "ついせき",
-      "definition": "Gitがファイルを管理の対象にしていることです。まだ追跡していないファイルは「未追跡」です。",
-      "reviewed": "bb08a5e623007a4d14c888ff0c0b4e7b594ec4ef7b19997390601f7fbb894b92"
-    },
-    "定義（関数の定義）": {
-      "key": "intro-definition",
-      "kana": "ていぎ",
-      "definition": "関数の名前、受け取る引数、呼び出されたときに実行する処理を決める部分です。",
-      "reviewed": "203724948049effcb15a678ea4ae3aa4fe3d5d3798f84f6cb62270162151f314"
-    },
-    "テスト": {
-      "key": "intro-test",
-      "kana": "てすと",
-      "definition": "条件と操作を決め、実際の結果が期待どおりかを確かめることです。手で試す方法と、自動で検査する方法があります。",
-      "reviewed": "633aee64cb3abf6561a977fe520080e8d774ea3a246e031812dea0145e5a5cb9"
-    },
-    "デバッガー": {
-      "key": "intro-debugger",
-      "kana": "でばっがー",
-      "definition": "作品の実行を途中で一時停止して、処理や変数の値を調べる道具です。",
-      "reviewed": "f5d85f44841d6ffc436f3a4e3586a92151a4f251a1fb8ada78c98fa3879927b4"
-    },
-    "認証": {
-      "key": "intro-authentication",
-      "kana": "にんしょう",
-      "definition": "サービスを使う人が本人かどうかを確かめることです。エディターに操作を許可する手続きは「認可」と呼びます。",
-      "reviewed": "f2e80d32cd4e8e88c6495c202fc92c6b31ceab24c587d33619a14746d47abed4"
-    },
-    "背景": {
-      "key": "intro-backdrop",
-      "kana": "はいけい",
-      "definition": "ステージに表示する絵です。スプライトではなくステージが持つ素材です。",
-      "reviewed": "be5b9fbc4e47ed342090ef936f61fb8874685d00fdc869a112d4640aa49f467f"
-    },
-    "ハットブロック": {
-      "key": "intro-hat-block",
-      "kana": "はっとぶろっく",
-      "definition": "「緑の旗が押されたとき」のように、スクリプトの先頭に置く帽子の形のブロックです。出来事が起きると、そこから処理が始まります。",
-      "reviewed": "fc783daa1260c18063d1b93b584cb79ff9077d5870f7a02ac4b462d1ec81cd31",
-      "also": [
-        "ハット"
-      ]
-    },
-    "早送り（Fast-forward）": {
-      "key": "intro-fast-forward",
-      "kana": "はやおくり",
-      "definition": "今の先端が取り込む先端の祖先であるとき、マージコミットを作らずにブランチの目印を先に進める方法です。",
-      "reviewed": "2f9f87c70a5f14ceed82f56e943ab5b790643b5c040490960e0c7c7f92ad2f34"
-    },
-    "版": {
-      "key": "intro-version",
-      "kana": "はん",
-      "definition": "作品のある時点での状態のことです。",
-      "reviewed": "f1ad8d9e00b236d3d047fc25de4e1137fc5fd4dee76096d41ea70bbfcbb45ff5"
-    },
-    "版名": {
-      "key": "intro-version-name",
-      "kana": "はんめい",
-      "definition": "配布する版を区別するために付ける名前です（例：v1.1.0）。",
-      "reviewed": "e2610c53c86f8ab052d1a802d2dd75cac08e0235f5b64c909194a6d772c9d173"
-    },
-    "PR（プルリクエスト）": {
-      "key": "intro-pull-request",
-      "kana": "ぴーあーる",
-      "definition": "自分の変更を別のブランチに取り込んでほしいと提案し、差分を見ながら相談できるGitHubの仕組みです。",
-      "reviewed": "e82e4655b2a8659d6d600003f96f455d4569fc02c202e8192c45a1f7eff677a5",
-      "also": [
-        "ぷるりくえすと",
-        "Pull Request"
-      ]
-    },
-    "引数": {
-      "key": "intro-argument",
-      "kana": "ひきすう",
-      "definition": "関数やブロックに渡す値のことです。定義側の受け取り口を仮引数、呼び出すときに渡す値を実引数といいます。",
-      "reviewed": "1c83fdbd9d942f0b2bd0e5b156e63c550ba9100d1e501374c0e27639efb4b1ef"
-    },
-    "フェッチ（fetch）": {
-      "key": "intro-fetch",
-      "kana": "ふぇっち",
-      "definition": "リモートの新しい履歴を手元に取得する操作です。作業中のブランチにはまだ取り込みません。",
-      "reviewed": "c19d4535313d5b02edfafd9e46c781ee3a2df19903b3b74096c773dc079fe79b"
-    },
-    "プッシュ（push）": {
-      "key": "intro-push",
-      "kana": "ぷっしゅ",
-      "definition": "手元のコミットをリモートに送り、共有先のブランチなどを更新する操作です。",
-      "reviewed": "6dbb918854131c19c3b825e9dea1816ff80e78b920494b8b421ea8cba4a089e9"
-    },
-    "ブランチ": {
-      "key": "intro-branch",
-      "kana": "ぶらんち",
-      "definition": "Gitで作業の流れに付ける名前です。先端のコミットを指します。別の案を試すときに作業の流れを分けられます。",
-      "reviewed": "d45ed75537a7db93977180f18edfdcabe93165cde89cc987db73c0be37b8872d"
-    },
-    "プル（pull）": {
-      "key": "intro-pull",
-      "kana": "ぷる",
-      "definition": "リモートから履歴を取得し、手元のブランチに変更を取り込む操作です。",
-      "reviewed": "d4624946ed6ad5a907abc4eaaf8edf8b2433580b1e0abbf6336818751cf0d3f1"
-    },
-    "プレイヤー": {
-      "key": "intro-player",
-      "kana": "ぷれいやー",
-      "definition": "作品を編集せずに実行だけする画面です。",
-      "reviewed": "e198ac9dd1780db9610909da94856e660f2db62f5d18d13bed98c35bffe900c4"
-    },
-    "ブレークポイント": {
-      "key": "intro-breakpoint",
-      "kana": "ぶれーくぽいんと",
-      "definition": "実行がそのブロックに来たら一時停止するよう付けておく印です。",
-      "reviewed": "2a08c15a003d1b55f28be3e3082cf9a08ee6835b215a35602ab6319e1f5e376d"
-    },
-    "フレーム（実行の単位）": {
-      "key": "intro-frame",
-      "kana": "ふれーむ",
-      "definition": "作品を動かす処理の1回分です。テストの時間切れはこの回数で決まります。",
-      "reviewed": "82606d2779e0dabb2493d1069e295ec6ca24ce77a6af452940b8aec7528cba12",
-      "also": [
-        "frame"
-      ]
-    },
-    "ブロック": {
-      "key": "intro-block",
-      "kana": "ぶろっく",
-      "definition": "命令を表す部品です。組み合わせてコードを作ります。",
-      "reviewed": "183f6c835b6a9b7465b2c48925ac117b22f6e8a886b10f348ef68365e0286a06"
-    },
-    "ペアプログラミング": {
-      "key": "intro-pair-programming",
-      "kana": "ぺあぷろぐらみんぐ",
-      "definition": "二人で役割を分けて一つのプログラムを作る方法です。操作する人と、手順を確認しながら提案する人が役割を交代します。",
-      "reviewed": "db0b60fe2eec528b4727166e6153813d16b588d82b95143a6b4c2c1d46bd8fd0",
-      "also": [
-        "ペアプロ"
-      ]
-    },
-    "HEAD（ヘッド）": {
-      "key": "intro-head",
-      "kana": "へっど",
-      "definition": "Gitで今の作業位置を示す目印です。通常は現在のブランチを指し、その先のコミットが比較の基準になります。コミットを直接指す場合もあります。",
-      "reviewed": "59de1a84f5e8a7b509620bfa2a2a88f23b66e14e59094d85c8c475d6e02c2ea1"
-    },
-    "変数": {
-      "key": "intro-variable",
-      "kana": "へんすう",
-      "definition": "数や文字などの値に名前を付けて覚えておく場所です。後で値を読み出したり、別の値に変えたりできます。",
-      "reviewed": "97cabde28cf7044aadfe896de675a67c84079b3514dba2f11cdcfaee3cd72ae9"
-    },
-    "マージ": {
-      "key": "intro-merge",
-      "kana": "まーじ",
-      "definition": "あるブランチの変更を別のブランチに取り込むことです。",
-      "reviewed": "8453f80d9bd60e4927cfdb4ac8eb25fa26cee880acc0c2ab587b35b74f341b51"
-    },
-    "マージコミット": {
-      "key": "intro-merge-commit",
-      "kana": "まーじこみっと",
-      "definition": "複数のコミットを親に持ち、作業の流れを統合した結果を記録するコミットです。",
-      "reviewed": "5c0e814d3de649576d7a5e7e6500f2a283032f12cda80a5eabd189a624fa9c70"
-    },
-    "マージベース": {
-      "key": "intro-merge-base",
-      "kana": "まーじべーす",
-      "definition": "二つのコミットの共通祖先のうち、マージの基準として選ばれるものです。複数ある場合もあります。",
-      "reviewed": "9ace0015bd5ae350c41e0ade3d17669de49e2bfbe7087e9735d93630e3d0175a"
-    },
-    "緑の旗": {
-      "key": "intro-green-flag",
-      "kana": "みどりのはた",
-      "definition": "作品の実行を始めるボタンです。「緑の旗が押されたとき」のブロックで始まるスクリプトが動き出します。",
-      "reviewed": "296dae0ed122c26d52395825d6fa649a74528a7057fe24eac3d4705615f821f5"
-    },
-    "main（Git）": {
-      "key": "intro-main",
-      "kana": "めいん",
-      "definition": "この講座で基本のブランチに使う名前です。リポジトリによっては別の名前を使います。",
-      "reviewed": "d0a75ef7dcf53e20412c22aba633ecff46ed86058989ef7f43f39ec52eb7ef3e"
-    },
-    "メッセージ": {
-      "key": "intro-message",
-      "kana": "めっせーじ",
-      "definition": "ほかのスクリプトに処理を始めてもらうために送る、名前の付いた合図です。",
-      "reviewed": "d9da25af3b46770adeddc34cab4e425a68b82c4a7881354afb627e69c0cac5ac"
-    },
-    "戻り値": {
-      "key": "intro-return-value",
-      "kana": "もどりち",
-      "definition": "ブロックが処理を終えて返す結果の値です。",
-      "reviewed": "f8de71cae28a19efbf814c3e35d48f12fca1217f55e67dde3d9409b7f06882a0"
-    },
-    "リスト": {
-      "key": "intro-list",
-      "kana": "りすと",
-      "definition": "複数の値を順番に並べてしまっておく入れ物です。",
-      "reviewed": "69655e59528ff2e2a58c8fa2cea8bd0eb65a7bcb734df7f14fd81e179133a0d3"
-    },
-    "リポジトリ": {
-      "key": "intro-repository",
-      "kana": "りぽじとり",
-      "definition": "Git で履歴を管理する作品のまとまり（保管場所）です。",
-      "reviewed": "f7773a9275b3f134b037b4d892c98c230514f529b00d8f3cc1d5012d8340c537"
-    },
-    "リモート": {
-      "key": "intro-remote",
-      "kana": "りもーと",
-      "definition": "GitHubなど、手元の端末の外にあるリポジトリのことです。",
-      "reviewed": "3519604860363f6fd37da441d89b184cd30455bfc4d1a8798208daf0d01328d4"
-    },
-    "履歴": {
-      "key": "intro-history",
-      "kana": "りれき",
-      "definition": "作品の過去の版の記録のことです。",
-      "reviewed": "1be4c02c6f21a86cd7d24ab5729210f3738a827d6eba407653bf0d3f322c9d06"
-    },
-    "レビュー": {
-      "key": "intro-review",
-      "kana": "れびゅー",
-      "definition": "変更の目的と内容を確認し、気付いた点を伝えることです。差分やテスト結果を読んだり、作品を動かしたりします。",
-      "reviewed": "d5d50d4f6e5995125365e87ede01caafb5e928cfdc134f84e5d08ca98690bb68"
-    },
-    "ローカル Git（画面）": {
-      "key": "intro-local-git",
-      "kana": "ろーかるぎっと",
-      "definition": "エディターの中で、手元のリポジトリの変更と履歴を確かめ、コミットなどを行うパネルです。",
-      "reviewed": "8560a619ab687058241aaa7913c3c1a9053b8b03d379158de257f068074199b8"
-    },
-    "共通祖先": {
-      "key": "git-common-ancestor",
-      "kana": "きょうつうそせん",
-      "definition": "二つのコミットの両方から親の記録をたどって到達できるコミットです。",
-      "reviewed": "4c75d49eb5df09b026b54ca4197047b26e9fff2b5676c4db85e5350a76508509"
-    },
-    "初期化（Git）": {
-      "key": "git-init",
-      "kana": "しょきか",
-      "definition": "フォルダにGitの管理領域（.git）を作り、履歴を記録できる状態にする準備。初期化しただけでは版はまだ記録されません。",
-      "reviewed": "7d6f78c2ee878fcc6f0bdc3bdc76dac87531b010909021d7f463cdcd45b6c636"
-    },
-    "ステージ（Git）": {
-      "key": "git-stage",
-      "kana": "すてーじ",
-      "definition": "外部Gitで、次のコミットに入れる内容をindexに準備すること。Scratchの「ステージ（実行画面）」とは別の意味です。",
-      "reviewed": "504b2e81cb70d55cc3b1d06f2339ba75db0fb063255f58795cc1bf63fbbacfc7",
-      "also": [
-        "ステージング",
-        "stage"
-      ]
-    },
-    "バージョン管理": {
-      "key": "git-version-control",
-      "kana": "ばーじょんかんり",
-      "definition": "変更を記録して、前の状態と比べたり取り戻したりできるようにする仕組み。Gitはそのための道具です。",
-      "reviewed": "8f269ae8b337ee63a627cd97000d9d5ce6b71bc79cf42c694a25326f2be12fba"
-    },
-    "復元（この版に戻す）": {
-      "key": "git-restore",
-      "kana": "ふくげん",
-      "definition": "過去の版の内容を、今の作品に新しいコミットとして記録し直すこと。過去の版も今までの版も消えません。",
-      "reviewed": "70057a73e249b8f0033c1fe3a1c6c1deb220a5f77c59cf29d135fb85adebb1a2"
-    },
-    "書き込み": {
-      "key": "debugging-write",
-      "kana": "かきこみ",
-      "definition": "変数に値を入れることです。すでにある値を新しい値に変えることを「書き換え」ともいいます。",
-      "reviewed": "418483b4008a41da051af35372ef44a466b9a224e610eb5dec6185e8f782ea49"
-    },
-    "初期化（状態）": {
-      "key": "debugging-initialize",
-      "kana": "しょきか",
-      "definition": "処理を始められるように、変数などを決めた値にそろえること。",
-      "reviewed": "f2964a57e3036c0384ed0b8e69420e3cd4623a03d12563216bfe584650652b0f"
-    },
-    "初期状態": {
-      "key": "debugging-initial-state",
-      "kana": "しょきじょうたい",
-      "definition": "作品を動かし始める時点の様子です。得点、スプライトの位置、背景などをそろえると結果を比べやすくなります。",
-      "reviewed": "f0e77befa83d6e9549eebb8f46d3df3ecf7248696271e5a7a1716b9022c7c2ea"
-    },
-    "並行処理": {
-      "key": "debugging-concurrency",
-      "kana": "へいこうしょり",
-      "definition": "複数の仕事が同じ期間に進むことです。短い時間で交代しながら進む場合も含みます。",
-      "reviewed": "c5d1bdb56f0251f109ff330f7cf8aec230539793b1ba7de1563494ccac7419bc"
-    },
-    "読み取り": {
-      "key": "debugging-read",
-      "kana": "よみとり",
-      "definition": "変数の今の値を取り出して使うこと。読むだけなら中の値は変わらない。",
-      "reviewed": "414030c6737479f6144d7faf1cec1f4c664768e2b4e772262e6af66955087182"
-    },
-    "送って待つ": {
-      "key": "events-broadcast-wait",
-      "kana": "おくってまつ",
-      "definition": "送ったメッセージで始まった処理がすべて終わってから、送り手が次の命令へ進むこと。他の処理は動ける。",
-      "reviewed": "c7ec6fb75096bde6c893e60e4c3e88afaca0c70f8abf5d3cc18729253e0cc6d2"
-    },
-    "状態": {
-      "key": "events-state",
-      "kana": "じょうたい",
-      "definition": "作品や処理が今どうなっているかを表す情報です。試合中か終了後か、得点はいくつかなどを表します。",
-      "reviewed": "164747815b1dbaacc73ab42cad442cc89f349c03ccca80635b564ace5996bac6"
-    },
-    "再利用": {
-      "key": "functions-reuse",
-      "kana": "さいりよう",
-      "definition": "一度作った処理や素材を、別の場面や作品でも使うことです。",
-      "reviewed": "60826bfcf87c8e4d49fd891db012f47a8b070234def3267fd5cfc44ec5868526"
-    },
-    "呼び出し": {
-      "key": "functions-call",
-      "kana": "よびだし",
-      "definition": "定義した仕事を、その名前を使って実行すること。必要な材料もこのときに渡す。",
-      "reviewed": "66bff9aa9646ffe3a64c5176f168f84e9328c27a47aa009ae8e86db4a4f9c236"
-    },
-    "ローカル変数": {
-      "key": "functions-local-variable",
-      "kana": "ろーかるへんすう",
-      "definition": "使える範囲が限られている変数です。この教材では、一つのスプライトだけが使える変数を例にしています。",
-      "reviewed": "89f19552b44f182c34bb5faf1700b857cc339faec30474268f1ae594cb000b5b"
-    },
-    "依存関係": {
-      "key": "remix-dependency",
-      "kana": "いぞんかんけい",
-      "definition": "ある処理や作業を進めるために、ほかの処理の結果や素材などが必要になる関係です。",
-      "reviewed": "21724c0aee084d638d201aa54a49e16cd95304f8034d18bfbe052a57c477643a"
-    },
-    "再現手順": {
-      "key": "remix-reproduce",
-      "kana": "さいげんてじゅん",
-      "definition": "ほかの人も同じ現象を確かめられるように、必要な環境や開始条件、操作の順番を示したものです。",
-      "reviewed": "c783b8ef5358ba9215da90d4fcbc203a74e520e79a10fe51e5c262492a76c24a"
-    },
-    "ライセンス": {
-      "key": "remix-license",
-      "kana": "らいせんす",
-      "definition": "作者などが、何をどんな条件で使ってよいかを示した許可。",
-      "reviewed": "d9ac57f11c18202fb4c23234d7bd3350388ccd6230d8c83dbb93bc3873233d0c"
-    },
-    "観察": {
-      "key": "playtesting-observation",
-      "kana": "かんさつ",
-      "definition": "実際に起きたことを注意して見聞きすることです。作品の動きや、遊ぶ人の操作・発言を確かめます。",
-      "reviewed": "fb3aa978b8ceb65f4c07bfdd1e6dd3f94af0544a63e1dc29f96388a8b4ba4902"
-    },
-    "認証情報": {
-      "key": "distribution-credentials",
-      "kana": "にんしょうじょうほう",
-      "definition": "パスワードやトークンなど、サービスを利用する人の本人確認に使う情報です。配る作品に含めないようにします。",
-      "reviewed": "cc4ecad133875d3d9bc1c5855c45d79bda707f32e01f2b1d17516d32b92e338a"
-    },
-    "id（機能拡張）": {
-      "key": "extension-authoring-id",
-      "kana": "あいでぃー",
-      "definition": "ほかの機能拡張と区別するための名前。表示名を変えても同じ拡張だと識別するために使います。",
-      "reviewed": "b819c87c2ad9e4c82ae7de61321b1a3c117af34e1631d98788df30c628e9034d",
-      "also": [
-        "識別子"
-      ]
-    },
-    "非同期": {
-      "key": "extension-authoring-async",
-      "kana": "ひどうき",
-      "definition": "依頼した処理の完了を待つ間に、ほかの仕事を進められる仕組み。",
-      "reviewed": "476f5394b965c238581e79beac75928dcd3b674e966321eaa929106ff0ae4c00"
-    },
-    "Promise": {
-      "key": "extension-authoring-promise",
-      "kana": "ぷろみす",
-      "definition": "後で処理が成功したときの結果や、失敗したときの理由を受け取るための仕組み。",
-      "reviewed": "4d7fc40800b5f494b5e71c8325ca5aa56090bce8ba8b7506b5b26b930b7139d6"
-    },
-    "AI": {
-      "key": "vibe-coding-ai",
-      "kana": "えーあい",
-      "definition": "人工知能。ここでは言葉で指示を受け、コードや改善案を作る仕組みを指します。",
-      "reviewed": "96280ec98a61810d0f992dedabf181b75cbc42aa64854347f6abc1a0f4e96fbc",
-      "also": [
-        "人工知能"
-      ]
-    },
-    "DSL": {
-      "key": "vibe-coding-dsl",
-      "kana": "でぃーえすえる",
-      "definition": "紙芝居の台本など、特定の目的に合わせて命令や内容を書き表す言語。",
-      "reviewed": "e568b47d3501bff53ba3436ac89dbf1bb9370a719270aff5e330592288f9d66d",
-      "also": [
-        "ドメイン固有言語"
-      ]
-    },
-    "ID（処理の依頼）": {
-      "key": "parallel-id",
-      "kana": "あいでぃー",
-      "definition": "どの依頼に対する結果なのかを見分けるために付ける番号や記号。",
-      "reviewed": "1ac8cfe257c0c516db6780416f4f94a743abe55f872aaed386f35dad3c176f33",
-      "also": [
-        "識別子"
-      ]
-    },
-    "動的割当": {
-      "key": "parallel-dynamic",
-      "kana": "どうてきわりあて",
-      "definition": "処理の進み具合を見ながら、空いた担当に次の仕事を渡す方法です。並列講座の実験では dynamic と表示します。",
-      "reviewed": "a129c3415e7d135c28c49e4d71acbf5a26c594090d5dfeb7dace902dcfa96ca9"
-    },
-    "frame（画面更新の間隔）": {
-      "key": "parallel-frame",
-      "kana": "ふれーむ",
-      "definition": "教材で、画面の更新から次の更新までに最も長くかかった時間の目安。",
-      "reviewed": "9935d2494072862d2f74bdd45688d02e75839a9f7b9e87097e2749a7099e0e7d"
-    },
-    "main（並列処理の比較用）": {
-      "key": "parallel-main",
-      "kana": "めいん",
-      "definition": "教材で、メインスレッドが画像全体をまとめて計算する方式。",
-      "reviewed": "6b363996b93fd579d7af3641c1848c72de10b5875db778e7b420032debe88377"
-    },
-    "パレット（ブロックパレット）": {
-      "key": "intro-palette",
-      "kana": "ぱれっと",
-      "definition": "カテゴリごとに使えるブロックが並ぶ、ブロックを取り出す場所です。",
-      "reviewed": "57d10720e11de86379ddb61dd957a999b2be79d6da4d0a7e120650d84dcf4678"
-    },
-    "受信処理": {
-      "key": "debugging-receiver",
-      "kana": "じゅしんしょり",
-      "definition": "決めたメッセージが届くと始まる処理。同じ合図で複数の採点係が動くこともある。",
-      "reviewed": "dac4e6ba6a4776b8a1efce01f6cad2f57de361dc6021a9bf13f088bc0af8ec47"
-    },
-    "リファクタリング": {
-      "key": "functions-refactor",
-      "kana": "りふぁくたりんぐ",
-      "definition": "外から見える動きを保ったまま、コードの名前や組み立て方を改善すること。",
-      "reviewed": "073b5f2a0f4d0b3b1e91445794dfa8d3d9c3ba9f304cd8e01d9bba997eb1e8a1"
-    },
-    "ブロック定義": {
-      "key": "extension-authoring-custom",
-      "kana": "ぶろっくていぎ",
-      "definition": "作品の中で複数の手順をひとまとめにし、名前を付けて呼び出せるようにする機能。",
-      "reviewed": "ad44275cdfedf52f83c82908ffc500631e114fa46e121d576af987c6c2dd9c21"
-    },
-    "GitHub Actions": {
-      "key": "intro-github-actions",
-      "kana": "ぎっとはぶあくしょんず",
-      "definition": "GitHub上で、pushやプルリクエストなどをきっかけに検査やリリースの処理を自動で動かす機能です。",
-      "reviewed": "b621e0972e0cc08851999c4e1db56c36cfdca505463c5c911639e81f37980031"
-    },
-    "GitHub Pages": {
-      "key": "intro-github-pages",
-      "kana": "ぎっとはぶぺーじず",
-      "definition": "GitHubのリポジトリからWebページを公開するサービスです。",
-      "reviewed": "142f946057f1bda090874c991839dac9daecda8f1ec5d0aeed0c4a927a64ed11"
-    },
-    "YAML": {
-      "key": "intro-yaml",
-      "kana": "やむる",
-      "definition": "設定やデータを、字下げと「名前: 値」の形で書くテキスト形式です。",
-      "reviewed": "e0ae246a48c132c638d5197c867e8a86fde6a295e57b84719fe604ac7df91d2b"
-    },
-    "線形探索": {
-      "key": "algorithms-linear-search",
-      "kana": "せんけいたんさく",
-      "definition": "先頭から順に目的値と照合する探索。",
-      "also": [
-        "linear search"
-      ],
-      "reviewed": "0a63e38951b0c362c2905d46691a652fce6df79e59993fc889a0750c78c1d473"
-    },
-    "二分探索": {
-      "key": "algorithms-binary-search",
-      "kana": "にぶんたんさく",
-      "definition": "整列済みの候補範囲をほぼ半分ずつ除外する探索。",
-      "also": [
-        "binary search"
-      ],
-      "reviewed": "d1f93f37bb7d7fb804c15e37ae5e0d84b8579af1fe4a8f28e7e46db7001ac10e"
-    },
-    "LIFO": {
-      "key": "algorithms-lifo",
-      "kana": "りふぉ",
-      "definition": "後入れ先出し。最後に入れた要素を先に取り出す規則。",
-      "also": [
-        "後入れ先出し",
-        "ライフォ"
-      ],
-      "reviewed": "bd91ee8a5ca65ee18bbabfba954ff6641f2e3180e9c1439fd5be0aad69d5d602"
-    },
-    "キュー": {
-      "key": "parallel-queue",
-      "kana": "きゅー",
-      "definition": "先に追加した要素から取り出す先入れ先出しの構造。並列処理では実行を待つ仕事を入れておく。",
-      "reviewed": "9217637e780a2e714811b0ef1e4d5355ff752eeefa371308eb0e46cecb36c923"
-    },
-    "FIFO": {
-      "key": "algorithms-fifo",
-      "kana": "ふぁいふぉ",
-      "definition": "先入れ先出し。先に入れた要素を先に取り出す規則。",
-      "also": [
-        "先入れ先出し",
-        "ファイフォ"
-      ],
-      "reviewed": "6cf1e19520d7b2fa19a97600eda34ae60a945cb0d5c3ae6076cf626675ba603f"
-    },
-    "幅優先探索": {
-      "key": "algorithms-bfs",
-      "kana": "はばゆうせんたんさく",
-      "definition": "始点に近い層から順に探索する方法。キューを用いる（BFS）。",
-      "also": [
-        "BFS",
-        "びーえふえす"
-      ],
-      "reviewed": "188903e83adebef52e66485c6cf4f14a86092420f0bfda8752e72a4d220f6313"
-    },
-    "深さ優先探索": {
-      "key": "algorithms-dfs",
-      "kana": "ふかさゆうせんたんさく",
-      "definition": "可能な限り深い方向へ探索し、行き止まりで戻る方法。スタックを用いる（DFS）。",
-      "also": [
-        "DFS",
-        "でぃーえふえす"
-      ],
-      "reviewed": "9d7b2d6259d55b3a1e022007615ba559f49da0b690c6a1a23fe2f0ce6552722d"
-    },
-    "マージソート": {
-      "key": "algorithms-merge-sort",
-      "kana": "まーじそーと",
-      "definition": "整列済みの部分列を繰り返し併合して全体を整列する方法。",
-      "also": [
-        "merge sort"
-      ],
-      "reviewed": "9ae32c08c0791f89c209f5c4cb1a9a7ddcf086a77b426f61b175949b004813a9"
-    },
-    "O記法": {
-      "key": "algorithms-big-o",
-      "kana": "おーきほう",
-      "definition": "入力規模が大きくなるときの計算量の増え方の上界を定数倍の違いを除いて表す記法。",
-      "also": [
-        "Big O",
-        "オーダー記法"
-      ],
-      "reviewed": "3608e2edff367976ccfb04153f1eabe9d24c4534630212e87f1a9f8f9409fd32"
-    },
-    "契約": {
-      "key": "functions-contract",
-      "kana": "けいやく",
-      "definition": "どんな入力を受け付け、どんな結果を返し、どの状態を変更するかについて、利用側と作る側で共有する約束です。",
-      "reviewed": "b2a5edd2372268bda01a940f4e35792dba08d8fc86c4dfb3d13e4821e2c94b51"
-    },
-    "回帰テスト": {
-      "key": "vibe-coding-regression",
-      "kana": "かいきてすと",
-      "definition": "変更前に正しく動いていた機能や部品の契約が、変更後も保たれることを確認するテストです。",
-      "reviewed": "798763fb114a3c31ee593190556f9f604bf26c2b23d6c62408e23c9a07a777c2"
-    }
+  "AIエージェント": {
+   "key": "intro-ai-agent",
+   "kana": "えーあいえーじぇんと",
+   "definition": "指示を受け、許可された範囲で道具を使い、ファイルの編集やテストなどの作業を進めるAIです。",
+   "reviewed": "5fe616da17bee03954e36ba5e0a316ab99ac3c3749b6b5bef8492088054d0287"
+  },
+  "API": {
+   "key": "intro-api",
+   "kana": "えーぴーあい",
+   "definition": "プログラムが別のプログラムやサービスの機能を呼び出すための窓口です。",
+   "reviewed": "861cd98d5a871c59461ba6d9ad724b51fe8c8796682c546406b6b77f1e961533",
+   "also": [
+    "Application Programming Interface"
+   ]
+  },
+  "SB3": {
+   "key": "intro-sb3",
+   "kana": "えすびーすりー",
+   "definition": "ブロックや画像、音などを一つにまとめて保存するScratchの作品ファイル形式です。拡張子は .sb3 です。",
+   "reviewed": "95314c527b78b3d8777ae064f0d352d35192ff32b0d62206ec298b148b7087af",
+   "also": [
+    ".sb3"
+   ]
+  },
+  "OPFS": {
+   "key": "intro-opfs",
+   "kana": "おーぴーえふえす",
+   "definition": "ブラウザーの中に用意された、Webページ専用のファイル保存領域です。「ブラウザーに保存したフォルダ」はここに置かれます。",
+   "reviewed": "bf8a7b6ac36442566d54cbbefe9a726e82cb03b7e83b673e2ed2295c616a127f"
+  },
+  "オリジン": {
+   "key": "intro-web-origin",
+   "kana": "おりじん",
+   "definition": "Webページの出どころ（サイト）の単位です。同じオリジンのウィンドウ同士はデータを受け渡しやすくなります。",
+   "reviewed": "bfabd17476ac7ed27c7ae59e13f1ecb0e35e3d7aefc7b6f766fd9362e7d40a73",
+   "also": [
+    "origin"
+   ]
+  },
+  "origin": {
+   "key": "intro-origin",
+   "kana": "おりじん",
+   "definition": "Gitでリポジトリをクローンしたとき、取得元のリモートに通常付く名前です。",
+   "reviewed": "3dc62210fbc3110b342f63c3d06e324b64f43dbdd7dd4b4780eb5ab43b5c0c7c"
+  },
+  "関数": {
+   "key": "intro-function",
+   "kana": "かんすう",
+   "definition": "ひとまとまりの処理に名前を付け、必要なところから呼び出せるようにしたものです。引数を受け取ったり、結果を返したりするものもあります。",
+   "reviewed": "f845ca18e704d1cbf7155b7a6b46dc1bc8a9723c194dac973f2283a3829f140e"
+  },
+  "期待値": {
+   "key": "intro-expected-value",
+   "kana": "きたいち",
+   "definition": "テストで、操作の前に「こうなるはず」と決めておく値です。実際の値と比べて確かめます。",
+   "reviewed": "54484264ce6ecc6eb3368389ca66e62030b9896542226e3b19fc992a1312ee3a"
+  },
+  "Git": {
+   "key": "intro-git",
+   "kana": "ぎっと",
+   "definition": "作品の版を履歴として記録・管理する道具です。",
+   "reviewed": "46cb8be11ea248fa27b683e2d1840c7c237202c04e12d07da79eead62849c052",
+   "also": [
+    "ギット"
+   ]
+  },
+  "GitHub": {
+   "key": "intro-github",
+   "kana": "ぎっとはぶ",
+   "definition": "Git のリポジトリをインターネット上で保管・共有するサービスです。",
+   "reviewed": "c80ff7ade8814fa3d19844a37dfca7359cdccb927852522da12570873da58728"
+  },
+  "機能拡張": {
+   "key": "intro-extension",
+   "kana": "きのうかくちょう",
+   "definition": "エディターに新しいブロックや機能を追加する仕組みです。画面によっては「拡張機能」と表示されます。",
+   "reviewed": "d6b6df4d394d39caea0001b045c5ab1f236bfaa730c1704c9a1e31b4074754e9",
+   "also": [
+    "拡張機能",
+    "かくちょうきのう"
+   ]
+  },
+  "競合（コンフリクト）": {
+   "key": "intro-conflict",
+   "kana": "きょうごう",
+   "definition": "同じ場所に別々の変更があり、どちらを残すか自動では決められない状態です。",
+   "reviewed": "131d42eff3a3d3e60cc8d0165d3631ba5a6185fc216a855067b4eebe22e47651",
+   "also": [
+    "conflict",
+    "こんふりくと"
+   ]
+  },
+  "グローバル変数": {
+   "key": "intro-global-variable",
+   "kana": "ぐろーばるへんすう",
+   "definition": "ステージが持ち、すべてのスプライトから使える変数です。",
+   "reviewed": "9377e0dfe956cafab051495ea488a20006821f7cff6e701874fbd09811a2500e"
+  },
+  "クローン（スプライトの分身）": {
+   "key": "intro-sprite-clone",
+   "kana": "くろーん",
+   "definition": "実行中にスプライトから作られる複製です。同じコードで動きますが、スプライト専用の変数は個別の値を持てます。",
+   "reviewed": "b8604213bddaae758443f8eaa4020904e609c345b3cc69942ad00dcc74cc5a92",
+   "also": [
+    "スプライトのクローン"
+   ]
+  },
+  "権限": {
+   "key": "intro-permission",
+   "kana": "けんげん",
+   "definition": "何をしてよいかの許可です。リポジトリを見る・書き込む・管理する許可や、カメラなどを使う許可があります。",
+   "reviewed": "95416fa2ac24f1c8cdcaf3a48c4c00e64581208d7ab327aaead61bde782cbd2f"
+  },
+  "公開版とGitHub接続付きのエディター": {
+   "key": "intro-published-editor",
+   "kana": "こうかいばん",
+   "definition": "公開版はGitHub Pagesで誰でも開けるエディターです。GitHub接続付きのエディターは、GitHubのリポジトリを直接開いたり作ったりできる版です。",
+   "reviewed": "9411687c956d8179540830b8171e81459f9e9623203021682861a4bced17fa78"
+  },
+  "公開範囲": {
+   "key": "intro-visibility",
+   "kana": "こうかいはんい",
+   "definition": "作品やリポジトリを誰が見られるかを示す範囲です。全員に公開する場合と、許可した人だけに見せる場合があります。",
+   "reviewed": "bc87e6a3cb535f8294307f485e050654d2197e6b9fbcf8398ad2c6f204fccb2f"
+  },
+  "コード": {
+   "key": "intro-code",
+   "kana": "こーど",
+   "definition": "コンピューターにしてほしい処理を、文字やブロックで表したものです。",
+   "reviewed": "efec395b8ef7c40a20bd288283cd66f79330239c19b4add016ddb162ca74b5af"
+  },
+  "コスチューム": {
+   "key": "intro-costume",
+   "kana": "こすちゅーむ",
+   "definition": "スプライトの見た目となる絵です。1つのスプライトが複数のコスチュームを持てます。",
+   "reviewed": "8fb0d7b1b28bf2bf0f25de6c50f187127b254efc34671fb55ce2cb3a15511e03"
+  },
+  "コミット": {
+   "key": "intro-commit",
+   "kana": "こみっと",
+   "definition": "作品の状態をGitの履歴に一つの版として記録することです。その記録自体もコミットと呼びます。",
+   "reviewed": "cf2329c4694aecf8998f8fb1d5eb4b2e94fc9b1c687b694a3d0b2aaa5bdefaec"
+  },
+  "コミットID": {
+   "key": "intro-commit-id",
+   "kana": "こみっとあいでぃー",
+   "definition": "Gitのコミットを一つずつ見分けるための英数字の列です。",
+   "reviewed": "b08d61f5d016b008c70cc6f0e5d4f42765b5d14329583d25680232f3201df5ec"
+  },
+  "コミットメッセージ": {
+   "key": "intro-commit-message",
+   "kana": "こみっとめっせーじ",
+   "definition": "コミットに付ける、何を変えたかの説明文です。",
+   "reviewed": "c7f361a0f8a62efc5bd0af69ef97395f8c9aee314c9906ad745e443addd55484"
+  },
+  "作業ツリー": {
+   "key": "intro-working-tree",
+   "kana": "さぎょうつりー",
+   "definition": "Gitで管理する手元のフォルダにある、現在のファイルの状態です。まだファイルに保存していない編集は含みません。",
+   "reviewed": "61b4579976be445f5b0c3f18fe1234c1e6ea01a05b36939afe1181edc2f1f883"
+  },
+  "作者名とメール": {
+   "key": "intro-author",
+   "kana": "さくしゃめいとめーる",
+   "definition": "作品やコミットの作者を示す名前とメールアドレスです。Gitで記録する情報はGitHubのログイン名とは別に設定できます。",
+   "reviewed": "53644c2ecb66be1189936621b7435fca0fb91bbc5074db5f8fe1e726096e7039"
+  },
+  "作品フォルダ": {
+   "key": "intro-project-folder",
+   "kana": "さくひんふぉるだ",
+   "definition": "作品を1つのファイルではなく、フォルダの中の複数のファイルとして保存したものです。",
+   "reviewed": "12c8264ce568723e1e60b01298d83fda942f0d32bbba7a7db7234c4ee026245c"
+  },
+  "差分": {
+   "key": "intro-diff",
+   "kana": "さぶん",
+   "definition": "二つの版や状態を比べたときに、追加・削除・変更された部分です。",
+   "reviewed": "837424398411b5a746afce883ba372fe51c40a46f581868c7e767b673fea74d1"
+  },
+  "サンドボックス": {
+   "key": "intro-sandbox",
+   "kana": "さんどぼっくす",
+   "definition": "機能拡張のコードを作品やエディターから切り離して動かす、守られた実行場所です。サンドボックスなしで動かす機能拡張は、作品やエディターのデータにアクセスできます。",
+   "reviewed": "7a98b4993904e8dad00dfc29c99a4f43712ba7db4c8c3a63cbcdca727e8a8dea"
+  },
+  "CI（シーアイ）": {
+   "key": "intro-ci",
+   "kana": "しーあい",
+   "definition": "変更をこまめに統合し、ビルドやテストを自動で行って問題を早く見つける開発方法です。",
+   "reviewed": "a8ca513e9d70d7831fd805d9fd7945a1250bbdf256bf3e51eff5e526ea6459d0",
+   "also": [
+    "継続的インテグレーション",
+    "Continuous Integration"
+   ]
+  },
+  "JSON": {
+   "key": "intro-json",
+   "kana": "じぇいそん",
+   "definition": "データを文字で書き表すための書き方の一つです。作品データ（project.source.json）もこの形式です。",
+   "reviewed": "71f0ce4e0340b875b23ceb2943f2c893c5bce354b89a9ba1366acc061cf80be0",
+   "also": [
+    "JavaScript Object Notation"
+   ]
+  },
+  "識別子": {
+   "key": "intro-identifier",
+   "kana": "しきべつし",
+   "definition": "プログラムの中で、ブロックや変数などを見分けるために付けられた名前や記号です。",
+   "reviewed": "c0c63a0843c3ba37b73aafa0c9ab0fdac396310d7ca08bf05bd55d4a7914e33b"
+  },
+  "実行画面": {
+   "key": "intro-run-screen",
+   "kana": "じっこうがめん",
+   "definition": "作品を動かして表示する画面（ステージ）です。",
+   "reviewed": "714536855929ba90742c16b21f5dfa48fe8066514f22b48bf8bc65f165ab3fa3"
+  },
+  "初期値": {
+   "key": "intro-initial-value",
+   "kana": "しょきち",
+   "definition": "変数や設定に最初に入っている値です。たとえばゲーム開始時の得点を0にします。",
+   "reviewed": "c8fc48747c78bee2ae3e5ccdcee20ec5cdab3cce0763a7074c4f900f3520e65b"
+  },
+  "スカッシュ": {
+   "key": "intro-squash",
+   "kana": "すかっしゅ",
+   "definition": "複数のコミットの変更をまとめて、一つの新しいコミットにすることです。",
+   "reviewed": "75236112d87f5bd72b68c9bf87d76a1b565a1bcfb350577a1989658fe07b6991"
+  },
+  "スクリプト": {
+   "key": "intro-script",
+   "kana": "すくりぷと",
+   "definition": "つながったひとかたまりのブロックの列です。コードはいくつかのスクリプトでできています。",
+   "reviewed": "38a69e5bd45514a573d9e83f9c5ef28f59ff74acd67b68d359fa405dd91cee58"
+  },
+  "ステージ（作品）": {
+   "key": "intro-scratch-stage",
+   "kana": "すてーじ",
+   "definition": "作品が動いて表示される舞台の領域です。背景を持ち、スプライトはこの上で動きます。",
+   "reviewed": "7e72b3caec259e9c4b3420c282cd098f8509fcccb4d6c43203c7097d9412cc93"
+  },
+  "スプライト": {
+   "key": "intro-sprite",
+   "kana": "すぷらいと",
+   "definition": "ステージの上で動くキャラクターや物です。スプライトごとにコードや絵・音を持ちます。",
+   "reviewed": "0e5ac964d12c7ab89f5693884256de7879621d86005cd1a5d560ab2d31f9a90a"
+  },
+  "スプライト変数（スプライト専用の変数）": {
+   "key": "intro-sprite-variable",
+   "kana": "すぷらいとへんすう",
+   "definition": "1つのスプライトだけが使える変数です。クローンはそれぞれ自分の値を持ちます。",
+   "reviewed": "570df0d46be59763717075a2978b471dcddfce93de20cd190da0134f0db6b0eb"
+  },
+  "スレッド": {
+   "key": "intro-thread",
+   "kana": "すれっど",
+   "definition": "同時に動いている処理の流れ1本1本のことです。Scratch では、動いている各スクリプトがこれに当たります。",
+   "reviewed": "35ede9875ef76caa0e3712c2c09987e9ae51dc0c48a34aa929f9028e94c060d5"
+  },
+  "素材": {
+   "key": "intro-asset",
+   "kana": "そざい",
+   "definition": "スプライトやステージが持つ絵（コスチューム・背景）や音のことです。",
+   "reviewed": "4ba0e1f9f72c0f59261b652f65371cc763bb909460b9254bdda807b833d69e12"
+  },
+  "台本": {
+   "key": "intro-lesson-script",
+   "kana": "だいほん",
+   "definition": "どの絵を見せ、誰が何を言い、どの場面に進むかを記したものです。プラとモコの会話も台本で進行します。",
+   "reviewed": "27c301cc4ef1590aca76f8b8765812e31fa995133ba2aad12d6c68f5f8319b31"
+  },
+  "タグ": {
+   "key": "intro-tag",
+   "kana": "たぐ",
+   "definition": "特定のコミットに付ける、v1.0.0のような名札です。",
+   "reviewed": "0f922d10b9452316a9d3de0c26ffe4b2e825b1be065d6f7aa111293ea09c559c"
+  },
+  "追跡": {
+   "key": "intro-tracking",
+   "kana": "ついせき",
+   "definition": "Gitがファイルを管理の対象にしていることです。まだ追跡していないファイルは「未追跡」です。",
+   "reviewed": "bb08a5e623007a4d14c888ff0c0b4e7b594ec4ef7b19997390601f7fbb894b92"
+  },
+  "定義（関数の定義）": {
+   "key": "intro-definition",
+   "kana": "ていぎ",
+   "definition": "関数の名前、受け取る引数、呼び出されたときに実行する処理を決める部分です。",
+   "reviewed": "203724948049effcb15a678ea4ae3aa4fe3d5d3798f84f6cb62270162151f314"
+  },
+  "テスト": {
+   "key": "intro-test",
+   "kana": "てすと",
+   "definition": "条件と操作を決め、実際の結果が期待どおりかを確かめることです。手で試す方法と、自動で検査する方法があります。",
+   "reviewed": "633aee64cb3abf6561a977fe520080e8d774ea3a246e031812dea0145e5a5cb9"
+  },
+  "デバッガー": {
+   "key": "intro-debugger",
+   "kana": "でばっがー",
+   "definition": "作品の実行を途中で一時停止して、処理や変数の値を調べる道具です。",
+   "reviewed": "f5d85f44841d6ffc436f3a4e3586a92151a4f251a1fb8ada78c98fa3879927b4"
+  },
+  "認証": {
+   "key": "intro-authentication",
+   "kana": "にんしょう",
+   "definition": "サービスを使う人が本人かどうかを確かめることです。エディターに操作を許可する手続きは「認可」と呼びます。",
+   "reviewed": "f2e80d32cd4e8e88c6495c202fc92c6b31ceab24c587d33619a14746d47abed4"
+  },
+  "背景": {
+   "key": "intro-backdrop",
+   "kana": "はいけい",
+   "definition": "ステージに表示する絵です。スプライトではなくステージが持つ素材です。",
+   "reviewed": "be5b9fbc4e47ed342090ef936f61fb8874685d00fdc869a112d4640aa49f467f"
+  },
+  "ハットブロック": {
+   "key": "intro-hat-block",
+   "kana": "はっとぶろっく",
+   "definition": "「緑の旗が押されたとき」のように、スクリプトの先頭に置く帽子の形のブロックです。出来事が起きると、そこから処理が始まります。",
+   "reviewed": "fc783daa1260c18063d1b93b584cb79ff9077d5870f7a02ac4b462d1ec81cd31",
+   "also": [
+    "ハット"
+   ]
+  },
+  "早送り（Fast-forward）": {
+   "key": "intro-fast-forward",
+   "kana": "はやおくり",
+   "definition": "今の先端が取り込む先端の祖先であるとき、マージコミットを作らずにブランチの目印を先に進める方法です。",
+   "reviewed": "2f9f87c70a5f14ceed82f56e943ab5b790643b5c040490960e0c7c7f92ad2f34"
+  },
+  "版": {
+   "key": "intro-version",
+   "kana": "はん",
+   "definition": "作品のある時点での状態のことです。",
+   "reviewed": "f1ad8d9e00b236d3d047fc25de4e1137fc5fd4dee76096d41ea70bbfcbb45ff5"
+  },
+  "版名": {
+   "key": "intro-version-name",
+   "kana": "はんめい",
+   "definition": "配布する版を区別するために付ける名前です（例：v1.1.0）。",
+   "reviewed": "e2610c53c86f8ab052d1a802d2dd75cac08e0235f5b64c909194a6d772c9d173"
+  },
+  "PR（プルリクエスト）": {
+   "key": "intro-pull-request",
+   "kana": "ぴーあーる",
+   "definition": "自分の変更を別のブランチに取り込んでほしいと提案し、差分を見ながら相談できるGitHubの仕組みです。",
+   "reviewed": "e82e4655b2a8659d6d600003f96f455d4569fc02c202e8192c45a1f7eff677a5",
+   "also": [
+    "ぷるりくえすと",
+    "Pull Request"
+   ]
+  },
+  "引数": {
+   "key": "intro-argument",
+   "kana": "ひきすう",
+   "definition": "関数やブロックに渡す値のことです。定義側の受け取り口を仮引数、呼び出すときに渡す値を実引数といいます。",
+   "reviewed": "485c6481643cc4607ceb556e32417f6b429b5a142bde7a4d0e752d2f1db05335"
+  },
+  "フェッチ（fetch）": {
+   "key": "intro-fetch",
+   "kana": "ふぇっち",
+   "definition": "リモートの新しい履歴を手元に取得する操作です。作業中のブランチにはまだ取り込みません。",
+   "reviewed": "c19d4535313d5b02edfafd9e46c781ee3a2df19903b3b74096c773dc079fe79b"
+  },
+  "プッシュ（push）": {
+   "key": "intro-push",
+   "kana": "ぷっしゅ",
+   "definition": "手元のコミットをリモートに送り、共有先のブランチなどを更新する操作です。",
+   "reviewed": "6dbb918854131c19c3b825e9dea1816ff80e78b920494b8b421ea8cba4a089e9"
+  },
+  "ブランチ": {
+   "key": "intro-branch",
+   "kana": "ぶらんち",
+   "definition": "Gitで作業の流れに付ける名前です。先端のコミットを指します。別の案を試すときに作業の流れを分けられます。",
+   "reviewed": "d45ed75537a7db93977180f18edfdcabe93165cde89cc987db73c0be37b8872d"
+  },
+  "プル（pull）": {
+   "key": "intro-pull",
+   "kana": "ぷる",
+   "definition": "リモートから履歴を取得し、手元のブランチに変更を取り込む操作です。",
+   "reviewed": "d4624946ed6ad5a907abc4eaaf8edf8b2433580b1e0abbf6336818751cf0d3f1"
+  },
+  "プレイヤー": {
+   "key": "intro-player",
+   "kana": "ぷれいやー",
+   "definition": "作品を編集せずに実行だけする画面です。",
+   "reviewed": "e198ac9dd1780db9610909da94856e660f2db62f5d18d13bed98c35bffe900c4"
+  },
+  "ブレークポイント": {
+   "key": "intro-breakpoint",
+   "kana": "ぶれーくぽいんと",
+   "definition": "実行がそのブロックに来たら一時停止するよう付けておく印です。",
+   "reviewed": "2a08c15a003d1b55f28be3e3082cf9a08ee6835b215a35602ab6319e1f5e376d"
+  },
+  "フレーム（実行の単位）": {
+   "key": "intro-frame",
+   "kana": "ふれーむ",
+   "definition": "作品を動かす処理の1回分です。テストの時間切れはこの回数で決まります。",
+   "reviewed": "82606d2779e0dabb2493d1069e295ec6ca24ce77a6af452940b8aec7528cba12",
+   "also": [
+    "frame"
+   ]
+  },
+  "ブロック": {
+   "key": "intro-block",
+   "kana": "ぶろっく",
+   "definition": "命令を表す部品です。組み合わせてコードを作ります。",
+   "reviewed": "183f6c835b6a9b7465b2c48925ac117b22f6e8a886b10f348ef68365e0286a06"
+  },
+  "ペアプログラミング": {
+   "key": "intro-pair-programming",
+   "kana": "ぺあぷろぐらみんぐ",
+   "definition": "二人で役割を分けて一つのプログラムを作る方法です。操作する人と、手順を確認しながら提案する人が役割を交代します。",
+   "reviewed": "db0b60fe2eec528b4727166e6153813d16b588d82b95143a6b4c2c1d46bd8fd0",
+   "also": [
+    "ペアプロ"
+   ]
+  },
+  "HEAD（ヘッド）": {
+   "key": "intro-head",
+   "kana": "へっど",
+   "definition": "Gitで今の作業位置を示す目印です。通常は現在のブランチを指し、その先のコミットが比較の基準になります。コミットを直接指す場合もあります。",
+   "reviewed": "59de1a84f5e8a7b509620bfa2a2a88f23b66e14e59094d85c8c475d6e02c2ea1"
+  },
+  "変数": {
+   "key": "intro-variable",
+   "kana": "へんすう",
+   "definition": "数や文字などの値に名前を付けて覚えておく場所です。後で値を読み出したり、別の値に変えたりできます。",
+   "reviewed": "39d6fb34bba1e9e5e35f87d32ebf1f83888100dab257e1abf3cdfd3d991fd5a4"
+  },
+  "マージ": {
+   "key": "intro-merge",
+   "kana": "まーじ",
+   "definition": "あるブランチの変更を別のブランチに取り込むことです。",
+   "reviewed": "8453f80d9bd60e4927cfdb4ac8eb25fa26cee880acc0c2ab587b35b74f341b51"
+  },
+  "マージコミット": {
+   "key": "intro-merge-commit",
+   "kana": "まーじこみっと",
+   "definition": "複数のコミットを親に持ち、作業の流れを統合した結果を記録するコミットです。",
+   "reviewed": "5c0e814d3de649576d7a5e7e6500f2a283032f12cda80a5eabd189a624fa9c70"
+  },
+  "マージベース": {
+   "key": "intro-merge-base",
+   "kana": "まーじべーす",
+   "definition": "二つのコミットの共通祖先のうち、マージの基準として選ばれるものです。複数ある場合もあります。",
+   "reviewed": "9ace0015bd5ae350c41e0ade3d17669de49e2bfbe7087e9735d93630e3d0175a"
+  },
+  "緑の旗": {
+   "key": "intro-green-flag",
+   "kana": "みどりのはた",
+   "definition": "作品の実行を始めるボタンです。「緑の旗が押されたとき」のブロックで始まるスクリプトが動き出します。",
+   "reviewed": "296dae0ed122c26d52395825d6fa649a74528a7057fe24eac3d4705615f821f5"
+  },
+  "main（Git）": {
+   "key": "intro-main",
+   "kana": "めいん",
+   "definition": "この講座で基本のブランチに使う名前です。リポジトリによっては別の名前を使います。",
+   "reviewed": "d0a75ef7dcf53e20412c22aba633ecff46ed86058989ef7f43f39ec52eb7ef3e"
+  },
+  "メッセージ": {
+   "key": "intro-message",
+   "kana": "めっせーじ",
+   "definition": "ほかのスクリプトに処理を始めてもらうために送る、名前の付いた合図です。",
+   "reviewed": "8fd095cdbcbaa41cc304bd6a151f7c77e9970ae38aead1ea93d922a970554c3a"
+  },
+  "戻り値": {
+   "key": "intro-return-value",
+   "kana": "もどりち",
+   "definition": "ブロックが処理を終えて返す結果の値です。",
+   "reviewed": "f8de71cae28a19efbf814c3e35d48f12fca1217f55e67dde3d9409b7f06882a0"
+  },
+  "リスト": {
+   "key": "intro-list",
+   "kana": "りすと",
+   "definition": "複数の値を順番に並べてしまっておく入れ物です。",
+   "reviewed": "5df8c94aa2dfede2e6b06b5811b799d95916ba3a78a1afdde5f46a029739da83"
+  },
+  "リポジトリ": {
+   "key": "intro-repository",
+   "kana": "りぽじとり",
+   "definition": "Git で履歴を管理する作品のまとまり（保管場所）です。",
+   "reviewed": "f7773a9275b3f134b037b4d892c98c230514f529b00d8f3cc1d5012d8340c537"
+  },
+  "リモート": {
+   "key": "intro-remote",
+   "kana": "りもーと",
+   "definition": "GitHubなど、手元の端末の外にあるリポジトリのことです。",
+   "reviewed": "3519604860363f6fd37da441d89b184cd30455bfc4d1a8798208daf0d01328d4"
+  },
+  "履歴": {
+   "key": "intro-history",
+   "kana": "りれき",
+   "definition": "作品の過去の版の記録のことです。",
+   "reviewed": "1be4c02c6f21a86cd7d24ab5729210f3738a827d6eba407653bf0d3f322c9d06"
+  },
+  "レビュー": {
+   "key": "intro-review",
+   "kana": "れびゅー",
+   "definition": "変更の目的と内容を確認し、気付いた点を伝えることです。差分やテスト結果を読んだり、作品を動かしたりします。",
+   "reviewed": "d5d50d4f6e5995125365e87ede01caafb5e928cfdc134f84e5d08ca98690bb68"
+  },
+  "ローカル Git（画面）": {
+   "key": "intro-local-git",
+   "kana": "ろーかるぎっと",
+   "definition": "エディターの中で、手元のリポジトリの変更と履歴を確かめ、コミットなどを行うパネルです。",
+   "reviewed": "8560a619ab687058241aaa7913c3c1a9053b8b03d379158de257f068074199b8"
+  },
+  "共通祖先": {
+   "key": "git-common-ancestor",
+   "kana": "きょうつうそせん",
+   "definition": "二つのコミットの両方から親の記録をたどって到達できるコミットです。",
+   "reviewed": "4c75d49eb5df09b026b54ca4197047b26e9fff2b5676c4db85e5350a76508509"
+  },
+  "初期化（Git）": {
+   "key": "git-init",
+   "kana": "しょきか",
+   "definition": "フォルダにGitの管理領域（.git）を作り、履歴を記録できる状態にする準備。初期化しただけでは版はまだ記録されません。",
+   "reviewed": "7d6f78c2ee878fcc6f0bdc3bdc76dac87531b010909021d7f463cdcd45b6c636"
+  },
+  "ステージ（Git）": {
+   "key": "git-stage",
+   "kana": "すてーじ",
+   "definition": "外部Gitで、次のコミットに入れる内容をindexに準備すること。Scratchの「ステージ（実行画面）」とは別の意味です。",
+   "reviewed": "504b2e81cb70d55cc3b1d06f2339ba75db0fb063255f58795cc1bf63fbbacfc7",
+   "also": [
+    "ステージング",
+    "stage"
+   ]
+  },
+  "バージョン管理": {
+   "key": "git-version-control",
+   "kana": "ばーじょんかんり",
+   "definition": "変更を記録して、前の状態と比べたり取り戻したりできるようにする仕組み。Gitはそのための道具です。",
+   "reviewed": "8f269ae8b337ee63a627cd97000d9d5ce6b71bc79cf42c694a25326f2be12fba"
+  },
+  "復元（この版に戻す）": {
+   "key": "git-restore",
+   "kana": "ふくげん",
+   "definition": "過去の版の内容を、今の作品に新しいコミットとして記録し直すこと。過去の版も今までの版も消えません。",
+   "reviewed": "70057a73e249b8f0033c1fe3a1c6c1deb220a5f77c59cf29d135fb85adebb1a2"
+  },
+  "書き込み": {
+   "key": "debugging-write",
+   "kana": "かきこみ",
+   "definition": "変数に値を入れることです。すでにある値を新しい値に変えることを「書き換え」ともいいます。",
+   "reviewed": "418483b4008a41da051af35372ef44a466b9a224e610eb5dec6185e8f782ea49"
+  },
+  "初期化（状態）": {
+   "key": "debugging-initialize",
+   "kana": "しょきか",
+   "definition": "処理を始められるように、変数などを決めた値にそろえること。",
+   "reviewed": "f2964a57e3036c0384ed0b8e69420e3cd4623a03d12563216bfe584650652b0f"
+  },
+  "初期状態": {
+   "key": "debugging-initial-state",
+   "kana": "しょきじょうたい",
+   "definition": "作品を動かし始める時点の様子です。得点、スプライトの位置、背景などをそろえると結果を比べやすくなります。",
+   "reviewed": "f0e77befa83d6e9549eebb8f46d3df3ecf7248696271e5a7a1716b9022c7c2ea"
+  },
+  "並行処理": {
+   "key": "debugging-concurrency",
+   "kana": "へいこうしょり",
+   "definition": "複数の仕事が同じ期間に進むことです。短い時間で交代しながら進む場合も含みます。",
+   "reviewed": "c5d1bdb56f0251f109ff330f7cf8aec230539793b1ba7de1563494ccac7419bc"
+  },
+  "読み取り": {
+   "key": "debugging-read",
+   "kana": "よみとり",
+   "definition": "変数の今の値を取り出して使うこと。読むだけなら中の値は変わらない。",
+   "reviewed": "414030c6737479f6144d7faf1cec1f4c664768e2b4e772262e6af66955087182"
+  },
+  "送って待つ": {
+   "key": "events-broadcast-wait",
+   "kana": "おくってまつ",
+   "definition": "送ったメッセージで始まった処理がすべて終わってから、送り手が次の命令へ進むこと。他の処理は動ける。",
+   "reviewed": "c7ec6fb75096bde6c893e60e4c3e88afaca0c70f8abf5d3cc18729253e0cc6d2"
+  },
+  "状態": {
+   "key": "events-state",
+   "kana": "じょうたい",
+   "definition": "作品や処理が今どうなっているかを表す情報です。試合中か終了後か、得点はいくつかなどを表します。",
+   "reviewed": "164747815b1dbaacc73ab42cad442cc89f349c03ccca80635b564ace5996bac6"
+  },
+  "再利用": {
+   "key": "functions-reuse",
+   "kana": "さいりよう",
+   "definition": "一度作った処理や素材を、別の場面や作品でも使うことです。",
+   "reviewed": "60826bfcf87c8e4d49fd891db012f47a8b070234def3267fd5cfc44ec5868526"
+  },
+  "呼び出し": {
+   "key": "functions-call",
+   "kana": "よびだし",
+   "definition": "定義した仕事を、その名前を使って実行すること。必要な材料もこのときに渡す。",
+   "reviewed": "66bff9aa9646ffe3a64c5176f168f84e9328c27a47aa009ae8e86db4a4f9c236"
+  },
+  "ローカル変数": {
+   "key": "functions-local-variable",
+   "kana": "ろーかるへんすう",
+   "definition": "使える範囲が限られている変数です。この教材では、一つのスプライトだけが使える変数を例にしています。",
+   "reviewed": "89f19552b44f182c34bb5faf1700b857cc339faec30474268f1ae594cb000b5b"
+  },
+  "依存関係": {
+   "key": "remix-dependency",
+   "kana": "いぞんかんけい",
+   "definition": "ある処理や作業を進めるために、ほかの処理の結果や素材などが必要になる関係です。",
+   "reviewed": "21724c0aee084d638d201aa54a49e16cd95304f8034d18bfbe052a57c477643a"
+  },
+  "再現手順": {
+   "key": "remix-reproduce",
+   "kana": "さいげんてじゅん",
+   "definition": "ほかの人も同じ現象を確かめられるように、必要な環境や開始条件、操作の順番を示したものです。",
+   "reviewed": "c783b8ef5358ba9215da90d4fcbc203a74e520e79a10fe51e5c262492a76c24a"
+  },
+  "ライセンス": {
+   "key": "remix-license",
+   "kana": "らいせんす",
+   "definition": "作者などが、何をどんな条件で使ってよいかを示した許可。",
+   "reviewed": "d9ac57f11c18202fb4c23234d7bd3350388ccd6230d8c83dbb93bc3873233d0c"
+  },
+  "観察": {
+   "key": "playtesting-observation",
+   "kana": "かんさつ",
+   "definition": "実際に起きたことを注意して見聞きすることです。作品の動きや、遊ぶ人の操作・発言を確かめます。",
+   "reviewed": "fb3aa978b8ceb65f4c07bfdd1e6dd3f94af0544a63e1dc29f96388a8b4ba4902"
+  },
+  "認証情報": {
+   "key": "distribution-credentials",
+   "kana": "にんしょうじょうほう",
+   "definition": "パスワードやトークンなど、サービスを利用する人の本人確認に使う情報です。配る作品に含めないようにします。",
+   "reviewed": "cc4ecad133875d3d9bc1c5855c45d79bda707f32e01f2b1d17516d32b92e338a"
+  },
+  "id（機能拡張）": {
+   "key": "extension-authoring-id",
+   "kana": "あいでぃー",
+   "definition": "ほかの機能拡張と区別するための名前。表示名を変えても同じ拡張だと識別するために使います。",
+   "reviewed": "b819c87c2ad9e4c82ae7de61321b1a3c117af34e1631d98788df30c628e9034d",
+   "also": [
+    "識別子"
+   ]
+  },
+  "非同期": {
+   "key": "extension-authoring-async",
+   "kana": "ひどうき",
+   "definition": "依頼した処理の完了を待つ間に、ほかの仕事を進められる仕組み。",
+   "reviewed": "476f5394b965c238581e79beac75928dcd3b674e966321eaa929106ff0ae4c00"
+  },
+  "Promise": {
+   "key": "extension-authoring-promise",
+   "kana": "ぷろみす",
+   "definition": "後で処理が成功したときの結果や、失敗したときの理由を受け取るための仕組み。",
+   "reviewed": "4d7fc40800b5f494b5e71c8325ca5aa56090bce8ba8b7506b5b26b930b7139d6"
+  },
+  "AI": {
+   "key": "vibe-coding-ai",
+   "kana": "えーあい",
+   "definition": "人工知能。ここでは言葉で指示を受け、コードや改善案を作る仕組みを指します。",
+   "reviewed": "96280ec98a61810d0f992dedabf181b75cbc42aa64854347f6abc1a0f4e96fbc",
+   "also": [
+    "人工知能"
+   ]
+  },
+  "DSL": {
+   "key": "vibe-coding-dsl",
+   "kana": "でぃーえすえる",
+   "definition": "紙芝居の台本など、特定の目的に合わせて命令や内容を書き表す言語。",
+   "reviewed": "e568b47d3501bff53ba3436ac89dbf1bb9370a719270aff5e330592288f9d66d",
+   "also": [
+    "ドメイン固有言語"
+   ]
+  },
+  "ID（処理の依頼）": {
+   "key": "parallel-id",
+   "kana": "あいでぃー",
+   "definition": "どの依頼に対する結果なのかを見分けるために付ける番号や記号。",
+   "reviewed": "1ac8cfe257c0c516db6780416f4f94a743abe55f872aaed386f35dad3c176f33",
+   "also": [
+    "識別子"
+   ]
+  },
+  "動的割当": {
+   "key": "parallel-dynamic",
+   "kana": "どうてきわりあて",
+   "definition": "処理の進み具合を見ながら、空いた担当に次の仕事を渡す方法です。並列講座の実験では dynamic と表示します。",
+   "reviewed": "a129c3415e7d135c28c49e4d71acbf5a26c594090d5dfeb7dace902dcfa96ca9"
+  },
+  "frame（画面更新の間隔）": {
+   "key": "parallel-frame",
+   "kana": "ふれーむ",
+   "definition": "教材で、画面の更新から次の更新までに最も長くかかった時間の目安。",
+   "reviewed": "9935d2494072862d2f74bdd45688d02e75839a9f7b9e87097e2749a7099e0e7d"
+  },
+  "main（並列処理の比較用）": {
+   "key": "parallel-main",
+   "kana": "めいん",
+   "definition": "教材で、メインスレッドが画像全体をまとめて計算する方式。",
+   "reviewed": "6b363996b93fd579d7af3641c1848c72de10b5875db778e7b420032debe88377"
+  },
+  "パレット（ブロックパレット）": {
+   "key": "intro-palette",
+   "kana": "ぱれっと",
+   "definition": "カテゴリごとに使えるブロックが並ぶ、ブロックを取り出す場所です。",
+   "reviewed": "57d10720e11de86379ddb61dd957a999b2be79d6da4d0a7e120650d84dcf4678"
+  },
+  "受信処理": {
+   "key": "debugging-receiver",
+   "kana": "じゅしんしょり",
+   "definition": "決めたメッセージが届くと始まる処理。同じ合図で複数の採点係が動くこともある。",
+   "reviewed": "dac4e6ba6a4776b8a1efce01f6cad2f57de361dc6021a9bf13f088bc0af8ec47"
+  },
+  "リファクタリング": {
+   "key": "functions-refactor",
+   "kana": "りふぁくたりんぐ",
+   "definition": "外から見える動きを保ったまま、コードの名前や組み立て方を改善すること。",
+   "reviewed": "073b5f2a0f4d0b3b1e91445794dfa8d3d9c3ba9f304cd8e01d9bba997eb1e8a1"
+  },
+  "ブロック定義": {
+   "key": "extension-authoring-custom",
+   "kana": "ぶろっくていぎ",
+   "definition": "作品の中で複数の手順をひとまとめにし、名前を付けて呼び出せるようにする機能。",
+   "reviewed": "ad44275cdfedf52f83c82908ffc500631e114fa46e121d576af987c6c2dd9c21"
+  },
+  "GitHub Actions": {
+   "key": "intro-github-actions",
+   "kana": "ぎっとはぶあくしょんず",
+   "definition": "GitHub上で、pushやプルリクエストなどをきっかけに検査やリリースの処理を自動で動かす機能です。",
+   "reviewed": "b621e0972e0cc08851999c4e1db56c36cfdca505463c5c911639e81f37980031"
+  },
+  "GitHub Pages": {
+   "key": "intro-github-pages",
+   "kana": "ぎっとはぶぺーじず",
+   "definition": "GitHubのリポジトリからWebページを公開するサービスです。",
+   "reviewed": "142f946057f1bda090874c991839dac9daecda8f1ec5d0aeed0c4a927a64ed11"
+  },
+  "YAML": {
+   "key": "intro-yaml",
+   "kana": "やむる",
+   "definition": "設定やデータを、字下げと「名前: 値」の形で書くテキスト形式です。",
+   "reviewed": "e0ae246a48c132c638d5197c867e8a86fde6a295e57b84719fe604ac7df91d2b"
+  },
+  "線形探索": {
+   "key": "algorithms-linear-search",
+   "kana": "せんけいたんさく",
+   "definition": "先頭から順に目的値と照合する探索。",
+   "also": [
+    "linear search"
+   ],
+   "reviewed": "0a63e38951b0c362c2905d46691a652fce6df79e59993fc889a0750c78c1d473"
+  },
+  "二分探索": {
+   "key": "algorithms-binary-search",
+   "kana": "にぶんたんさく",
+   "definition": "整列済みの候補範囲をほぼ半分ずつ除外する探索。",
+   "also": [
+    "binary search"
+   ],
+   "reviewed": "d1f93f37bb7d7fb804c15e37ae5e0d84b8579af1fe4a8f28e7e46db7001ac10e"
+  },
+  "LIFO": {
+   "key": "algorithms-lifo",
+   "kana": "りふぉ",
+   "definition": "後入れ先出し。最後に入れた要素を先に取り出す規則。",
+   "also": [
+    "後入れ先出し",
+    "ライフォ"
+   ],
+   "reviewed": "bd91ee8a5ca65ee18bbabfba954ff6641f2e3180e9c1439fd5be0aad69d5d602"
+  },
+  "キュー": {
+   "key": "parallel-queue",
+   "kana": "きゅー",
+   "definition": "先に追加した要素から取り出す先入れ先出しの構造。並列処理では実行を待つ仕事を入れておく。",
+   "reviewed": "9217637e780a2e714811b0ef1e4d5355ff752eeefa371308eb0e46cecb36c923"
+  },
+  "FIFO": {
+   "key": "algorithms-fifo",
+   "kana": "ふぁいふぉ",
+   "definition": "先入れ先出し。先に入れた要素を先に取り出す規則。",
+   "also": [
+    "先入れ先出し",
+    "ファイフォ"
+   ],
+   "reviewed": "6cf1e19520d7b2fa19a97600eda34ae60a945cb0d5c3ae6076cf626675ba603f"
+  },
+  "幅優先探索": {
+   "key": "algorithms-bfs",
+   "kana": "はばゆうせんたんさく",
+   "definition": "始点に近い層から順に探索する方法。キューを用いる（BFS）。",
+   "also": [
+    "BFS",
+    "びーえふえす"
+   ],
+   "reviewed": "188903e83adebef52e66485c6cf4f14a86092420f0bfda8752e72a4d220f6313"
+  },
+  "深さ優先探索": {
+   "key": "algorithms-dfs",
+   "kana": "ふかさゆうせんたんさく",
+   "definition": "可能な限り深い方向へ探索し、行き止まりで戻る方法。スタックを用いる（DFS）。",
+   "also": [
+    "DFS",
+    "でぃーえふえす"
+   ],
+   "reviewed": "9d7b2d6259d55b3a1e022007615ba559f49da0b690c6a1a23fe2f0ce6552722d"
+  },
+  "マージソート": {
+   "key": "algorithms-merge-sort",
+   "kana": "まーじそーと",
+   "definition": "整列済みの部分列を繰り返し併合して全体を整列する方法。",
+   "also": [
+    "merge sort"
+   ],
+   "reviewed": "9ae32c08c0791f89c209f5c4cb1a9a7ddcf086a77b426f61b175949b004813a9"
+  },
+  "O記法": {
+   "key": "algorithms-big-o",
+   "kana": "おーきほう",
+   "definition": "入力規模が大きくなるときの計算量の増え方の上界を定数倍の違いを除いて表す記法。",
+   "also": [
+    "Big O",
+    "オーダー記法"
+   ],
+   "reviewed": "3608e2edff367976ccfb04153f1eabe9d24c4534630212e87f1a9f8f9409fd32"
+  },
+  "契約": {
+   "key": "functions-contract",
+   "kana": "けいやく",
+   "definition": "どんな入力を受け付け、どんな結果を返し、どの状態を変更するかについて、利用側と作る側で共有する約束です。",
+   "reviewed": "b2a5edd2372268bda01a940f4e35792dba08d8fc86c4dfb3d13e4821e2c94b51"
+  },
+  "回帰テスト": {
+   "key": "vibe-coding-regression",
+   "kana": "かいきてすと",
+   "definition": "変更前に正しく動いていた機能や部品の契約が、変更後も保たれることを確認するテストです。",
+   "reviewed": "798763fb114a3c31ee593190556f9f604bf26c2b23d6c62408e23c9a07a777c2"
+  },
+  "繰り返し": {
+   "key": "refactoring-repeat",
+   "kana": "くりかえし",
+   "definition": "同じ命令のまとまりを指定した回数だけ実行する。",
+   "reviewed": "6f289b72d1ea8d014a81096eab30e5708cb62d89bd599f33e96751013bc6b81e"
+  },
+  "デバッグ": {
+   "key": "vibe-coding-debug",
+   "kana": "でばっぐ",
+   "definition": "不具合を再現し、原因を調べ、修正して再確認すること。",
+   "reviewed": "29203d59832ff2b9a61aab4b8892b0e59f2755659acb8833a3ac6ee3280b71e0"
+  },
+  "実装": {
+   "key": "functions-implementation",
+   "kana": "じっそう",
+   "definition": "設計した動きを実際のプログラムとして組み立てること。",
+   "reviewed": "d8fbcd383307048092c912d510a74736675e10fbce3b5562ddaf0553ee7f58b1"
   }
+ }
 }
