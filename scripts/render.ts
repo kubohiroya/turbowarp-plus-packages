@@ -260,6 +260,43 @@ td.name .pkg .icon svg { width: 100%; height: 100%; display: block; }
 .work-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; font-weight: 400; }
 .work-table .demo-play { white-space: normal; }
 .work-editions li { min-width: 0; }
+/* Course-level recommendations are independent of the catalogue filter. */
+.course-paths { margin: 0 0 24px; padding: 22px; border: 1px solid var(--border); border-radius: 14px; background: var(--panel); box-shadow: var(--shadow); scroll-margin-top: 16px; }
+.course-paths .path-header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.course-paths h2 { font-size: 23px; margin: 0; }
+.course-paths details > summary { cursor: pointer; font-size: 14px; font-weight: 600; margin-top: 10px; }
+.course-paths details > p { color: var(--muted); margin: 8px 0 16px; font-size: 14px; }
+.path-group { border: 1px solid var(--border); border-radius: 10px; padding: 12px; min-width: 0; background: var(--bg); }
+.path-group h3 { font-size: 16px; line-height: 1.4; margin: 0 0 8px; }
+.path-group-note { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
+.path-group-entry, .path-group-evaluate, .path-group-publish { max-width: 720px; margin-inline: auto; }
+.path-group-science { border-top: 3px solid var(--accent); }
+.path-group-development { border-top: 3px solid var(--runtime-edge); }
+.path-group-creative { border-top: 3px solid var(--ok-fg); }
+.path-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 184px), 1fr)); gap: 8px; padding: 0; margin: 0; list-style: none; }
+.path-track .path-cards { grid-template-columns: minmax(0, 1fr); }
+.path-course { min-width: 0; list-style: none; border: 1px solid var(--border); border-radius: 8px; padding: 10px; background: var(--panel); overflow-wrap: anywhere; scroll-margin-top: 20px; }
+.path-course:target { outline: 2px solid var(--accent); outline-offset: 2px; }
+.path-course-link { display: inline-block; font-weight: 650; font-size: 15px; line-height: 1.4; }
+.path-course-link:focus-visible, .path-after a:focus-visible, .path-footer a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.path-after, .path-note { display: block; color: var(--muted); margin-top: 6px; font-size: 12.5px; line-height: 1.5; }
+.path-after a { text-decoration: underline; text-underline-offset: 2px; }
+.path-arrow { text-align: center; font-size: 21px; line-height: 29px; color: var(--accent); font-weight: 600; }
+.path-split-label { margin: 12px 0 0; text-align: center; font-size: 13px; font-weight: 650; color: var(--muted); }
+.path-tracks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.path-track { min-width: 0; }
+.path-footer { border-top: 1px solid var(--border); margin-top: 18px; padding-top: 12px; }
+.path-footer a { font-weight: 600; }
+.path-footer small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 4px; }
+@media (max-width: 700px) {
+  .course-paths { padding: 14px; }
+  .course-paths h2 { font-size: 20px; }
+  .path-tracks { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .path-track .path-arrow { display: none; }
+  .path-tracks { margin-top: 8px; }
+  .path-group { padding: 10px; }
+}
+
 .work-filters summary { cursor: pointer; font-size: 13px; color: var(--muted); }
 .work-filters[open] { flex-basis: 100%; }
 .work-filters > div { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
@@ -1138,6 +1175,105 @@ function workRuntime(demo?: DemoProject | null): string {
   return `<div class="work-description">${t('Published Kamishibai App', '配布版の紙芝居 App')} ${version}</div>`;
 }
 
+type CoursePathText = {en: string; ja: string};
+type CoursePathNode = {id: string; titleEn: string; after: string[]; note?: CoursePathText};
+type CoursePathGroup = {id: string; title: CoursePathText; note?: CoursePathText; courses: CoursePathNode[]};
+type CoursePathData = {schema: number; groups: CoursePathGroup[]};
+
+/** Render the reviewed course-level overview exported by curriculum, not the unit-level routes.
+ *  The dashboard supplies live course URLs and Japanese catalog labels. */
+function coursePathOverview(data: CoursePathData, packages: DashboardPackage[]): string {
+  const order = ['entry', 'foundation', 'science', 'development', 'creative', 'evaluate', 'publish'];
+  if (data.schema !== 1 || !Array.isArray(data.groups) || data.groups.map(g => g.id).join('/') !== order.join('/'))
+    throw new Error('Unsupported curriculum course-paths schema or group order');
+  const catalog = new Map(packages.map(pkg => [pkg.repo.replace(/^turbowarp-plus-guides-/, ''), pkg]));
+  const nodes = new Map<string, CoursePathNode>();
+  const text = (value: CoursePathText) => {
+    if (!value || typeof value.en !== 'string' || !value.en.trim() || typeof value.ja !== 'string' || !value.ja.trim())
+      throw new Error('Course-path labels must be bilingual');
+    return t(esc(value.en), esc(value.ja));
+  };
+  for (const group of data.groups) {
+    if (!Array.isArray(group.courses) || !group.courses.length) throw new Error('Empty course-path group: ' + group.id);
+    for (const node of group.courses) {
+      if (typeof node.id !== 'string' || !/^[a-z0-9-]+$/.test(node.id) || nodes.has(node.id) ||
+          typeof node.titleEn !== 'string' || !node.titleEn.trim() || !Array.isArray(node.after) ||
+          node.after.some(id => typeof id !== 'string') || new Set(node.after).size !== node.after.length)
+        throw new Error('Invalid or duplicate course-path node: ' + node.id);
+      nodes.set(node.id, node);
+    }
+  }
+  const missing = [...catalog.keys()].filter(id => !nodes.has(id));
+  const unexpected = [...nodes.keys()].filter(id => !catalog.has(id));
+  if (missing.length || unexpected.length)
+    throw new Error(`Course-path/catalog mismatch: missing [${missing.join(', ')}], unexpected [${unexpected.join(', ')}]`);
+  for (const node of nodes.values()) for (const prior of node.after) {
+    if (!nodes.has(prior) || prior === node.id) throw new Error(`Invalid course-path recommendation: ${node.id} → ${prior}`);
+  }
+  // Recheck the graph at the integration boundary; never present a circular recommendation.
+  const visiting = new Set<string>(), visited = new Set<string>();
+  const visit = (id: string) => {
+    if (visiting.has(id)) throw new Error('Cyclic course-path recommendation: ' + id);
+    if (visited.has(id)) return;
+    visiting.add(id);
+    for (const prior of nodes.get(id)!.after) visit(prior);
+    visiting.delete(id); visited.add(id);
+  };
+  for (const id of nodes.keys()) visit(id);
+
+  const label = (id: string) => t(esc(nodes.get(id)!.titleEn), esc(catalog.get(id)!.workTitle?.ja ?? catalog.get(id)!.label));
+  const card = (node: CoursePathNode) => {
+    const pkg = catalog.get(node.id)!;
+    const url = publicHttps(pkg.workPageUrl) ??
+      (pkg.pages?.enabled && pkg.pages.live === true ? publicHttps(pkg.pages.url ?? pkg.github?.homepageUrl) : undefined);
+    // Do not invent a link to an unavailable Pages site. The existing course table has its status/source.
+    const link = url ?? '#package-' + pkg.repo;
+    return `<li class="path-course" id="learning-course-${esc(node.id)}">
+      <a class="path-course-link" data-path-course="${esc(node.id)}" href="${esc(link)}">${label(node.id)}</a>
+      ${url ? '' : `<small class="path-note">${t('See course status below', '公開状況は一覧を確認')}</small>`}
+      ${node.after.length ? `<small class="path-after">${t('Suggested first:', '先に学ぶとよい講座：')} ${node.after.map(prior =>
+        `<a href="#learning-course-${esc(prior)}">${label(prior)}</a>`).join(' · ')}</small>` : ''}
+      ${node.note ? `<small class="path-note">${text(node.note)}</small>` : ''}
+    </li>`;
+  };
+  const group = (id: string) => {
+    const g = data.groups.find(g => g.id === id)!;
+    return `<section class="path-group path-group-${id}" data-path-group="${id}" aria-labelledby="path-heading-${id}">
+      <h3 id="path-heading-${id}">${text(g.title)}</h3>
+      ${g.note ? `<p class="path-group-note">${text(g.note)}</p>` : ''}
+      <ul class="path-cards">${g.courses.map(card).join('')}</ul>
+    </section>`;
+  };
+  const arrow = '<div class="path-arrow" aria-hidden="true">↓</div>';
+  return `<section class="course-paths" id="recommended-learning-paths" aria-labelledby="course-path-heading">
+    <header class="path-header">
+      <h2 id="course-path-heading">${t('Recommended learning paths', '推奨学習経路')}</h2>
+      <a href="#category-courses">${t('All courses', '講座一覧へ')}</a>
+    </header>
+    <details class="path-details" open><summary>${t('Show / collapse the map', '流れ図を表示・折りたたむ')}</summary>
+    <p>${t('Start with the skills you need, then choose or combine the three routes. The arrows and suggested earlier courses are recommendations, not mandatory prerequisites.',
+      '必要な基礎を学び、目的に合わせて3つの経路を選択・組み合わせます。矢印や「先に学ぶとよい講座」は推奨順であり、必須の履修条件ではありません。')}</p>
+    ${group('entry')}
+    ${arrow}
+    ${group('foundation')}
+    <div class="path-split-label">${t('Choose or combine routes', '目的に合わせて選択・併用')}</div>
+    <div class="path-tracks">
+      ${['science', 'development', 'creative'].map(id => `<div class="path-track">${arrow}${group(id)}</div>`).join('')}
+    </div>
+    <div class="path-split-label">${t('Apply what you learn to a project', '学んだことを自分の作品に活かす')}</div>
+    ${arrow}
+    ${group('evaluate')}
+    ${arrow}
+    ${group('publish')}
+    </details>
+    <footer class="path-footer">
+      <a href="curriculum/index.html#paths">${t('Unit-level learning paths, teaching plans and curriculum alignment (JA)', '単元別の学習経路・授業設計・教育課程との対応')}</a>
+      <small>${t('The course map is an overview. Curriculum provides detailed unit sequences, assessment and evidence.',
+        'この図は講座全体の案内です。単元の選択、到達目標・評価課題・根拠はカリキュラムで確認できます。')}</small>
+    </footer>
+  </section>`;
+}
+
 function workTable(packages: DashboardPackage[], editorUrl: string, thumbs: ReadonlyMap<string, Thumbnail>): string {
   const repositories = new Set(packages.map(({repo}) => repo));
   const rows = packages.map((pkg) => {
@@ -1923,7 +2059,7 @@ ${packages.map((pkg) => row(pkg, thumbs.get(pkg.repo), editorUrl)).join('\n')}
     return `<nav class="page-nav" aria-label="Dashboard / ダッシュボード">
   ${link('dashboard', 'package', t('Dashboard', 'ダッシュボード'))}
   ${workPages.map(page => link(page.id, page.icon, t(esc(page.title), esc(page.titleJa)), page.packages)).join('\n')}
-  ${courses ? link('curriculum/index', 'courses', t('Learning paths (JA)', '学習経路・教育課程')) : ''}
+  ${courses ? link('curriculum/index', 'courses', t('Unit-level paths & curriculum (JA)', '単元別学習経路・教育課程')) : ''}
   ${courses ? link('glossary', 'courses', t('Course glossary (JA)', '統合用語索引')) : ''}
 </nav>`;
   };
@@ -2028,8 +2164,14 @@ ${report.categories.filter((category) => byCategory.get(category.id)?.length).ma
   // site/index.html is the hand-written entry page; it forwards the dashboard's old bookmarks here.
   await writeFile(join(SITE, 'dashboard.html'), pageHtml(dashboard));
   for (const page of workPages) {
+    // Source is the curriculum snapshot built by the Pages workflow. Standalone local
+    // render/test fixtures may omit it; publication explicitly requires the export.
+    const overviewFile = join(SITE, 'curriculum', 'v1', 'course-paths.json');
+    const recommended = page.id === 'courses' && await exists(overviewFile)
+      ? coursePathOverview(JSON.parse(await readFile(overviewFile, 'utf8')) as CoursePathData, page.packages) : '';
     const list = `<main id="package-list">
 ${freshness}
+${recommended}
 ${toolbar(`<details class="work-filters"><summary>${t('Development filters', '開発情報で絞り込む')}</summary><div>${filters}</div></details>`)}
 <section data-category="${page.id}" id="category-${page.id}" tabindex="-1">
   ${workTable(page.packages, report.site?.demoEditorUrl ?? DEFAULT_DEMO_EDITOR, thumbs)}

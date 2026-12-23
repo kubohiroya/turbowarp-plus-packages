@@ -90,7 +90,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: kubohiroya/turbowarp-plus-curriculum
-          ref: b5dfa64663adc6b19d05220fc2e9d5b5859f1630
+          ref: d816cdfbeadfa09fdc6e03c4fa8fa89d495b7329
           path: _curriculum
           persist-credentials: false
       - uses: actions/setup-python@v5
@@ -99,18 +99,20 @@ jobs:
       - name: Generate static learning paths alongside the glossary
         run: |
           python -m pip install -r _curriculum/requirements.txt
+          python _curriculum/scripts/catalog.py catalog.yaml
           python _curriculum/scripts/site.py
           mkdir -p site/curriculum
           cp -R _curriculum/build/site/. site/curriculum/
 
       - name: Render the dashboard
         run: npm run render
-      - name: Verify published curriculum audit files
+      - name: Verify published curriculum files and course overview
         run: |
-          for file in booking.als v1/development.json v1/development.csv school.html school.js v1/school.json v1/school.csv audit.html audit.js v1/audit.json v1/audit-targets.csv v1/audit-all.csv; do
+          for file in booking.als v1/development.json v1/development.csv school.html school.js v1/school.json v1/school.csv audit.html audit.js v1/audit.json v1/audit-targets.csv v1/audit-all.csv v1/course-paths.json; do
             test -s "site/curriculum/$file"
             cmp "_curriculum/build/site/$file" "site/curriculum/$file"
           done
+          grep -q 'id="recommended-learning-paths"' site/courses.html
 
       - uses: actions/upload-artifact@v7
         with:

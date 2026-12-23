@@ -41,6 +41,10 @@ and Tutorial Works (`courses.html`). Search and filters apply to the current lis
 and dependency diagrams include both collections. Graph links and bookmarks to works in the old
 combined list open the corresponding page.
 
+Tutorial Works also shows a linked overview of recommended learning paths for the published courses. The versioned course-level recommendations are maintained in
+[turbowarp-plus-curriculum](https://github.com/kubohiroya/turbowarp-plus-curriculum)'s `overview/course-paths.json`, exported to
+`site/curriculum/v1/course-paths.json` from the reviewed pinned snapshot. This dashboard checks them against the course catalogue and provides live course links, labels, responsive presentation and filters. Unit-level teaching paths, curriculum alignment and assessment remain in curriculum; the course map is a recommendation, not a prerequisite or coverage claim. Register both course inventories when a new course is published; do not include drafts.
+
 The **Package list** and its table of contents separate
 **Apps & Documentation** (Kamishibai and Other),
 **Editor** (Editor, Editor Extensions and Editor Test Support),
