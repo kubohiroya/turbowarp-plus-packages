@@ -46,10 +46,10 @@ test('join by course and unit ID, keeping unassessed lessons separate',()=>{
   assert.equal(units.length,186);
   assert.equal(new Set(units.map((u:{course:string})=>u.course)).size,15);
   const html:string=renderMap();
-  for(const [status,count] of Object.entries({'対応あり':127,'未確認':14,'未収録':19,'対応未設定':26})){
+  for(const [status,count] of Object.entries({'対応あり':141,'未確認':0,'未収録':0,'対応未設定':45})){
     assert.equal(html.split('data-status="'+status+'"').length-1,count);
   }
-  assert.equal(html.split('data-match="').length-1,149);
+  assert.equal(html.split('data-match="').length-1,163);
   const glossary=render(entries);
   const keys=new Set([...html.matchAll(/data-key="([^"]+)"/g)].map(m=>m[1]));
   assert.equal(keys.size,385);

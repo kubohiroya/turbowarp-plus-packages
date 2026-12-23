@@ -1,5 +1,5 @@
 {
- "revision": "549c6c5df1bff82a68c22c8c44a55e0b1a2ee9c2",
+ "revision": "36f12a2c5343fc9876e2add887fe5f26ff376e8c",
  "items": {
   "j17.SDF": {
    "standard": "j17",
@@ -1308,6 +1308,82 @@
     }
    ]
   },
+  "kamishibai-authoring/block-include": {
+   "title": "第7単元　設定と台本を分ける",
+   "links": []
+  },
+  "kamishibai-authoring/block-macro": {
+   "title": "第8単元　命令のまとまりを作る",
+   "links": []
+  },
+  "kamishibai-authoring/block-variable": {
+   "title": "第9単元　台本の変数で点を覚える",
+   "links": []
+  },
+  "kamishibai-authoring/block-repeat": {
+   "title": "第10単元　回数を決めて繰り返す",
+   "links": []
+  },
+  "kamishibai-authoring/block-click": {
+   "title": "第11単元　クリックで道を選ぶ",
+   "links": []
+  },
+  "kamishibai-authoring/block-pose": {
+   "title": "第12単元　ポーズで物語を進める",
+   "links": []
+  },
+  "kamishibai-authoring/block-condition": {
+   "title": "第13単元　星の数でセリフを変える",
+   "links": []
+  },
+  "kamishibai-authoring/block-choice": {
+   "title": "第14単元　ボタンで行き先を選ぶ",
+   "links": []
+  },
+  "kamishibai-authoring/block-memory": {
+   "title": "第15単元　選んだ道を覚えておく",
+   "links": []
+  },
+  "kamishibai-authoring/block-list": {
+   "title": "第16単元　ヒントを順番に読む",
+   "links": []
+  },
+  "kamishibai-authoring/block-reader": {
+   "title": "第17単元　読み終わるまで待つ",
+   "links": []
+  },
+  "kamishibai-authoring/block-move": {
+   "title": "第18単元　丘を登って夜にする",
+   "links": []
+  },
+  "kamishibai-authoring/block-sound": {
+   "title": "第19単元　音で星の発見を知らせる",
+   "links": []
+  },
+  "kamishibai-authoring/block-sparkle": {
+   "title": "第20単元　星をゆっくり点滅させる",
+   "links": []
+  },
+  "kamishibai-authoring/block-signal": {
+   "title": "第21単元　合図でモコを動かす",
+   "links": []
+  },
+  "kamishibai-authoring/block-faces": {
+   "title": "第22単元　表情と重なりを変える",
+   "links": []
+  },
+  "kamishibai-authoring/block-ending": {
+   "title": "第23単元　表紙とおしまいを作る",
+   "links": []
+  },
+  "kamishibai-authoring/block-language": {
+   "title": "第24単元　日本語と英語で届ける",
+   "links": []
+  },
+  "kamishibai-authoring/block-finale": {
+   "title": "第25単元　総合演習　自分だけの紙芝居",
+   "links": []
+  },
   "pair-programming/pair-programming-roles": {
    "title": "ペアプログラミング：二人で一つの作業",
    "links": [
@@ -1388,79 +1464,177 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：交代でも同じ動きになる例を示す。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/2e6fcac49a49f55fa9b5a6b010d544264701f6f0/story/lessons/parallel-start.k4.yml#L165"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-01.k4.yml#L275"
     }
    ]
   },
   "parallel/parallel-02": {
    "title": "プラが計算するとモコが止まる！",
-   "links": [],
-   "pending": true
+   "links": [
+    {
+     "item": "j17.PD",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：計算時間と画面の更新を分けて説明する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-02.k4.yml#L255"
+    }
+   ]
   },
   "parallel/parallel-03": {
    "title": "少しずつ計算すればいい？",
-   "links": [],
-   "pending": true
+   "links": [
+    {
+     "item": "j17.PD",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：総時間と更新間隔を両方比較する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-03.k4.yml#L255"
+    }
+   ]
   },
   "parallel/parallel-04": {
    "title": "計算を別の人にお願いしよう",
-   "links": [],
-   "pending": true
+   "links": [
+    {
+     "item": "j17.PD",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：準備・通信も含む時間に言及する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-04.k4.yml#L255"
+    }
+   ]
   },
   "parallel/parallel-05": {
    "title": "返事を待つ？ 先に進む？",
-   "links": [],
-   "pending": true
+   "links": [
+    {
+     "item": "j17.PD",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：結果と依頼のIDを照合する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-05.k4.yml#L255"
+    }
+   ]
   },
   "parallel/parallel-06": {
    "title": "4人で絵を描こう",
-   "links": [],
-   "pending": true
+   "links": [
+    {
+     "item": "j17.PD",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：終了行を含めず端数を割り当てる。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-06.k4.yml#L255"
+    }
+   ]
   },
   "parallel/parallel-07": {
    "title": "同じ大きさに分けたのに！",
-   "links": [],
-   "pending": true
+   "links": [
+    {
+     "item": "j17.PD",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：行数と反復回数の違いを指摘する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-07.k4.yml#L254"
+    }
+   ]
   },
   "parallel/parallel-08": {
    "title": "終わった人から次の仕事へ",
-   "links": [],
-   "pending": true
+   "links": [
+    {
+     "item": "j17.PD",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：待ち時間と受け渡し回数の両方を使う。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-08.k4.yml#L254"
+    }
+   ]
   },
   "parallel/parallel-09": {
    "title": "荷物を渡すのにも時間がかかる",
-   "links": [],
-   "pending": true
+   "links": [
+    {
+     "item": "j17.PD",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：移転で元のバッファが切り離されると説明する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-09.k4.yml#L255"
+    }
+   ]
   },
   "parallel/parallel-10": {
    "title": "みんなの答えをひとつにしよう",
-   "links": [],
-   "pending": true
+   "links": [
+    {
+     "item": "j17.PD",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：整数の和とIDの重複・欠落を検査する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-10.k4.yml#L254"
+    }
+   ]
   },
   "parallel/parallel-11": {
    "title": "同じ計算でも速さが違う",
-   "links": [],
-   "pending": true
+   "links": [
+    {
+     "item": "j17.PD",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：初期化を分けて記録する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-11.k4.yml#L254"
+    }
+   ]
   },
   "parallel/parallel-12": {
    "title": "CPUを増やせばどこまで速くなる？",
-   "links": [],
-   "pending": true
+   "links": [
+    {
+     "item": "j17.PD",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：アムダールの法則で理想上限2倍を説明する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-12.k4.yml#L255"
+    }
+   ]
   },
   "parallel/parallel-13": {
    "title": "GPUに計算をお願いしよう",
-   "links": [],
-   "pending": true
+   "links": [
+    {
+     "item": "j17.PD",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：画像外を参照しない条件を書く。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-13.k4.yml#L255"
+    }
+   ]
   },
   "parallel/parallel-14": {
    "title": "GPUが負けることもある？",
-   "links": [],
-   "pending": true
+   "links": [
+    {
+     "item": "j17.PD",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：差分画素と読戻しを含めて説明する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-14.k4.yml#L255"
+    }
+   ]
   },
   "parallel/parallel-15": {
    "title": "最速の作戦を考えよう",
-   "links": [],
-   "pending": true
+   "links": [
+    {
+     "item": "j17.PD",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：正しさ・応答性・時間・端末差で判断する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-15.k4.yml#L255"
+    }
+   ]
   },
   "playtesting/playtesting-question": {
    "title": "プレイテスト：何を知りたい？",

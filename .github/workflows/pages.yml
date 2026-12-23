@@ -86,6 +86,23 @@ jobs:
       - name: Screenshot the published sites
         run: npm run thumbnails
 
+      - name: Check out the reviewed curriculum snapshot
+        uses: actions/checkout@v7
+        with:
+          repository: kubohiroya/turbowarp-plus-curriculum
+          ref: 36f12a2c5343fc9876e2add887fe5f26ff376e8c
+          path: _curriculum
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate static learning paths alongside the glossary
+        run: |
+          python -m pip install -r _curriculum/requirements.txt
+          python _curriculum/scripts/site.py
+          mkdir -p site/curriculum
+          cp -R _curriculum/build/site/. site/curriculum/
+
       - name: Render the dashboard
         run: npm run render
 
