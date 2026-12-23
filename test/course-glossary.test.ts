@@ -93,3 +93,13 @@ test('learning paths use the same revision as the published curriculum',()=>{
     assert.equal(html.split('href="curriculum/#path-'+path.id+'"').length-1,path.lessons.length);
   }
 });
+
+test('both glossary pages carry the family header and its tabs',()=>{
+  for(const [html,here] of [[render(entries),'page'],[renderMap(),'true']] as [string,string][]){
+    assert.equal(html.split('<turbowarp-plus-header ').length,2);
+    assert.ok(html.includes('section="learn"'));
+    for(const tab of ['dashboard.html','kamishibai-works.html','courses.html','curriculum/index.html'])assert.ok(html.includes('<a href="'+tab+'">'),tab);
+    assert.ok(html.includes('<a href="glossary.html" aria-current="'+here+'">'));
+    assert.doesNotMatch(html,/@HERE@|<!--family-->/);
+  }
+});

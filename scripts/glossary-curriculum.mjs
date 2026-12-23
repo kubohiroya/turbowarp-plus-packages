@@ -124,7 +124,7 @@ export function renderMap(entries=compile()){
   }
   const options=o=>Object.entries(o).map(([id,title])=>`<option value="${esc(id)}">${esc(title)}</option>`).join('');
   const groups=Object.entries(labels).map(([id,name])=>`<optgroup label="${name}">${options({[id]:name+' すべて'})}${options(Object.fromEntries(Object.entries(data.items).filter(([,v])=>v.standard===id).map(([k,v])=>[k,v.title])))}</optgroup>`).join('');
-  return read('lessons.html').replace('<!--style-->',()=>read('style.css')).replace('<!--script-->',()=>read('lessons.js'))
+  return read('lessons.html').replace('<!--family-->',()=>read('family.html').replace('@HERE@','true')).replace('<!--style-->',()=>read('style.css')).replace('<!--script-->',()=>read('lessons.js'))
     .replace('<!--paths-->',()=>options(paths)).replace('<!--courses-->',()=>options(groupsByCourse)).replace('<!--standards-->',()=>groups)
     .replace('<!--lessons-->',()=>[...byKey.values()].map(u=>renderUnit(u,data.items)).join('\n'))
     .replace('@REV@',curriculum+'/tree/'+data.revision).replace('@SIZE@',String(units.length));
