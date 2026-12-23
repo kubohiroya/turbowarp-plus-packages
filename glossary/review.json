@@ -659,7 +659,7 @@
       "key": "remix-dependency",
       "kana": "いぞんかんけい",
       "definition": "ある処理や作業を進めるために、ほかの処理の結果や素材などが必要になる関係です。",
-      "reviewed": "3033eb24b1ffeedde418ac35ce5fd8e839682cca57a6e0362de93e7bb90f9cd2"
+      "reviewed": "21724c0aee084d638d201aa54a49e16cd95304f8034d18bfbe052a57c477643a"
     },
     "再現手順": {
       "key": "remix-reproduce",
@@ -875,6 +875,18 @@
         "オーダー記法"
       ],
       "reviewed": "3608e2edff367976ccfb04153f1eabe9d24c4534630212e87f1a9f8f9409fd32"
+    },
+    "契約": {
+      "key": "functions-contract",
+      "kana": "けいやく",
+      "definition": "どんな入力を受け付け、どんな結果を返し、どの状態を変更するかについて、利用側と作る側で共有する約束です。",
+      "reviewed": "b2a5edd2372268bda01a940f4e35792dba08d8fc86c4dfb3d13e4821e2c94b51"
+    },
+    "回帰テスト": {
+      "key": "vibe-coding-regression",
+      "kana": "かいきてすと",
+      "definition": "変更前に正しく動いていた機能や部品の契約が、変更後も保たれることを確認するテストです。",
+      "reviewed": "798763fb114a3c31ee593190556f9f604bf26c2b23d6c62408e23c9a07a777c2"
     }
   }
 }

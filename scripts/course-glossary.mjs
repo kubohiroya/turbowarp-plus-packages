@@ -9,14 +9,14 @@ export const courses={
   intro:'入門・機能ガイド',git:'Git',debugging:'デバッグ',events:'イベント・メッセージ',
   functions:'関数','state-design':'状態設計',remix:'リミックス',playtesting:'プレイテスト',
   distribution:'配布','pair-programming':'ペアプログラミング','extension-authoring':'機能拡張制作',
-  'kamishibai-authoring':'紙芝居制作','vibe-coding':'バイブコーディング',parallel:'並列プログラミング',refactoring:'リファクタリング',algorithms:'アルゴリズムとデータ構造'
+  'kamishibai-authoring':'紙芝居制作','vibe-coding':'バイブコーディング',parallel:'並列プログラミング',refactoring:'リファクタリング',algorithms:'アルゴリズムとデータ構造','component-design':'再利用のための部品づくり'
 };
 export const base=c=>'https://kubohiroya.github.io/turbowarp-plus-guides-'+c+'/';
 const decode=s=>s.replaceAll('&quot;','"').replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&');
 const digest=s=>createHash('sha256').update(s).digest('hex');
 export function extract(course,html){
   const articles=html.split('<article id="term-').slice(1);
-  assert.ok(articles.length && html.includes(articles.length+'語を探しています'),course+' count mismatch');
+  assert.ok(articles.length && (html.includes(articles.length+'語を探しています') || html.includes(articles.length+'語を収録しています')),course+' count mismatch');
   return articles.map(a=>{
     const m=/^([a-z0-9-]+)"><h3>([^<]+) <small>（([^<]+)）<\/small><\/h3><p>([^<]+)<\/p>/.exec(a);
     const first=/href="([^"]+)">(会話で読む|機能ガイドで読む)/.exec(a);
