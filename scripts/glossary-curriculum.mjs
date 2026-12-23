@@ -60,27 +60,51 @@ export function joinLessons(entries,occurrences=json('occurrences.json'),catalog
   return [...units.values()].sort((a,b)=>order.indexOf(a.course)-order.indexOf(b.course)||a.number-b.number);
 }
 
+// Keep index-specific proposals separate from the upstream curriculum.
+export function supplement(units,items,extra=json('supplement.json')){
+  const missing=new Set(units.filter(u=>!u.record?.links.length).map(u=>u.key));
+  assert.deepEqual(new Set(Object.keys(extra)),missing,'対応表の変更に合わせて補足を再確認してください');
+  return units.map(u=>{
+    if(!missing.has(u.key))return u;
+    const row=extra[u.key];
+    const {assessment,evidence,prompt,item,reason,level}=row;
+    assert.equal(row.title,u.title,u.key);
+    assert.ok(assessment?.trim() && evidence.startsWith('https://github.com/kubohiroya/turbowarp-plus-guides-'+u.course+'/blob/'));
+    assert.match(evidence.split('/blob/')[1],/^[0-9a-f]{40}\/story\/(?:course\.tsv|(?:blocks\/)?assessment-checks\.json)#L[1-9]\d*$/);
+    if(prompt){
+      assert.ok(prompt.trim() && !item && u.course==='intro');
+      return {...u,exercise:row};
+    }
+    assert.ok(items[item]?.kind==='area' && reason?.trim() && [1,2].includes(level),u.key);
+    const link={item,level,evidence,status:'candidate',reason:reason+'　評価の観点：'+assessment};
+    return {...u,record:{title:u.title,links:[link]},candidate:true};
+  });
+}
+
 function renderUnit(u,items){
   const links=u.record?.links??[];
-  const status=!u.record?'未収録':links.length?'対応あり':u.record.pending?'未確認':'対応未設定';
+  const status=u.candidate?'対応候補':!u.record?'未収録':links.length?'対応あり':u.record.pending?'未確認':'対応未設定';
   const terms=[...u.terms.values()];
   const criteria=links.map(m=>{
     const it=items[m.item];
     assert.ok(it && it.url.startsWith('https://') && m.evidence.startsWith('https://github.com/'));
-    return `<li data-match="${esc(m.item)} ${it.standard}"><b>${labels[it.standard]} · ${esc(it.title)}</b>　${m.status==='reviewed'?'確認済み':'部分対応'}（${levels[m.level]}）
+    return `<li data-match="${esc(m.item)} ${it.standard}"><b>${labels[it.standard]} · ${esc(it.title)}</b>　${m.status==='candidate'?'索引での対応候補':m.status==='reviewed'?'確認済み':'部分対応'}（${levels[m.level]}）
       <p>${esc(it.summary??'')}${it.summary?'<br>':''}${esc(m.reason)}</p>
       <a href="${esc(m.evidence)}">判定に使った教材 ↗</a>　<a href="${esc(it.url)}">${esc(it.locator)} ↗</a></li>`;
   }).join('');
+  const exercise=u.exercise && `<details><summary>対応未設定 · 確認課題と追加の問い</summary>
+    <p><a href="${esc(u.exercise.evidence)}">教材の確認課題 ↗</a>　${esc(u.exercise.assessment)}</p>
+    <p><b>追加の問い（提案）</b>　${esc(u.exercise.prompt)}</p></details>`;
   const tags=terms.map(t=>`<span class="pair" data-key="${esc(t.key)}" data-name="${esc([t.name,t.kana,...t.aliases].join(' '))}"><a href="glossary.html#term-${esc(t.key)}">${esc(t.name)}</a><a class="speech" aria-label="${esc(t.name)}が登場する会話" href="${esc(t.href)}">会話 ↗</a></span>`).join('');
   return `<article id="lesson-${u.key.replace('/','--')}" data-course="${u.course}" data-items="${links.flatMap(l=>[l.item,items[l.item].standard]).join(' ')}" data-status="${status}">
     <small>${courses[u.course]}　／　第${u.number}単元</small><h3>${esc(u.title.replace(/^第\d+単元\s*/,''))}</h3>
     <div class="tags">${tags}</div>
-    ${links.length?'<details><summary>単元に関連する基準と根拠</summary><ul>'+criteria+'</ul></details>':'<p class="aliases">'+status+' · '+(!u.record?'この単元は参照した対応表に含まれていません。':u.record.pending?'参照版では台本と評価課題の再確認が必要です。':'参照版では基準との対応が設定されていません。')+'</p>'}
+    ${exercise||(links.length?'<details><summary>'+(u.candidate?'索引での対応候補と根拠':'単元に関連する基準と根拠')+'</summary><ul>'+criteria+'</ul></details>':'<p class="aliases">'+status+' · '+(!u.record?'この単元は参照した対応表に含まれていません。':u.record.pending?'参照版では台本と評価課題の再確認が必要です。':'参照版では基準との対応が設定されていません。')+'</p>')}
   </article>`;
 }
 export function renderMap(entries=compile()){
   const data=json('curriculum.json');
-  const units=joinLessons(entries);
+  const units=supplement(joinLessons(entries),data.items);
   const options=o=>Object.entries(o).map(([id,title])=>`<option value="${esc(id)}">${esc(title)}</option>`).join('');
   const groups=Object.entries(labels).map(([id,name])=>`<optgroup label="${name}">${options({[id]:name+' すべて'})}${options(Object.fromEntries(Object.entries(data.items).filter(([,v])=>v.standard===id).map(([k,v])=>[k,v.title])))}</optgroup>`).join('');
   return read('lessons.html').replace('<!--style-->',()=>read('style.css')).replace('<!--script-->',()=>read('lessons.js'))

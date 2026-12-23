@@ -73,7 +73,8 @@ test('dashboard separates runnable extensions, support and forks without losing 
     assert.ok(repos('use').includes('teachable-machine-training'));
     assert.ok(repos('extensions').includes('turbowarp-teachable-machine'));
     assert.equal(repos('extensions').length, 42);
-    assert.equal(repos('infrastructure').length, 14);
+    assert.equal(repos('infrastructure').length, 15);
+    assert.ok(repos('infrastructure').includes('turbowarp-plus-curriculum'));
     assert.equal(repos('forks').length, 5);
     for (const repo of ['turbowarp-title-menu', 'turbowarp-runtime-expression', 'turbowarp-named-data',
       'turbowarp-named-functions', 'turbowarp-jotai-adapter', 'turbowarp-react-islands', 'turbowarp-diagnostic-overlay']) {
