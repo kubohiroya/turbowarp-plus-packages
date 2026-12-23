@@ -40,7 +40,17 @@ test('course-level flow uses the published snapshot, shows each course exactly o
     const page = await readFile(join(root, 'site/courses.html'), 'utf8');
     assert.match(page, /id="recommended-learning-paths"/);
     assert.match(page, /推奨学習経路/);
-    assert.match(page, /Recommended learning paths/);
+    assert.match(page, /Recommended learning paths \(7 courses\)/);
+    assert.match(page, /7講座の推奨学習経路/);
+    // The two branches both start at the introduction; creative work does not
+    // sit underneath the foundation or require either specialization.
+    const foundationLane = page.indexOf('class="path-lane path-lane-foundation" data-path-start="intro"');
+    const creativeLane = page.indexOf('class="path-lane path-lane-creative" data-path-start="intro"');
+    assert.ok(foundationLane >= 0 && creativeLane > foundationLane);
+    assert.ok(page.indexOf('data-path-group="foundation"') > foundationLane);
+    assert.ok(page.indexOf('data-path-group="development"') < creativeLane);
+    assert.ok(page.indexOf('data-path-group="creative"') > creativeLane);
+    assert.ok(page.indexOf('data-path-group="evaluate"') > creativeLane);
     assert.match(page, /href="curriculum\/index.html#paths"/);
     assert.match(page, /href="#category-courses"/);
     for (const [i, id] of ids.entries()) {
@@ -53,6 +63,28 @@ test('course-level flow uses the published snapshot, shows each course exactly o
     assert.doesNotMatch(await readFile(join(root, 'site/dashboard.html'), 'utf8'), /id="recommended-learning-paths"/);
     assert.ok(page.indexOf('id="recommended-learning-paths"') < page.indexOf('id="q"'));
     assert.ok(!page.match(/<section class="course-paths"[^>]*data-category=/));
+
+    // The count and within-group levels must follow the snapshot, not a fixed
+    // course count or source array order. A new design course can appear before
+    // another development course that recommends it.
+    const expanded = route();
+    const component = 'component-design';
+    expanded.groups[3]!.courses[0]!.after = [component];
+    expanded.groups[3]!.courses.push({id: component, titleEn: 'Reusable components', after: ['functions']});
+    report.packages.push({repo: repo(component), label: '再利用のための部品づくり', category: 'courses',
+      note: null, errors: [], pages: {enabled: true, live: true, url: 'https://example.test/component/'}});
+    await writeFile(join(root, 'data/dashboard.json'), JSON.stringify(report));
+    await setData(expanded);
+    const expandedRun = render();
+    assert.equal(expandedRun.status, 0, expandedRun.stderr);
+    const expandedPage = await readFile(join(root, 'site/courses.html'), 'utf8');
+    assert.match(expandedPage, /8講座の推奨学習経路/);
+    const development = expandedPage.slice(expandedPage.indexOf('data-path-group="development"'),
+      expandedPage.indexOf('data-path-group="creative"'));
+    assert.match(development, /data-path-level="0"[\s\S]*data-path-course="component-design"[\s\S]*data-path-level="1"[\s\S]*data-path-course="git"/);
+    assert.match(development, /href="#learning-course-component-design"/);
+    report.packages.pop();
+    await writeFile(join(root, 'data/dashboard.json'), JSON.stringify(report));
 
     // Drift and malformed recommendations must fail, not silently hide a newly published lecture.
     const stale = route();
