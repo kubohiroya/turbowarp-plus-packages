@@ -40,3 +40,11 @@ li.selected{border-left:3px solid var(--accent);padding-left:.7rem}
 .top{position:fixed;bottom:.8rem;right:1rem;border:1px solid var(--line);border-radius:2rem;padding:.4rem 1rem;font-size:.85rem;text-decoration:none}
 #empty,footer{margin-top:2rem}
 @media(max-width:820px){form{grid-template-columns:1fr auto;gap:.6rem}label:not(.multi){grid-column:1/-1}.rows a{min-width:16%}}
+.map .summary{margin:1rem 0}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
+.pair{display:inline-flex;align-items:center;max-width:100%;background:var(--soft);border-radius:.65rem;font-size:.94rem}
+.pair a{padding:.45rem .65rem}
+.pair .speech{flex-shrink:0;font-size:.84rem;border-left:1px solid var(--line)}
+.pair.hit{box-shadow:inset 0 0 0 2px var(--accent);font-weight:bold}
+.map label{min-width:0}
+@media(min-width:821px){.map form{grid-template-columns:1fr 1fr 1.2fr auto}}

@@ -8,7 +8,7 @@ type Entry = {name:string; key:string; items:{course:string;id:string}[]};
 const entries:Entry[] = compile();
 test('all source terms are reachable once, including the feature guide',()=>{
   const refs=entries.flatMap(e=>e.items.map(i=>i.course+'/'+i.id));
-  assert.equal(Object.keys(courses).length,14);
+  assert.equal(Object.keys(courses).length,15);
   assert.equal(refs.length,data.length);
   assert.equal(new Set(refs).size,data.length);
   const html=render(entries);
@@ -37,4 +37,23 @@ test('updates cannot silently change a reviewed definition or lose a course',()=
   assert.throws(()=>compile(data.filter(row=>row[0]!=='git')));
   assert.throws(()=>compile([...data,data[0]]));
   assert.throws(()=>extract('git','<h1>not a glossary</h1>'));
+});
+
+// @ts-expect-error Standalone generator.
+import {joinLessons,renderMap} from '../scripts/glossary-curriculum.mjs';
+test('join by course and unit ID, keeping unassessed lessons separate',()=>{
+  const units=joinLessons(entries);
+  assert.equal(units.length,186);
+  assert.equal(new Set(units.map((u:{course:string})=>u.course)).size,15);
+  const html:string=renderMap();
+  for(const [status,count] of Object.entries({'対応あり':127,'未確認':14,'未収録':19,'対応未設定':26})){
+    assert.equal(html.split('data-status="'+status+'"').length-1,count);
+  }
+  assert.equal(html.split('data-match="').length-1,149);
+  const glossary=render(entries);
+  const keys=new Set([...html.matchAll(/data-key="([^"]+)"/g)].map(m=>m[1]));
+  assert.equal(keys.size,385);
+  assert.deepEqual(keys,new Set([...glossary.matchAll(/glossary-lessons.html\?term=([^"]+)"/g)].map(m=>m[1])));
+  for(const key of keys)assert.ok(glossary.includes('id="term-'+key+'"'));
+  assert.throws(()=>joinLessons(entries,{}));
 });

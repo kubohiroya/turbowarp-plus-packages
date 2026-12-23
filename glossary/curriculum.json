@@ -1,0 +1,2011 @@
+{
+ "revision": "549c6c5df1bff82a68c22c8c44a55e0b1a2ee9c2",
+ "items": {
+  "j17.SDF": {
+   "standard": "j17",
+   "title": "ソフトウェア開発基礎",
+   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/report-180326.pdf#page=4",
+   "kind": "area",
+   "locator": "表1 SDF"
+  },
+  "mext-i-3-i-2": {
+   "standard": "mext-i",
+   "title": "手順の設計と改善",
+   "summary": "目的に合う手順を設計・表現し、実装してその過程を評価し改善する。",
+   "url": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=193",
+   "kind": "thinking-judgement-expression",
+   "locator": "第2章 第10節 第2款 第1 2(3)イ(イ) p.191"
+  },
+  "mext-jhs-d-2-a": {
+   "standard": "mext-jhs-d",
+   "title": "ネットワークと制作",
+   "summary": "ネットワークの構成と情報取得の仕組みを説明し、安全にプログラムを作って動作を確かめ、誤りを直す。",
+   "url": "https://www.mext.go.jp/content/20230120-mxt_kyoiku02-100002604_02.pdf#page=136",
+   "kind": "knowledge-skills",
+   "locator": "第2章 第8節 第2 技術分野 2 D(2)ア p.134"
+  },
+  "mext-ii-4-i-3": {
+   "standard": "mext-ii",
+   "title": "制作過程の改善",
+   "summary": "システムを構成するプログラムを開発し、制作過程を評価して改善する。",
+   "url": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=196",
+   "kind": "thinking-judgement-expression",
+   "locator": "第2章 第10節 第2款 第2 2(4)イ(ウ) p.194"
+  },
+  "j17.HCI": {
+   "standard": "j17",
+   "title": "ヒューマンコンピュータインタラクション",
+   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/report-180326.pdf#page=4",
+   "kind": "area",
+   "locator": "表1 HCI"
+  },
+  "j17.SE": {
+   "standard": "j17",
+   "title": "ソフトウェア工学",
+   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/report-180326.pdf#page=4",
+   "kind": "area",
+   "locator": "表1 SE"
+  },
+  "j17.PD": {
+   "standard": "j17",
+   "title": "並列・分散コンピューティング",
+   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/report-180326.pdf#page=4",
+   "kind": "area",
+   "locator": "表1 PD"
+  },
+  "j17.PBD": {
+   "standard": "j17",
+   "title": "プラットフォーム別開発",
+   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/report-180326.pdf#page=4",
+   "kind": "area",
+   "locator": "表1 PBD"
+  },
+  "mext-jhs-d-1-a": {
+   "standard": "mext-jhs-d",
+   "title": "記録と通信の原理",
+   "summary": "表現・記録・計算・通信の性質を、デジタル化、自動処理、システム化、安全対策と情報モラルに結び付ける。",
+   "url": "https://www.mext.go.jp/content/20230120-mxt_kyoiku02-100002604_02.pdf#page=136",
+   "kind": "knowledge-skills",
+   "locator": "第2章 第8節 第2 技術分野 2 D(1)ア p.134"
+  },
+  "mext-ii-4-a-2": {
+   "standard": "mext-ii",
+   "title": "開発工程と管理",
+   "summary": "設計の表記、設計から実装・試験・運用までの流れとプロジェクト管理を説明する。",
+   "url": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=196",
+   "kind": "knowledge-skills",
+   "locator": "第2章 第10節 第2款 第2 2(4)ア(イ) p.194"
+  },
+  "j17.SP": {
+   "standard": "j17",
+   "title": "社会的課題と専門職実践",
+   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/report-180326.pdf#page=4",
+   "kind": "area",
+   "locator": "表1 SP"
+  },
+  "j17.IAS": {
+   "standard": "j17",
+   "title": "情報保証とセキュリティ",
+   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/report-180326.pdf#page=4",
+   "kind": "area",
+   "locator": "表1 IAS"
+  },
+  "j17.MR": {
+   "standard": "j17",
+   "title": "メディア表現",
+   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/report-180326.pdf#page=4",
+   "kind": "area",
+   "locator": "表1 MR"
+  },
+  "mext-i-2-i-3": {
+   "standard": "mext-i",
+   "title": "伝わり方の改善",
+   "summary": "設計に沿って表現し、受け手への効果を評価して改善する。",
+   "url": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=193",
+   "kind": "thinking-judgement-expression",
+   "locator": "第2章 第10節 第2款 第1 2(2)イ(ウ) p.191"
+  },
+  "mext-i-3-a-2": {
+   "standard": "mext-i",
+   "title": "アルゴリズムの実装",
+   "summary": "手順を表す方法を理解し、コンピュータやネットワークを利用するプログラムを作る。",
+   "url": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=193",
+   "kind": "knowledge-skills",
+   "locator": "第2章 第10節 第2款 第1 2(3)ア(イ) p.191"
+  },
+  "mext-i-1-a-2": {
+   "standard": "mext-i",
+   "title": "社会のルールと安全",
+   "summary": "法制度、情報セキュリティ、個人の責任や情報モラルの必要性を説明する。",
+   "url": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=192",
+   "kind": "knowledge-skills",
+   "locator": "第2章 第10節 第2款 第1 2(1)ア(イ) p.190"
+  },
+  "j17.SDF.development-methods.outcome7": {
+   "standard": "j17",
+   "title": "Development Methods / 到達目標 7",
+   "summary": "処理を手続きに抽象化できる箇所を見つけ、コードを整理する。",
+   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=112",
+   "kind": "outcome",
+   "locator": "BOK p.112 SDF/Development Methods outcome 7"
+  },
+  "j17.SDF.development-methods.outcome8": {
+   "standard": "j17",
+   "title": "Development Methods / 到達目標 8",
+   "summary": "小さなプログラムに複数のテスト手法とデバッグ手法を適用する。",
+   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=112",
+   "kind": "outcome",
+   "locator": "BOK p.112 SDF/Development Methods outcome 8"
+  },
+  "j17.HCI.foundations.outcome5": {
+   "standard": "j17",
+   "title": "Foundations / 到達目標 5",
+   "summary": "既存のアプリケーションで簡単なユーザビリティテストを計画し実施する。",
+   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=32",
+   "kind": "outcome",
+   "locator": "BOK p.32 HCI/Foundations outcome 5"
+  },
+  "j17.SE.tools-and-environments.outcome3": {
+   "standard": "j17",
+   "title": "Tools and Environments / 到達目標 3",
+   "summary": "小規模なチームで管理対象を特定し、ソースの版管理ツールを使う。",
+   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=118",
+   "kind": "outcome",
+   "locator": "BOK p.118 SE/Tools and Environments outcome 3"
+  }
+ },
+ "units": {
+  "debugging/debugging-reproduce": {
+   "title": "デバッグ・テスト：同じ手順で再現する",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 2,
+     "reason": "評価対象：一度の星取得で期待1・実際2となる再現手順を、初期状態から記録する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-debugging/blob/72fa85ce6f92ddba52f0910a1c555cf7d8c1c602/story/lessons/debugging-reproduce.k4.yml#L113"
+    }
+   ]
+  },
+  "debugging/debugging-find": {
+   "title": "デバッグ・テスト：得点を書き換える場所",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：「得点」を検索し、初期化・読み取り・加点の各候補を分類して二重加点の候補を説明する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-debugging/blob/72fa85ce6f92ddba52f0910a1c555cf7d8c1c602/story/lessons/debugging-find.k4.yml#L108"
+    }
+   ]
+  },
+  "debugging/debugging-pause": {
+   "title": "デバッグ・テスト：止めて通り道を見る",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 2,
+     "reason": "評価対象：受信処理A・Bの実行前後の値を記録し、どこで期待値を超えたか示す。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-debugging/blob/72fa85ce6f92ddba52f0910a1c555cf7d8c1c602/story/lessons/debugging-pause.k4.yml#L106"
+    },
+    {
+     "item": "mext-i-3-i-2",
+     "status": "partial",
+     "level": 2,
+     "reason": "評価対象：受信処理A・Bの実行前後の値を記録し、どこで期待値を超えたか示す。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-debugging/blob/72fa85ce6f92ddba52f0910a1c555cf7d8c1c602/story/lessons/debugging-pause.k4.yml#L106"
+    },
+    {
+     "item": "j17.SDF.development-methods.outcome8",
+     "status": "partial",
+     "level": 2,
+     "reason": "一時停止で得点の変化を追い、誤加点の場所を絞る。複数の検査方法を使えるかは回帰テストと合わせて確認する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-debugging/blob/72fa85ce6f92ddba52f0910a1c555cf7d8c1c602/story/lessons/debugging-pause.k4.yml#L106"
+    }
+   ]
+  },
+  "debugging/debugging-repair": {
+   "title": "デバッグ・テスト：一か所だけ直す",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 2,
+     "reason": "評価対象：一か所だけ加点を修正し、同じ再現手順で結果を比較する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-debugging/blob/72fa85ce6f92ddba52f0910a1c555cf7d8c1c602/story/lessons/debugging-repair.k4.yml#L106"
+    },
+    {
+     "item": "mext-jhs-d-2-a",
+     "status": "partial",
+     "level": 2,
+     "reason": "評価対象：一か所だけ加点を修正し、同じ再現手順で結果を比較する。通信を使う作品への適用は未確認。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-debugging/blob/72fa85ce6f92ddba52f0910a1c555cf7d8c1c602/story/lessons/debugging-repair.k4.yml#L106"
+    },
+    {
+     "item": "mext-i-3-i-2",
+     "status": "partial",
+     "level": 2,
+     "reason": "評価対象：一か所だけ加点を修正し、同じ再現手順で結果を比較する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-debugging/blob/72fa85ce6f92ddba52f0910a1c555cf7d8c1c602/story/lessons/debugging-repair.k4.yml#L106"
+    }
+   ]
+  },
+  "debugging/debugging-regression": {
+   "title": "デバッグ・テスト：テストで約束を残す",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 2,
+     "reason": "評価対象：修正前の失敗と修正後の成功を同じ検査で記録し、偶然動いた場合との違いを説明する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-debugging/blob/72fa85ce6f92ddba52f0910a1c555cf7d8c1c602/story/lessons/debugging-regression.k4.yml#L106"
+    },
+    {
+     "item": "mext-ii-4-i-3",
+     "status": "partial",
+     "level": 2,
+     "reason": "評価対象：修正前の失敗と修正後の成功を同じ検査で記録し、偶然動いた場合との違いを説明する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-debugging/blob/72fa85ce6f92ddba52f0910a1c555cf7d8c1c602/story/lessons/debugging-regression.k4.yml#L106"
+    },
+    {
+     "item": "j17.SDF.development-methods.outcome8",
+     "status": "partial",
+     "level": 2,
+     "reason": "同じ検査を修正前後に適用して結果の違いを説明する。検査を自分で選べるかは未評価。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-debugging/blob/72fa85ce6f92ddba52f0910a1c555cf7d8c1c602/story/lessons/debugging-regression.k4.yml#L106"
+    }
+   ]
+  },
+  "debugging/debugging-handoff": {
+   "title": "デバッグ・テスト：直した理由を書き残す",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：原因・修正箇所・確認済み条件・未確認の連続取得を別々に記す。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-debugging/blob/72fa85ce6f92ddba52f0910a1c555cf7d8c1c602/story/lessons/debugging-handoff.k4.yml#L106"
+    }
+   ]
+  },
+  "distribution/distribution-audience": {
+   "title": "配布・発表：誰にどう届ける",
+   "links": [
+    {
+     "item": "j17.HCI",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：想定する受け手の機器・入力方法・利用環境を明記して、最初の入口を一つ選ぶ。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e/story/lessons/distribution-audience.k4.yml#L108"
+    }
+   ]
+  },
+  "distribution/distribution-format": {
+   "title": "配布・発表：配布形式を選ぶ",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：編集用SB3と実行用の形式を使い分け、出力物を開いて星5個の表示を確認する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e/story/lessons/distribution-format.k4.yml#L107"
+    }
+   ]
+  },
+  "distribution/distribution-version": {
+   "title": "配布・発表：配布版を保存する",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：配布するファイル名・版・確認した環境と結果を対応させる。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e/story/lessons/distribution-version.k4.yml#L108"
+    }
+   ]
+  },
+  "distribution/distribution-instructions": {
+   "title": "配布・発表：最初の操作を書く",
+   "links": [
+    {
+     "item": "j17.HCI",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：初めて使う人が最初の成功まで進める手順と終了方法を短く書く。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e/story/lessons/distribution-instructions.k4.yml#L111"
+    }
+   ]
+  },
+  "distribution/distribution-fresh-open": {
+   "title": "配布・発表：新しい状態で開く",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：保存済みファイルから新しく開き直し、作者の編集画面なしで同じ操作ができるか確認する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e/story/lessons/distribution-fresh-open.k4.yml#L106"
+    }
+   ]
+  },
+  "distribution/distribution-showcase": {
+   "title": "配布・発表：発表して改善する",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：発表時の質問・観察・次の改善案を分け、次に変える一つを選ぶ。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e/story/lessons/distribution-showcase.k4.yml#L108"
+    }
+   ]
+  },
+  "events/events-entry": {
+   "title": "イベント・メッセージ：処理の入口を見つける",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：キーの帽子、受信の帽子、クローン開始の帽子を区別し、矢印でつながりを描く。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-events/blob/a5aebf24d1829498bf6ffb523d3bad776f45dadf/story/lessons/events-entry.k4.yml#L108"
+    }
+   ]
+  },
+  "events/events-message": {
+   "title": "イベント・メッセージ：依頼をメッセージで渡す",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：送信名と受信名を一対ずつ照合し、担当する処理を説明する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-events/blob/a5aebf24d1829498bf6ffb523d3bad776f45dadf/story/lessons/events-message.k4.yml#L110"
+    }
+   ]
+  },
+  "events/events-parallel": {
+   "title": "イベント・メッセージ：一緒に動く処理を比べる",
+   "links": [
+    {
+     "item": "j17.PD",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：送って続ける場合と待つ場合の読み取り値を比較し、どちらで待つ必要があるか説明する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-events/blob/a5aebf24d1829498bf6ffb523d3bad776f45dadf/story/lessons/events-parallel.k4.yml#L108"
+    }
+   ]
+  },
+  "events/events-race": {
+   "title": "イベント・メッセージ：終了後も動く理由",
+   "links": [
+    {
+     "item": "j17.PD",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：終了後に星が増える現象を観察し、終了の合図だけでは待機中の処理を止められない理由を書く。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-events/blob/a5aebf24d1829498bf6ffb523d3bad776f45dadf/story/lessons/events-race.k4.yml#L108"
+    }
+   ]
+  },
+  "events/events-guard": {
+   "title": "イベント・メッセージ：進む前に状態を確かめる",
+   "links": [
+    {
+     "item": "j17.PD",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：終了あり・なしの二条件で星の数を比較し、必要な処理は残ったか示す。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-events/blob/a5aebf24d1829498bf6ffb523d3bad776f45dadf/story/lessons/events-guard.k4.yml#L113"
+    }
+   ]
+  },
+  "events/events-ownership": {
+   "title": "イベント・メッセージ：開始と終了の担当",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：二重に開始する場合に、開始・状態更新・星生成のどの係が制御すべきか説明する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-events/blob/a5aebf24d1829498bf6ffb523d3bad776f45dadf/story/lessons/events-ownership.k4.yml#L108"
+    }
+   ]
+  },
+  "extension-authoring/extension-authoring-first": {
+   "title": "拡張づくり：ブロックを増やす",
+   "links": [
+    {
+     "item": "j17.PBD",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：標準ブロックの比較例と追加したあいさつブロックを実行し、両方の結果を記す。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-extension-authoring/blob/4aee184420c412403380e64e420e3e6e1d8811c2/story/lessons/extension-authoring-first.k4.yml#L141"
+    }
+   ]
+  },
+  "extension-authoring/extension-authoring-contract": {
+   "title": "拡張づくり：見た目と処理",
+   "links": [
+    {
+     "item": "j17.PBD",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：宣言のopcode・引数名・実装メソッドの対応を三つ示し、表示だけの変更と契約の変更を区別する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-extension-authoring/blob/4aee184420c412403380e64e420e3e6e1d8811c2/story/lessons/extension-authoring-contract.k4.yml#L141"
+    }
+   ]
+  },
+  "extension-authoring/extension-authoring-arguments": {
+   "title": "拡張づくり：入力と結果",
+   "links": [
+    {
+     "item": "j17.PBD",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：文字列・空欄・数値を入力し、文字列変換の結果を三例記録する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-extension-authoring/blob/4aee184420c412403380e64e420e3e6e1d8811c2/story/lessons/extension-authoring-arguments.k4.yml#L143"
+    }
+   ]
+  },
+  "extension-authoring/extension-authoring-state": {
+   "title": "拡張づくり：状態を持つなら",
+   "links": [
+    {
+     "item": "j17.PBD",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：カウンターを増やす、読む、リセットする順に値を記録し、greetと区別する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-extension-authoring/blob/4aee184420c412403380e64e420e3e6e1d8811c2/story/lessons/extension-authoring-state.k4.yml#L143"
+    }
+   ]
+  },
+  "extension-authoring/extension-authoring-async": {
+   "title": "拡張づくり：待つ処理を作る",
+   "links": [
+    {
+     "item": "j17.PBD",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：待って結果を読む場合と停止する場合を比較し、この例には取消処理がないことを説明する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-extension-authoring/blob/4aee184420c412403380e64e420e3e6e1d8811c2/story/lessons/extension-authoring-async.k4.yml#L143"
+    }
+   ]
+  },
+  "extension-authoring/extension-authoring-share": {
+   "title": "拡張づくり：試す・配る",
+   "links": [
+    {
+     "item": "j17.PBD",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：配布する版、必要権限、動作確認条件、利用条件、未確認項目を受け手向けにまとめる。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-extension-authoring/blob/4aee184420c412403380e64e420e3e6e1d8811c2/story/lessons/extension-authoring-share.k4.yml#L142"
+    },
+    {
+     "item": "mext-jhs-d-1-a",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：配布する版、必要権限、動作確認条件、利用条件、未確認項目を受け手向けにまとめる。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-extension-authoring/blob/4aee184420c412403380e64e420e3e6e1d8811c2/story/lessons/extension-authoring-share.k4.yml#L142"
+    }
+   ]
+  },
+  "functions/functions-role": {
+   "title": "関数：関数の正体",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：Gで星を5個から3個に変え、定義を変えずに結果が3個になる理由を説明する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-functions/blob/99fee08873bee7aa422ac2aa4d0064fe9126e4a1/story/lessons/functions-role.k4.yml#L149"
+    }
+   ]
+  },
+  "functions/functions-inputs": {
+   "title": "関数：引数と戻り値",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 2,
+     "reason": "評価対象：個数3・単価120、個数1、個数0を入力し、料金360・120・0を対応表にする。料金変数を使う仕組みを直接の戻り値と区別する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-functions/blob/99fee08873bee7aa422ac2aa4d0064fe9126e4a1/story/lessons/functions-inputs.k4.yml#L153"
+    }
+   ]
+  },
+  "functions/functions-cohesion": {
+   "title": "関数：どう分ける？",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：個数を5のまま間隔だけ変え、並べ方の定義と呼び出し側の役割を説明する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-functions/blob/99fee08873bee7aa422ac2aa4d0064fe9126e4a1/story/lessons/functions-cohesion.k4.yml#L142"
+    }
+   ]
+  },
+  "functions/functions-effects": {
+   "title": "関数：副作用と状態",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：料金と点数の値を記録し、計算結果を受け渡す変更と別の状態を更新する変更を区別する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-functions/blob/99fee08873bee7aa422ac2aa4d0064fe9126e4a1/story/lessons/functions-effects.k4.yml#L146"
+    }
+   ]
+  },
+  "functions/functions-testing": {
+   "title": "関数：どう確かめる？",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 2,
+     "reason": "評価対象：定義を変えたときTが不一致になること、戻したとき一致することを表にする。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-functions/blob/99fee08873bee7aa422ac2aa4d0064fe9126e4a1/story/lessons/functions-testing.k4.yml#L148"
+    }
+   ]
+  },
+  "functions/functions-refactor": {
+   "title": "関数：育てる・直す",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：変更前後の個数・間隔・消える動きを比較し、見た目を変えずに整理できた根拠を書く。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-functions/blob/99fee08873bee7aa422ac2aa4d0064fe9126e4a1/story/lessons/functions-refactor.k4.yml#L153"
+    }
+   ]
+  },
+  "git/git-repository": {
+   "title": "Git：Gitって何？ 作品の履歴を作ろう",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：Git有効の練習作品フォルダ、main、コミットなし。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/b437142349057321563998f6050c02cb76baaca6/story/lessons/git-repository.k4.yml#L226"
+    }
+   ]
+  },
+  "git/git-snapshot": {
+   "title": "Git：保存とコミットはどう違う？",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 2,
+     "reason": "評価対象：A=5/60、B=6/60、未送信。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/b437142349057321563998f6050c02cb76baaca6/story/lessons/git-snapshot.k4.yml#L195"
+    }
+   ]
+  },
+  "git/git-diff": {
+   "title": "Git：何が変わったのかな？",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：間隔50と背景変更を未コミットで残す。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/b437142349057321563998f6050c02cb76baaca6/story/lessons/git-diff.k4.yml#L202"
+    }
+   ]
+  },
+  "git/git-stage": {
+   "title": "Git：意味のある記録を残そう",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 2,
+     "reason": "評価対象：C=6/50、背景変更は未コミット。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/b437142349057321563998f6050c02cb76baaca6/story/lessons/git-stage.k4.yml#L194"
+    }
+   ]
+  },
+  "git/git-history": {
+   "title": "Git：昨日のコードを読んでみよう",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：HEADと作業ツリーを変えずにB/Cを比較。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/b437142349057321563998f6050c02cb76baaca6/story/lessons/git-history.k4.yml#L192"
+    }
+   ]
+  },
+  "git/git-history-intro": {
+   "title": "Git：昨日の作品を実行して取り戻そう",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：Cの後にR=5/60を作成、A・B・Cを保持。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/b437142349057321563998f6050c02cb76baaca6/story/lessons/git-history-intro.k4.yml#L184"
+    }
+   ]
+  },
+  "git/git-recovery": {
+   "title": "Git：間違えたらどうしよう？ 安全な復元",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 2,
+     "reason": "評価対象：Cの後にR=6/60を作成、過去履歴保持。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/b437142349057321563998f6050c02cb76baaca6/story/lessons/git-recovery.k4.yml#L190"
+    }
+   ]
+  },
+  "git/git-branch": {
+   "title": "Git：作品の未来を枝分かれさせよう",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 2,
+     "reason": "評価対象：main=E（説明変更）、experiment=D（6/50）。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/b437142349057321563998f6050c02cb76baaca6/story/lessons/git-branch.k4.yml#L189"
+    }
+   ]
+  },
+  "git/git-merge": {
+   "title": "Git：二つの未来を一つにしよう",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 2,
+     "reason": "評価対象：mainがDまたは統合Mを指す。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/b437142349057321563998f6050c02cb76baaca6/story/lessons/git-merge.k4.yml#L200"
+    }
+   ]
+  },
+  "git/git-conflict": {
+   "title": "Git：二つの変更がぶつかった！",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：合意した7個で解消、または安全に中止。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/b437142349057321563998f6050c02cb76baaca6/story/lessons/git-conflict.k4.yml#L191"
+    }
+   ]
+  },
+  "git/git-clone": {
+   "title": "Git：離れていても同じ作品を作る",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：プラ・モコの別々のコピーがBを持つ。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/b437142349057321563998f6050c02cb76baaca6/story/lessons/git-clone.k4.yml#L190"
+    }
+   ]
+  },
+  "git/git-remote": {
+   "title": "Git：仲間に変更を届けよう",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：送信・取得・取り込み後の版を各コピーで確認。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/b437142349057321563998f6050c02cb76baaca6/story/lessons/git-remote.k4.yml#L190"
+    }
+   ]
+  },
+  "git/git-pr-review": {
+   "title": "Git：変更を提案して相談しよう",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：レビューコメントと修正・再レビューの記録。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/b437142349057321563998f6050c02cb76baaca6/story/lessons/git-pr-review.k4.yml#L191"
+    },
+    {
+     "item": "mext-ii-4-a-2",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：レビューコメントと修正・再レビューの記録。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/b437142349057321563998f6050c02cb76baaca6/story/lessons/git-pr-review.k4.yml#L191"
+    },
+    {
+     "item": "j17.SE.tools-and-environments.outcome3",
+     "status": "partial",
+     "level": 2,
+     "reason": "共同作業でレビューと再確認を記録する。GitHubの利用権限と相手が必要。構成管理対象の選定は別途確認する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/b437142349057321563998f6050c02cb76baaca6/story/lessons/git-pr-review.k4.yml#L191"
+    }
+   ]
+  },
+  "git/git-pr-merge": {
+   "title": "Git：完成した変更を取り込もう",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：マージ済み、両コピーのmainと作品が一致。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/b437142349057321563998f6050c02cb76baaca6/story/lessons/git-pr-merge.k4.yml#L189"
+    }
+   ]
+  },
+  "git/git-publish-safely": {
+   "title": "Git：作品を安全に公開しよう",
+   "links": [
+    {
+     "item": "j17.SP",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：公開可否を理由付きで判断。実公開は任意。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/b437142349057321563998f6050c02cb76baaca6/story/lessons/git-publish-safely.k4.yml#L191"
+    }
+   ]
+  },
+  "intro/chapter_01": {
+   "title": "プラとモコと講座の進め方",
+   "links": []
+  },
+  "intro/chapter_02": {
+   "title": "Scratchの作品を開く",
+   "links": []
+  },
+  "intro/chapter_03": {
+   "title": "エディターの画面構成を知る",
+   "links": []
+  },
+  "intro/chapter_04": {
+   "title": "スプライト一覧から編集対象を選ぶ",
+   "links": []
+  },
+  "intro/chapter_05": {
+   "title": "実行画面の表示方法を切り替える",
+   "links": []
+  },
+  "intro/chapter_06": {
+   "title": "編集パネルを分割して見比べる",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：横分割した左右のタブで関数の呼び出しと定義を同時に表示し、引数を見比べる。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/00e60dc799082d216ba3c91c9ed1c8e66bdfbe15/story/lessons/chapter_06.k4.yml#L101"
+    }
+   ]
+  },
+  "intro/chapter_07": {
+   "title": "パレットでブロックを検索する",
+   "links": []
+  },
+  "intro/chapter_08": {
+   "title": "パレットの大きさと順序を変える",
+   "links": [
+    {
+     "item": "j17.HCI",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：パレット幅または順序を変え、探すブロックへの到達がどう変わるか比べる。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/00e60dc799082d216ba3c91c9ed1c8e66bdfbe15/story/lessons/chapter_08.k4.yml#L99"
+    }
+   ]
+  },
+  "intro/chapter_09": {
+   "title": "表示するブロックグループを選ぶ",
+   "links": []
+  },
+  "intro/chapter_10": {
+   "title": "長いセリフと数値を入力",
+   "links": []
+  },
+  "intro/chapter_11": {
+   "title": "スクリプトを複数選択して移動する",
+   "links": []
+  },
+  "intro/chapter_12": {
+   "title": "スクリプトを別の対象にコピーする",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：コピー先でスクリプトと変数・メッセージの参照を確認する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/00e60dc799082d216ba3c91c9ed1c8e66bdfbe15/story/lessons/chapter_12.k4.yml#L98"
+    }
+   ]
+  },
+  "intro/chapter_13": {
+   "title": "コードやステージを別の作品で再利用する",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：処理だけを渡す場合と背景や音を渡す場合の書き出し形式を選ぶ。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/00e60dc799082d216ba3c91c9ed1c8e66bdfbe15/story/lessons/chapter_13.k4.yml#L98"
+    }
+   ]
+  },
+  "intro/chapter_14": {
+   "title": "間違えた編集を取り消す",
+   "links": []
+  },
+  "intro/chapter_15": {
+   "title": "ミニマップとズームでコードを見渡す",
+   "links": []
+  },
+  "intro/chapter_16": {
+   "title": "コードとコメントを整える",
+   "links": []
+  },
+  "intro/chapter_17": {
+   "title": "ハットと関数の一覧からコードを開く",
+   "links": []
+  },
+  "intro/chapter_18": {
+   "title": "スクリプトを個別の画面で編集する",
+   "links": []
+  },
+  "intro/chapter_19": {
+   "title": "関数の呼び出し関係を見る",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：関数の呼び出し元と定義の位置を図からたどる。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/00e60dc799082d216ba3c91c9ed1c8e66bdfbe15/story/lessons/chapter_19.k4.yml#L107"
+    }
+   ]
+  },
+  "intro/chapter_20": {
+   "title": "メッセージの送信元と受信先を見る",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：メッセージの送信元と受信先を一組確認する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/00e60dc799082d216ba3c91c9ed1c8e66bdfbe15/story/lessons/chapter_20.k4.yml#L103"
+    }
+   ]
+  },
+  "intro/chapter_21": {
+   "title": "変数とリストの値を見る",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：ステージとスプライトを選んで、変数やリストの所属と現在値を区別して読む。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/00e60dc799082d216ba3c91c9ed1c8e66bdfbe15/story/lessons/chapter_21.k4.yml#L104"
+    }
+   ]
+  },
+  "intro/chapter_22": {
+   "title": "変数やリストを統合する",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：統合の前後で参照先がどう揃うか確認し、練習コピーで検証する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/00e60dc799082d216ba3c91c9ed1c8e66bdfbe15/story/lessons/chapter_22.k4.yml#L102"
+    }
+   ]
+  },
+  "intro/chapter_23": {
+   "title": "変数・リストの共有範囲を変える",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：作品全体とスプライト専用の値を区別し、変更前後の参照範囲を確認する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/00e60dc799082d216ba3c91c9ed1c8e66bdfbe15/story/lessons/chapter_23.k4.yml#L103"
+    }
+   ]
+  },
+  "intro/keyword-search": {
+   "title": "作品全体からのキーワード検索",
+   "links": []
+  },
+  "intro/chapter_25": {
+   "title": "検索結果から選んで文字列を置換する",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：変更対象を一つ選び、選ばなかった検索結果が変わらないか確かめる。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/00e60dc799082d216ba3c91c9ed1c8e66bdfbe15/story/lessons/chapter_25.k4.yml#L99"
+    }
+   ]
+  },
+  "intro/chapter_26": {
+   "title": "コスチュームと音を並べて編集する",
+   "links": []
+  },
+  "intro/chapter_27": {
+   "title": "文字にWebフォントを使う",
+   "links": [
+    {
+     "item": "j17.HCI",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：Webフォントと代替フォントを区別し、表示できない環境の扱いを説明する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/00e60dc799082d216ba3c91c9ed1c8e66bdfbe15/story/lessons/chapter_27.k4.yml#L103"
+    }
+   ]
+  },
+  "intro/chapter_28": {
+   "title": "同梱素材を作品に取り込む",
+   "links": []
+  },
+  "intro/chapter_29": {
+   "title": "機能拡張ライブラリから機能拡張を追加する",
+   "links": []
+  },
+  "intro/chapter_30": {
+   "title": "機能拡張の取得元と実行条件を確認する",
+   "links": [
+    {
+     "item": "j17.IAS",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：機能拡張の出所・読み込み状態・実行条件のどれを確認すべきか説明する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/00e60dc799082d216ba3c91c9ed1c8e66bdfbe15/story/lessons/chapter_30.k4.yml#L98"
+    }
+   ]
+  },
+  "intro/chapter_31": {
+   "title": "フォームで複雑な値を編集する",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：フォームの項目名と型を読み、一つの練習値を変えて確認する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/00e60dc799082d216ba3c91c9ed1c8e66bdfbe15/story/lessons/chapter_31.k4.yml#L97"
+    }
+   ]
+  },
+  "intro/chapter_32": {
+   "title": "作品内文書とコードを並べて編集する",
+   "links": []
+  },
+  "intro/chapter_33": {
+   "title": "素材と場面をプレビューする",
+   "links": []
+  },
+  "intro/chapter_34": {
+   "title": "デバッガーで処理を一時停止して調べる",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：処理を停止した場所とその時点の変数値を対応させて記録する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/00e60dc799082d216ba3c91c9ed1c8e66bdfbe15/story/lessons/chapter_34.k4.yml#L102"
+    }
+   ]
+  },
+  "intro/chapter_35": {
+   "title": "テストで期待する動きを確認する",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：操作・期待する結果・実際の結果を一組のテストとして整理する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/00e60dc799082d216ba3c91c9ed1c8e66bdfbe15/story/lessons/chapter_35.k4.yml#L102"
+    }
+   ]
+  },
+  "intro/chapter_36": {
+   "title": "失敗したテストのコードを直して再実行する",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：失敗から対象ブロックへ移り、変更後に同じ検査をやり直す。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/00e60dc799082d216ba3c91c9ed1c8e66bdfbe15/story/lessons/chapter_36.k4.yml#L97"
+    }
+   ]
+  },
+  "intro/chapter_37": {
+   "title": "保存とコピーを使い分ける",
+   "links": []
+  },
+  "intro/chapter_38": {
+   "title": "復元ポイントから以前の状態に戻る",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：復元前に現在の状態を確認し、練習用の復元ポイントと復元結果を比べる。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/00e60dc799082d216ba3c91c9ed1c8e66bdfbe15/story/lessons/chapter_38.k4.yml#L102"
+    }
+   ]
+  },
+  "intro/chapter_39": {
+   "title": "作品のタイトル・作者・作品概要を設定する",
+   "links": []
+  },
+  "intro/chapter_40": {
+   "title": "作品へのデータの同梱と外部参照を選ぶ",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：機能拡張や素材を同梱する場合と参照する場合の必要環境を説明する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/00e60dc799082d216ba3c91c9ed1c8e66bdfbe15/story/lessons/chapter_40.k4.yml#L101"
+    }
+   ]
+  },
+  "intro/chapter_41": {
+   "title": "作品をSB3やHTMLで配る",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：編集用SB3と遊ぶためのHTMLを区別し、出力物を開く。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/00e60dc799082d216ba3c91c9ed1c8e66bdfbe15/story/lessons/chapter_41.k4.yml#L103"
+    }
+   ]
+  },
+  "intro/chapter_42": {
+   "title": "作品一覧を整理する",
+   "links": []
+  },
+  "intro/chapter_43": {
+   "title": "作品をプロジェクトフォルダで管理する",
+   "links": []
+  },
+  "intro/chapter_44": {
+   "title": "作品フォルダの外部変更を確認する",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：外部変更の確認前にEditorの未保存編集を保護する順序を説明する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/00e60dc799082d216ba3c91c9ed1c8e66bdfbe15/story/lessons/chapter_44.k4.yml#L104"
+    }
+   ]
+  },
+  "intro/chapter_45": {
+   "title": "変更をブロックの差分で読む",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：差分から変更したブロックと値を一つ見つけ、意図と照合する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/00e60dc799082d216ba3c91c9ed1c8e66bdfbe15/story/lessons/chapter_45.k4.yml#L102"
+    }
+   ]
+  },
+  "intro/chapter_46": {
+   "title": "変更を目的ごとにコミットする",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：小さな目的に対応する変更・確認結果・コミットを対応させる。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/00e60dc799082d216ba3c91c9ed1c8e66bdfbe15/story/lessons/chapter_46.k4.yml#L101"
+    }
+   ]
+  },
+  "intro/chapter_47": {
+   "title": "Gitのブランチで別の変更を試す",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：作業ブランチと基準版の違いを確認し、取り込む条件を決める。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/00e60dc799082d216ba3c91c9ed1c8e66bdfbe15/story/lessons/chapter_47.k4.yml#L101"
+    }
+   ]
+  },
+  "intro/chapter_48": {
+   "title": "GitHubに接続して作品を管理する",
+   "links": [
+    {
+     "item": "j17.IAS",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：接続方法と権限を区別する。認証できない場合は図解のみと記録する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/00e60dc799082d216ba3c91c9ed1c8e66bdfbe15/story/lessons/chapter_48.k4.yml#L102"
+    },
+    {
+     "item": "mext-jhs-d-1-a",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：接続方法と権限を区別する。認証できない場合は図解のみと記録する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/00e60dc799082d216ba3c91c9ed1c8e66bdfbe15/story/lessons/chapter_48.k4.yml#L102"
+    }
+   ]
+  },
+  "intro/chapter_49": {
+   "title": "手元とGitHubを同期する",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：fetch・pull・pushが何をどちらへ動かすか説明する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/00e60dc799082d216ba3c91c9ed1c8e66bdfbe15/story/lessons/chapter_49.k4.yml#L105"
+    }
+   ]
+  },
+  "intro/chapter_50": {
+   "title": "PRで変更のレビューを依頼する",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：PRの変更理由とレビューで確かめる差分・動作を示す。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/00e60dc799082d216ba3c91c9ed1c8e66bdfbe15/story/lessons/chapter_50.k4.yml#L102"
+    }
+   ]
+  },
+  "intro/chapter_51": {
+   "title": "PRを確認してマージし、作品に反映する",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：取り込み先・対象の差分・マージ後の確認の順序を説明する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/00e60dc799082d216ba3c91c9ed1c8e66bdfbe15/story/lessons/chapter_51.k4.yml#L102"
+    }
+   ]
+  },
+  "intro/chapter_52": {
+   "title": "作品のリリース版を公開する",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：配布コミット・版名・添付するファイルの対応を確認する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/00e60dc799082d216ba3c91c9ed1c8e66bdfbe15/story/lessons/chapter_52.k4.yml#L101"
+    }
+   ]
+  },
+  "intro/chapter_53": {
+   "title": "とびだすガイドで操作場所を確認する",
+   "links": []
+  },
+  "intro/chapter_54": {
+   "title": "エディター案内ブロックで操作を案内する",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：待つ操作が成立する場合としない場合の案内の進行を比較する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/00e60dc799082d216ba3c91c9ed1c8e66bdfbe15/story/lessons/chapter_54.k4.yml#L104"
+    }
+   ]
+  },
+  "intro/chapter_55": {
+   "title": "AIに作品の修正を相談する",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：AIに渡す修正範囲・変えない条件・確認方法を具体的に書く。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/00e60dc799082d216ba3c91c9ed1c8e66bdfbe15/story/lessons/chapter_55.k4.yml#L105"
+    }
+   ]
+  },
+  "intro/chapter_56": {
+   "title": "機能索引とアドオン設定から機能を探す",
+   "links": []
+  },
+  "kamishibai-authoring/kamishibai-authoring-plan": {
+   "title": "紙芝居をつくる：場面を二つ考える",
+   "links": [
+    {
+     "item": "j17.MR",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：昼のヒント・夜の星と答えの流れを予想し、会話作品と練習作品の役割を区別する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/011cd2d5fbd697ec80c3ef13521adfe871352f7c/story/lessons/kamishibai-authoring-plan.k4.yml#L109"
+    }
+   ]
+  },
+  "kamishibai-authoring/kamishibai-authoring-scene": {
+   "title": "紙芝居をつくる：舞台とセリフを書く",
+   "links": [
+    {
+     "item": "j17.HCI",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：場面の待ち時間を変更し、昼のセリフが読み切れる時間か再生して比べる。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/011cd2d5fbd697ec80c3ef13521adfe871352f7c/story/lessons/kamishibai-authoring-scene.k4.yml#L110"
+    },
+    {
+     "item": "mext-i-2-i-3",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：場面の待ち時間を変更し、昼のセリフが読み切れる時間か再生して比べる。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/011cd2d5fbd697ec80c3ef13521adfe871352f7c/story/lessons/kamishibai-authoring-scene.k4.yml#L110"
+    }
+   ]
+  },
+  "kamishibai-authoring/kamishibai-authoring-assets": {
+   "title": "紙芝居をつくる：画像を指定する",
+   "links": [
+    {
+     "item": "j17.MR",
+     "status": "partial",
+     "level": 2,
+     "reason": "評価対象：夜の背景とプラの素材を見つけ、星の色だけを変更する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/011cd2d5fbd697ec80c3ef13521adfe871352f7c/story/lessons/kamishibai-authoring-assets.k4.yml#L107"
+    }
+   ]
+  },
+  "kamishibai-authoring/kamishibai-authoring-navigate": {
+   "title": "紙芝居をつくる：場面をつなぐ",
+   "links": [
+    {
+     "item": "j17.MR",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：昼から夜への場面遷移、星の色、答えの順序を再生して確認する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/011cd2d5fbd697ec80c3ef13521adfe871352f7c/story/lessons/kamishibai-authoring-navigate.k4.yml#L105"
+    }
+   ]
+  },
+  "kamishibai-authoring/kamishibai-authoring-guide": {
+   "title": "紙芝居をつくる：Editor の中を案内する",
+   "links": [
+    {
+     "item": "j17.MR",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：検索欄を待つ案内の操作と次に進む条件を見本から読み取る。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/011cd2d5fbd697ec80c3ef13521adfe871352f7c/story/lessons/kamishibai-authoring-guide.k4.yml#L106"
+    }
+   ]
+  },
+  "kamishibai-authoring/kamishibai-authoring-finish": {
+   "title": "紙芝居をつくる：書き出して開き直す",
+   "links": [
+    {
+     "item": "j17.MR",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：自分のSB3を別名保存して開き直し、昼のセリフ、夜の星の色、答えの順を確認する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/011cd2d5fbd697ec80c3ef13521adfe871352f7c/story/lessons/kamishibai-authoring-finish.k4.yml#L105"
+    }
+   ]
+  },
+  "pair-programming/pair-programming-roles": {
+   "title": "ペアプログラミング：二人で一つの作業",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：同じ練習コードを使い、ドライバー・ナビゲーター・代表者・接続中の人が何を担当するか説明する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-pair-programming/blob/e216b7e64e299777eed02d6601e278e73dda3003/story/lessons/pair-programming-roles.k4.yml#L142"
+    }
+   ]
+  },
+  "pair-programming/pair-programming-goal": {
+   "title": "ペアプログラミング：確かめられる目標",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：星6個を目標に、変更前の数と期待値、二人で使う確認方法を記録する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-pair-programming/blob/e216b7e64e299777eed02d6601e278e73dda3003/story/lessons/pair-programming-goal.k4.yml#L137"
+    }
+   ]
+  },
+  "pair-programming/pair-programming-talk-edit": {
+   "title": "ペアプログラミング：声に出しながら直す",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：変更箇所を先に説明して相手が確認し、実測が合わない場合に伝える内容を書く。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-pair-programming/blob/e216b7e64e299777eed02d6601e278e73dda3003/story/lessons/pair-programming-talk-edit.k4.yml#L143"
+    }
+   ]
+  },
+  "pair-programming/pair-programming-switch": {
+   "title": "ペアプログラミング：作業の区切りで交代",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：交代前の未記録変更と交代後の担当・ブランチ・再開する作業を確認する。模擬と実接続を区別する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-pair-programming/blob/e216b7e64e299777eed02d6601e278e73dda3003/story/lessons/pair-programming-switch.k4.yml#L139"
+    }
+   ]
+  },
+  "pair-programming/pair-programming-disagree": {
+   "title": "ペアプログラミング：意見が違ったら試す",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：同じ初期状態で二案を試し、同じ基準で比較して採用した理由を書く。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-pair-programming/blob/e216b7e64e299777eed02d6601e278e73dda3003/story/lessons/pair-programming-disagree.k4.yml#L137"
+    }
+   ]
+  },
+  "pair-programming/pair-programming-handoff": {
+   "title": "ペアプログラミング：終わりに確認と記録",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：作業結果・参加者・未確認・共有の可否を引き継ぎメモにする。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-pair-programming/blob/e216b7e64e299777eed02d6601e278e73dda3003/story/lessons/pair-programming-handoff.k4.yml#L135"
+    }
+   ]
+  },
+  "parallel/parallel-01": {
+   "title": "ふたりでやれば2倍速い？",
+   "links": [
+    {
+     "item": "j17.PD",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：交代でも同じ動きになる例を示す。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/2e6fcac49a49f55fa9b5a6b010d544264701f6f0/story/lessons/parallel-start.k4.yml#L165"
+    }
+   ]
+  },
+  "parallel/parallel-02": {
+   "title": "プラが計算するとモコが止まる！",
+   "links": [],
+   "pending": true
+  },
+  "parallel/parallel-03": {
+   "title": "少しずつ計算すればいい？",
+   "links": [],
+   "pending": true
+  },
+  "parallel/parallel-04": {
+   "title": "計算を別の人にお願いしよう",
+   "links": [],
+   "pending": true
+  },
+  "parallel/parallel-05": {
+   "title": "返事を待つ？ 先に進む？",
+   "links": [],
+   "pending": true
+  },
+  "parallel/parallel-06": {
+   "title": "4人で絵を描こう",
+   "links": [],
+   "pending": true
+  },
+  "parallel/parallel-07": {
+   "title": "同じ大きさに分けたのに！",
+   "links": [],
+   "pending": true
+  },
+  "parallel/parallel-08": {
+   "title": "終わった人から次の仕事へ",
+   "links": [],
+   "pending": true
+  },
+  "parallel/parallel-09": {
+   "title": "荷物を渡すのにも時間がかかる",
+   "links": [],
+   "pending": true
+  },
+  "parallel/parallel-10": {
+   "title": "みんなの答えをひとつにしよう",
+   "links": [],
+   "pending": true
+  },
+  "parallel/parallel-11": {
+   "title": "同じ計算でも速さが違う",
+   "links": [],
+   "pending": true
+  },
+  "parallel/parallel-12": {
+   "title": "CPUを増やせばどこまで速くなる？",
+   "links": [],
+   "pending": true
+  },
+  "parallel/parallel-13": {
+   "title": "GPUに計算をお願いしよう",
+   "links": [],
+   "pending": true
+  },
+  "parallel/parallel-14": {
+   "title": "GPUが負けることもある？",
+   "links": [],
+   "pending": true
+  },
+  "parallel/parallel-15": {
+   "title": "最速の作戦を考えよう",
+   "links": [],
+   "pending": true
+  },
+  "playtesting/playtesting-question": {
+   "title": "プレイテスト：何を知りたい？",
+   "links": [
+    {
+     "item": "j17.HCI",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：初めての遊び手の観察で答えられる問いを一つ決め、自己操作確認との違いを説明する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-playtesting/blob/9252df65b4750f72ef45bc8f9fd115868d83eea9/story/lessons/playtesting-question.k4.yml#L108"
+    }
+   ]
+  },
+  "playtesting/playtesting-observe": {
+   "title": "プレイテスト：黙って見てみる",
+   "links": [
+    {
+     "item": "j17.HCI",
+     "status": "partial",
+     "level": 2,
+     "reason": "評価対象：観察した事実と推測した理由を別欄に記録する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-playtesting/blob/9252df65b4750f72ef45bc8f9fd115868d83eea9/story/lessons/playtesting-observe.k4.yml#L111"
+    }
+   ]
+  },
+  "playtesting/playtesting-ask": {
+   "title": "プレイテスト：遊び手の言葉を聞く",
+   "links": [
+    {
+     "item": "j17.HCI",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：誘導しない質問を一つ作り、遊び手の回答と作者の解釈を分ける。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-playtesting/blob/9252df65b4750f72ef45bc8f9fd115868d83eea9/story/lessons/playtesting-ask.k4.yml#L108"
+    }
+   ]
+  },
+  "playtesting/playtesting-change": {
+   "title": "プレイテスト：一度に一つ直す",
+   "links": [
+    {
+     "item": "j17.HCI",
+     "status": "partial",
+     "level": 2,
+     "reason": "評価対象：案内文だけを変え、星の数・間隔・時間が変わらないことを確認する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-playtesting/blob/9252df65b4750f72ef45bc8f9fd115868d83eea9/story/lessons/playtesting-change.k4.yml#L108"
+    },
+    {
+     "item": "mext-i-2-i-3",
+     "status": "partial",
+     "level": 2,
+     "reason": "評価対象：案内文だけを変え、星の数・間隔・時間が変わらないことを確認する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-playtesting/blob/9252df65b4750f72ef45bc8f9fd115868d83eea9/story/lessons/playtesting-change.k4.yml#L108"
+    }
+   ]
+  },
+  "playtesting/playtesting-again": {
+   "title": "プレイテスト：もう一度試してもらう",
+   "links": [
+    {
+     "item": "j17.HCI",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：前後で揃えた条件と実際の反応を比較する。協力者なしなら観察は未実施とする。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-playtesting/blob/9252df65b4750f72ef45bc8f9fd115868d83eea9/story/lessons/playtesting-again.k4.yml#L106"
+    },
+    {
+     "item": "mext-i-2-i-3",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：前後で揃えた条件と実際の反応を比較する。協力者なしなら観察は未実施とする。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-playtesting/blob/9252df65b4750f72ef45bc8f9fd115868d83eea9/story/lessons/playtesting-again.k4.yml#L106"
+    },
+    {
+     "item": "j17.HCI.foundations.outcome5",
+     "status": "partial",
+     "level": 2,
+     "reason": "同一条件で利用者の反応を比較する。協力者がいない場合の自己確認はユーザビリティテストの実施に含めない。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-playtesting/blob/9252df65b4750f72ef45bc8f9fd115868d83eea9/story/lessons/playtesting-again.k4.yml#L106"
+    }
+   ]
+  },
+  "playtesting/playtesting-iterate": {
+   "title": "プレイテスト：次に変えることを決める",
+   "links": [
+    {
+     "item": "j17.HCI",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：試した版、改善できた点、次に残った問い、次の一変更を記録する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-playtesting/blob/9252df65b4750f72ef45bc8f9fd115868d83eea9/story/lessons/playtesting-iterate.k4.yml#L106"
+    }
+   ]
+  },
+  "refactoring/refactoring-baseline": {
+   "title": "リファクタリング：先に確かめ方を用意する",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 2,
+     "reason": "評価対象：整理の前にTで成功を記録し、繰り返しにまとめた後も同じ成功になることと、2回に変えると失敗することを示す。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-refactoring/blob/704f2af96289b2a228ad781a5238bbba56c3ace4/story/lessons/refactoring-baseline.k4.yml#L96"
+    },
+    {
+     "item": "mext-i-3-a-2",
+     "status": "partial",
+     "level": 2,
+     "reason": "評価対象：整理の前にTで成功を記録し、繰り返しにまとめた後も同じ成功になることと、2回に変えると失敗することを示す。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-refactoring/blob/704f2af96289b2a228ad781a5238bbba56c3ace4/story/lessons/refactoring-baseline.k4.yml#L96"
+    },
+    {
+     "item": "mext-ii-4-i-3",
+     "status": "partial",
+     "level": 2,
+     "reason": "評価対象：整理の前にTで成功を記録し、繰り返しにまとめた後も同じ成功になることと、2回に変えると失敗することを示す。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-refactoring/blob/704f2af96289b2a228ad781a5238bbba56c3ace4/story/lessons/refactoring-baseline.k4.yml#L96"
+    }
+   ]
+  },
+  "refactoring/refactoring-rename": {
+   "title": "リファクタリング：名前で意図を伝える",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 2,
+     "reason": "評価対象：名前の変更機能で変数2つとメッセージ1つを改名し、送る・受け取るブロックの表示とTの成功を確かめる。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-refactoring/blob/704f2af96289b2a228ad781a5238bbba56c3ace4/story/lessons/refactoring-rename.k4.yml#L96"
+    }
+   ]
+  },
+  "refactoring/refactoring-extract": {
+   "title": "リファクタリング：かたまりを取り出す",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 2,
+     "reason": "評価対象：「星を1個取る」を定義して2か所を呼び出しに置き換え、使用数2とTの成功を記録する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-refactoring/blob/704f2af96289b2a228ad781a5238bbba56c3ace4/story/lessons/refactoring-extract.k4.yml#L97"
+    },
+    {
+     "item": "mext-i-3-i-2",
+     "status": "partial",
+     "level": 2,
+     "reason": "評価対象：「星を1個取る」を定義して2か所を呼び出しに置き換え、使用数2とTの成功を記録する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-refactoring/blob/704f2af96289b2a228ad781a5238bbba56c3ace4/story/lessons/refactoring-extract.k4.yml#L97"
+    },
+    {
+     "item": "j17.SDF.development-methods.outcome7",
+     "status": "partial",
+     "level": 2,
+     "reason": "重複する処理を定義に抽出し、2か所の呼び出しとテストを確認する。抽出すべき箇所を自分で見つける判断は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-refactoring/blob/704f2af96289b2a228ad781a5238bbba56c3ace4/story/lessons/refactoring-extract.k4.yml#L97"
+    }
+   ]
+  },
+  "refactoring/refactoring-duplicate": {
+   "title": "リファクタリング：まとめる重複・残す重複",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：重複コードの検索で見つけた3つの候補を、まとめるものと残すものに分け、それぞれの理由を説明する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-refactoring/blob/704f2af96289b2a228ad781a5238bbba56c3ace4/story/lessons/refactoring-duplicate.k4.yml#L96"
+    }
+   ]
+  },
+  "refactoring/refactoring-move": {
+   "title": "リファクタリング：持ち主へ移す",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 2,
+     "reason": "評価対象：得点を変えるブロックの数と場所を記録し、採点の処理へ移した後に演出を外してもTが成功することを示す。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-refactoring/blob/704f2af96289b2a228ad781a5238bbba56c3ace4/story/lessons/refactoring-move.k4.yml#L97"
+    }
+   ]
+  },
+  "refactoring/refactoring-steps": {
+   "title": "リファクタリング：小さく記録して進める",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 2,
+     "reason": "評価対象：使われていない処理を確かめて消す変更と、星を20点にする変更を別々に確かめ、変更ごとに記録を残す。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-refactoring/blob/704f2af96289b2a228ad781a5238bbba56c3ace4/story/lessons/refactoring-steps.k4.yml#L96"
+    }
+   ]
+  },
+  "remix/remix-source": {
+   "title": "リミックス：使うものを決める",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：GとHを比べ、再利用したい絵・定義と変えたい引数を分ける。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-remix/blob/cc67b50997aa23c2b8dd9ea919f6c58f65f7677e/story/lessons/remix-source.k4.yml#L110"
+    }
+   ]
+  },
+  "remix/remix-permission": {
+   "title": "リミックス：出典を確かめる",
+   "links": [
+    {
+     "item": "j17.SP",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：コードと画像の出典・利用条件・自分の変更を別々に確認する。不明な条件は許可済みにしない。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-remix/blob/cc67b50997aa23c2b8dd9ea919f6c58f65f7677e/story/lessons/remix-permission.k4.yml#L108"
+    },
+    {
+     "item": "mext-i-1-a-2",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：コードと画像の出典・利用条件・自分の変更を別々に確認する。不明な条件は許可済みにしない。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-remix/blob/cc67b50997aa23c2b8dd9ea919f6c58f65f7677e/story/lessons/remix-permission.k4.yml#L108"
+    }
+   ]
+  },
+  "remix/remix-dependencies": {
+   "title": "リミックス：つながりを探す",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：移す処理が使う変数・素材・メッセージ・拡張を点検表にする。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-remix/blob/cc67b50997aa23c2b8dd9ea919f6c58f65f7677e/story/lessons/remix-dependencies.k4.yml#L110"
+    }
+   ]
+  },
+  "remix/remix-transfer": {
+   "title": "リミックス：小さく移す",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：コピー先で元の動作と他のスプライトへの影響を確認する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-remix/blob/cc67b50997aa23c2b8dd9ea919f6c58f65f7677e/story/lessons/remix-transfer.k4.yml#L106"
+    }
+   ]
+  },
+  "remix/remix-adapt": {
+   "title": "リミックス：一つ変えて試す",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 2,
+     "reason": "評価対象：Gを基準にHだけを変え、変更した入力と実行結果を記す。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-remix/blob/cc67b50997aa23c2b8dd9ea919f6c58f65f7677e/story/lessons/remix-adapt.k4.yml#L106"
+    }
+   ]
+  },
+  "remix/remix-credit": {
+   "title": "リミックス：次の人へ渡す",
+   "links": [
+    {
+     "item": "j17.SP",
+     "status": "partial",
+     "level": 2,
+     "reason": "評価対象：受け手が再現できる形で出典・条件・変更・環境・最初の操作をまとめる。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-remix/blob/cc67b50997aa23c2b8dd9ea919f6c58f65f7677e/story/lessons/remix-credit.k4.yml#L105"
+    },
+    {
+     "item": "mext-i-1-a-2",
+     "status": "partial",
+     "level": 2,
+     "reason": "評価対象：受け手が再現できる形で出典・条件・変更・環境・最初の操作をまとめる。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-remix/blob/cc67b50997aa23c2b8dd9ea919f6c58f65f7677e/story/lessons/remix-credit.k4.yml#L105"
+    }
+   ]
+  },
+  "state-design/state-design-model": {
+   "title": "変数・リストと状態の設計：値は何を表す？",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：名前・意味・持ち主・初期値の四項目を練習用の値から一つずつ記す。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-state-design/blob/64d0e5a0b4e7516ab991c317c288700f23ac49b9/story/lessons/state-design-model.k4.yml#L108"
+    }
+   ]
+  },
+  "state-design/state-design-scope": {
+   "title": "変数・リストと状態の設計：どの対象が持つか",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：共通の得点と個体の値をどの範囲で持つべきか、他のスプライトが読む場合を説明する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-state-design/blob/64d0e5a0b4e7516ab991c317c288700f23ac49b9/story/lessons/state-design-scope.k4.yml#L108"
+    }
+   ]
+  },
+  "state-design/state-design-lists": {
+   "title": "変数・リストと状態の設計：リストに順番を残す",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：リストの順番と件数を記録し、表示を閉じる操作とRで空にする操作を区別する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-state-design/blob/64d0e5a0b4e7516ab991c317c288700f23ac49b9/story/lessons/state-design-lists.k4.yml#L106"
+    }
+   ]
+  },
+  "state-design/state-design-owners": {
+   "title": "変数・リストと状態の設計：書き換える担当を決める",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：表示側で加点しない理由を、二重更新が起きる場合の例で説明する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-state-design/blob/64d0e5a0b4e7516ab991c317c288700f23ac49b9/story/lessons/state-design-owners.k4.yml#L114"
+    }
+   ]
+  },
+  "state-design/state-design-reset": {
+   "title": "変数・リストと状態の設計：いつ初期化するか",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：新しい試合で戻す値と設定・最高得点など残したい値を分類する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-state-design/blob/64d0e5a0b4e7516ab991c317c288700f23ac49b9/story/lessons/state-design-reset.k4.yml#L106"
+    }
+   ]
+  },
+  "state-design/state-design-clones": {
+   "title": "変数・リストと状態の設計：クローンの個体差を見る",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：親とクローンの寿命を比較し、各クローンが個別に消える理由を説明する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-state-design/blob/64d0e5a0b4e7516ab991c317c288700f23ac49b9/story/lessons/state-design-clones.k4.yml#L106"
+    }
+   ]
+  },
+  "vibe-coding/vibe-intro": {
+   "title": "バイブコーディング：バイブコーディングって何？",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：AI案と手作業の違い、採用の前に動作を確かめる理由を説明する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/blob/855bf0560c8a50f177473dd1b12d31506c7df4e6/story/lessons/vibe-intro.k4.yml#L101"
+    }
+   ]
+  },
+  "vibe-coding/vibe-first-request": {
+   "title": "バイブコーディング：AIにお願いしてみよう",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：目的・対象・値・変えない条件・確認方法を含む指示を書き、差分の採否を決める。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/blob/855bf0560c8a50f177473dd1b12d31506c7df4e6/story/lessons/vibe-first-request.k4.yml#L103"
+    }
+   ]
+  },
+  "vibe-coding/vibe-iterate": {
+   "title": "バイブコーディング：動かして、もっとよくしよう",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：症状・期待・フィードバックを分け、音・得点・移動の観察結果を次の指示に反映する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/blob/855bf0560c8a50f177473dd1b12d31506c7df4e6/story/lessons/vibe-iterate.k4.yml#L92"
+    }
+   ]
+  },
+  "vibe-coding/vibe-project-folder": {
+   "title": "バイブコーディング：AIと作品を共有しよう",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：作品フォルダと未保存編集を区別し、保存・停止・外部変更確認・再読み込みの順を説明する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/blob/855bf0560c8a50f177473dd1b12d31506c7df4e6/story/lessons/vibe-project-folder.k4.yml#L112"
+    }
+   ]
+  },
+  "vibe-coding/vibe-prompt": {
+   "title": "「いい感じに」を言葉にしよう",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 2,
+     "reason": "評価対象：曖昧な要求を完成条件まで具体化し、星取得時の音・拡大・得点と既存条件を検査する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/blob/855bf0560c8a50f177473dd1b12d31506c7df4e6/story/lessons/vibe-prompt.k4.yml#L102"
+    }
+   ]
+  },
+  "vibe-coding/vibe-spec": {
+   "title": "作りたいものを設計しよう",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 2,
+     "reason": "評価対象：状態と境界条件を表にして、仕様に対応する検査を定義する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/blob/855bf0560c8a50f177473dd1b12d31506c7df4e6/story/lessons/vibe-spec.k4.yml#L99"
+    },
+    {
+     "item": "mext-ii-4-a-2",
+     "status": "partial",
+     "level": 2,
+     "reason": "評価対象：状態と境界条件を表にして、仕様に対応する検査を定義する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/blob/855bf0560c8a50f177473dd1b12d31506c7df4e6/story/lessons/vibe-spec.k4.yml#L99"
+    }
+   ]
+  },
+  "vibe-coding/vibe-decompose": {
+   "title": "大きな仕事を小さく分けよう",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：大きな要求を小さなIssueへ分け、依存と一つずつの合格条件を書く。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/blob/855bf0560c8a50f177473dd1b12d31506c7df4e6/story/lessons/vibe-decompose.k4.yml#L100"
+    }
+   ]
+  },
+  "vibe-coding/vibe-rules": {
+   "title": "AIとの約束を決めよう",
+   "links": [
+    {
+     "item": "j17.SP",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：作業範囲・権限・検査・人の承認・秘密保護のルールをまとめる。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/blob/855bf0560c8a50f177473dd1b12d31506c7df4e6/story/lessons/vibe-rules.k4.yml#L93"
+    }
+   ]
+  },
+  "vibe-coding/vibe-review-diff": {
+   "title": "AIが書いたコードを読もう",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：差分の事実・採否の理由・修正要求を分けてレビューする。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/blob/855bf0560c8a50f177473dd1b12d31506c7df4e6/story/lessons/vibe-review-diff.k4.yml#L176"
+    }
+   ]
+  },
+  "vibe-coding/vibe-testing": {
+   "title": "動いているから大丈夫？",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：正常系・境界・回帰と構造検査の違いを示し、未検査の項目を区別する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/blob/855bf0560c8a50f177473dd1b12d31506c7df4e6/story/lessons/vibe-testing.k4.yml#L180"
+    },
+    {
+     "item": "mext-ii-4-a-2",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：正常系・境界・回帰と構造検査の違いを示し、未検査の項目を区別する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/blob/855bf0560c8a50f177473dd1b12d31506c7df4e6/story/lessons/vibe-testing.k4.yml#L180"
+    }
+   ]
+  },
+  "vibe-coding/vibe-restore": {
+   "title": "失敗しても元に戻せる",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：閲覧・分岐・復元・コミットの違いを説明し、人の確認を経て練習版を扱う。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/blob/855bf0560c8a50f177473dd1b12d31506c7df4e6/story/lessons/vibe-restore.k4.yml#L174"
+    }
+   ]
+  },
+  "vibe-coding/vibe-debug": {
+   "title": "AIと一緒にバグを直そう",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：再現・期待・原因仮説・最小修正・再テストを一連の記録にする。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/blob/855bf0560c8a50f177473dd1b12d31506c7df4e6/story/lessons/vibe-debug.k4.yml#L177"
+    }
+   ]
+  },
+  "vibe-coding/vibe-alternatives": {
+   "title": "いくつかの作り方を試そう",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：同じ基準版から案を分け、観察と基準から採用または保留を判断する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/blob/855bf0560c8a50f177473dd1b12d31506c7df4e6/story/lessons/vibe-alternatives.k4.yml#L118"
+    }
+   ]
+  },
+  "vibe-coding/vibe-pr-review": {
+   "title": "AIに仕事を任せてレビューしよう",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：IssueとPRの対応、CI・差分・実行結果の証拠から採否を説明する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/blob/855bf0560c8a50f177473dd1b12d31506c7df4e6/story/lessons/vibe-pr-review.k4.yml#L119"
+    }
+   ]
+  },
+  "vibe-coding/vibe-showcase": {
+   "title": "AIとつくった作品を発表しよう",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：作品・仕様・変更・テスト・判断・公開許可を発表メモにまとめる。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/blob/855bf0560c8a50f177473dd1b12d31506c7df4e6/story/lessons/vibe-showcase.k4.yml#L120"
+    }
+   ]
+  }
+ }
+}

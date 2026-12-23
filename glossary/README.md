@@ -2,7 +2,7 @@
 
 [統合索引](https://kubohiroya.github.io/turbowarp-plus-packages/glossary.html) では、用語・読み・別名から検索し、講座を選んで説明箇所に移動できます。「複数講座に登場」を選ぶと、各講座の定義を比較できます。講座名による絞り込み後も比較先は残し、選んだ講座を縦線で示します。
 
-## 2026年12月23日の照合
+## 初版の照合（14講座）
 
 全14講座の571項目で、Unicodeの正規化・大文字小文字の統一・空白、中黒、ハイフンの除去後に複数の項目が重なる見出しは83組でした。語義と別表記を確認した結果、統合後は426項目、うち複数講座で扱うものは95項目です。講座別の説明にはその講座固有の例や画面名を残しています。
 
@@ -25,3 +25,11 @@
 - 取得・編集時にリポジトリ直下で `npm run glossary:refresh` を実行し、差分を確認します。オフラインでは `npm run glossary:refresh -- /path/to/snapshots` で各講座のディレクトリに置いた glossary.html を読み込めます。
 - 語義を確認し、既存のキーを維持して review.json を更新します。reviewed は該当する各行の先頭5列を sources.json 順に並べた配列を JSON.stringify し、UTF-8でSHA-256を計算した値です。確認前の自動更新は行いません。
 - `npm run glossary:check` で照合を検査し、`node scripts/course-glossary.mjs --live` で公開索引の内容と全リンク先のIDを確認します。通常の `npm run render` は保存されたデータから site/glossary.html を再生成します。
+
+## 単元別索引とカリキュラム
+
+[単元・学習基準から探す](https://kubohiroya.github.io/turbowarp-plus-packages/glossary-lessons.html) はリファクタリングを加えた15講座を対象とします。593項目を431見出しにまとめ、うち99見出しが複数講座に登場します。385見出しが186単元に登場し、残りは機能ガイドから参照できます。パレット、ハットは既存の見出しに別名としてまとめました。
+
+- glossary:refresh は occurrences.json に用語ごとの各単元最初の登場箇所、lesson-titles.json に講座と単元IDに対応する番号・題名も保存します。統合した別名が同じ単元にある場合は講座索引の先の項目を優先します。
+- [対応表の参照版](https://github.com/kubohiroya/turbowarp-plus-curriculum/tree/549c6c5df1bff82a68c22c8c44a55e0b1a2ee9c2) は試行版です。127単元に20の基準項目への部分対応149件があります。未確認14単元、対応未設定26単元、参照版に未収録の19単元は分けて表示します。単元の課題に関する対応であり、用語単位の認定や学習者の達成を示しません。
+- 更新時は curriculum の対象コミットをクリーンな状態でチェックアウトし、テスト後にここで `node scripts/glossary-curriculum.mjs --import ../turbowarp-plus-curriculum` を実行します。curriculum.json の差分・根拠・参照版と上記件数を確認し、`npm run glossary:check` で結合とリンクを検査します。通常は `npm run render` で両ページを生成します。

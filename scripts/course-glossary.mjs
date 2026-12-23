@@ -9,7 +9,7 @@ export const courses={
   intro:'入門・機能ガイド',git:'Git',debugging:'デバッグ',events:'イベント・メッセージ',
   functions:'関数','state-design':'状態設計',remix:'リミックス',playtesting:'プレイテスト',
   distribution:'配布','pair-programming':'ペアプログラミング','extension-authoring':'機能拡張制作',
-  'kamishibai-authoring':'紙芝居制作','vibe-coding':'バイブコーディング',parallel:'並列プログラミング'
+  'kamishibai-authoring':'紙芝居制作','vibe-coding':'バイブコーディング',parallel:'並列プログラミング',refactoring:'リファクタリング'
 };
 export const base=c=>'https://kubohiroya.github.io/turbowarp-plus-guides-'+c+'/';
 const decode=s=>s.replaceAll('&quot;','"').replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&');
@@ -24,8 +24,33 @@ export function extract(course,html){
     return [course,...m.slice(1).map(decode),decode(first[1])];
   });
 }
+// Keep the first reference for each term in each lesson. Guide-only terms have no lesson.
+export function occurrencesIn(course,html){
+  const result={};
+  for(const article of html.split('<article id="term-').slice(1)){
+    const id=article.split('"')[0];
+    const units=new Map();
+    for(const [,path,unit] of article.matchAll(/href="((?:talk-lessons|blocks)\/[\w/-]+\.html#([\w-]+?)--[\w-]+)"/g)){
+      if(!units.has(unit)) units.set(unit,path);
+    }
+    result[course+'/'+id]=[...units.values()];
+  }
+  return result;
+}
+function titlesIn(course,html){
+  const titles={};
+  for(const [,number,title,unit] of html.matchAll(/第(\d+)単元「([^<]*?)」：<a href="[^"#]+#([\w-]+)--/g)){
+    const key=course+'/'+unit;
+    const meta={number:Number(number),title:decode(title)};
+    if(titles[key]) assert.deepEqual(titles[key],meta,key);
+    titles[key]=meta;
+  }
+  return titles;
+}
 async function refresh(dir){
+  const titles={};
   const data=[];
+  const occurrences={};
   for(const course of Object.keys(courses)){
     let html;
     if(dir) html=readFileSync(dir+'/'+course+'/glossary.html','utf8');
@@ -34,9 +59,13 @@ async function refresh(dir){
       assert.ok(res.ok,course+' '+res.status);
       html=await res.text();
     }
+    Object.assign(titles,titlesIn(course,html));
     data.push(...extract(course,html));
+    Object.assign(occurrences,occurrencesIn(course,html));
   }
-  writeFileSync(root+'glossary/sources.json','[\n'+data.map(row=>JSON.stringify(row)).join(',\n')+'\n]\n');
+  writeFileSync(root+'glossary/lesson-titles.json',JSON.stringify(titles,null,1)+'\n');
+  writeFileSync(root+'glossary/occurrences.json',JSON.stringify(occurrences,null,1)+'\n');
+  writeFileSync(root+'glossary/sources.json' ,'[\n'+data.map(row=>JSON.stringify(row)).join(',\n')+'\n]\n');
 }
 
 export function compile(rows=JSON.parse(read('sources.json')),policy=JSON.parse(read('review.json'))){
@@ -81,7 +110,8 @@ if(process.argv[1]===fileURLToPath(import.meta.url) && process.argv[2]==='--refr
 
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const rows=['あいうえお','かきくけこ','さしすせそ','たちつてと','なにぬねの','はひふへほ','まみむめも','やゆよ','らりるれろ','わをん'];
-function card(e){
+function card(e,occurrences){
+  const count=new Set(e.items.flatMap(i=>occurrences[i.course+'/'+i.id].map(path=>i.course+'/'+path.split('#')[1].split('--')[0]))).size;
   const names=[...new Set(e.items.map(i=>i.course))];
   const spellings=e.aliases.filter(a=>!/^([ぁ-ゖー]+)$/.test(a));
   const links=e.items.map(i=>{
@@ -94,11 +124,13 @@ function card(e){
   return `<article id="term-${esc(e.key)}" data-terms="${esc([e.name,e.kana,...e.aliases].join(' '))}" data-courses="${names.join(' ')}">
     <div class="head"><h3><a href="#term-${esc(e.key)}">${esc(e.name)}</a></h3><small>${esc(e.kana)}</small></div>
     <p>${esc(e.definition)}</p>
+    ${count?'<p><a href="glossary-lessons.html?term='+esc(e.key)+'">登場する単元（'+count+'）と関連基準</a></p>':''}
     ${spellings.length?'<p class="aliases">関連表記　'+spellings.map(esc).join(' ／ ')+'</p>':''}
     ${e.items.length>1?'<details><summary>'+names.length+'講座の説明を比較する　<span>'+names.map(n=>courses[n]).join('・')+'</span></summary><ul>'+links+'</ul></details>':'<ul>'+links+'</ul>'}
   </article>`;
 }
 export function render(entries){
+  const occurrences=JSON.parse(read('occurrences.json'));
   const sections=rows.map(row=>({name:row[0]+'行',terms:[]}));
   for(const e of entries){
     const initial=e.kana.normalize('NFD')[0];
@@ -107,7 +139,7 @@ export function render(entries){
     sections[j].terms.push(e);
   }
   const nav=sections.map((s,i)=>'<a href="#row-'+i+'">'+s.name[0]+'</a>').join('');
-  const list=sections.map((s,i)=>`<section id="row-${i}"><h2>${s.name}</h2>${s.terms.map(card).join('\n')}</section>`).join('\n');
+  const list=sections.map((s,i)=>`<section id="row-${i}"><h2>${s.name}</h2>${s.terms.map(e=>card(e,occurrences)).join('\n')}</section>`).join('\n');
   const options=Object.entries(courses).map(([id,title])=>'<option value="'+id+'">'+title+'</option>').join('');
   return read('page.html').replace('<!--style-->',()=>read('style.css')).replace('<!--client-->',()=>read('client.js'))
     .replaceAll('@COUNT@',String(entries.length)).replaceAll('@COURSES@',String(Object.keys(courses).length))
@@ -122,9 +154,12 @@ if(process.argv[1]===fileURLToPath(import.meta.url) && process.argv[2]!=='--refr
 // Explicit online audit. Normal renders use the reviewed snapshot without network access.
 export async function checkPublished(){
   const rows=JSON.parse(read('sources.json'));
+  const occurrences=JSON.parse(read('occurrences.json'));
+  const titles=JSON.parse(read('lesson-titles.json'));
+  const subset=(o,c)=>Object.fromEntries(Object.entries(o).filter(([k])=>k.startsWith(c+'/')));
   const pages=new Map();
   for(const [course,id,,,,path] of rows){
-    for(const link of ['glossary.html#term-'+id,path]){
+    for(const link of ['glossary.html#term-'+id,path,...occurrences[course+'/'+id]]){
       const [url,fragment]=link.split('#');
       const key=base(course)+url;
       if(!pages.has(key)) pages.set(key,{course,anchors:new Set()});
@@ -138,6 +173,10 @@ export async function checkPublished(){
       assert.ok(response.ok,url);
       const html=await response.text();
       if(url.endsWith('/glossary.html')) assert.deepEqual(extract(course,html),rows.filter(r=>r[0]===course),course+' snapshot differs');
+      if(url.endsWith('/glossary.html')){
+        assert.deepEqual(occurrencesIn(course,html),subset(occurrences,course),course);
+        assert.deepEqual(titlesIn(course,html),subset(titles,course),course);
+      }
       const ids=new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]));
       for(const anchor of anchors) assert.ok(ids.has(anchor),url+'#'+anchor);
     }

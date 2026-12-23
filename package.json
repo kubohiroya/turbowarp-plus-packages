@@ -20,7 +20,7 @@
     "upstream:sync": "node --import tsx scripts/upstream-sync.ts",
     "collect": "node --import tsx scripts/collect.ts",
     "thumbnails": "node --import tsx scripts/thumbnails.ts",
-    "render": "node --import tsx scripts/render.ts && node scripts/course-glossary.mjs",
+    "render": "node --import tsx scripts/render.ts && node scripts/course-glossary.mjs && node scripts/glossary-curriculum.mjs",
     "glossary:refresh": "node scripts/course-glossary.mjs --refresh",
     "glossary:check": "node --import tsx --test test/course-glossary.test.ts",
     "readme-figures": "node --import tsx scripts/readme-figures.ts",

@@ -22,7 +22,9 @@
     "書き換え": "書き込み",
     "再現方法": "再現手順",
     "dynamic": "動的割当",
-    "依存": "依存関係"
+    "依存": "依存関係",
+    "パレット": "パレット（ブロックパレット）",
+    "ハット": "ハットブロック"
   },
   "senses": {
     "git/init": "初期化（Git）",
@@ -37,7 +39,8 @@
     "intro/scratch-stage": "ステージ（作品）",
     "kamishibai-authoring/stage": "ステージ（作品）",
     "parallel/frame": "frame（画面更新の間隔）",
-    "intro/frame": "フレーム（実行の単位）"
+    "intro/frame": "フレーム（実行の単位）",
+    "refactoring/scratch-stage": "ステージ（作品）"
   },
   "entries": {
     "Issue": {
@@ -107,13 +110,13 @@
       "key": "intro-expected-value",
       "kana": "きたいち",
       "definition": "テストで、操作の前に「こうなるはず」と決めておく値です。実際の値と比べて確かめます。",
-      "reviewed": "72be76dc566cfd7839fc126f6797a44df22b46a86bec7d4147089b542bdb34a3"
+      "reviewed": "54484264ce6ecc6eb3368389ca66e62030b9896542226e3b19fc992a1312ee3a"
     },
     "Git": {
       "key": "intro-git",
       "kana": "ぎっと",
       "definition": "作品の版を履歴として記録・管理する道具です。",
-      "reviewed": "237b00d910da36198230de5e48da2ed7f736a964452302bc1f5363d800fc09b9",
+      "reviewed": "46cb8be11ea248fa27b683e2d1840c7c237202c04e12d07da79eead62849c052",
       "also": [
         "ギット"
       ]
@@ -193,7 +196,7 @@
       "key": "intro-commit",
       "kana": "こみっと",
       "definition": "作品の状態をGitの履歴に一つの版として記録することです。その記録自体もコミットと呼びます。",
-      "reviewed": "8e6fdfb43328cbaa42f2b3d1df07830894913cd103cb30a2380b0ea52c93b5e3"
+      "reviewed": "cf2329c4694aecf8998f8fb1d5eb4b2e94fc9b1c687b694a3d0b2aaa5bdefaec"
     },
     "コミットID": {
       "key": "intro-commit-id",
@@ -223,13 +226,13 @@
       "key": "intro-project-folder",
       "kana": "さくひんふぉるだ",
       "definition": "作品を1つのファイルではなく、フォルダの中の複数のファイルとして保存したものです。",
-      "reviewed": "8c243a64d850aaf6aee008c40adbc94cb40947d55c2d279219bec0fdbef0fe4c"
+      "reviewed": "12c8264ce568723e1e60b01298d83fda942f0d32bbba7a7db7234c4ee026245c"
     },
     "差分": {
       "key": "intro-diff",
       "kana": "さぶん",
       "definition": "二つの版や状態を比べたときに、追加・削除・変更された部分です。",
-      "reviewed": "7a4759a28f6a84b41e7c74a2be7ba996e8ad987d7c45cee73361c240ffb28215"
+      "reviewed": "837424398411b5a746afce883ba372fe51c40a46f581868c7e767b673fea74d1"
     },
     "サンドボックス": {
       "key": "intro-sandbox",
@@ -284,19 +287,19 @@
       "key": "intro-script",
       "kana": "すくりぷと",
       "definition": "つながったひとかたまりのブロックの列です。コードはいくつかのスクリプトでできています。",
-      "reviewed": "723d1e49397fb5d51971048342643923a8e4fc6ff67b5f13acfc71ce8e167d43"
+      "reviewed": "38a69e5bd45514a573d9e83f9c5ef28f59ff74acd67b68d359fa405dd91cee58"
     },
     "ステージ（作品）": {
       "key": "intro-scratch-stage",
       "kana": "すてーじ",
       "definition": "作品が動いて表示される舞台の領域です。背景を持ち、スプライトはこの上で動きます。",
-      "reviewed": "20fedbb4e6b60daa970ac5176b799083693b2fe9cc454077f147b97b2349c9f6"
+      "reviewed": "7e72b3caec259e9c4b3420c282cd098f8509fcccb4d6c43203c7097d9412cc93"
     },
     "スプライト": {
       "key": "intro-sprite",
       "kana": "すぷらいと",
       "definition": "ステージの上で動くキャラクターや物です。スプライトごとにコードや絵・音を持ちます。",
-      "reviewed": "33c76f4b9dd90795c8b00172a88e54f60bdd719b549aff2922314a1097a9b52e"
+      "reviewed": "0e5ac964d12c7ab89f5693884256de7879621d86005cd1a5d560ab2d31f9a90a"
     },
     "スプライト変数（スプライト専用の変数）": {
       "key": "intro-sprite-variable",
@@ -368,7 +371,7 @@
       "key": "intro-hat-block",
       "kana": "はっとぶろっく",
       "definition": "「緑の旗が押されたとき」のように、スクリプトの先頭に置く帽子の形のブロックです。出来事が起きると、そこから処理が始まります。",
-      "reviewed": "2b619f76c39a70d6258f0f7c289cc0cc6b2dec80469c844c47de5e053138a614",
+      "reviewed": "fc783daa1260c18063d1b93b584cb79ff9077d5870f7a02ac4b462d1ec81cd31",
       "also": [
         "ハット"
       ]
@@ -477,7 +480,7 @@
       "key": "intro-variable",
       "kana": "へんすう",
       "definition": "数や文字などの値に名前を付けて覚えておく場所です。後で値を読み出したり、別の値に変えたりできます。",
-      "reviewed": "b2e08637ebf6de954ea355ae2408ace6cbe0bfef6a36aa88483b2872fb477ae8"
+      "reviewed": "97cabde28cf7044aadfe896de675a67c84079b3514dba2f11cdcfaee3cd72ae9"
     },
     "マージ": {
       "key": "intro-merge",
@@ -513,7 +516,7 @@
       "key": "intro-message",
       "kana": "めっせーじ",
       "definition": "ほかのスクリプトに処理を始めてもらうために送る、名前の付いた合図です。",
-      "reviewed": "50b8acc83c317cf2fa0003e5948c137ebf8bb82ec3a67d1ab1063915069b6c8e"
+      "reviewed": "d9da25af3b46770adeddc34cab4e425a68b82c4a7881354afb627e69c0cac5ac"
     },
     "戻り値": {
       "key": "intro-return-value",
@@ -625,7 +628,7 @@
       "key": "events-broadcast-wait",
       "kana": "おくってまつ",
       "definition": "送ったメッセージで始まった処理がすべて終わってから、送り手が次の命令へ進むこと。他の処理は動ける。",
-      "reviewed": "744702e1d475b334eb7742da4a223e8086bf6fe79dc7fd2b72af55430b49beb0"
+      "reviewed": "c7ec6fb75096bde6c893e60e4c3e88afaca0c70f8abf5d3cc18729253e0cc6d2"
     },
     "状態": {
       "key": "events-state",
@@ -643,7 +646,7 @@
       "key": "functions-call",
       "kana": "よびだし",
       "definition": "定義した仕事を、その名前を使って実行すること。必要な材料もこのときに渡す。",
-      "reviewed": "b7d2b1015112926bb2efe976ee31c420774c877bd276b5b751ce1b5716fc24ec"
+      "reviewed": "66bff9aa9646ffe3a64c5176f168f84e9328c27a47aa009ae8e86db4a4f9c236"
     },
     "ローカル変数": {
       "key": "functions-local-variable",
@@ -746,6 +749,30 @@
       "kana": "めいん",
       "definition": "教材で、メインスレッドが画像全体をまとめて計算する方式。",
       "reviewed": "6b363996b93fd579d7af3641c1848c72de10b5875db778e7b420032debe88377"
+    },
+    "パレット（ブロックパレット）": {
+      "key": "intro-palette",
+      "kana": "ぱれっと",
+      "definition": "カテゴリごとに使えるブロックが並ぶ、ブロックを取り出す場所です。",
+      "reviewed": "57d10720e11de86379ddb61dd957a999b2be79d6da4d0a7e120650d84dcf4678"
+    },
+    "受信処理": {
+      "key": "debugging-receiver",
+      "kana": "じゅしんしょり",
+      "definition": "決めたメッセージが届くと始まる処理。同じ合図で複数の採点係が動くこともある。",
+      "reviewed": "dac4e6ba6a4776b8a1efce01f6cad2f57de361dc6021a9bf13f088bc0af8ec47"
+    },
+    "リファクタリング": {
+      "key": "functions-refactor",
+      "kana": "りふぁくたりんぐ",
+      "definition": "外から見える動きを保ったまま、コードの名前や組み立て方を改善すること。",
+      "reviewed": "073b5f2a0f4d0b3b1e91445794dfa8d3d9c3ba9f304cd8e01d9bba997eb1e8a1"
+    },
+    "ブロック定義": {
+      "key": "extension-authoring-custom",
+      "kana": "ぶろっくていぎ",
+      "definition": "作品の中で複数の手順をひとまとめにし、名前を付けて呼び出せるようにする機能。",
+      "reviewed": "ad44275cdfedf52f83c82908ffc500631e114fa46e121d576af987c6c2dd9c21"
     }
   }
 }
