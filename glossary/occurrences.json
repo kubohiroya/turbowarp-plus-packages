@@ -2636,5 +2636,138 @@
  ],
  "refactoring/refactor": [
   "talk-lessons/index.html#refactoring-baseline--feature-2"
+ ],
+ "algorithms/algorithm": [
+  "talk-lessons/index.html#algorithm--algorithm-feature-2",
+  "talk-lessons/index.html#complexity--complexity-motivation-2"
+ ],
+ "algorithms/array": [
+  "talk-lessons/index.html#arrays--arrays-motivation-2",
+  "talk-lessons/index.html#binary-search--index-origin",
+  "talk-lessons/index.html#bubble-sort--index-origin",
+  "talk-lessons/index.html#heap--heap-motivation-2"
+ ],
+ "algorithms/list": [
+  "talk-lessons/index.html#arrays--arrays-more-2",
+  "talk-lessons/index.html#linked-list--linked-list-motivation-2",
+  "talk-lessons/index.html#merge-sort--merge-sort-feature-2"
+ ],
+ "algorithms/index": [
+  "talk-lessons/index.html#arrays--arrays-motivation-2",
+  "talk-lessons/index.html#binary-search--index-origin",
+  "talk-lessons/index.html#bubble-sort--index-origin"
+ ],
+ "algorithms/initialization": [
+  "talk-lessons/index.html#algorithm--algorithm-more-2",
+  "talk-lessons/index.html#linear-search--linear-search-practice-2"
+ ],
+ "algorithms/linear-search": [
+  "talk-lessons/index.html#linear-search--linear-search-motivation-2",
+  "talk-lessons/index.html#tree--tree-more-2",
+  "talk-lessons/index.html#complexity--complexity-motivation-2"
+ ],
+ "algorithms/binary-search": [
+  "talk-lessons/index.html#binary-search--motivationPura",
+  "talk-lessons/index.html#complexity--complexity-motivation-2"
+ ],
+ "algorithms/bubble-sort": [
+  "talk-lessons/index.html#bubble-sort--motivationPura",
+  "talk-lessons/index.html#merge-sort--merge-sort-motivation-1"
+ ],
+ "algorithms/sort": [
+  "talk-lessons/index.html#bubble-sort--motivationMoko",
+  "talk-lessons/index.html#merge-sort--merge-sort-motivation-2"
+ ],
+ "algorithms/comparison-count": [
+  "talk-lessons/index.html#linear-search--linear-search-practice-2",
+  "talk-lessons/index.html#bubble-sort--morePura",
+  "talk-lessons/index.html#complexity--complexity-feature-2"
+ ],
+ "algorithms/stack": [
+  "talk-lessons/index.html#stack--stack-motivation-2",
+  "talk-lessons/index.html#graph-search--graph-search-motivation-2"
+ ],
+ "algorithms/lifo": [
+  "talk-lessons/index.html#stack--stack-motivation-2"
+ ],
+ "algorithms/queue": [
+  "talk-lessons/index.html#queue--queue-motivation-2",
+  "talk-lessons/index.html#graph-search--graph-search-motivation-2"
+ ],
+ "algorithms/fifo": [
+  "talk-lessons/index.html#queue--queue-motivation-2"
+ ],
+ "algorithms/ring-queue": [
+  "talk-lessons/index.html#queue--queue-feature-2"
+ ],
+ "algorithms/capacity": [
+  "talk-lessons/index.html#stack--stack-feature-2",
+  "talk-lessons/index.html#queue--queue-feature-2"
+ ],
+ "algorithms/linked-list": [
+  "talk-lessons/index.html#linked-list--linked-list-motivation-2"
+ ],
+ "algorithms/node": [
+  "talk-lessons/index.html#linked-list--linked-list-practice-2",
+  "talk-lessons/index.html#tree--tree-motivation-2"
+ ],
+ "algorithms/traversal": [
+  "talk-lessons/index.html#linked-list--linked-list-feature-2",
+  "talk-lessons/index.html#graph-search--graph-search-practice-2"
+ ],
+ "algorithms/binary-search-tree": [
+  "talk-lessons/index.html#tree--tree-feature-2"
+ ],
+ "algorithms/min-heap": [
+  "talk-lessons/index.html#heap--heap-motivation-2"
+ ],
+ "algorithms/complete-binary-tree": [
+  "talk-lessons/index.html#heap--heap-motivation-2"
+ ],
+ "algorithms/recursion": [
+  "talk-lessons/index.html#recursion--recursion-motivation-2"
+ ],
+ "algorithms/base-case": [
+  "talk-lessons/index.html#recursion--recursion-more-1"
+ ],
+ "algorithms/graph": [
+  "talk-lessons/index.html#graph--graph-motivation-2",
+  "talk-lessons/index.html#graph-search--graph-search-motivation-1"
+ ],
+ "algorithms/vertex": [
+  "talk-lessons/index.html#graph--graph-motivation-2",
+  "talk-lessons/index.html#graph-search--graph-search-feature-2"
+ ],
+ "algorithms/edge": [
+  "talk-lessons/index.html#graph--graph-motivation-2"
+ ],
+ "algorithms/adjacency-matrix": [
+  "talk-lessons/index.html#graph--graph-feature-2"
+ ],
+ "algorithms/adjacency-list": [
+  "talk-lessons/index.html#graph--graph-more-2"
+ ],
+ "algorithms/graph-search": [
+  "talk-lessons/index.html#graph-search--graph-search-feature-2"
+ ],
+ "algorithms/bfs": [
+  "talk-lessons/index.html#graph-search--graph-search-motivation-2"
+ ],
+ "algorithms/dfs": [
+  "talk-lessons/index.html#graph-search--graph-search-motivation-2"
+ ],
+ "algorithms/merge-sort": [
+  "talk-lessons/index.html#merge-sort--merge-sort-motivation-2"
+ ],
+ "algorithms/stability": [
+  "talk-lessons/index.html#merge-sort--merge-sort-feature-2"
+ ],
+ "algorithms/complexity": [
+  "talk-lessons/index.html#merge-sort--merge-sort-more-2",
+  "talk-lessons/index.html#complexity--complexity-motivation-2"
+ ],
+ "algorithms/big-o": [
+  "talk-lessons/index.html#complexity--complexity-motivation-2",
+  "talk-lessons/index.html#merge-sort--merge-sort-more-2"
  ]
 }

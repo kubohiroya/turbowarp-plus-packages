@@ -9,7 +9,7 @@ export const courses={
   intro:'入門・機能ガイド',git:'Git',debugging:'デバッグ',events:'イベント・メッセージ',
   functions:'関数','state-design':'状態設計',remix:'リミックス',playtesting:'プレイテスト',
   distribution:'配布','pair-programming':'ペアプログラミング','extension-authoring':'機能拡張制作',
-  'kamishibai-authoring':'紙芝居制作','vibe-coding':'バイブコーディング',parallel:'並列プログラミング',refactoring:'リファクタリング'
+  'kamishibai-authoring':'紙芝居制作','vibe-coding':'バイブコーディング',parallel:'並列プログラミング',refactoring:'リファクタリング',algorithms:'アルゴリズムとデータ構造'
 };
 export const base=c=>'https://kubohiroya.github.io/turbowarp-plus-guides-'+c+'/';
 const decode=s=>s.replaceAll('&quot;','"').replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&');

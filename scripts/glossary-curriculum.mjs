@@ -12,7 +12,7 @@ const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&g
 const json=file=>JSON.parse(read(file));
 const curriculum='https://github.com/kubohiroya/turbowarp-plus-curriculum';
 const labels={'mext-jhs-d':'中学校 技術D','mext-i':'情報Ⅰ','mext-ii':'情報Ⅱ',j17:'J17-CS'};
-const groupsByCourse={...courses,algorithms:'アルゴリズムとデータ構造',template:'観察実習（旧補助教材）'};
+const groupsByCourse={...courses,template:'観察実習（旧補助教材）'};
 const levels=['未確認','説明','利用・実装','比較・評価'];
 
 export function project(data,revision){
@@ -62,10 +62,8 @@ export function joinLessons(entries,occurrences=json('occurrences.json'),catalog
   // The two exercises are standalone templates with no glossary conversations.
   // Keep the course glossary's term and title inventories independent.
   const labs=['template/binary-search','template/bubble-sort'];
-  let algorithmNumber=0;
   for(const [key,record] of Object.entries(catalog.units)){
     if(labs.includes(key))units.set(key,{key,course:'template',number:labs.indexOf(key)+1,title:record.title,record,terms:new Map()});
-    if(key.startsWith('algorithms/'))units.set(key,{key,course:'algorithms',number:++algorithmNumber,title:record.title,record,terms:new Map()});
     assert.ok(units.has(key),key);
   }
   const order=Object.keys(groupsByCourse);
@@ -102,7 +100,7 @@ function renderUnit(u,items){
     <p><a href="${base(u.course)}talk-lessons/#transfer-${esc(u.key.split('/')[1])}">入門講座で課題を開く ↗</a></p>`:'';
   const routes=u.paths.map(p=>`<a data-step="${p.step}" href="curriculum/#path-${p.id}">${esc(p.title)}（${p.step}/${p.total}）</a>`).join(' ／ ');
   const tags=terms.map(t=>`<span class="pair" data-key="${esc(t.key)}" data-name="${esc([t.name,t.kana,...t.aliases].join(' '))}"><a href="glossary.html#term-${esc(t.key)}">${esc(t.name)}</a><a class="speech" aria-label="${esc(t.name)}が登場する会話" href="${esc(t.href)}">会話 ↗</a></span>`).join('');
-  const noTerms=u.course==='algorithms'?`<a href="${base(u.course)}talk-lessons/index.html#chapter-${String(u.number).padStart(2,'0')}">単元の会話・実習 ↗</a>　<a href="${base(u.course)}glossary.html">講座の用語索引 ↗</a>`:'<small>補助教材です。下の学習経路から作品を開けます。</small>';
+  const noTerms='<small>補助教材です。下の学習経路から作品を開けます。</small>';
   return `<article id="lesson-${u.key.replace('/','--')}" data-course="${u.course}" data-paths="${u.paths.map(p=>p.id).join(' ')}" data-items="${links.flatMap(l=>[l.item,items[l.item].standard]).join(' ')}" data-status="対応あり" data-transfer="${task?'yes':'no'}">
     <small>${groupsByCourse[u.course]}　／　第${u.number}単元</small><h3>${esc(u.title.replace(/^第\d+単元\s*/,''))}</h3>
     <div class="tags">${tags||noTerms}</div>
