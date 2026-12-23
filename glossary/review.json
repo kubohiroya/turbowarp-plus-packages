@@ -40,7 +40,8 @@
     "kamishibai-authoring/stage": "ステージ（作品）",
     "parallel/frame": "frame（画面更新の間隔）",
     "intro/frame": "フレーム（実行の単位）",
-    "refactoring/scratch-stage": "ステージ（作品）"
+    "refactoring/scratch-stage": "ステージ（作品）",
+    "algorithms/initialization": "初期化（状態）"
   },
   "entries": {
     "Issue": {
@@ -528,7 +529,7 @@
       "key": "intro-list",
       "kana": "りすと",
       "definition": "複数の値を順番に並べてしまっておく入れ物です。",
-      "reviewed": "9c230630c57b4e9deb28a939f1615a2972b481c6ae7887e08cf56bd92898a761"
+      "reviewed": "69655e59528ff2e2a58c8fa2cea8bd0eb65a7bcb734df7f14fd81e179133a0d3"
     },
     "リポジトリ": {
       "key": "intro-repository",
@@ -604,7 +605,7 @@
       "key": "debugging-initialize",
       "kana": "しょきか",
       "definition": "処理を始められるように、変数などを決めた値にそろえること。",
-      "reviewed": "5e9088d5b1c9fb7562ea07db1e3f912ebc2cad9973bca42fad99c0a7481c0cb9"
+      "reviewed": "f2964a57e3036c0384ed0b8e69420e3cd4623a03d12563216bfe584650652b0f"
     },
     "初期状態": {
       "key": "debugging-initial-state",
@@ -791,6 +792,89 @@
       "kana": "やむる",
       "definition": "設定やデータを、字下げと「名前: 値」の形で書くテキスト形式です。",
       "reviewed": "e0ae246a48c132c638d5197c867e8a86fde6a295e57b84719fe604ac7df91d2b"
+    },
+    "線形探索": {
+      "key": "algorithms-linear-search",
+      "kana": "せんけいたんさく",
+      "definition": "先頭から順に目的値と照合する探索。",
+      "also": [
+        "linear search"
+      ],
+      "reviewed": "0a63e38951b0c362c2905d46691a652fce6df79e59993fc889a0750c78c1d473"
+    },
+    "二分探索": {
+      "key": "algorithms-binary-search",
+      "kana": "にぶんたんさく",
+      "definition": "整列済みの候補範囲をほぼ半分ずつ除外する探索。",
+      "also": [
+        "binary search"
+      ],
+      "reviewed": "d1f93f37bb7d7fb804c15e37ae5e0d84b8579af1fe4a8f28e7e46db7001ac10e"
+    },
+    "LIFO": {
+      "key": "algorithms-lifo",
+      "kana": "りふぉ",
+      "definition": "後入れ先出し。最後に入れた要素を先に取り出す規則。",
+      "also": [
+        "後入れ先出し",
+        "ライフォ"
+      ],
+      "reviewed": "bd91ee8a5ca65ee18bbabfba954ff6641f2e3180e9c1439fd5be0aad69d5d602"
+    },
+    "キュー": {
+      "key": "parallel-queue",
+      "kana": "きゅー",
+      "definition": "先に追加した要素から取り出す先入れ先出しの構造。並列処理では実行を待つ仕事を入れておく。",
+      "reviewed": "9217637e780a2e714811b0ef1e4d5355ff752eeefa371308eb0e46cecb36c923"
+    },
+    "FIFO": {
+      "key": "algorithms-fifo",
+      "kana": "ふぁいふぉ",
+      "definition": "先入れ先出し。先に入れた要素を先に取り出す規則。",
+      "also": [
+        "先入れ先出し",
+        "ファイフォ"
+      ],
+      "reviewed": "6cf1e19520d7b2fa19a97600eda34ae60a945cb0d5c3ae6076cf626675ba603f"
+    },
+    "幅優先探索": {
+      "key": "algorithms-bfs",
+      "kana": "はばゆうせんたんさく",
+      "definition": "始点に近い層から順に探索する方法。キューを用いる（BFS）。",
+      "also": [
+        "BFS",
+        "びーえふえす"
+      ],
+      "reviewed": "188903e83adebef52e66485c6cf4f14a86092420f0bfda8752e72a4d220f6313"
+    },
+    "深さ優先探索": {
+      "key": "algorithms-dfs",
+      "kana": "ふかさゆうせんたんさく",
+      "definition": "可能な限り深い方向へ探索し、行き止まりで戻る方法。スタックを用いる（DFS）。",
+      "also": [
+        "DFS",
+        "でぃーえふえす"
+      ],
+      "reviewed": "9d7b2d6259d55b3a1e022007615ba559f49da0b690c6a1a23fe2f0ce6552722d"
+    },
+    "マージソート": {
+      "key": "algorithms-merge-sort",
+      "kana": "まーじそーと",
+      "definition": "整列済みの部分列を繰り返し併合して全体を整列する方法。",
+      "also": [
+        "merge sort"
+      ],
+      "reviewed": "9ae32c08c0791f89c209f5c4cb1a9a7ddcf086a77b426f61b175949b004813a9"
+    },
+    "O記法": {
+      "key": "algorithms-big-o",
+      "kana": "おーきほう",
+      "definition": "入力規模が大きくなるときの計算量の増え方の上界を定数倍の違いを除いて表す記法。",
+      "also": [
+        "Big O",
+        "オーダー記法"
+      ],
+      "reviewed": "3608e2edff367976ccfb04153f1eabe9d24c4534630212e87f1a9f8f9409fd32"
     }
   }
 }

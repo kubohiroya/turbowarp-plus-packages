@@ -782,5 +782,65 @@
  "refactoring/refactoring-move": {
   "number": 5,
   "title": "リファクタリング：持ち主へ移す"
+ },
+ "algorithms/algorithm": {
+  "number": 1,
+  "title": "アルゴリズムとは？"
+ },
+ "algorithms/arrays": {
+  "number": 2,
+  "title": "配列とリスト"
+ },
+ "algorithms/linear-search": {
+  "number": 3,
+  "title": "線形探索"
+ },
+ "algorithms/binary-search": {
+  "number": 4,
+  "title": "二分探索"
+ },
+ "algorithms/bubble-sort": {
+  "number": 5,
+  "title": "バブルソート"
+ },
+ "algorithms/stack": {
+  "number": 6,
+  "title": "スタック：最後に入れたものから"
+ },
+ "algorithms/queue": {
+  "number": 7,
+  "title": "キュー：先に来たものから"
+ },
+ "algorithms/linked-list": {
+  "number": 8,
+  "title": "連結リスト：順序はつなぎ方で"
+ },
+ "algorithms/tree": {
+  "number": 9,
+  "title": "二分探索木"
+ },
+ "algorithms/heap": {
+  "number": 10,
+  "title": "ヒープ：一番小さい値を管理"
+ },
+ "algorithms/recursion": {
+  "number": 11,
+  "title": "再帰：小さな問題に分ける"
+ },
+ "algorithms/graph": {
+  "number": 12,
+  "title": "グラフ：関係を表す"
+ },
+ "algorithms/graph-search": {
+  "number": 13,
+  "title": "幅優先探索と深さ優先探索"
+ },
+ "algorithms/merge-sort": {
+  "number": 14,
+  "title": "より効率的な整列：マージソート"
+ },
+ "algorithms/complexity": {
+  "number": 15,
+  "title": "計算量とアルゴリズムの比較"
  }
 }

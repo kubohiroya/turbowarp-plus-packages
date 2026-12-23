@@ -8,7 +8,7 @@ type Entry = {name:string; key:string; items:{course:string;id:string}[]};
 const entries:Entry[] = compile();
 test('all source terms are reachable once, including the feature guide',()=>{
   const refs=entries.flatMap(e=>e.items.map(i=>i.course+'/'+i.id));
-  assert.equal(Object.keys(courses).length,15);
+  assert.equal(Object.keys(courses).length,16);
   assert.equal(refs.length,data.length);
   assert.equal(new Set(refs).size,data.length);
   const html=render(entries);
@@ -30,6 +30,15 @@ test('aliases merge while ambiguous meanings remain distinct',()=>{
   assert.notEqual(find('git/clone'),find('remix/clone'));
   assert.notEqual(find('git/stage'),find('intro/scratch-stage'));
 });
+test('algorithm terms have stable cross-course keys and actual unit anchors',()=>{
+  const find=(ref:string)=>entries.find(e=>e.items.some(i=>i.course+'/'+i.id===ref))!;
+  assert.equal(find('algorithms/list').key,'intro-list');
+  assert.equal(find('algorithms/initialization').key,'debugging-initialize');
+  assert.equal(find('algorithms/queue').key,'parallel-queue');
+  assert.notEqual(find('algorithms/initialization').key,find('git/init').key);
+  assert.equal(data.filter(row=>row[0]==='algorithms').length,36);
+});
+
 test('updates cannot silently change a reviewed definition or lose a course',()=>{
   const copy=structuredClone(data);
   copy.find(r=>r[0]==='git' && r[1]==='push')![4]+='変更';
@@ -44,6 +53,9 @@ import {joinLessons,renderMap,supplement} from '../scripts/glossary-curriculum.m
 test('join by course and unit ID, keeping unassessed lessons separate',()=>{
   const units=joinLessons(entries);
   assert.equal(units.length,213);
+  const algorithms=units.filter((u:{course:string})=>u.course==='algorithms');
+  assert.equal(algorithms.length,15);
+  assert.ok(algorithms.every((u:{terms:Map<string,unknown>})=>u.terms.size>0));
   assert.equal(new Set(units.map((u:{course:string})=>u.course)).size,17);
   const html:string=renderMap();
   for(const [status,count] of Object.entries({'対応あり':213})){
@@ -52,7 +64,7 @@ test('join by course and unit ID, keeping unassessed lessons separate',()=>{
   assert.equal(html.split('data-match="').length-1,298);
   const glossary=render(entries);
   const keys=new Set([...html.matchAll(/data-key="([^"]+)"/g)].map(m=>m[1]));
-  assert.equal(keys.size,388);
+  assert.equal(keys.size,421);
   assert.deepEqual(keys,new Set([...glossary.matchAll(/glossary-lessons.html\?term=([^"]+)"/g)].map(m=>m[1])));
   for(const key of keys)assert.ok(glossary.includes('id="term-'+key+'"'));
   assert.throws(()=>joinLessons(entries,{}));
