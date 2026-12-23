@@ -1,0 +1,9 @@
+kind: demo
+project: https://kubohiroya.github.io/turbowarp-browser-storage/samples/count-visits.sb3
+alt:
+  en: Blocks that name a store, choose IndexedDB for it, and load and save a visit count, and the count on the Stage
+  ja: 保存先に名前を付けて IndexedDB を選び、訪問回数を読み込んで保存するブロックと、ステージに出る回数
+clip:
+  - scripts
+  - stage: [24, 160, 220, 72]
+arrows: [{ en: run, ja: 実行 }]
