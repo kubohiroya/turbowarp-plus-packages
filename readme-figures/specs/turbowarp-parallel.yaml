@@ -1,0 +1,24 @@
+kind: concept
+alt:
+  en: turbowarp-parallel splits a calculation over the main thread, Workers, Wasm and WebGPU, and shows the timeline and timings
+  ja: turbowarp-parallel は計算をメインスレッド・Worker・Wasm・WebGPU に割り当て、時間の流れと計測値を見せる
+concept:
+  tagline:
+    en: Splits a calculation over Workers, Wasm and WebGPU, and shows where the time goes.
+    ja: 計算の仕事を Worker・Wasm・WebGPU に割り当て、時間の使われ方を見せます。
+  leftLabel: { en: "INPUT", ja: "入力" }
+  left:
+    - { en: "Size and iterations", ja: "大きさと反復回数" }
+    - { en: "Mode, Workers, rows", ja: "方式・Worker 数・分割幅" }
+  core:
+    - { en: "Main thread or yielding", ja: "一括か、少しずつ譲るか" }
+    - { en: "Static or dynamic Workers", ja: "Worker へ等分か、順に渡すか" }
+    - { en: "JavaScript or Wasm", ja: "JavaScript か Wasm" }
+    - { en: "WebGPU", ja: "WebGPU" }
+  rightLabel: { en: "OUTPUT", ja: "出力" }
+  right:
+    - { en: "Task timeline", ja: "仕事のタイムライン" }
+    - { en: "Timings and pixel check", ja: "計測値と画素の照合" }
+  note:
+    en: Timings differ by device and browser.
+    ja: 計測値は端末とブラウザーによって変わります。
