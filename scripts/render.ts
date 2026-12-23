@@ -748,6 +748,7 @@ for (const link of document.querySelectorAll('.page-nav a[data-anchors]')) {
   for (const id of link.dataset.anchors.split(' ')) workDestinations.set(id, link.href);
 }
 function followWorkBookmark() {
+  if(location.hash==='#category-in-development' && document.getElementById('category-measurement-apps')){location.replace('#category-measurement-apps');return;}
   const page = workDestinations.get(location.hash.slice(1));
   if (page) location.replace(page + location.hash);
 }
@@ -1178,6 +1179,10 @@ const categoryIconPaths: Record<string, string> = {
   wraps: 'M5 6h14v12H5zM9 10H3v11h11v-3M13 14h8V3H10v3',
   courses: 'm2 9 10-5 10 5-10 5L2 9Zm4 2v6q6 4 12 0v-6m4-2v7',
   kamishibai: 'M3 4h7a2 2 0 0 1 2 2v14a3 3 0 0 0-3-2H3zm18 0h-7a2 2 0 0 0-2 2v14a3 3 0 0 1 3-2h6z',
+  'measurement-apps': 'M4 5h16v14H4zM8 9h8v6H8zM2 12h2m16 0h2',
+  'communication-apps': 'M4 6h6v6H4zM14 12h6v6h-6zM10 9h5v3M9 12v3h5',
+  'project-library': 'M4 4h16v16H4zM7 8h10M7 12h10M7 16h6',
+  'site-infrastructure': 'M3 5h18v14H3zM3 9h18M7 7h.01M10 7h.01',
   'in-development': 'M4 19h16l-5-9h-6zm3-6h10M10 10l1-3h2l1 3M4 22h16',
   package: 'm12 3 8 4v10l-8 4-8-4V7zm-8 4 8 4 8-4m-8 4v10m-4-16 8 4',
 };
@@ -1229,7 +1234,7 @@ type CoursePathNode = {
   id: string; titleEn: string; titleJa?: string; after: string[]; note?: CoursePathText;
   kind: 'course' | 'activity'; level: CourseLevel; tags: CoursePathText[];
   links?: CoursePathLink[]; units?: number; repoId?: string; path?: string;
-  description?: CoursePathText; minutes?: number; activities?: number;
+  description?: CoursePathText; minutes?: number; activities?: number; sourceRepo?: string;
 };
 type CoursePathGroup = {id: string; title: CoursePathText; note?: CoursePathText; courses: CoursePathNode[]};
 type CoursePathData = {schema: number; groups: CoursePathGroup[]};
@@ -1248,11 +1253,11 @@ const localText = (value: CoursePathText) => t(esc(value.en), esc(value.ja));
 const courseBase = (pkg: DashboardPackage) => pkg.pages?.enabled && pkg.pages.live === true
   ? publicHttps(pkg.pages.url ?? pkg.github?.homepageUrl) : undefined;
 function courseLink(pkg: DashboardPackage, path: string): string | undefined {
-  const base = courseBase(pkg);
+  const base = publicHttps(pkg.workPageUrl) ?? courseBase(pkg);
   if (!base || !path || /(^\/|[:\\\s]|(?:^|\/)\.\.(?:\/|$))/.test(path)) return undefined;
   return new URL(path, base.replace(/\/?$/, '/')).href;
 }
-function courseDirectory(data: CoursePathData, packages: DashboardPackage[]) {
+function courseDirectory(data: CoursePathData, packages: DashboardPackage[], sources: DashboardPackage[] = packages) {
   const order = ['entry', 'foundation', 'science', 'development', 'creative', 'evaluate', 'publish'];
   if (data.schema !== 2 || !Array.isArray(data.groups) || data.groups.map(g => g.id).join('/') !== order.join('/'))
     throw new Error('Unsupported curriculum course-paths schema or group order');
@@ -1267,7 +1272,7 @@ function courseDirectory(data: CoursePathData, packages: DashboardPackage[]) {
           !Object.hasOwn(courseLevels, node.level) || !Object.hasOwn(courseKinds,node.kind) ||
           !node.tags?.length || !node.tags.every(validText))
         throw new Error('Invalid or duplicate course-path node: ' + node.id);
-      const pkg = catalog.get(node.kind === 'activity' ? node.repoId ?? '' : node.id);
+      const pkg = node.kind==='activity' && node.sourceRepo ? sources.find(p=>p.repo===node.sourceRepo) : catalog.get(node.kind === 'activity' ? node.repoId ?? '' : node.id);
       if (!pkg) throw new Error('Course-path/catalog mismatch: ' + node.id);
       const title = {en: node.titleEn, ja: node.titleJa ?? pkg.workTitle?.ja ?? pkg.label};
       if (node.kind === 'activity' ? !node.path || !validText(node.description) || !node.minutes || !node.activities : !Number.isInteger(node.units) || node.units! < 1)
@@ -2072,7 +2077,7 @@ async function main() {
   ].filter(page => page.packages.length);
   const overview = categoryOverview(visibleCategories, categoryNetwork(report.packages));
   const defaultGroup = (category: string) => {
-    if (['kamishibai', 'in-development', 'apps', 'docs'].includes(category)) return 'use';
+    if (['kamishibai', 'measurement-apps', 'communication-apps', 'project-library', 'in-development', 'apps', 'docs'].includes(category)) return 'use';
     if (['foundation', 'editor-extensions', 'editor-testing'].includes(category)) return 'editor';
     if (['toolchain', 'toolchain-components'].includes(category)) return 'toolchain';
     if (category === 'forks') return 'forks';
@@ -2323,7 +2328,7 @@ ${report.categories.filter((category) => byCategory.get(category.id)?.length).ma
     // render/test fixtures may omit it; publication explicitly requires the export.
     const overviewFile = join(SITE, 'curriculum', 'v1', 'course-paths.json');
     const directory = page.id === 'courses' && await exists(overviewFile)
-      ? courseDirectory(JSON.parse(await readFile(overviewFile, 'utf8')) as CoursePathData, page.packages) : undefined;
+      ? courseDirectory(JSON.parse(await readFile(overviewFile, 'utf8')) as CoursePathData, page.packages, report.packages) : undefined;
     const list = `<main id="package-list">
 ${freshness}
 ${toolbar(`${directory?.controls ?? ''}<details class="work-filters"><summary>${t('Development filters', '開発情報で絞り込む')}</summary><div>${filters}</div></details>`)}

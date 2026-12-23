@@ -44,8 +44,10 @@ try {
     })), 'graph cards fit Japanese labels');
     const visible=()=>page.locator('tr[data-course-id]:visible');
     await page.locator('#course-kind').selectOption('activity');
-    assert.deepEqual(await visible().evaluateAll(els=>els.map(el=>(el as HTMLElement).dataset.courseId)),['programming']);
-    assert.equal(await page.locator('.course-node.is-unmatched').count(),nodes.length-1);
+    const activities=nodes.filter((n:any)=>n.kind==='activity').map((n:any)=>n.id).sort();
+    assert.deepEqual(await visible().evaluateAll(els=>els.map(el=>(el as HTMLElement).dataset.courseId).sort()),activities);
+    assert.equal(await page.locator('.course-node.is-unmatched').count(),nodes.length-activities.length);
+    if(activities.includes('tekona-workshop'))assert.equal(await page.locator('[data-course-id="tekona-workshop"] .work-page-link').getAttribute('href'),'https://kubohiroya.github.io/turbowarp-kamishibai-samples-tekona/ws40/');
     await page.locator('#course-reset').click();
     await page.locator('#course-group').selectOption('science');
     assert.equal(await visible().count(),snapshot.groups.find((g:any)=>g.id==='science').courses.length);
@@ -65,7 +67,7 @@ try {
     await page.locator('#course-sort').selectOption('units-desc');
     const counts=await visible().evaluateAll(els=>els.map(el=>(el as HTMLElement).dataset.courseUnits).filter(Boolean).map(Number));
     assert.deepEqual(counts,[...counts].sort((a,b)=>b-a));
-    assert.equal(await visible().last().getAttribute('data-course-id'),'programming');
+    assert.equal(await visible().last().getAttribute('data-course-kind'),'activity');
     await page.locator('#course-sort').selectOption('recommended');
     const ranks=await visible().evaluateAll(els=>els.map(el=>Number((el as HTMLElement).dataset.courseRank)));
     assert.deepEqual(ranks,[...ranks].sort((a,b)=>a-b));

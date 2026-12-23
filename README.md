@@ -46,7 +46,7 @@ Courses also shows a linked directed graph of recommended learning paths for the
 `site/curriculum/v1/course-paths.json` from the reviewed pinned snapshot. This dashboard checks them against the course catalogue and provides live course links, labels, responsive presentation and filters. Unit-level teaching paths, curriculum alignment and assessment remain in curriculum; the course map is a recommendation, not a prerequisite or coverage claim. Register both course inventories when a new course is published; do not include drafts.
 
 The **Package list** and its table of contents separate
-**Apps & Documentation** (Kamishibai and Other),
+**Apps & Documentation** (Kamishibai, Measurement & Spatial Apps, Communication & Pairing Apps, and Project Library),
 **Editor** (Editor, Editor Extensions and Editor Test Support),
 **Toolchain** (Standalone Tools and Build Plugins & Tool Libraries), **TurboWarp-Plus Extensions**,
 **Development & Runtime Support**, and **Upstream Forks**. On wide screens, the table
@@ -54,7 +54,7 @@ of contents stays on the left while scrolling; category links jump to their
 headings. On narrow screens it appears above the list. Categories with no
 search or status-filter matches are also hidden from the table of contents.
 Kamishibai brings together the app, guides, work library and dedicated site navigation.
-Other contains the remaining apps and shared site infrastructure.
+Purpose-specific apps and the project library are separate; shared documentation-site UI belongs to Development & Runtime Support.
 Editor contains only the web and desktop distributions; editor-only libraries appear under Editor Extensions.
 Standalone Tools contains the SB3 command-line tool and project starter. Build Plugins & Tool Libraries
 contains the Vite plugin, SB3 source builder and local preview library.
@@ -62,8 +62,8 @@ TurboWarp-Plus Extensions contains only extensions loaded into projects, organiz
 Shared data, expressions and UI integration appear under Shared Features & UI; title and menu
 controls appear under App Controls. Development & Runtime Support separates Extension Development
 Support (templates, manifest contracts, data editing APIs and document source contracts), App Runtime
-Support (shells, loaders and runtime adapters), and Support Libraries (scene graphs and linked QR codes).
-Upstream Forks contains the GUI, VM, renderer, audio and font source forks.
+Support (shells, loaders and runtime adapters), Support Libraries (scene graphs and linked QR codes), Auxiliary Tools, and Shared Site Infrastructure.
+Upstream Forks contains the GUI, VM, renderer, audio, font and rubygana source forks.
 The list includes summary cards, search,
 status filters and the toggle for dependencies outside the family. There is no tab-style view
 switch. A graph icon immediately to the right of each category heading opens that
