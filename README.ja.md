@@ -37,6 +37,14 @@ Editorの構成: [TurboWarp-Plus-Editorの構成・責務・ライセンスの�
 
 上部のナビゲーションで、ダッシュボード（`dashboard.html`）、紙芝居作品（`kamishibai-works.html`）、
 講座作品（`courses.html`）を切り替えます。検索と絞り込みは表示中の一覧が対象です。
+
+講座作品ページには、公開講座を横断する「推奨学習経路」を表示します。講座間の推奨関係の正本は
+[turbowarp-plus-curriculum](https://github.com/kubohiroya/turbowarp-plus-curriculum) の
+`overview/course-paths.json` です。固定コミットで生成した `site/curriculum/v1/course-paths.json` を、
+講座一覧（`catalog.yaml` から収集した公開状態・URL・表示名）と照合して描画します。
+流れ図は検索・絞り込みの対象外で、単元別の教育課程対応・評価課題は curriculum 側へのリンクで案内します。
+新講座を正式追加するときは curriculum のIDと推奨経路も更新し、公開時の整合性チェックを通してください。
+未公開の企画講座は含めません。
 ダッシュボードの集計と依存関係図には両方の作品も含みます。相関図の作品へのリンクと
 従来の作品一覧のブックマークは、それぞれの画面に移動します。
 
