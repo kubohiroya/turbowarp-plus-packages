@@ -158,8 +158,8 @@ categories:
     description: Editor-only libraries and components that extend the editor.
     descriptionJa: エディターの機能を拡張する専用ライブラリ・構成要素。
     packages:
-      - turbowarp-document-editor
-      - turbowarp-script-transfer
+      - turbowarp-plus-editor-document-editor
+      - turbowarp-plus-editor-script-transfer
       - turbowarp-plus-editor-workbench
       - turbowarp-plus-editor-guide
       - turbowarp-plus-editor-pair-programming
