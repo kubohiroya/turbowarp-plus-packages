@@ -256,7 +256,7 @@ TurboWarp-Plus全体で、機能拡張だけでなくアセットやDSLファイ
 - 独自のコードは約1,400行で、ビルド、固定ソースの検証、CIのチェック、案内ページです。YAML編集ツールは、document-editorを呼ぶ1〜9行の受け渡しになっています。
 - npmパッケージには、スニペットのほかに次の3つが入っています。どれも実装本体は別パッケージにあり、plus-editorにあるのは受け渡しです。どれもランチャーの範囲として残します。
   - **拡張ローダーの起動API**（`./extension-loader`の`bootstrapExtensionLoader`、74行）：起動時のURLフラグ`twPlusExtensionLoader`を読み、ローダーとGUIの接続を渡されたとおりにつなぐだけです。ローダー本体はturbowarp-extension-loaderにあります。familyの中にこのAPIの利用者はなく、フォークは同じフラグを自前の`src/config/extension-loader-flag.js`で読んでいます。
-  - **YAML編集のコマンド**（`turbowarp-plus-editor-yaml`、9行）：turbowarp-document-editor（MPL-2.0）のコマンドに、plus-editorのURL・パス・表示名を渡して起動するだけです。そのため、document-editorとdocument-dataが実行時依存になっています。
+  - **YAML編集のコマンド**（`turbowarp-plus-editor-yaml`、9行）：turbowarp-plus-editor-document-editor（MPL-2.0）のコマンドに、plus-editorのURL・パス・表示名を渡して起動するだけです。そのため、document-editorとdocument-dataが実行時依存になっています。
   - **SB3の保存形式を書き換えるコマンド**（`turbowarp-plus-editor-sb3-format`、256行）：SB3のZIPを読み書きし、「このコマンドが書けるもの」の表を添えて、turbowarp-sb3-save-format（MPL-2.0）の`./writer`を呼びます。形式を書く処理は`./writer`にあります。そのため、sb3-save-formatとjszipが実行時依存になっています。起動APIの入口（`.`と`./extension-loader`）はこのコマンドをimportしないので、起動APIだけを使う人はjszipを読み込みません。
   - このコマンドは別パッケージに分けません。Node.jsのコマンドはブラウザーのIndexedDBにある控えを読めないので、どこに置いても機能を絞った版になります（`cached`の控えは作れず、作品が記録する形式だけを書けます）。分けても機能は増えず、拡張ローダー・sb3-save-format・plus-editorの版を揃える相手が1つ増えるだけです。
 - 開発依存に、データ系のパッケージ（structured-data、named-data、yaml-json、document-source）があります。YAMLと文書のブラウザーテストに使っており、plus-editorが依存の連鎖のいちばん下になる原因です。
@@ -267,7 +267,7 @@ TurboWarp-Plus全体で、機能拡張だけでなくアセットやDSLファイ
 |---|---|---|
 | turbowarp-plus-editor | GPL-3.0-or-later（全体） | スニペットの部分をMPL-2.0に分ける |
 | scratch-guiフォーク | GPL-3.0 | 合っている |
-| turbowarp-document-editor | MPL-2.0 | 合っている |
+| turbowarp-plus-editor-document-editor | MPL-2.0 | 合っている |
 | scratch-vmフォーク | MPL-2.0 | 本家（TurboWarp/scratch-vm）から継承。独自拡張から使える |
 | turbowarp-extension-security-dialog | GPL-3.0-only | MPL-2.0で書き直す。NOTICEのアイコンの帰属表示が本家と同じで、本家のセキュリティ画面に由来する部分がある可能性がある |
 | turbowarp-extension-data-editor | 宣言なし（LICENSEファイルもない） | 合っていない |
