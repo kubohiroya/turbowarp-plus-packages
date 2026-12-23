@@ -583,6 +583,8 @@ test('collecting leaves out an incompatible extension instead of failing the bui
   const {catalog, state, excluded} = await collectEditorCatalog(report);
   assert.deepEqual(catalog.extensions.map(extension => extension.id), ['b']);
   assert.deepEqual(excluded.map(({package: name}) => name), ['@owner/a']);
+  // Left out of the install list, but projects that use it still open without a question.
+  assert.deepEqual(catalog.official, [{id: 'a', package: '@owner/a'}, {id: 'b', package: '@owner/b'}]);
   // The fallback only holds what was published.
   assert.deepEqual(state.published.map(({entry}) => entry.package), ['@owner/b']);
 });
