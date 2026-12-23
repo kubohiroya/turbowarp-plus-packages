@@ -72,6 +72,13 @@ export async function loadCatalog(path = 'catalog.yaml'): Promise<Catalog> {
         override.testOnlyDependencies.some((name: unknown) => typeof name !== 'string' || !name.trim()))) {
         throw new Error(`${path}: "testOnlyDependencies" for "${repo}" must list package names`);
       }
+      if (override.pinnedManifests !== undefined && (!override.pinnedManifests ||
+        typeof override.pinnedManifests !== 'object' || Array.isArray(override.pinnedManifests) ||
+        !Object.keys(override.pinnedManifests).length ||
+        Object.entries(override.pinnedManifests).some(([file, reason]) =>
+          !/^(?:[\w-][\w.-]*\/)+package\.json$/u.test(file) || typeof reason !== 'string' || !reason.trim()))) {
+        throw new Error(`${path}: "pinnedManifests" for "${repo}" must map nested package.json paths to the reason they are pinned`);
+      }
       if (override.npmReason !== undefined && (override.npm !== false ||
         !override.npmReason || typeof override.npmReason.en !== 'string' || !override.npmReason.en.trim() ||
         typeof override.npmReason.ja !== 'string' || !override.npmReason.ja.trim())) {
@@ -133,6 +140,7 @@ export async function loadCatalog(path = 'catalog.yaml'): Promise<Catalog> {
         ...(override.buildSource ? { buildSource: override.buildSource } : {}),
         ...(override.editorCatalogHold ? { editorCatalogHold: override.editorCatalogHold.trim() } : {}),
         ...(override.releaseHold ? { releaseHold: override.releaseHold.trim() } : {}),
+        ...(override.pinnedManifests ? { pinnedManifests: { ...override.pinnedManifests } } : {}),
         ...(override.testOnlyDependencies ? { testOnlyDependencies: [...override.testOnlyDependencies] } : {}),
       });
     }

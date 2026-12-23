@@ -57,6 +57,7 @@ export interface RawCatalog {
     buildSource?: 'fixed-editor-gui';
     editorCatalogHold?: string;
     releaseHold?: string;
+    pinnedManifests?: Record<string, string>;
     testOnlyDependencies?: string[];
     workspacePackages?: WorkspacePackageCatalog;
     workPageUrl?: string;
@@ -90,6 +91,8 @@ export interface CatalogEntry {
   editorCatalogHold?: string;
   /** Why a dependency release must not bump and publish this repository; its owner releases it. */
   releaseHold?: string;
+  /** Nested package.json files whose family versions are pinned on purpose, each with the reason. */
+  pinnedManifests?: Record<string, string>;
   /** Family devDependencies this repository uses only in tests (see `turbowarpPlus.testOnlyDependencies`). */
   testOnlyDependencies?: string[];
   workspacePackages?: WorkspacePackageCatalog;
@@ -270,6 +273,8 @@ export interface DashboardPackage {
   /** Why a dependency release must not bump and publish this repository; its owner releases it. */
   releaseHold?: string;
   errors: string[];
+  /** The entries of `errors` about how dependencies are declared; the package itself was collected. */
+  dependencyIssues?: string[];
   github?: GitHubSummary;
   descriptions?: {
     en: string | null;

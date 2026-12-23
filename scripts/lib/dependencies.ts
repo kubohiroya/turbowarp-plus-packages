@@ -134,16 +134,22 @@ export function nestedManifestPaths(paths: readonly string[]): string[] {
  *
  * The release plan reads only the root manifest, so a family version pinned in a nested
  * manifest is never updated by a dependency release and silently stays old. Each one is
- * reported, so it is moved to the root instead of being missed.
+ * reported, so it is moved to the root instead of being missed. A manifest that pins its
+ * versions on purpose, such as a template learners copy, is listed with the reason under
+ * `pinnedManifests` in catalog.yaml; a listed path that no longer exists is reported.
  */
 export function nestedFamilyDependencies(
   manifests: readonly { path: string; text: string }[],
   isFamily: (name: string) => boolean,
+  pinned: Readonly<Record<string, string>> = {},
 ): string[] {
-  const problems: string[] = [];
+  const problems: string[] = Object.keys(pinned)
+    .filter((path) => !manifests.some((manifest) => manifest.path === path))
+    .map((path) => `catalog.yaml: pinnedManifests names ${path}, which is not in the repository`);
   for (const { path, text } of manifests) {
     let manifest: PackageManifest;
     try { manifest = JSON.parse(text); } catch { problems.push(`${path}: package.json is not valid JSON`); continue; }
+    if (Object.hasOwn(pinned, path)) continue;
     const names = declaredDependencies(manifest, isFamily).filter((entry) => entry.family)
       .map((entry) => `${entry.name}@${entry.range}`);
     if (names.length) problems.push(`${path}: family dependencies outside the root package.json are not updated by dependency releases; declare them at the root: ${names.join(', ')}`);

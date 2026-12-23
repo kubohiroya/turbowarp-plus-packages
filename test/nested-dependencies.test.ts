@@ -25,3 +25,13 @@ test('an unreadable nested manifest is reported instead of being skipped', () =>
   assert.deepEqual(nestedFamilyDependencies([{ path: 'a/package.json', text: '{' }], isFamily),
     ['a/package.json: package.json is not valid JSON']);
 });
+
+test('only a manifest declared as pinned is left out, and a stale declaration is reported', () => {
+  const text = JSON.stringify({ dependencies: { '@kubohiroya/turbowarp-kvs': '0.7.3' } });
+  const manifests = [{ path: 'course/template/package.json', text }, { path: 'apps/demo/package.json', text }];
+  const problems = nestedFamilyDependencies(manifests, isFamily, { 'course/template/package.json': 'learners copy it' });
+  assert.equal(problems.length, 1);
+  assert.match(problems[0], /^apps\/demo\/package\.json: /u);
+  assert.deepEqual(nestedFamilyDependencies([], isFamily, { 'gone/package.json': 'moved' }),
+    ['catalog.yaml: pinnedManifests names gone/package.json, which is not in the repository']);
+});

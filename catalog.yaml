@@ -512,6 +512,10 @@ categories:
 # published for another reason. The same declaration can live in the
 # repository's package.json (`turbowarpPlus.testOnlyDependencies`); declaring
 # it here avoids a commit that would itself become a reason to publish.
+# `pinnedManifests: { <nested package.json>: <reason> }` names package.json
+# files below the root whose family versions are pinned on purpose, such as a
+# template learners copy. Only those files skip the check that family
+# dependencies are declared at the root.
 overrides:
   turbowarp-plus-curriculum:
     application: true
@@ -774,6 +778,8 @@ overrides:
     workTitle: { en: my-urashima, ja: my-urashima }
     description: "Urashima Taro practice files for DSL 3.2 and 4.0, with workshop variants for 2, 3 and 4 poses."
     descriptionJa: 浦島太郎のポーズや物語を変える実習用ファイル。DSL 3.2・4.0と、2・3・4ポーズのワークショップ版。
+    pinnedManifests:
+      git-course/template/package.json: The Git course template learners copy; its versions match the App build it was verified with.
   turbowarp-plus-projects:
     npm: false
     npmReason: {"en": "A collection of project sources; it has no package.json or npm runtime API.", "ja": "プロジェクトのソース集で、package.jsonやnpm用の実行APIはありません。"}
