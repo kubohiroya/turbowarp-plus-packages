@@ -22,6 +22,9 @@ test('revoked main builds, dependents and variants leave the install list and re
   const dist = installableCatalog(current, revoked);
   assert.deepEqual(dist.extensions, [{...other, variants: []}]);
   assert.deepEqual(dist.revoked, [old.sha256, variant.sha256]);
+  // Revoking one version does not make the extension unofficial: its other versions still open.
+  const official = [old, other].map(({id, package: name}) => ({id, package: name}));
+  assert.deepEqual(installableCatalog({...current, official}, revoked).official, official);
   assert.equal(current.extensions.length, 4);
   assert.throws(() => installableCatalog(current, [{sha256: old.sha256, reason: ''}]), /reason/);
 });

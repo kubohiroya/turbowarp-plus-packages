@@ -44,8 +44,18 @@ export interface EditorCategory {
   title: string;
   titleJa?: string;
 }
+/** The npm package that publishes an official extension. */
+export interface OfficialExtension {
+  id: string;
+  package: string;
+}
 export interface EditorCatalog {
   revoked?: string[];
+  /**
+   * Every official extension, including those left out of `extensions` for now. The Editor opens a
+   * project that uses any unrevoked version of these without a question (trust/README.md).
+   */
+  official?: OfficialExtension[];
   schemaVersion: 1;
   generatedAt: string;
   categories?: EditorCategory[];
@@ -628,6 +638,12 @@ export function excludeIncompatible(published: PublishedExtension[], held: Reado
   };
 }
 
+/** What is official does not depend on what can be installed today, so this reads every record. */
+export function officialExtensions(published: PublishedExtension[]): OfficialExtension[] {
+  return published.map(({entry}) => ({id: entry.id, package: entry.package}))
+    .sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+}
+
 /**
  * Only the fields this module declares are worth keeping. The rest of a
  * package.json — scripts, devDependencies — is noise in a file we restore on
@@ -732,7 +748,8 @@ export async function collectEditorCatalog(report: DashboardReport, {allowPrerel
     pkg.editorCatalogHold && pkg.npm?.name ? [[pkg.npm.name, pkg.editorCatalogHold] as const] : []));
   const {kept, excluded} = excludeIncompatible(published, held);
   return {
-    catalog: assembleEditorCatalog(report.generatedAt, kept, knownExtensions, categories),
+    catalog: {...assembleEditorCatalog(report.generatedAt, kept, knownExtensions, categories),
+      official: officialExtensions(published)},
     state: {schemaVersion: 1, savedAt, failures,
       published: kept.map(record => ({...record, manifest: persistableManifest(record.manifest)}))},
     carriedOver,
