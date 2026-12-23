@@ -46,7 +46,7 @@ test('dashboard separates runnable extensions, support and forks without losing 
     assert.equal(new Set(sections).size, 7);
     const menu = portal.match(/<nav aria-label="TurboWarp Plus">([\s\S]*?)<\/nav>/)?.[1] ?? '';
     assert.deepEqual([...menu.matchAll(/href="([^"]+)"/g)].map((match) => match[1]), [
-      'https://kubohiroya.github.io/turbowarp-plus-editor/',
+      'https://kubohiroya.github.io/turbowarp-plus-editor/editor.html',
       'courses.html',
       'https://kubohiroya.github.io/turbowarp-kamishibai-app/',
       'dashboard.html#group-heading-extensions',
