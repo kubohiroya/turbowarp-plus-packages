@@ -237,7 +237,8 @@ categories:
   #   diagnostics that any DSL host or app reports and the stage displays,
   #   the data editing contract and API that extensions and the editor share),
   #   adapters to external UI and state frameworks (React, Jotai), and the
-  #   shared extension development template and its manifest contract.
+  #   shared extension development template and its manifest contract, and
+  #   scheduling of computation over Workers, Wasm and WebGPU with its timeline.
   # Excludes: a contract used only within one family, or a package that mainly
   #   provides blocks for one kind of data, device or service (-> that domain's
   #   category); anything only the editor uses (-> foundation).
@@ -257,6 +258,7 @@ categories:
       - turbowarp-jotai-adapter
       - turbowarp-react-islands
       - turbowarp-diagnostic-overlay
+      - turbowarp-parallel
 
   # Includes: values held and transformed inside the project: structured and
   #   binary data, text, HTML and Markdown built as values, and key-value
@@ -655,6 +657,9 @@ overrides:
     dashboardGroup: extensions
   turbowarp-diagnostic-overlay:
     dashboardGroup: extensions
+  turbowarp-parallel:
+    dashboardGroup: extensions
+    descriptionJa: 計算の仕事をWeb Worker・Wasm・WebGPUに割り当て、待ち時間と実行の様子を観察します。
   turbowarp-scene-graph:
     dashboardGroup: infrastructure
   qrcode-structured-append:
