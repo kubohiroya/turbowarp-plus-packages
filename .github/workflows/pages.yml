@@ -90,7 +90,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: kubohiroya/turbowarp-plus-curriculum
-          ref: ffbdedf1b712de550e155f61b22d1bc5d00cee6a
+          ref: 63a6faea63aa2b4d8432cb9846d368e67a772ca8
           path: _curriculum
           persist-credentials: false
       - uses: actions/setup-python@v5
@@ -108,7 +108,7 @@ jobs:
         run: npm run render
       - name: Verify published curriculum files and course overview
         run: |
-          for file in index.html style.css app.js v1/intelligence.json v1/intelligence.csv festival-v1.csv v1/security.json v1/security.csv booking.als v1/development.json v1/development.csv school.html school.js v1/school.json v1/school.csv audit.html audit.js v1/audit.json v1/audit-targets.csv v1/audit-all.csv v1/course-paths.json; do
+          for file in v1/management.json v1/management.csv v1/library-data.json v1/library_lab.py index.html style.css app.js v1/intelligence.json v1/intelligence.csv festival-v1.csv v1/security.json v1/security.csv booking.als v1/development.json v1/development.csv school.html school.js v1/school.json v1/school.csv audit.html audit.js v1/audit.json v1/audit-targets.csv v1/audit-all.csv v1/course-paths.json; do
             test -s "site/curriculum/$file"
             cmp "_curriculum/build/site/$file" "site/curriculum/$file"
           done
