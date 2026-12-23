@@ -8,7 +8,7 @@ type Entry = {name:string; key:string; items:{course:string;id:string}[]};
 const entries:Entry[] = compile();
 test('all source terms are reachable once, including the feature guide',()=>{
   const refs=entries.flatMap(e=>e.items.map(i=>i.course+'/'+i.id));
-  assert.equal(Object.keys(courses).length,17);
+  assert.equal(Object.keys(courses).length,18);
   assert.equal(refs.length,data.length);
   assert.equal(new Set(refs).size,data.length);
   const html=render(entries);
@@ -60,19 +60,19 @@ test('updates cannot silently change a reviewed definition or lose a course',()=
 import {joinLessons,renderMap,supplement} from '../scripts/glossary-curriculum.mjs';
 test('join by course and unit ID, keeping unassessed lessons separate',()=>{
   const units=joinLessons(entries);
-  assert.equal(units.length,228);
+  assert.equal(units.length,244);
   const algorithms=units.filter((u:{course:string})=>u.course==='algorithms');
   assert.equal(algorithms.length,15);
   assert.ok(algorithms.every((u:{terms:Map<string,unknown>})=>u.terms.size>0));
-  assert.equal(new Set(units.map((u:{course:string})=>u.course)).size,18);
+  assert.equal(new Set(units.map((u:{course:string})=>u.course)).size,19);
   const html:string=renderMap();
-  for(const [status,count] of Object.entries({'対応あり':228})){
+  for(const [status,count] of Object.entries({'対応あり':244})){
     assert.equal(html.split('data-status="'+status+'"').length-1,count);
   }
-  assert.equal(html.split('data-match="').length-1,405);
+  assert.equal(html.split('data-match="').length-1,454);
   const glossary=render(entries);
   const keys=new Set([...html.matchAll(/data-key="([^"]+)"/g)].map(m=>m[1]));
-  assert.equal(keys.size,433);
+  assert.equal(keys.size,442);
   assert.deepEqual(keys,new Set([...glossary.matchAll(/glossary-lessons.html\?term=([^"]+)"/g)].map(m=>m[1])));
   for(const key of keys)assert.ok(glossary.includes('id="term-'+key+'"'));
   assert.throws(()=>joinLessons(entries,{}));

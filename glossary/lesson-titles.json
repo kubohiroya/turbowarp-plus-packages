@@ -902,5 +902,69 @@
  "component-design/capstone": {
   "number": 15,
   "title": "二つの作品で使える部品を完成させる"
+ },
+ "programming-basics/first-project": {
+  "number": 1,
+  "title": "はじめてのプログラム"
+ },
+ "programming-basics/coordinates": {
+  "number": 2,
+  "title": "ステージ上の位置と向き"
+ },
+ "programming-basics/input-events": {
+  "number": 3,
+  "title": "操作に応えて動く"
+ },
+ "programming-basics/repeat": {
+  "number": 4,
+  "title": "同じ動きを繰り返す"
+ },
+ "programming-basics/forever": {
+  "number": 5,
+  "title": "動き続ける処理と停止"
+ },
+ "programming-basics/conditions": {
+  "number": 6,
+  "title": "条件によって動きを変える"
+ },
+ "programming-basics/variables": {
+  "number": 7,
+  "title": "値を覚えて更新する"
+ },
+ "programming-basics/logic-stop": {
+  "number": 8,
+  "title": "条件を組み合わせて終了する"
+ },
+ "programming-basics/messages": {
+  "number": 9,
+  "title": "スプライト同士で知らせ合う"
+ },
+ "programming-basics/lists": {
+  "number": 10,
+  "title": "複数の値を順に記録する"
+ },
+ "programming-basics/custom-blocks": {
+  "number": 11,
+  "title": "まとまった処理に名前をつける"
+ },
+ "programming-basics/arguments": {
+  "number": 12,
+  "title": "異なる入力で同じ部品を使う"
+ },
+ "programming-basics/debug-test": {
+  "number": 13,
+  "title": "予想と違う動きを調べる"
+ },
+ "programming-basics/plan": {
+  "number": 14,
+  "title": "自分の作品を計画する"
+ },
+ "programming-basics/build": {
+  "number": 15,
+  "title": "自分の作品を作る"
+ },
+ "programming-basics/present": {
+  "number": 16,
+  "title": "試して改善し、作品を残す"
  }
 }

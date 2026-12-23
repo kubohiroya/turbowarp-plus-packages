@@ -9,12 +9,30 @@ export const courses={
   intro:'入門・機能ガイド',git:'Git',debugging:'デバッグ',events:'イベント・メッセージ',
   functions:'関数','state-design':'状態設計',remix:'リミックス',playtesting:'プレイテスト',
   distribution:'配布','pair-programming':'ペアプログラミング','extension-authoring':'機能拡張制作',
-  'kamishibai-authoring':'紙芝居制作','vibe-coding':'バイブコーディング',parallel:'並列プログラミング',refactoring:'リファクタリング',algorithms:'アルゴリズムとデータ構造','component-design':'再利用のための部品づくり'
+  'kamishibai-authoring':'紙芝居制作','vibe-coding':'バイブコーディング',parallel:'並列プログラミング',refactoring:'リファクタリング',algorithms:'アルゴリズムとデータ構造','component-design':'再利用のための部品づくり','programming-basics':'プログラミング入門'
 };
 export const base=c=>'https://kubohiroya.github.io/turbowarp-plus-guides-'+c+'/';
 const decode=s=>s.replaceAll('&quot;','"').replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&');
 const digest=s=>createHash('sha256').update(s).digest('hex');
+// The common-template course publishes a numbered glossary rather than article-level speech anchors.
+const programmingUnits = [
+ ['first-project','じっこうじゅんじょ'],['coordinates','ざひょう'],['input-events','いべんと'],['repeat','くりかえし'],
+ ['forever','ずっと'],['conditions','じょうけんぶんき'],['variables','へんすう'],['logic-stop','ろんりえんざん'],
+ ['messages','めっせーじ'],['lists','りすと'],['custom-blocks','ていぎぶろっく'],['arguments','ひきすう'],
+ ['debug-test','でばっぐ'],['plan','せっけい'],['build','じっそう'],['present','かいぜん']
+];
+function numberedProgrammingGlossary(html){
+  const matches=[...html.matchAll(/<dt id="term-([0-9]{2})">([^<]+)<\/dt><dd>([^<]+)　<a href="(talk-lessons\/index\.html#chapter-\1)">\1　([^<]+)<\/a><\/dd>/g)];
+  assert.equal(matches.length,programmingUnits.length,'programming-basics glossary count');
+  return matches.map((m,i)=>{
+    const [,id,term,definition,path,title]=m;
+    assert.equal(Number(id),i+1);
+    const [unit,kana]=programmingUnits[i];
+    return {id,term:decode(term),definition:decode(definition),path,title:decode(title),unit,kana};
+  });
+}
 export function extract(course,html){
+  if(course==='programming-basics')return numberedProgrammingGlossary(html).map(x=>[course,x.id,x.term,x.kana,x.definition,x.path]);
   const articles=html.split('<article id="term-').slice(1);
   assert.ok(articles.length && (html.includes(articles.length+'語を探しています') || html.includes(articles.length+'語を収録しています')),course+' count mismatch');
   return articles.map(a=>{
@@ -26,6 +44,7 @@ export function extract(course,html){
 }
 // Keep the first reference for each term in each lesson. Guide-only terms have no lesson.
 export function occurrencesIn(course,html){
+  if(course==='programming-basics')return Object.fromEntries(numberedProgrammingGlossary(html).map(x=>[course+'/'+x.id,[x.path]]));
   const result={};
   for(const article of html.split('<article id="term-').slice(1)){
     const id=article.split('"')[0];
@@ -37,7 +56,8 @@ export function occurrencesIn(course,html){
   }
   return result;
 }
-function titlesIn(course,html){
+export function titlesIn(course,html){
+  if(course==='programming-basics')return Object.fromEntries(numberedProgrammingGlossary(html).map(x=>[course+'/'+x.unit,{number:Number(x.id),title:x.title}]));
   const titles={};
   for(const [,number,title,unit] of html.matchAll(/第(\d+)単元「([^<]*?)」：<a href="[^"#]+#([\w-]+)--/g)){
     const key=course+'/'+unit;
