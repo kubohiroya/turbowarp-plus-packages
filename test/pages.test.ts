@@ -174,3 +174,12 @@ test('published overview content and its same-origin Japanese alternate identify
   assert.match(first.overviewDigest!, /^[a-f0-9]{64}$/);
   assert.notEqual(first.overviewDigest, second.overviewDigest);
 });
+
+test('keeps a Japanese root and selects its declared English guide', async t => {
+  mockFetch(t, { [PAGE]: new Response(
+    '<link rel="alternate" hreflang="ja" href="./">' +
+    '<link rel="alternate" hreflang="en" href="en/"><section data-package-overview></section>') });
+  const pages = await checkLive(PAGE);
+  assert.equal(pages.overviewJaUrl, PAGE);
+  assert.equal(pages.overviewEnUrl, PAGE + 'en/');
+});
