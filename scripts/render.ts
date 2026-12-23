@@ -1160,9 +1160,9 @@ function workTable(packages: DashboardPackage[], editorUrl: string, thumbs: Read
     const {en = '', ja = ''} = pkg.descriptions ?? {};
     const search = [pkg.repo, title, titleJa, en, ja, pkg.npm?.name, pkg.category,
       ...editions.flatMap(({name, title, titleJa}) => [name, title, titleJa])].filter(Boolean).join(' ').toLowerCase();
-    const parts = pkg.repo === 'turbowarp-plus-guides-parallel'
+    const parts = pkg.pages?.live === true && ['turbowarp-plus-guides-parallel', 'turbowarp-plus-guides-algorithms'].includes(pkg.repo)
       ? '<div class="work-description">' + ['01–05', '06–10', '11–15'].map((range, i) =>
-        `<a href="https://kubohiroya.github.io/turbowarp-plus-guides-parallel/talk-lessons/index.html#p${i + 1}">${t('Part ' + (i + 1), ['前編','中編','後編'][i]!)} ${range}</a>`).join(' · ') + '</div>'
+        `<a href="https://kubohiroya.github.io/${pkg.repo}/talk-lessons/index.html#p${i + 1}">${t('Part ' + (i + 1), ['前編','中編','後編'][i]!)} ${range}</a>`).join(' · ') + '</div>'
       : '';
     const description = en || ja ? `<div class="work-description">${ja && ja !== en ? t(esc(en), esc(ja)) : esc(en || ja)}</div>` : '';
     const development = `<details class="work-details"><summary>${t('Development info', '開発情報')}</summary><dl>

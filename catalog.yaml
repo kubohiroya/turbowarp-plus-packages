@@ -426,6 +426,7 @@ categories:
       - turbowarp-plus-guides-debugging
       - turbowarp-plus-guides-refactoring
       - turbowarp-plus-guides-state-design
+      - turbowarp-plus-guides-algorithms
       - turbowarp-plus-guides-events
       - turbowarp-plus-guides-parallel
       - turbowarp-plus-guides-playtesting
@@ -586,6 +587,13 @@ overrides:
     npm: false
     npmReason: *courseDistribution
     demoUrl: https://kubohiroya.github.io/turbowarp-plus-guides-state-design/work/state-design-4.0.sb3
+  turbowarp-plus-guides-algorithms:
+    label: アルゴリズムとデータ構造
+    description: Predict and compare search, sorting, data structures and complexity in fifteen editable exercises.
+    descriptionJa: 探索・整列・データ構造・計算量を15単元の対話と編集可能な実習で確かめます。
+    npm: false
+    npmReason: *courseDistribution
+    demoUrl: https://kubohiroya.github.io/turbowarp-plus-guides-algorithms/work/algorithm-4.0.sb3
   turbowarp-plus-guides-events:
     label: メッセージと並行処理
     description: Trace broadcasts and stop an action from running after the round ends.

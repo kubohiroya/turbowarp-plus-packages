@@ -1,5 +1,5 @@
 {
- "revision": "53f2cec3b41acb50aaf5266a5e085b9a5143cb1b",
+ "revision": "804ba4b60021ba9f015f4449d36a1f59f1edd6c2",
  "items": {
   "mext-i-3-a-2": {
    "standard": "mext-i",
@@ -23,6 +23,41 @@
    "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=109",
    "kind": "unit",
    "locator": "BOK p.109 SDF/Algorithms and Design"
+  },
+  "j17.AL": {
+   "standard": "j17",
+   "title": "アルゴリズムと計算量",
+   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/report-180326.pdf#page=4",
+   "kind": "area",
+   "locator": "表1 AL"
+  },
+  "j17.AL.fundamental-data-structures-and-algorithms": {
+   "standard": "j17",
+   "title": "Fundamental Data Structures and Algorithms",
+   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=3",
+   "kind": "unit",
+   "locator": "BOK p.3 AL/Fundamental Data Structures and Algorithms"
+  },
+  "j17.DS.graphs-and-trees": {
+   "standard": "j17",
+   "title": "Graphs and Trees",
+   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=23",
+   "kind": "unit",
+   "locator": "BOK p.23 DS/Graphs and Trees"
+  },
+  "j17.AL.algorithmic-strategies": {
+   "standard": "j17",
+   "title": "Algorithmic Strategies",
+   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=2",
+   "kind": "unit",
+   "locator": "BOK p.2 AL/Algorithmic Strategies"
+  },
+  "j17.AL.basic-analysis": {
+   "standard": "j17",
+   "title": "Basic Analysis",
+   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=2",
+   "kind": "unit",
+   "locator": "BOK p.2 AL/Basic Analysis"
   },
   "j17.SDF": {
    "standard": "j17",
@@ -315,6 +350,466 @@
      "level": 1,
      "reason": "実行前の予想を履歴と照合する。アルゴリズムの独力設計は別課題。",
      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-template/blob/76984c37925bb721dd13ad882f45a8d4f465dedd/story/inspector/bubble-sort.presentation.json#L10"
+    }
+   ]
+  },
+  "algorithms/algorithm": {
+   "title": "アルゴリズムとは？",
+   "links": [
+    {
+     "item": "j17.AL",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：入力、初期値、繰返し回数、停止条件を説明し、空入力も確かめる。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/algorithm.k4.yml#L254"
+    },
+    {
+     "item": "j17.AL.fundamental-data-structures-and-algorithms",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：入力、初期値、繰返し回数、停止条件を説明し、空入力も確かめる。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/algorithm.k4.yml#L254"
+    },
+    {
+     "item": "j17.SDF.algorithms-and-design",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：入力、初期値、繰返し回数、停止条件を説明し、空入力も確かめる。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/algorithm.k4.yml#L254"
+    },
+    {
+     "item": "mext-i-3-a-2",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：入力、初期値、繰返し回数、停止条件を説明し、空入力も確かめる。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/algorithm.k4.yml#L254"
+    }
+   ]
+  },
+  "algorithms/arrays": {
+   "title": "配列とリスト",
+   "links": [
+    {
+     "item": "j17.AL",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：挿入・削除前後の位置と値を表で示し、添字の始点を区別する。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/arrays.k4.yml#L254"
+    },
+    {
+     "item": "j17.AL.fundamental-data-structures-and-algorithms",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：挿入・削除前後の位置と値を表で示し、添字の始点を区別する。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/arrays.k4.yml#L254"
+    },
+    {
+     "item": "j17.SDF.algorithms-and-design",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：挿入・削除前後の位置と値を表で示し、添字の始点を区別する。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/arrays.k4.yml#L254"
+    },
+    {
+     "item": "mext-i-3-a-2",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：挿入・削除前後の位置と値を表で示し、添字の始点を区別する。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/arrays.k4.yml#L254"
+    }
+   ]
+  },
+  "algorithms/linear-search": {
+   "title": "線形探索",
+   "links": [
+    {
+     "item": "j17.AL",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：発見・未発見・空の入力について、停止条件と比較回数を説明する。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/linear-search.k4.yml#L254"
+    },
+    {
+     "item": "j17.AL.fundamental-data-structures-and-algorithms",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：発見・未発見・空の入力について、停止条件と比較回数を説明する。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/linear-search.k4.yml#L254"
+    },
+    {
+     "item": "j17.SDF.algorithms-and-design",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：発見・未発見・空の入力について、停止条件と比較回数を説明する。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/linear-search.k4.yml#L254"
+    },
+    {
+     "item": "mext-i-3-a-2",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：発見・未発見・空の入力について、停止条件と比較回数を説明する。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/linear-search.k4.yml#L254"
+    }
+   ]
+  },
+  "algorithms/binary-search": {
+   "title": "二分探索",
+   "links": [
+    {
+     "item": "j17.AL",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：探索範囲の変化と未発見の場合を比較し、整列が必要な理由を説明する。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/binary-search.k4.yml#L264"
+    },
+    {
+     "item": "j17.AL.fundamental-data-structures-and-algorithms",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：探索範囲の変化と未発見の場合を比較し、整列が必要な理由を説明する。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/binary-search.k4.yml#L264"
+    },
+    {
+     "item": "j17.SDF.algorithms-and-design",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：探索範囲の変化と未発見の場合を比較し、整列が必要な理由を説明する。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/binary-search.k4.yml#L264"
+    },
+    {
+     "item": "mext-i-3-a-2",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：探索範囲の変化と未発見の場合を比較し、整列が必要な理由を説明する。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/binary-search.k4.yml#L264"
+    }
+   ]
+  },
+  "algorithms/bubble-sort": {
+   "title": "バブルソート",
+   "links": [
+    {
+     "item": "j17.AL",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：重複を含む入力を観察し、比較6回・交換3回の理由と確定区間を説明する。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/bubble-sort.k4.yml#L264"
+    },
+    {
+     "item": "j17.AL.fundamental-data-structures-and-algorithms",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：重複を含む入力を観察し、比較6回・交換3回の理由と確定区間を説明する。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/bubble-sort.k4.yml#L264"
+    },
+    {
+     "item": "j17.SDF.algorithms-and-design",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：重複を含む入力を観察し、比較6回・交換3回の理由と確定区間を説明する。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/bubble-sort.k4.yml#L264"
+    },
+    {
+     "item": "mext-i-3-a-2",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：重複を含む入力を観察し、比較6回・交換3回の理由と確定区間を説明する。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/bubble-sort.k4.yml#L264"
+    }
+   ]
+  },
+  "algorithms/stack": {
+   "title": "スタック：最後に入れたものから",
+   "links": [
+    {
+     "item": "j17.AL",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：topの不変条件0〜容量を示し、空と満杯の試験を説明する。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/stack.k4.yml#L254"
+    },
+    {
+     "item": "j17.AL.fundamental-data-structures-and-algorithms",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：topの不変条件0〜容量を示し、空と満杯の試験を説明する。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/stack.k4.yml#L254"
+    },
+    {
+     "item": "j17.SDF.algorithms-and-design",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：topの不変条件0〜容量を示し、空と満杯の試験を説明する。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/stack.k4.yml#L254"
+    }
+   ]
+  },
+  "algorithms/queue": {
+   "title": "キュー：先に来たものから",
+   "links": [
+    {
+     "item": "j17.AL",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：折り返し・空・満杯のhead/tail/sizeを表にしてFIFOを確認する。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/queue.k4.yml#L254"
+    },
+    {
+     "item": "j17.AL.fundamental-data-structures-and-algorithms",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：折り返し・空・満杯のhead/tail/sizeを表にしてFIFOを確認する。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/queue.k4.yml#L254"
+    },
+    {
+     "item": "j17.SDF.algorithms-and-design",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：折り返し・空・満杯のhead/tail/sizeを表にしてFIFOを確認する。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/queue.k4.yml#L254"
+    }
+   ]
+  },
+  "algorithms/linked-list": {
+   "title": "連結リスト：順序はつなぎ方で",
+   "links": [
+    {
+     "item": "j17.AL",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：挿入の前後で次の参照を図示し、孤立や循環が正常な終端と違うことを説明する。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/linked-list.k4.yml#L254"
+    },
+    {
+     "item": "j17.AL.fundamental-data-structures-and-algorithms",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：挿入の前後で次の参照を図示し、孤立や循環が正常な終端と違うことを説明する。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/linked-list.k4.yml#L254"
+    },
+    {
+     "item": "j17.SDF.algorithms-and-design",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：挿入の前後で次の参照を図示し、孤立や循環が正常な終端と違うことを説明する。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/linked-list.k4.yml#L254"
+    }
+   ]
+  },
+  "algorithms/tree": {
+   "title": "二分探索木",
+   "links": [
+    {
+     "item": "j17.AL",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：整列配列との違い、未発見時の停止、木全体の順序条件を説明する。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/tree.k4.yml#L254"
+    },
+    {
+     "item": "j17.AL.fundamental-data-structures-and-algorithms",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：整列配列との違い、未発見時の停止、木全体の順序条件を説明する。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/tree.k4.yml#L254"
+    },
+    {
+     "item": "j17.SDF.algorithms-and-design",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：整列配列との違い、未発見時の停止、木全体の順序条件を説明する。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/tree.k4.yml#L254"
+    },
+    {
+     "item": "j17.DS.graphs-and-trees",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：整列配列との違い、未発見時の停止、木全体の順序条件を説明する。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/tree.k4.yml#L254"
+    }
+   ]
+  },
+  "algorithms/heap": {
+   "title": "ヒープ：一番小さい値を管理",
+   "links": [
+    {
+     "item": "j17.AL",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：親子の添字を示し、挿入前後のヒープ条件と交換回数を説明する。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/heap.k4.yml#L254"
+    },
+    {
+     "item": "j17.AL.fundamental-data-structures-and-algorithms",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：親子の添字を示し、挿入前後のヒープ条件と交換回数を説明する。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/heap.k4.yml#L254"
+    },
+    {
+     "item": "j17.SDF.algorithms-and-design",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：親子の添字を示し、挿入前後のヒープ条件と交換回数を説明する。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/heap.k4.yml#L254"
+    },
+    {
+     "item": "j17.DS.graphs-and-trees",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：親子の添字を示し、挿入前後のヒープ条件と交換回数を説明する。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/heap.k4.yml#L254"
+    }
+   ]
+  },
+  "algorithms/recursion": {
+   "title": "再帰：小さな問題に分ける",
+   "links": [
+    {
+     "item": "j17.AL",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：基底条件・引数が減ること・呼び出しと復帰の順序を図示する。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/recursion.k4.yml#L254"
+    },
+    {
+     "item": "j17.AL.algorithmic-strategies",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：基底条件・引数が減ること・呼び出しと復帰の順序を図示する。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/recursion.k4.yml#L254"
+    },
+    {
+     "item": "j17.SDF.algorithms-and-design",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：基底条件・引数が減ること・呼び出しと復帰の順序を図示する。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/recursion.k4.yml#L254"
+    }
+   ]
+  },
+  "algorithms/graph": {
+   "title": "グラフ：関係を表す",
+   "links": [
+    {
+     "item": "j17.AL",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：グラフと隣接行列を相互に変換し、隣接する点と対称性を説明する。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/graph.k4.yml#L254"
+    },
+    {
+     "item": "j17.AL.fundamental-data-structures-and-algorithms",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：グラフと隣接行列を相互に変換し、隣接する点と対称性を説明する。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/graph.k4.yml#L254"
+    },
+    {
+     "item": "j17.SDF.algorithms-and-design",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：グラフと隣接行列を相互に変換し、隣接する点と対称性を説明する。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/graph.k4.yml#L254"
+    },
+    {
+     "item": "j17.DS.graphs-and-trees",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：グラフと隣接行列を相互に変換し、隣接する点と対称性を説明する。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/graph.k4.yml#L254"
+    }
+   ]
+  },
+  "algorithms/graph-search": {
+   "title": "幅優先探索と深さ優先探索",
+   "links": [
+    {
+     "item": "j17.AL",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：キュー・スタックの違いと探索順、到達集合、閉路の停止条件を説明する。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/graph-search.k4.yml#L254"
+    },
+    {
+     "item": "j17.AL.fundamental-data-structures-and-algorithms",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：キュー・スタックの違いと探索順、到達集合、閉路の停止条件を説明する。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/graph-search.k4.yml#L254"
+    },
+    {
+     "item": "j17.SDF.algorithms-and-design",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：キュー・スタックの違いと探索順、到達集合、閉路の停止条件を説明する。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/graph-search.k4.yml#L254"
+    },
+    {
+     "item": "j17.DS.graphs-and-trees",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：キュー・スタックの違いと探索順、到達集合、閉路の停止条件を説明する。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/graph-search.k4.yml#L254"
+    }
+   ]
+  },
+  "algorithms/merge-sort": {
+   "title": "より効率的な整列：マージソート",
+   "links": [
+    {
+     "item": "j17.AL",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：重複値・奇数長で結果を確認し、O(n log n)の理由と補助領域を説明する。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/merge-sort.k4.yml#L254"
+    },
+    {
+     "item": "j17.AL.algorithmic-strategies",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：重複値・奇数長で結果を確認し、O(n log n)の理由と補助領域を説明する。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/merge-sort.k4.yml#L254"
+    },
+    {
+     "item": "j17.SDF.algorithms-and-design",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：重複値・奇数長で結果を確認し、O(n log n)の理由と補助領域を説明する。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/merge-sort.k4.yml#L254"
+    }
+   ]
+  },
+  "algorithms/complexity": {
+   "title": "計算量とアルゴリズムの比較",
+   "links": [
+    {
+     "item": "j17.AL",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：入力規模別に回数を比較し、時間との違い、前提条件と最悪・個別入力を説明する。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/complexity.k4.yml#L254"
+    },
+    {
+     "item": "j17.AL.basic-analysis",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：入力規模別に回数を比較し、時間との違い、前提条件と最悪・個別入力を説明する。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/complexity.k4.yml#L254"
+    },
+    {
+     "item": "j17.SDF.algorithms-and-design",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：入力規模別に回数を比較し、時間との違い、前提条件と最悪・個別入力を説明する。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/complexity.k4.yml#L254"
+    },
+    {
+     "item": "mext-i-3-a-2",
+     "status": "partial",
+     "level": 1,
+     "reason": "完成例の予想・変更・説明：入力規模別に回数を比較し、時間との違い、前提条件と最悪・個別入力を説明する。 独力実装・一般的な証明・達成水準の評価は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/complexity.k4.yml#L254"
     }
    ]
   },
@@ -3093,8 +3588,35 @@
    "id": "array-inspection",
    "title": "配列を観察して探索と整列を説明する",
    "lessons": [
-    "template/binary-search",
-    "template/bubble-sort"
+    "algorithms/binary-search",
+    "algorithms/bubble-sort"
+   ]
+  },
+  {
+   "id": "algorithms-foundations",
+   "title": "探索と整列の基礎",
+   "lessons": [
+    "algorithms/algorithm",
+    "algorithms/arrays",
+    "algorithms/linear-search",
+    "algorithms/binary-search",
+    "algorithms/bubble-sort"
+   ]
+  },
+  {
+   "id": "algorithms-structures",
+   "title": "データ構造から探索設計と計算量へ",
+   "lessons": [
+    "algorithms/stack",
+    "algorithms/queue",
+    "algorithms/linked-list",
+    "algorithms/tree",
+    "algorithms/heap",
+    "algorithms/recursion",
+    "algorithms/graph",
+    "algorithms/graph-search",
+    "algorithms/merge-sort",
+    "algorithms/complexity"
    ]
   },
   {
