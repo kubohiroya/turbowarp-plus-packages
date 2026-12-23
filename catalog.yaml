@@ -427,6 +427,7 @@ categories:
       - turbowarp-plus-guides-pair-programming
       - turbowarp-plus-guides-debugging
       - turbowarp-plus-guides-refactoring
+      - turbowarp-plus-guides-component-design
       - turbowarp-plus-guides-state-design
       - turbowarp-plus-guides-algorithms
       - turbowarp-plus-guides-events
@@ -589,6 +590,13 @@ overrides:
     npm: false
     npmReason: *courseDistribution
     demoUrl: https://kubohiroya.github.io/turbowarp-plus-guides-state-design/work/state-design-4.0.sb3
+  turbowarp-plus-guides-component-design:
+    label: 再利用のための部品づくり
+    description: Design, test and transfer the same small component into two different works.
+    descriptionJa: シンプルな設計、入力・結果・状態の契約、テスト、別作品への部品の移植を15単元で学びます。
+    npm: false
+    npmReason: *courseDistribution
+    demoUrl: https://kubohiroya.github.io/turbowarp-plus-guides-component-design/work/simplicity-4.0.sb3
   turbowarp-plus-guides-algorithms:
     label: アルゴリズムとデータ構造
     description: Predict and compare search, sorting, data structures and complexity in fifteen editable exercises.

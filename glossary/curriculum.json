@@ -1,5 +1,5 @@
 {
- "revision": "993da60f0d66972c054e8d8f9990365470e462cc",
+ "revision": "474981e60736450fe8749bbae1342c3e7e7a716a",
  "items": {
   "j17.SDF.algorithms-and-design.outcome4": {
    "standard": "j17",
@@ -284,12 +284,43 @@
    "kind": "unit",
    "locator": "BOK p.2 AL/Basic Analysis"
   },
+  "j17.SE": {
+   "standard": "j17",
+   "title": "ソフトウェア工学",
+   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/report-180326.pdf#page=4",
+   "kind": "area",
+   "locator": "表1 SE"
+  },
   "j17.SDF": {
    "standard": "j17",
    "title": "ソフトウェア開発基礎",
    "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/report-180326.pdf#page=4",
    "kind": "area",
    "locator": "表1 SDF"
+  },
+  "mext-ii-4-i-2": {
+   "standard": "mext-ii",
+   "title": "機能分割と統合",
+   "summary": "開発効率や運用を考慮して機能を分け、作ったものを統合できるよう設計する。",
+   "url": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=196",
+   "kind": "thinking-judgement-expression",
+   "locator": "第2章 第10節 第2款 第2 2(4)イ(イ) p.194"
+  },
+  "mext-ii-4-i-3": {
+   "standard": "mext-ii",
+   "title": "制作過程の改善",
+   "summary": "システムを構成するプログラムを開発し、制作過程を評価して改善する。",
+   "url": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=196",
+   "kind": "thinking-judgement-expression",
+   "locator": "第2章 第10節 第2款 第2 2(4)イ(ウ) p.194"
+  },
+  "mext-ii-4-a-3": {
+   "standard": "mext-ii",
+   "title": "プログラムの制作",
+   "summary": "システムの一部を担うプログラムの作り方を理解し、実装する。",
+   "url": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=196",
+   "kind": "knowledge-skills",
+   "locator": "第2章 第10節 第2款 第2 2(4)ア(ウ) p.194"
   },
   "mext-i-3-i-2": {
    "standard": "mext-i",
@@ -307,27 +338,12 @@
    "kind": "knowledge-skills",
    "locator": "第2章 第8節 第2 技術分野 2 D(2)ア p.134"
   },
-  "mext-ii-4-i-3": {
-   "standard": "mext-ii",
-   "title": "制作過程の改善",
-   "summary": "システムを構成するプログラムを開発し、制作過程を評価して改善する。",
-   "url": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=196",
-   "kind": "thinking-judgement-expression",
-   "locator": "第2章 第10節 第2款 第2 2(4)イ(ウ) p.194"
-  },
   "j17.HCI": {
    "standard": "j17",
    "title": "ヒューマンコンピュータインタラクション",
    "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/report-180326.pdf#page=4",
    "kind": "area",
    "locator": "表1 HCI"
-  },
-  "j17.SE": {
-   "standard": "j17",
-   "title": "ソフトウェア工学",
-   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/report-180326.pdf#page=4",
-   "kind": "area",
-   "locator": "表1 SE"
   },
   "j17.PD": {
    "standard": "j17",
@@ -729,14 +745,6 @@
    "url": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=195",
    "kind": "thinking-judgement-expression",
    "locator": "第2章 第10節 第2款 第2 2(2)イ(ウ) p.193"
-  },
-  "mext-ii-4-i-2": {
-   "standard": "mext-ii",
-   "title": "機能分割と統合",
-   "summary": "開発効率や運用を考慮して機能を分け、作ったものを統合できるよう設計する。",
-   "url": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=196",
-   "kind": "thinking-judgement-expression",
-   "locator": "第2章 第10節 第2款 第2 2(4)イ(イ) p.194"
   },
   "j17.IAS.foundational-concepts-in-security.outcome3": {
    "standard": "j17",
@@ -1431,6 +1439,298 @@
      "level": 1,
      "reason": "入力規模と処理回数の関係を調べ時間との違いを説明する。",
      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/complexity.k4.yml#L254"
+    }
+   ]
+  },
+  "component-design/simplicity": {
+   "title": "ちょうどよいシンプルさ",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 2,
+     "reason": "部品の契約・複数の利用側での実習：3入力の結果と、単価変更に必要な箇所を示し、必要な条件を消さない理由を説明できる。 部品単位の試作・説明と評価。業務システム全体、独力実装の達成、全到達目標の認定は別の確認を要する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-component-design/blob/65298055021b38c88456df9983f7f84edc18d539/story/lessons/simplicity.k4.yml#L263"
+    }
+   ]
+  },
+  "component-design/responsibility": {
+   "title": "一つの部品、一つの仕事",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 2,
+     "reason": "部品の契約・複数の利用側での実習：表示変更で得点が不変、計算変更で表示が追従することを確かめ、二つの責務を説明できる。 部品単位の試作・説明と評価。業務システム全体、独力実装の達成、全到達目標の認定は別の確認を要する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-component-design/blob/65298055021b38c88456df9983f7f84edc18d539/story/lessons/responsibility.k4.yml#L263"
+    },
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 2,
+     "reason": "部品の契約・複数の利用側での実習：表示変更で得点が不変、計算変更で表示が追従することを確かめ、二つの責務を説明できる。 部品単位の試作・説明と評価。業務システム全体、独力実装の達成、全到達目標の認定は別の確認を要する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-component-design/blob/65298055021b38c88456df9983f7f84edc18d539/story/lessons/responsibility.k4.yml#L263"
+    },
+    {
+     "item": "mext-ii-4-i-2",
+     "status": "partial",
+     "level": 2,
+     "reason": "部品の契約・複数の利用側での実習：表示変更で得点が不変、計算変更で表示が追従することを確かめ、二つの責務を説明できる。 部品単位の試作・説明と評価。業務システム全体、独力実装の達成、全到達目標の認定は別の確認を要する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-component-design/blob/65298055021b38c88456df9983f7f84edc18d539/story/lessons/responsibility.k4.yml#L263"
+    }
+   ]
+  },
+  "component-design/contract": {
+   "title": "名前と入出力の約束",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 2,
+     "reason": "部品の契約・複数の利用側での実習：入力・出力・前提・変更するローカル変数を記録し、上限と0の例を予想して確かめられる。 部品単位の試作・説明と評価。業務システム全体、独力実装の達成、全到達目標の認定は別の確認を要する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-component-design/blob/65298055021b38c88456df9983f7f84edc18d539/story/lessons/contract.k4.yml#L263"
+    },
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 2,
+     "reason": "部品の契約・複数の利用側での実習：入力・出力・前提・変更するローカル変数を記録し、上限と0の例を予想して確かめられる。 部品単位の試作・説明と評価。業務システム全体、独力実装の達成、全到達目標の認定は別の確認を要する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-component-design/blob/65298055021b38c88456df9983f7f84edc18d539/story/lessons/contract.k4.yml#L263"
+    }
+   ]
+  },
+  "component-design/local-state": {
+   "title": "値を渡し、内部の状態を守る",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 2,
+     "reason": "部品の契約・複数の利用側での実習：連続呼出しでA結果とB結果を保持し、共有変数、ローカル変数、同一スプライト内の呼出しを区別する。 部品単位の試作・説明と評価。業務システム全体、独力実装の達成、全到達目標の認定は別の確認を要する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-component-design/blob/65298055021b38c88456df9983f7f84edc18d539/story/lessons/local-state.k4.yml#L254"
+    },
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 2,
+     "reason": "部品の契約・複数の利用側での実習：連続呼出しでA結果とB結果を保持し、共有変数、ローカル変数、同一スプライト内の呼出しを区別する。 部品単位の試作・説明と評価。業務システム全体、独力実装の達成、全到達目標の認定は別の確認を要する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-component-design/blob/65298055021b38c88456df9983f7f84edc18d539/story/lessons/local-state.k4.yml#L254"
+    }
+   ]
+  },
+  "component-design/small-test": {
+   "title": "部品だけを小さく試す",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 2,
+     "reason": "部品の契約・複数の利用側での実習：3件の初期結果、期待値を誤らせた結果、復元、追加した境界1件の根拠を示す。 部品単位の試作・説明と評価。業務システム全体、独力実装の達成、全到達目標の認定は別の確認を要する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-component-design/blob/65298055021b38c88456df9983f7f84edc18d539/story/lessons/small-test.k4.yml#L254"
+    },
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 2,
+     "reason": "部品の契約・複数の利用側での実習：3件の初期結果、期待値を誤らせた結果、復元、追加した境界1件の根拠を示す。 部品単位の試作・説明と評価。業務システム全体、独力実装の達成、全到達目標の認定は別の確認を要する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-component-design/blob/65298055021b38c88456df9983f7f84edc18d539/story/lessons/small-test.k4.yml#L254"
+    }
+   ]
+  },
+  "component-design/parameter": {
+   "title": "二つの用途を見て引数にする",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 2,
+     "reason": "部品の契約・複数の利用側での実習：固定値と引数版を二用途で比較し、単価・上限変更が一方の利用側だけに反映されると示す。 部品単位の試作・説明と評価。業務システム全体、独力実装の達成、全到達目標の認定は別の確認を要する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-component-design/blob/65298055021b38c88456df9983f7f84edc18d539/story/lessons/parameter.k4.yml#L254"
+    },
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 2,
+     "reason": "部品の契約・複数の利用側での実習：固定値と引数版を二用途で比較し、単価・上限変更が一方の利用側だけに反映されると示す。 部品単位の試作・説明と評価。業務システム全体、独力実装の達成、全到達目標の認定は別の確認を要する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-component-design/blob/65298055021b38c88456df9983f7f84edc18d539/story/lessons/parameter.k4.yml#L254"
+    },
+    {
+     "item": "mext-ii-4-i-2",
+     "status": "partial",
+     "level": 2,
+     "reason": "部品の契約・複数の利用側での実習：固定値と引数版を二用途で比較し、単価・上限変更が一方の利用側だけに反映されると示す。 部品単位の試作・説明と評価。業務システム全体、独力実装の達成、全到達目標の認定は別の確認を要する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-component-design/blob/65298055021b38c88456df9983f7f84edc18d539/story/lessons/parameter.k4.yml#L254"
+    }
+   ]
+  },
+  "component-design/different-jobs": {
+   "title": "同じ形でも違う仕事",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 2,
+     "reason": "部品の契約・複数の利用側での実習：差が生じる具体例を実行し、同じ知識の重複と別規則の偶然の一致を説明する。 部品単位の試作・説明と評価。業務システム全体、独力実装の達成、全到達目標の認定は別の確認を要する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-component-design/blob/65298055021b38c88456df9983f7f84edc18d539/story/lessons/different-jobs.k4.yml#L254"
+    }
+   ]
+  },
+  "component-design/needed-only": {
+   "title": "本当に必要になってから足す",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 2,
+     "reason": "部品の契約・複数の利用側での実習：未依頼モードによる不一致を示し、要望・契約・テストの順で追加を検討する理由を説明する。 部品単位の試作・説明と評価。業務システム全体、独力実装の達成、全到達目標の認定は別の確認を要する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-component-design/blob/65298055021b38c88456df9983f7f84edc18d539/story/lessons/needed-only.k4.yml#L263"
+    }
+   ]
+  },
+  "component-design/dependency": {
+   "title": "依存を見えるようにする",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 2,
+     "reason": "部品の契約・複数の利用側での実習：暗黙前後・明示前後を記録し、値・メッセージ・必要なスプライトの依存を明記できる。 部品単位の試作・説明と評価。業務システム全体、独力実装の達成、全到達目標の認定は別の確認を要する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-component-design/blob/65298055021b38c88456df9983f7f84edc18d539/story/lessons/dependency.k4.yml#L254"
+    },
+    {
+     "item": "mext-ii-4-i-2",
+     "status": "partial",
+     "level": 2,
+     "reason": "部品の契約・複数の利用側での実習：暗黙前後・明示前後を記録し、値・メッセージ・必要なスプライトの依存を明記できる。 部品単位の試作・説明と評価。業務システム全体、独力実装の達成、全到達目標の認定は別の確認を要する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-component-design/blob/65298055021b38c88456df9983f7f84edc18d539/story/lessons/dependency.k4.yml#L254"
+    }
+   ]
+  },
+  "component-design/replaceable": {
+   "title": "同じ約束なら交換できる",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 2,
+     "reason": "部品の契約・複数の利用側での実習：未満・等しい・超える・ゼロで両実装を比較し、不一致を検出する変更と復元を記録する。 部品単位の試作・説明と評価。業務システム全体、独力実装の達成、全到達目標の認定は別の確認を要する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-component-design/blob/65298055021b38c88456df9983f7f84edc18d539/story/lessons/replaceable.k4.yml#L254"
+    },
+    {
+     "item": "mext-ii-4-i-2",
+     "status": "partial",
+     "level": 2,
+     "reason": "部品の契約・複数の利用側での実習：未満・等しい・超える・ゼロで両実装を比較し、不一致を検出する変更と復元を記録する。 部品単位の試作・説明と評価。業務システム全体、独力実装の達成、全到達目標の認定は別の確認を要する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-component-design/blob/65298055021b38c88456df9983f7f84edc18d539/story/lessons/replaceable.k4.yml#L254"
+    }
+   ]
+  },
+  "component-design/invalid-input": {
+   "title": "エラーと境界条件を決める",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 2,
+     "reason": "部品の契約・複数の利用側での実習：範囲端・範囲外・小数・回復後を記録し、NGと正しい0点を区別する。 部品単位の試作・説明と評価。業務システム全体、独力実装の達成、全到達目標の認定は別の確認を要する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-component-design/blob/65298055021b38c88456df9983f7f84edc18d539/story/lessons/invalid-input.k4.yml#L254"
+    },
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 2,
+     "reason": "部品の契約・複数の利用側での実習：範囲端・範囲外・小数・回復後を記録し、NGと正しい0点を区別する。 部品単位の試作・説明と評価。業務システム全体、独力実装の達成、全到達目標の認定は別の確認を要する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-component-design/blob/65298055021b38c88456df9983f7f84edc18d539/story/lessons/invalid-input.k4.yml#L254"
+    }
+   ]
+  },
+  "component-design/two-clients": {
+   "title": "二つの利用側で変更を確かめる",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 2,
+     "reason": "部品の契約・複数の利用側での実習：4件の基準結果、変更で失敗1、復元で成功4を記録し、一方だけを試す危険を説明する。 部品単位の試作・説明と評価。業務システム全体、独力実装の達成、全到達目標の認定は別の確認を要する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-component-design/blob/65298055021b38c88456df9983f7f84edc18d539/story/lessons/two-clients.k4.yml#L254"
+    },
+    {
+     "item": "mext-ii-4-i-3",
+     "status": "partial",
+     "level": 2,
+     "reason": "部品の契約・複数の利用側での実習：4件の基準結果、変更で失敗1、復元で成功4を記録し、一方だけを試す危険を説明する。 部品単位の試作・説明と評価。業務システム全体、独力実装の達成、全到達目標の認定は別の確認を要する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-component-design/blob/65298055021b38c88456df9983f7f84edc18d539/story/lessons/two-clients.k4.yml#L254"
+    }
+   ]
+  },
+  "component-design/instructions": {
+   "title": "使い方と制約を残す",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 2,
+     "reason": "部品の契約・複数の利用側での実習：別の人が二つの例を再現可能な説明と、制約・依存・出典・版を含む契約を書く。 部品単位の試作・説明と評価。業務システム全体、独力実装の達成、全到達目標の認定は別の確認を要する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-component-design/blob/65298055021b38c88456df9983f7f84edc18d539/story/lessons/instructions.k4.yml#L254"
+    }
+   ]
+  },
+  "component-design/transfer": {
+   "title": "部品を別の作品に渡す",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 2,
+     "reason": "部品の契約・複数の利用側での実習：sprite3の取込、自作呼出しの結果6・OK、星とクイズの別作品の結果と版を記録できる。 部品単位の試作・説明と評価。業務システム全体、独力実装の達成、全到達目標の認定は別の確認を要する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-component-design/blob/65298055021b38c88456df9983f7f84edc18d539/story/lessons/transfer.k4.yml#L254"
+    },
+    {
+     "item": "mext-ii-4-i-2",
+     "status": "partial",
+     "level": 2,
+     "reason": "部品の契約・複数の利用側での実習：sprite3の取込、自作呼出しの結果6・OK、星とクイズの別作品の結果と版を記録できる。 部品単位の試作・説明と評価。業務システム全体、独力実装の達成、全到達目標の認定は別の確認を要する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-component-design/blob/65298055021b38c88456df9983f7f84edc18d539/story/lessons/transfer.k4.yml#L254"
+    },
+    {
+     "item": "mext-ii-4-a-3",
+     "status": "partial",
+     "level": 2,
+     "reason": "部品の契約・複数の利用側での実習：sprite3の取込、自作呼出しの結果6・OK、星とクイズの別作品の結果と版を記録できる。 部品単位の試作・説明と評価。業務システム全体、独力実装の達成、全到達目標の認定は別の確認を要する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-component-design/blob/65298055021b38c88456df9983f7f84edc18d539/story/lessons/transfer.k4.yml#L254"
+    }
+   ]
+  },
+  "component-design/capstone": {
+   "title": "二つの作品で使える部品を完成させる",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 2,
+     "reason": "部品の契約・複数の利用側での実習：同じ部品の二つの作品、契約・版・出典、正常/境界/NG・回帰結果、初見利用者の確認と改善点を提示する。 部品単位の試作・説明と評価。業務システム全体、独力実装の達成、全到達目標の認定は別の確認を要する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-component-design/blob/65298055021b38c88456df9983f7f84edc18d539/story/lessons/capstone.k4.yml#L254"
+    },
+    {
+     "item": "mext-ii-4-i-2",
+     "status": "partial",
+     "level": 2,
+     "reason": "部品の契約・複数の利用側での実習：同じ部品の二つの作品、契約・版・出典、正常/境界/NG・回帰結果、初見利用者の確認と改善点を提示する。 部品単位の試作・説明と評価。業務システム全体、独力実装の達成、全到達目標の認定は別の確認を要する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-component-design/blob/65298055021b38c88456df9983f7f84edc18d539/story/lessons/capstone.k4.yml#L254"
+    },
+    {
+     "item": "mext-ii-4-a-3",
+     "status": "partial",
+     "level": 2,
+     "reason": "部品の契約・複数の利用側での実習：同じ部品の二つの作品、契約・版・出典、正常/境界/NG・回帰結果、初見利用者の確認と改善点を提示する。 部品単位の試作・説明と評価。業務システム全体、独力実装の達成、全到達目標の認定は別の確認を要する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-component-design/blob/65298055021b38c88456df9983f7f84edc18d539/story/lessons/capstone.k4.yml#L254"
+    },
+    {
+     "item": "mext-ii-4-i-3",
+     "status": "partial",
+     "level": 2,
+     "reason": "部品の契約・複数の利用側での実習：同じ部品の二つの作品、契約・版・出典、正常/境界/NG・回帰結果、初見利用者の確認と改善点を提示する。 部品単位の試作・説明と評価。業務システム全体、独力実装の達成、全到達目標の認定は別の確認を要する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-component-design/blob/65298055021b38c88456df9983f7f84edc18d539/story/lessons/capstone.k4.yml#L254"
     }
    ]
   },
@@ -4819,6 +5119,30 @@
     "git/git-story-conflict",
     "git/git-story-checks",
     "git/git-story-publish"
+   ]
+  },
+  {
+   "id": "reusable-components",
+   "title": "二つの作品で使える部品を設計し、渡す",
+   "lessons": [
+    "functions/functions-inputs",
+    "state-design/state-design-scope",
+    "debugging/debugging-regression",
+    "component-design/simplicity",
+    "component-design/responsibility",
+    "component-design/contract",
+    "component-design/local-state",
+    "component-design/small-test",
+    "component-design/parameter",
+    "component-design/different-jobs",
+    "component-design/needed-only",
+    "component-design/dependency",
+    "component-design/replaceable",
+    "component-design/invalid-input",
+    "component-design/two-clients",
+    "component-design/instructions",
+    "component-design/transfer",
+    "component-design/capstone"
    ]
   }
  ]

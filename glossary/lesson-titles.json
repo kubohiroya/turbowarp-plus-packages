@@ -842,5 +842,65 @@
  "algorithms/complexity": {
   "number": 15,
   "title": "計算量とアルゴリズムの比較"
+ },
+ "component-design/simplicity": {
+  "number": 1,
+  "title": "ちょうどよいシンプルさ"
+ },
+ "component-design/responsibility": {
+  "number": 2,
+  "title": "一つの部品、一つの仕事"
+ },
+ "component-design/contract": {
+  "number": 3,
+  "title": "名前と入出力の約束"
+ },
+ "component-design/local-state": {
+  "number": 4,
+  "title": "値を渡し、内部の状態を守る"
+ },
+ "component-design/small-test": {
+  "number": 5,
+  "title": "部品だけを小さく試す"
+ },
+ "component-design/parameter": {
+  "number": 6,
+  "title": "二つの用途を見て引数にする"
+ },
+ "component-design/different-jobs": {
+  "number": 7,
+  "title": "同じ形でも違う仕事"
+ },
+ "component-design/needed-only": {
+  "number": 8,
+  "title": "本当に必要になってから足す"
+ },
+ "component-design/dependency": {
+  "number": 9,
+  "title": "依存を見えるようにする"
+ },
+ "component-design/replaceable": {
+  "number": 10,
+  "title": "同じ約束なら交換できる"
+ },
+ "component-design/invalid-input": {
+  "number": 11,
+  "title": "エラーと境界条件を決める"
+ },
+ "component-design/two-clients": {
+  "number": 12,
+  "title": "二つの利用側で変更を確かめる"
+ },
+ "component-design/instructions": {
+  "number": 13,
+  "title": "使い方と制約を残す"
+ },
+ "component-design/transfer": {
+  "number": 14,
+  "title": "部品を別の作品に渡す"
+ },
+ "component-design/capstone": {
+  "number": 15,
+  "title": "二つの作品で使える部品を完成させる"
  }
 }

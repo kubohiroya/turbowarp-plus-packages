@@ -8,7 +8,7 @@ type Entry = {name:string; key:string; items:{course:string;id:string}[]};
 const entries:Entry[] = compile();
 test('all source terms are reachable once, including the feature guide',()=>{
   const refs=entries.flatMap(e=>e.items.map(i=>i.course+'/'+i.id));
-  assert.equal(Object.keys(courses).length,16);
+  assert.equal(Object.keys(courses).length,17);
   assert.equal(refs.length,data.length);
   assert.equal(new Set(refs).size,data.length);
   const html=render(entries);
@@ -39,6 +39,14 @@ test('algorithm terms have stable cross-course keys and actual unit anchors',()=
   assert.equal(data.filter(row=>row[0]==='algorithms').length,36);
 });
 
+test('component design terms retain cross-course keys and each unit is indexed',()=>{
+  const find=(ref:string)=>entries.find(e=>e.items.some(i=>i.course+'/'+i.id===ref))!;
+  assert.equal(find('component-design/contract').key,'functions-contract');
+  assert.equal(find('component-design/dependency').key,'remix-dependency');
+  assert.equal(find('component-design/two-clients').key,'vibe-coding-regression');
+  assert.equal(data.filter(row=>row[0]==='component-design').length,15);
+});
+
 test('updates cannot silently change a reviewed definition or lose a course',()=>{
   const copy=structuredClone(data);
   copy.find(r=>r[0]==='git' && r[1]==='push')![4]+='変更';
@@ -52,19 +60,19 @@ test('updates cannot silently change a reviewed definition or lose a course',()=
 import {joinLessons,renderMap,supplement} from '../scripts/glossary-curriculum.mjs';
 test('join by course and unit ID, keeping unassessed lessons separate',()=>{
   const units=joinLessons(entries);
-  assert.equal(units.length,213);
+  assert.equal(units.length,228);
   const algorithms=units.filter((u:{course:string})=>u.course==='algorithms');
   assert.equal(algorithms.length,15);
   assert.ok(algorithms.every((u:{terms:Map<string,unknown>})=>u.terms.size>0));
-  assert.equal(new Set(units.map((u:{course:string})=>u.course)).size,17);
+  assert.equal(new Set(units.map((u:{course:string})=>u.course)).size,18);
   const html:string=renderMap();
-  for(const [status,count] of Object.entries({'対応あり':213})){
+  for(const [status,count] of Object.entries({'対応あり':228})){
     assert.equal(html.split('data-status="'+status+'"').length-1,count);
   }
-  assert.equal(html.split('data-match="').length-1,374);
+  assert.equal(html.split('data-match="').length-1,405);
   const glossary=render(entries);
   const keys=new Set([...html.matchAll(/data-key="([^"]+)"/g)].map(m=>m[1]));
-  assert.equal(keys.size,421);
+  assert.equal(keys.size,433);
   assert.deepEqual(keys,new Set([...glossary.matchAll(/glossary-lessons.html\?term=([^"]+)"/g)].map(m=>m[1])));
   for(const key of keys)assert.ok(glossary.includes('id="term-'+key+'"'));
   assert.throws(()=>joinLessons(entries,{}));
@@ -87,7 +95,7 @@ test('learning paths use the same revision as the published curriculum',()=>{
   const catalog=JSON.parse(readFileSync(new URL('../glossary/curriculum.json',import.meta.url),'utf8'));
   const workflow=readFileSync(new URL('../.github/workflows/pages.yml',import.meta.url),'utf8');
   assert.ok(workflow.includes('ref: '+catalog.revision));
-  assert.equal(catalog.paths.length,12);
+  assert.equal(catalog.paths.length,13);
   const html=renderMap();
   for(const path of catalog.paths){
     assert.equal(html.split('href="curriculum/#path-'+path.id+'"').length-1,path.lessons.length);

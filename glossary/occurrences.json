@@ -2769,5 +2769,50 @@
  "algorithms/big-o": [
   "talk-lessons/index.html#complexity--complexity-motivation-2",
   "talk-lessons/index.html#merge-sort--merge-sort-more-2"
+ ],
+ "component-design/simplicity": [
+  "talk-lessons/index.html#simplicity--simplicity-feature-2"
+ ],
+ "component-design/responsibility": [
+  "talk-lessons/index.html#responsibility--responsibility-feature-2"
+ ],
+ "component-design/contract": [
+  "talk-lessons/index.html#contract--contract-feature-2"
+ ],
+ "component-design/local-state": [
+  "talk-lessons/index.html#local-state--local-state-feature-2"
+ ],
+ "component-design/small-test": [
+  "talk-lessons/index.html#small-test--small-test-feature-2"
+ ],
+ "component-design/parameter": [
+  "talk-lessons/index.html#parameter--parameter-feature-2"
+ ],
+ "component-design/different-jobs": [
+  "talk-lessons/index.html#different-jobs--different-jobs-feature-2"
+ ],
+ "component-design/needed-only": [
+  "talk-lessons/index.html#needed-only--needed-only-feature-2"
+ ],
+ "component-design/dependency": [
+  "talk-lessons/index.html#dependency--dependency-feature-2"
+ ],
+ "component-design/replaceable": [
+  "talk-lessons/index.html#replaceable--replaceable-feature-2"
+ ],
+ "component-design/invalid-input": [
+  "talk-lessons/index.html#invalid-input--invalid-input-feature-2"
+ ],
+ "component-design/two-clients": [
+  "talk-lessons/index.html#two-clients--two-clients-feature-2"
+ ],
+ "component-design/instructions": [
+  "talk-lessons/index.html#instructions--instructions-feature-2"
+ ],
+ "component-design/transfer": [
+  "talk-lessons/index.html#transfer--transfer-feature-2"
+ ],
+ "component-design/capstone": [
+  "talk-lessons/index.html#capstone--capstone-feature-2"
  ]
 }

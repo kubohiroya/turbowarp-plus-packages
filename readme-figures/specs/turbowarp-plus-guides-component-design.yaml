@@ -1,0 +1,10 @@
+kind: demo
+project: https://kubohiroya.github.io/turbowarp-plus-guides-component-design/work/simplicity-4.0.sb3
+alt:
+  en: "Pura and Moko begin the first reusable component design lesson"
+  ja: "プラとモコが再利用のための部品づくり講座の第1単元を始める"
+steps:
+  - flag: true
+  - wait: 4000
+clip:
+  - stage: [0, 0, 480, 360]
