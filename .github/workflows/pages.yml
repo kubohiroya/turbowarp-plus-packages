@@ -108,7 +108,7 @@ jobs:
         run: npm run render
       - name: Verify published curriculum files and course overview
         run: |
-          for file in v1/management.json v1/management.csv v1/library-data.json v1/library_lab.py v1/intelligence.json v1/intelligence.csv festival-v1.csv v1/security.json v1/security.csv booking.als v1/development.json v1/development.csv school.html school.js v1/school.json v1/school.csv audit.html audit.js v1/audit.json v1/audit-targets.csv v1/audit-all.csv v1/course-paths.json; do
+          for file in v1/management.json v1/management.csv v1/library-data.json v1/library_lab.py index.html style.css app.js v1/intelligence.json v1/intelligence.csv festival-v1.csv v1/security.json v1/security.csv booking.als v1/development.json v1/development.csv school.html school.js v1/school.json v1/school.csv audit.html audit.js v1/audit.json v1/audit-targets.csv v1/audit-all.csv v1/course-paths.json; do
             test -s "site/curriculum/$file"
             cmp "_curriculum/build/site/$file" "site/curriculum/$file"
           done

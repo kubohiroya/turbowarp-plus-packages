@@ -141,7 +141,7 @@ export function render(entries){
   const nav=sections.map((s,i)=>'<a href="#row-'+i+'">'+s.name[0]+'</a>').join('');
   const list=sections.map((s,i)=>`<section id="row-${i}"><h2>${s.name}</h2>${s.terms.map(e=>card(e,occurrences)).join('\n')}</section>`).join('\n');
   const options=Object.entries(courses).map(([id,title])=>'<option value="'+id+'">'+title+'</option>').join('');
-  return read('page.html').replace('<!--style-->',()=>read('style.css')).replace('<!--client-->',()=>read('client.js'))
+  return read('page.html').replace('<!--family-->',()=>read('family.html').replace('@HERE@','page')).replace('<!--style-->',()=>read('style.css')).replace('<!--client-->',()=>read('client.js'))
     .replaceAll('@COUNT@',String(entries.length)).replaceAll('@COURSES@',String(Object.keys(courses).length))
     .replace('<!--options-->',()=>options).replace('<!--rows-->',()=>nav).replace('<!--entries-->',()=>list);
 }
