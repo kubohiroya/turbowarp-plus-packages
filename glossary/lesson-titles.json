@@ -1,0 +1,746 @@
+{
+ "intro/chapter_05": {
+  "number": 5,
+  "title": "実行画面の表示方法を切り替える"
+ },
+ "intro/chapter_34": {
+  "number": 34,
+  "title": "デバッガーで処理を一時停止して調べる"
+ },
+ "intro/chapter_56": {
+  "number": 56,
+  "title": "機能索引とアドオン設定から機能を探す"
+ },
+ "intro/chapter_53": {
+  "number": 53,
+  "title": "とびだすガイドで操作場所を確認する"
+ },
+ "intro/chapter_31": {
+  "number": 31,
+  "title": "フォームで複雑な値を編集する"
+ },
+ "intro/chapter_27": {
+  "number": 27,
+  "title": "文字にWebフォントを使う"
+ },
+ "intro/chapter_40": {
+  "number": 40,
+  "title": "作品へのデータの同梱と外部参照を選ぶ"
+ },
+ "intro/chapter_41": {
+  "number": 41,
+  "title": "作品をSB3やHTMLで配る"
+ },
+ "intro/chapter_52": {
+  "number": 52,
+  "title": "作品のリリース版を公開する"
+ },
+ "intro/chapter_55": {
+  "number": 55,
+  "title": "AIに作品の修正を相談する"
+ },
+ "intro/chapter_02": {
+  "number": 2,
+  "title": "Scratchの作品を開く"
+ },
+ "intro/chapter_14": {
+  "number": 14,
+  "title": "間違えた編集を取り消す"
+ },
+ "intro/chapter_32": {
+  "number": 32,
+  "title": "作品内文書とコードを並べて編集する"
+ },
+ "intro/chapter_39": {
+  "number": 39,
+  "title": "作品のタイトル・作者・作品概要を設定する"
+ },
+ "intro/chapter_43": {
+  "number": 43,
+  "title": "作品をプロジェクトフォルダで管理する"
+ },
+ "intro/chapter_50": {
+  "number": 50,
+  "title": "PRで変更のレビューを依頼する"
+ },
+ "intro/chapter_44": {
+  "number": 44,
+  "title": "作品フォルダの外部変更を確認する"
+ },
+ "intro/chapter_13": {
+  "number": 13,
+  "title": "コードやステージを別の作品で再利用する"
+ },
+ "intro/chapter_07": {
+  "number": 7,
+  "title": "パレットでブロックを検索する"
+ },
+ "intro/chapter_08": {
+  "number": 8,
+  "title": "パレットの大きさと順序を変える"
+ },
+ "intro/chapter_09": {
+  "number": 9,
+  "title": "表示するブロックグループを選ぶ"
+ },
+ "intro/chapter_29": {
+  "number": 29,
+  "title": "機能拡張ライブラリから機能拡張を追加する"
+ },
+ "intro/chapter_54": {
+  "number": 54,
+  "title": "エディター案内ブロックで操作を案内する"
+ },
+ "intro/chapter_01": {
+  "number": 1,
+  "title": "プラとモコと講座の進め方"
+ },
+ "intro/chapter_33": {
+  "number": 33,
+  "title": "素材と場面をプレビューする"
+ },
+ "intro/chapter_03": {
+  "number": 3,
+  "title": "エディターの画面構成を知る"
+ },
+ "intro/chapter_19": {
+  "number": 19,
+  "title": "関数の呼び出し関係を見る"
+ },
+ "intro/chapter_20": {
+  "number": 20,
+  "title": "メッセージの送信元と受信先を見る"
+ },
+ "intro/chapter_06": {
+  "number": 6,
+  "title": "編集パネルを分割して見比べる"
+ },
+ "intro/chapter_11": {
+  "number": 11,
+  "title": "スクリプトを複数選択して移動する"
+ },
+ "intro/chapter_12": {
+  "number": 12,
+  "title": "スクリプトを別の対象にコピーする"
+ },
+ "intro/chapter_16": {
+  "number": 16,
+  "title": "コードとコメントを整える"
+ },
+ "intro/chapter_17": {
+  "number": 17,
+  "title": "ハットと関数の一覧からコードを開く"
+ },
+ "intro/keyword-search": {
+  "number": 24,
+  "title": "作品全体からのキーワード検索"
+ },
+ "intro/chapter_35": {
+  "number": 35,
+  "title": "テストで期待する動きを確認する"
+ },
+ "intro/chapter_36": {
+  "number": 36,
+  "title": "失敗したテストのコードを直して再実行する"
+ },
+ "intro/chapter_38": {
+  "number": 38,
+  "title": "復元ポイントから以前の状態に戻る"
+ },
+ "intro/chapter_45": {
+  "number": 45,
+  "title": "変更をブロックの差分で読む"
+ },
+ "intro/chapter_46": {
+  "number": 46,
+  "title": "変更を目的ごとにコミットする"
+ },
+ "intro/chapter_47": {
+  "number": 47,
+  "title": "Gitのブランチで別の変更を試す"
+ },
+ "intro/chapter_49": {
+  "number": 49,
+  "title": "手元とGitHubを同期する"
+ },
+ "intro/chapter_37": {
+  "number": 37,
+  "title": "保存とコピーを使い分ける"
+ },
+ "intro/chapter_48": {
+  "number": 48,
+  "title": "GitHubに接続して作品を管理する"
+ },
+ "intro/chapter_51": {
+  "number": 51,
+  "title": "PRを確認してマージし、作品に反映する"
+ },
+ "intro/chapter_28": {
+  "number": 28,
+  "title": "同梱素材を作品に取り込む"
+ },
+ "intro/chapter_30": {
+  "number": 30,
+  "title": "機能拡張の取得元と実行条件を確認する"
+ },
+ "intro/chapter_04": {
+  "number": 4,
+  "title": "スプライト一覧から編集対象を選ぶ"
+ },
+ "intro/chapter_21": {
+  "number": 21,
+  "title": "変数とリストの値を見る"
+ },
+ "intro/chapter_23": {
+  "number": 23,
+  "title": "変数・リストの共有範囲を変える"
+ },
+ "intro/chapter_10": {
+  "number": 10,
+  "title": "長いセリフと数値を入力"
+ },
+ "intro/chapter_15": {
+  "number": 15,
+  "title": "ミニマップとズームでコードを見渡す"
+ },
+ "intro/chapter_18": {
+  "number": 18,
+  "title": "スクリプトを個別の画面で編集する"
+ },
+ "intro/chapter_26": {
+  "number": 26,
+  "title": "コスチュームと音を並べて編集する"
+ },
+ "intro/chapter_25": {
+  "number": 25,
+  "title": "検索結果から選んで文字列を置換する"
+ },
+ "intro/chapter_22": {
+  "number": 22,
+  "title": "変数やリストを統合する"
+ },
+ "intro/chapter_42": {
+  "number": 42,
+  "title": "作品一覧を整理する"
+ },
+ "git/git-pr-review": {
+  "number": 13,
+  "title": "Git：変更を提案して相談しよう"
+ },
+ "git/git-snapshot": {
+  "number": 2,
+  "title": "Git：保存とコミットはどう違う？"
+ },
+ "git/git-stage": {
+  "number": 4,
+  "title": "Git：意味のある記録を残そう"
+ },
+ "git/git-repository": {
+  "number": 1,
+  "title": "Git：Gitって何？ 作品の履歴を作ろう"
+ },
+ "git/git-clone": {
+  "number": 11,
+  "title": "Git：離れていても同じ作品を作る"
+ },
+ "git/git-history": {
+  "number": 5,
+  "title": "Git：昨日のコードを読んでみよう"
+ },
+ "git/git-merge": {
+  "number": 9,
+  "title": "Git：二つの未来を一つにしよう"
+ },
+ "git/git-conflict": {
+  "number": 10,
+  "title": "Git：二つの変更がぶつかった！"
+ },
+ "git/git-remote": {
+  "number": 12,
+  "title": "Git：仲間に変更を届けよう"
+ },
+ "git/git-recovery": {
+  "number": 7,
+  "title": "Git：間違えたらどうしよう？ 安全な復元"
+ },
+ "git/git-branch": {
+  "number": 8,
+  "title": "Git：作品の未来を枝分かれさせよう"
+ },
+ "git/git-diff": {
+  "number": 3,
+  "title": "Git：何が変わったのかな？"
+ },
+ "git/git-history-intro": {
+  "number": 6,
+  "title": "Git：昨日の作品を実行して取り戻そう"
+ },
+ "git/git-publish-safely": {
+  "number": 15,
+  "title": "Git：作品を安全に公開しよう"
+ },
+ "git/git-pr-merge": {
+  "number": 14,
+  "title": "Git：完成した変更を取り込もう"
+ },
+ "debugging/debugging-reproduce": {
+  "number": 1,
+  "title": "デバッグ・テスト：同じ手順で再現する"
+ },
+ "debugging/debugging-find": {
+  "number": 2,
+  "title": "デバッグ・テスト：得点を書き換える場所"
+ },
+ "debugging/debugging-regression": {
+  "number": 5,
+  "title": "デバッグ・テスト：テストで約束を残す"
+ },
+ "debugging/debugging-handoff": {
+  "number": 6,
+  "title": "デバッグ・テスト：直した理由を書き残す"
+ },
+ "debugging/debugging-pause": {
+  "number": 3,
+  "title": "デバッグ・テスト：止めて通り道を見る"
+ },
+ "debugging/debugging-repair": {
+  "number": 4,
+  "title": "デバッグ・テスト：一か所だけ直す"
+ },
+ "events/events-entry": {
+  "number": 1,
+  "title": "イベント・メッセージ：処理の入口を見つける"
+ },
+ "events/events-message": {
+  "number": 2,
+  "title": "イベント・メッセージ：依頼をメッセージで渡す"
+ },
+ "events/events-parallel": {
+  "number": 3,
+  "title": "イベント・メッセージ：一緒に動く処理を比べる"
+ },
+ "events/events-race": {
+  "number": 4,
+  "title": "イベント・メッセージ：終了後も動く理由"
+ },
+ "events/events-guard": {
+  "number": 5,
+  "title": "イベント・メッセージ：進む前に状態を確かめる"
+ },
+ "events/events-ownership": {
+  "number": 6,
+  "title": "イベント・メッセージ：開始と終了の担当"
+ },
+ "functions/functions-role": {
+  "number": 1,
+  "title": "関数：関数の正体"
+ },
+ "functions/functions-inputs": {
+  "number": 2,
+  "title": "関数：引数と戻り値"
+ },
+ "functions/functions-cohesion": {
+  "number": 3,
+  "title": "関数：どう分ける？"
+ },
+ "functions/functions-effects": {
+  "number": 4,
+  "title": "関数：副作用と状態"
+ },
+ "functions/functions-refactor": {
+  "number": 6,
+  "title": "関数：育てる・直す"
+ },
+ "functions/functions-testing": {
+  "number": 5,
+  "title": "関数：どう確かめる？"
+ },
+ "state-design/state-design-owners": {
+  "number": 4,
+  "title": "変数・リストと状態の設計：書き換える担当を決める"
+ },
+ "state-design/state-design-model": {
+  "number": 1,
+  "title": "変数・リストと状態の設計：値は何を表す？"
+ },
+ "state-design/state-design-scope": {
+  "number": 2,
+  "title": "変数・リストと状態の設計：どの対象が持つか"
+ },
+ "state-design/state-design-clones": {
+  "number": 6,
+  "title": "変数・リストと状態の設計：クローンの個体差を見る"
+ },
+ "state-design/state-design-lists": {
+  "number": 3,
+  "title": "変数・リストと状態の設計：リストに順番を残す"
+ },
+ "state-design/state-design-reset": {
+  "number": 5,
+  "title": "変数・リストと状態の設計：いつ初期化するか"
+ },
+ "remix/remix-source": {
+  "number": 1,
+  "title": "リミックス：使うものを決める"
+ },
+ "remix/remix-dependencies": {
+  "number": 3,
+  "title": "リミックス：つながりを探す"
+ },
+ "remix/remix-transfer": {
+  "number": 4,
+  "title": "リミックス：小さく移す"
+ },
+ "remix/remix-adapt": {
+  "number": 5,
+  "title": "リミックス：一つ変えて試す"
+ },
+ "remix/remix-credit": {
+  "number": 6,
+  "title": "リミックス：次の人へ渡す"
+ },
+ "remix/remix-permission": {
+  "number": 2,
+  "title": "リミックス：出典を確かめる"
+ },
+ "playtesting/playtesting-question": {
+  "number": 1,
+  "title": "プレイテスト：何を知りたい？"
+ },
+ "playtesting/playtesting-observe": {
+  "number": 2,
+  "title": "プレイテスト：黙って見てみる"
+ },
+ "playtesting/playtesting-ask": {
+  "number": 3,
+  "title": "プレイテスト：遊び手の言葉を聞く"
+ },
+ "playtesting/playtesting-change": {
+  "number": 4,
+  "title": "プレイテスト：一度に一つ直す"
+ },
+ "playtesting/playtesting-again": {
+  "number": 5,
+  "title": "プレイテスト：もう一度試してもらう"
+ },
+ "playtesting/playtesting-iterate": {
+  "number": 6,
+  "title": "プレイテスト：次に変えることを決める"
+ },
+ "distribution/distribution-audience": {
+  "number": 1,
+  "title": "配布・発表：誰にどう届ける"
+ },
+ "distribution/distribution-format": {
+  "number": 2,
+  "title": "配布・発表：配布形式を選ぶ"
+ },
+ "distribution/distribution-version": {
+  "number": 3,
+  "title": "配布・発表：配布版を保存する"
+ },
+ "distribution/distribution-fresh-open": {
+  "number": 5,
+  "title": "配布・発表：新しい状態で開く"
+ },
+ "distribution/distribution-instructions": {
+  "number": 4,
+  "title": "配布・発表：最初の操作を書く"
+ },
+ "distribution/distribution-showcase": {
+  "number": 6,
+  "title": "配布・発表：発表して改善する"
+ },
+ "pair-programming/pair-programming-roles": {
+  "number": 1,
+  "title": "ペアプログラミング：二人で一つの作業"
+ },
+ "pair-programming/pair-programming-switch": {
+  "number": 4,
+  "title": "ペアプログラミング：作業の区切りで交代"
+ },
+ "pair-programming/pair-programming-disagree": {
+  "number": 5,
+  "title": "ペアプログラミング：意見が違ったら試す"
+ },
+ "pair-programming/pair-programming-handoff": {
+  "number": 6,
+  "title": "ペアプログラミング：終わりに確認と記録"
+ },
+ "pair-programming/pair-programming-goal": {
+  "number": 2,
+  "title": "ペアプログラミング：確かめられる目標"
+ },
+ "pair-programming/pair-programming-talk-edit": {
+  "number": 3,
+  "title": "ペアプログラミング：声に出しながら直す"
+ },
+ "extension-authoring/extension-authoring-contract": {
+  "number": 2,
+  "title": "拡張づくり：見た目と処理"
+ },
+ "extension-authoring/extension-authoring-arguments": {
+  "number": 3,
+  "title": "拡張づくり：入力と結果"
+ },
+ "extension-authoring/extension-authoring-share": {
+  "number": 6,
+  "title": "拡張づくり：試す・配る"
+ },
+ "extension-authoring/extension-authoring-first": {
+  "number": 1,
+  "title": "拡張づくり：ブロックを増やす"
+ },
+ "extension-authoring/extension-authoring-state": {
+  "number": 4,
+  "title": "拡張づくり：状態を持つなら"
+ },
+ "extension-authoring/extension-authoring-async": {
+  "number": 5,
+  "title": "拡張づくり：待つ処理を作る"
+ },
+ "kamishibai-authoring/block-reader": {
+  "number": 17,
+  "title": "第17単元　読み終わるまで待つ"
+ },
+ "kamishibai-authoring/block-include": {
+  "number": 7,
+  "title": "第7単元　設定と台本を分ける"
+ },
+ "kamishibai-authoring/kamishibai-authoring-finish": {
+  "number": 6,
+  "title": "紙芝居をつくる：書き出して開き直す"
+ },
+ "kamishibai-authoring/block-finale": {
+  "number": 25,
+  "title": "第25単元　総合演習　自分だけの紙芝居"
+ },
+ "kamishibai-authoring/kamishibai-authoring-guide": {
+  "number": 5,
+  "title": "紙芝居をつくる：Editor の中を案内する"
+ },
+ "kamishibai-authoring/block-signal": {
+  "number": 21,
+  "title": "第21単元　合図でモコを動かす"
+ },
+ "kamishibai-authoring/block-ending": {
+  "number": 23,
+  "title": "第23単元　表紙とおしまいを作る"
+ },
+ "kamishibai-authoring/block-repeat": {
+  "number": 10,
+  "title": "第10単元　回数を決めて繰り返す"
+ },
+ "kamishibai-authoring/block-sparkle": {
+  "number": 20,
+  "title": "第20単元　星をゆっくり点滅させる"
+ },
+ "kamishibai-authoring/block-faces": {
+  "number": 22,
+  "title": "第22単元　表情と重なりを変える"
+ },
+ "kamishibai-authoring/kamishibai-authoring-plan": {
+  "number": 1,
+  "title": "紙芝居をつくる：場面を二つ考える"
+ },
+ "kamishibai-authoring/kamishibai-authoring-scene": {
+  "number": 2,
+  "title": "紙芝居をつくる：舞台とセリフを書く"
+ },
+ "kamishibai-authoring/kamishibai-authoring-navigate": {
+  "number": 4,
+  "title": "紙芝居をつくる：場面をつなぐ"
+ },
+ "kamishibai-authoring/block-variable": {
+  "number": 9,
+  "title": "第9単元　台本の変数で点を覚える"
+ },
+ "kamishibai-authoring/block-macro": {
+  "number": 8,
+  "title": "第8単元　命令のまとまりを作る"
+ },
+ "kamishibai-authoring/block-sound": {
+  "number": 19,
+  "title": "第19単元　音で星の発見を知らせる"
+ },
+ "kamishibai-authoring/kamishibai-authoring-assets": {
+  "number": 3,
+  "title": "紙芝居をつくる：画像を指定する"
+ },
+ "kamishibai-authoring/block-click": {
+  "number": 11,
+  "title": "第11単元　クリックで道を選ぶ"
+ },
+ "kamishibai-authoring/block-condition": {
+  "number": 13,
+  "title": "第13単元　星の数でセリフを変える"
+ },
+ "kamishibai-authoring/block-memory": {
+  "number": 15,
+  "title": "第15単元　選んだ道を覚えておく"
+ },
+ "kamishibai-authoring/block-language": {
+  "number": 24,
+  "title": "第24単元　日本語と英語で届ける"
+ },
+ "kamishibai-authoring/block-pose": {
+  "number": 12,
+  "title": "第12単元　ポーズで物語を進める"
+ },
+ "kamishibai-authoring/block-list": {
+  "number": 16,
+  "title": "第16単元　ヒントを順番に読む"
+ },
+ "kamishibai-authoring/block-choice": {
+  "number": 14,
+  "title": "第14単元　ボタンで行き先を選ぶ"
+ },
+ "kamishibai-authoring/block-move": {
+  "number": 18,
+  "title": "第18単元　丘を登って夜にする"
+ },
+ "vibe-coding/vibe-project-folder": {
+  "number": 4,
+  "title": "バイブコーディング：AIと作品を共有しよう"
+ },
+ "vibe-coding/vibe-decompose": {
+  "number": 7,
+  "title": "大きな仕事を小さく分けよう"
+ },
+ "vibe-coding/vibe-pr-review": {
+  "number": 14,
+  "title": "AIに仕事を任せてレビューしよう"
+ },
+ "vibe-coding/vibe-intro": {
+  "number": 1,
+  "title": "バイブコーディング：バイブコーディングって何？"
+ },
+ "vibe-coding/vibe-first-request": {
+  "number": 2,
+  "title": "バイブコーディング：AIにお願いしてみよう"
+ },
+ "vibe-coding/vibe-iterate": {
+  "number": 3,
+  "title": "バイブコーディング：動かして、もっとよくしよう"
+ },
+ "vibe-coding/vibe-prompt": {
+  "number": 5,
+  "title": "「いい感じに」を言葉にしよう"
+ },
+ "vibe-coding/vibe-spec": {
+  "number": 6,
+  "title": "作りたいものを設計しよう"
+ },
+ "vibe-coding/vibe-rules": {
+  "number": 8,
+  "title": "AIとの約束を決めよう"
+ },
+ "vibe-coding/vibe-review-diff": {
+  "number": 9,
+  "title": "AIが書いたコードを読もう"
+ },
+ "vibe-coding/vibe-testing": {
+  "number": 10,
+  "title": "動いているから大丈夫？"
+ },
+ "vibe-coding/vibe-restore": {
+  "number": 11,
+  "title": "失敗しても元に戻せる"
+ },
+ "vibe-coding/vibe-debug": {
+  "number": 12,
+  "title": "AIと一緒にバグを直そう"
+ },
+ "vibe-coding/vibe-alternatives": {
+  "number": 13,
+  "title": "いくつかの作り方を試そう"
+ },
+ "vibe-coding/vibe-showcase": {
+  "number": 15,
+  "title": "AIとつくった作品を発表しよう"
+ },
+ "parallel/parallel-05": {
+  "number": 5,
+  "title": "返事を待つ？ 先に進む？"
+ },
+ "parallel/parallel-11": {
+  "number": 11,
+  "title": "同じ計算でも速さが違う"
+ },
+ "parallel/parallel-03": {
+  "number": 3,
+  "title": "少しずつ計算すればいい？"
+ },
+ "parallel/parallel-15": {
+  "number": 15,
+  "title": "最速の作戦を考えよう"
+ },
+ "parallel/parallel-02": {
+  "number": 2,
+  "title": "プラが計算するとモコが止まる！"
+ },
+ "parallel/parallel-07": {
+  "number": 7,
+  "title": "同じ大きさに分けたのに！"
+ },
+ "parallel/parallel-14": {
+  "number": 14,
+  "title": "GPUが負けることもある？"
+ },
+ "parallel/parallel-04": {
+  "number": 4,
+  "title": "計算を別の人にお願いしよう"
+ },
+ "parallel/parallel-06": {
+  "number": 6,
+  "title": "4人で絵を描こう"
+ },
+ "parallel/parallel-13": {
+  "number": 13,
+  "title": "GPUに計算をお願いしよう"
+ },
+ "parallel/parallel-08": {
+  "number": 8,
+  "title": "終わった人から次の仕事へ"
+ },
+ "parallel/parallel-12": {
+  "number": 12,
+  "title": "CPUを増やせばどこまで速くなる？"
+ },
+ "parallel/parallel-09": {
+  "number": 9,
+  "title": "荷物を渡すのにも時間がかかる"
+ },
+ "parallel/parallel-01": {
+  "number": 1,
+  "title": "ふたりでやれば2倍速い？"
+ },
+ "parallel/parallel-10": {
+  "number": 10,
+  "title": "みんなの答えをひとつにしよう"
+ },
+ "refactoring/refactoring-rename": {
+  "number": 2,
+  "title": "リファクタリング：名前で意図を伝える"
+ },
+ "refactoring/refactoring-steps": {
+  "number": 6,
+  "title": "リファクタリング：小さく記録して進める"
+ },
+ "refactoring/refactoring-baseline": {
+  "number": 1,
+  "title": "リファクタリング：先に確かめ方を用意する"
+ },
+ "refactoring/refactoring-extract": {
+  "number": 3,
+  "title": "リファクタリング：かたまりを取り出す"
+ },
+ "refactoring/refactoring-duplicate": {
+  "number": 4,
+  "title": "リファクタリング：まとめる重複・残す重複"
+ },
+ "refactoring/refactoring-move": {
+  "number": 5,
+  "title": "リファクタリング：持ち主へ移す"
+ }
+}

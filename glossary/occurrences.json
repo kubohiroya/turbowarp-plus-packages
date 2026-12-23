@@ -1,0 +1,2575 @@
+{
+ "intro/ime": [
+  "talk-lessons/index.html#chapter_05--example"
+ ],
+ "intro/activity-bar": [],
+ "intro/addon": [
+  "talk-lessons/index.html#chapter_34--entry",
+  "talk-lessons/index.html#chapter_56--example"
+ ],
+ "intro/guide-character": [
+  "talk-lessons/index.html#chapter_53--capability"
+ ],
+ "intro/issue": [],
+ "intro/nesting": [
+  "talk-lessons/index.html#chapter_31--example"
+ ],
+ "intro/interpreter": [],
+ "intro/web-font": [
+  "talk-lessons/index.html#chapter_27--capability"
+ ],
+ "intro/embedded-extension": [],
+ "intro/html": [
+  "talk-lessons/index.html#chapter_27--example",
+  "talk-lessons/index.html#chapter_41--capability",
+  "talk-lessons/index.html#chapter_52--check",
+  "talk-lessons/index.html#chapter_40--check"
+ ],
+ "intro/ai-agent": [
+  "talk-lessons/index.html#chapter_55--capability"
+ ],
+ "intro/api": [],
+ "intro/sb3": [
+  "talk-lessons/index.html#chapter_02--clarify",
+  "talk-lessons/index.html#chapter_41--capability",
+  "talk-lessons/index.html#chapter_14--check",
+  "talk-lessons/index.html#chapter_32--try",
+  "talk-lessons/index.html#chapter_39--entry",
+  "talk-lessons/index.html#chapter_43--want",
+  "talk-lessons/index.html#chapter_50--example",
+  "talk-lessons/index.html#chapter_52--entry"
+ ],
+ "intro/sb3-toolchain": [],
+ "intro/npm": [],
+ "intro/latin-script": [
+  "talk-lessons/index.html#chapter_27--example"
+ ],
+ "intro/opfs": [],
+ "intro/web-origin": [],
+ "intro/origin": [],
+ "intro/external-change": [
+  "talk-lessons/index.html#chapter_44--example",
+  "talk-lessons/index.html#chapter_55--check"
+ ],
+ "intro/conversation-view": [
+  "talk-lessons/index.html#chapter_53--entry"
+ ],
+ "intro/export": [
+  "talk-lessons/index.html#chapter_13--capability",
+  "talk-lessons/index.html#chapter_27--example",
+  "talk-lessons/index.html#chapter_41--capability"
+ ],
+ "intro/storage-method": [
+  "talk-lessons/index.html#chapter_40--entry"
+ ],
+ "intro/custom-extension": [],
+ "intro/data-type": [
+  "talk-lessons/index.html#chapter_31--capability"
+ ],
+ "intro/category": [
+  "talk-lessons/index.html#chapter_07--answer",
+  "talk-lessons/index.html#chapter_08--want",
+  "talk-lessons/index.html#chapter_09--entry",
+  "talk-lessons/index.html#chapter_29--example",
+  "talk-lessons/index.html#chapter_54--prepare"
+ ],
+ "intro/kamishibai": [
+  "talk-lessons/index.html#chapter_01--prepare",
+  "talk-lessons/index.html#chapter_32--want",
+  "talk-lessons/index.html#chapter_33--want",
+  "talk-lessons/index.html#chapter_53--entry"
+ ],
+ "intro/screen-layout": [
+  "talk-lessons/index.html#chapter_03--capability",
+  "talk-lessons/index.html#chapter_13--check"
+ ],
+ "intro/relation-graph": [
+  "talk-lessons/index.html#chapter_19--capability",
+  "talk-lessons/index.html#chapter_20--capability"
+ ],
+ "intro/function": [
+  "talk-lessons/index.html#chapter_06--want",
+  "talk-lessons/index.html#chapter_11--check",
+  "talk-lessons/index.html#chapter_12--check",
+  "talk-lessons/index.html#chapter_16--example",
+  "talk-lessons/index.html#chapter_17--clarify",
+  "talk-lessons/index.html#chapter_19--clarify"
+ ],
+ "intro/keyword-search": [
+  "talk-lessons/index.html#chapter_07--check",
+  "talk-lessons/index.html#keyword-search--capability"
+ ],
+ "intro/expected-value": [
+  "talk-lessons/index.html#chapter_35--example",
+  "talk-lessons/index.html#chapter_36--clarify"
+ ],
+ "intro/git": [
+  "talk-lessons/index.html#chapter_38--example",
+  "talk-lessons/index.html#chapter_43--capability",
+  "talk-lessons/index.html#chapter_45--capability",
+  "talk-lessons/index.html#chapter_46--capability",
+  "talk-lessons/index.html#chapter_47--capability",
+  "talk-lessons/index.html#chapter_49--check"
+ ],
+ "intro/github": [
+  "talk-lessons/index.html#chapter_37--check",
+  "talk-lessons/index.html#chapter_39--example",
+  "talk-lessons/index.html#chapter_43--example",
+  "talk-lessons/index.html#chapter_46--check",
+  "talk-lessons/index.html#chapter_48--capability",
+  "talk-lessons/index.html#chapter_49--clarify",
+  "talk-lessons/index.html#chapter_50--example",
+  "talk-lessons/index.html#chapter_51--clarify",
+  "talk-lessons/index.html#chapter_52--check"
+ ],
+ "intro/github-actions": [],
+ "intro/github-app": [],
+ "intro/github-desktop": [
+  "talk-lessons/index.html#chapter_49--check"
+ ],
+ "intro/github-pages": [],
+ "intro/startup-url": [],
+ "intro/feature-guide": [
+  "talk-lessons/index.html#chapter_01--entry",
+  "talk-lessons/index.html#chapter_03--capability",
+  "talk-lessons/index.html#chapter_28--prepare",
+  "talk-lessons/index.html#chapter_30--prepare",
+  "talk-lessons/index.html#chapter_31--prepare",
+  "talk-lessons/index.html#chapter_33--prepare",
+  "talk-lessons/index.html#chapter_36--prepare",
+  "talk-lessons/index.html#chapter_37--check",
+  "talk-lessons/index.html#chapter_45--prepare",
+  "talk-lessons/index.html#chapter_48--prepare",
+  "talk-lessons/index.html#chapter_54--entry",
+  "talk-lessons/index.html#chapter_56--try"
+ ],
+ "intro/extension": [
+  "talk-lessons/index.html#chapter_08--example",
+  "talk-lessons/index.html#chapter_09--want",
+  "talk-lessons/index.html#chapter_13--check",
+  "talk-lessons/index.html#chapter_29--answer",
+  "talk-lessons/index.html#chapter_30--want",
+  "talk-lessons/index.html#chapter_31--capability",
+  "talk-lessons/index.html#chapter_33--check",
+  "talk-lessons/index.html#chapter_36--check",
+  "talk-lessons/index.html#chapter_40--want",
+  "talk-lessons/index.html#chapter_41--example",
+  "talk-lessons/index.html#chapter_56--example"
+ ],
+ "intro/extension-library": [
+  "talk-lessons/index.html#chapter_29--capability"
+ ],
+ "intro/cache": [],
+ "intro/boundary-value": [],
+ "intro/conflict": [
+  "talk-lessons/index.html#chapter_44--capability"
+ ],
+ "intro/cloud-variable": [],
+ "intro/credential-helper": [],
+ "intro/global-variable": [
+  "talk-lessons/index.html#chapter_04--example",
+  "talk-lessons/index.html#chapter_21--example",
+  "talk-lessons/index.html#chapter_23--entry"
+ ],
+ "intro/sprite-clone": [
+  "talk-lessons/index.html#chapter_21--clarify",
+  "talk-lessons/index.html#chapter_23--example",
+  "talk-lessons/index.html#chapter_50--answer"
+ ],
+ "intro/permission": [
+  "talk-lessons/index.html#chapter_48--clarify",
+  "talk-lessons/index.html#chapter_50--entry",
+  "talk-lessons/index.html#chapter_51--prepare"
+ ],
+ "intro/published-editor": [],
+ "intro/visibility": [
+  "talk-lessons/index.html#chapter_48--clarify"
+ ],
+ "intro/catalog": [
+  "talk-lessons/index.html#chapter_29--capability"
+ ],
+ "intro/code": [
+  "talk-lessons/index.html#chapter_02--answer",
+  "talk-lessons/index.html#chapter_03--clarify",
+  "talk-lessons/index.html#chapter_04--want",
+  "talk-lessons/index.html#chapter_05--want",
+  "talk-lessons/index.html#chapter_06--capability",
+  "talk-lessons/index.html#chapter_07--example",
+  "talk-lessons/index.html#chapter_10--prepare",
+  "talk-lessons/index.html#chapter_11--prepare",
+  "talk-lessons/index.html#chapter_12--want",
+  "talk-lessons/index.html#chapter_13--review",
+  "talk-lessons/index.html#chapter_14--want",
+  "talk-lessons/index.html#chapter_15--clarify",
+  "talk-lessons/index.html#chapter_16--want",
+  "talk-lessons/index.html#chapter_17--prepare",
+  "talk-lessons/index.html#chapter_18--clarify",
+  "talk-lessons/index.html#chapter_19--answer",
+  "talk-lessons/index.html#chapter_20--capability",
+  "talk-lessons/index.html#keyword-search--read-results",
+  "talk-lessons/index.html#chapter_32--want",
+  "talk-lessons/index.html#chapter_36--check",
+  "talk-lessons/index.html#chapter_40--example",
+  "talk-lessons/index.html#chapter_45--entry",
+  "talk-lessons/index.html#chapter_46--example",
+  "talk-lessons/index.html#chapter_53--check",
+  "talk-lessons/index.html#chapter_54--clarify",
+  "talk-lessons/index.html#chapter_55--answer"
+ ],
+ "intro/code-area": [
+  "talk-lessons/index.html#chapter_07--prepare",
+  "talk-lessons/index.html#chapter_13--example",
+  "talk-lessons/index.html#chapter_08--prepare",
+  "talk-lessons/index.html#chapter_14--entry",
+  "talk-lessons/index.html#chapter_15--prepare",
+  "talk-lessons/index.html#chapter_16--entry",
+  "talk-lessons/index.html#chapter_54--entry"
+ ],
+ "intro/costume": [
+  "talk-lessons/index.html#chapter_26--capability",
+  "talk-lessons/index.html#chapter_27--prepare",
+  "talk-lessons/index.html#chapter_28--capability"
+ ],
+ "intro/copy-save": [
+  "talk-lessons/index.html#chapter_37--capability"
+ ],
+ "intro/child-palette": [],
+ "intro/commit": [
+  "talk-lessons/index.html#chapter_45--entry",
+  "talk-lessons/index.html#chapter_46--want",
+  "talk-lessons/index.html#chapter_47--prepare",
+  "talk-lessons/index.html#chapter_49--check",
+  "talk-lessons/index.html#chapter_51--answer",
+  "talk-lessons/index.html#chapter_52--capability",
+  "talk-lessons/index.html#chapter_55--check"
+ ],
+ "intro/commit-id": [],
+ "intro/commit-message": [
+  "talk-lessons/index.html#chapter_46--entry"
+ ],
+ "intro/compiler": [],
+ "intro/rearrange": [
+  "talk-lessons/index.html#chapter_15--check",
+  "talk-lessons/index.html#chapter_16--capability"
+ ],
+ "intro/working-tree": [],
+ "intro/workspace": [],
+ "intro/author": [
+  "talk-lessons/index.html#chapter_39--entry"
+ ],
+ "intro/project-properties": [
+  "talk-lessons/index.html#chapter_30--example",
+  "talk-lessons/index.html#chapter_39--capability"
+ ],
+ "intro/project-title": [
+  "talk-lessons/index.html#chapter_37--check",
+  "talk-lessons/index.html#chapter_39--example"
+ ],
+ "intro/embedded-document": [
+  "talk-lessons/index.html#chapter_32--capability"
+ ],
+ "intro/project-folder": [
+  "talk-lessons/index.html#chapter_02--example",
+  "talk-lessons/index.html#chapter_37--check",
+  "talk-lessons/index.html#chapter_39--example",
+  "talk-lessons/index.html#chapter_43--example",
+  "talk-lessons/index.html#chapter_44--capability",
+  "talk-lessons/index.html#chapter_45--prepare",
+  "talk-lessons/index.html#chapter_47--entry"
+ ],
+ "intro/diff": [
+  "talk-lessons/index.html#chapter_45--capability",
+  "talk-lessons/index.html#chapter_49--answer",
+  "talk-lessons/index.html#chapter_50--capability",
+  "talk-lessons/index.html#chapter_51--capability",
+  "talk-lessons/index.html#chapter_55--try"
+ ],
+ "intro/sandbox": [],
+ "intro/ci": [],
+ "intro/css-selector": [],
+ "intro/json": [],
+ "intro/json-schema": [],
+ "intro/identifier": [
+  "talk-lessons/index.html#chapter_45--example"
+ ],
+ "intro/run-screen": [
+  "talk-lessons/index.html#chapter_03--example",
+  "talk-lessons/index.html#chapter_05--capability",
+  "talk-lessons/index.html#chapter_36--entry"
+ ],
+ "intro/zip": [],
+ "intro/sha256": [],
+ "intro/free-layout": [
+  "talk-lessons/index.html#chapter_11--entry",
+  "talk-lessons/index.html#chapter_12--entry",
+  "talk-lessons/index.html#chapter_16--prepare",
+  "talk-lessons/index.html#chapter_18--prepare"
+ ],
+ "intro/initial-value": [
+  "talk-lessons/index.html#chapter_35--clarify"
+ ],
+ "intro/squash": [],
+ "intro/scratch": [
+  "talk-lessons/index.html#chapter_01--plus-explain",
+  "talk-lessons/index.html#chapter_02--want",
+  "talk-lessons/index.html#chapter_03--want",
+  "talk-lessons/index.html#chapter_50--answer"
+ ],
+ "intro/script": [
+  "talk-lessons/index.html#chapter_11--want",
+  "talk-lessons/index.html#chapter_12--capability",
+  "talk-lessons/index.html#chapter_13--capability",
+  "talk-lessons/index.html#chapter_15--want",
+  "talk-lessons/index.html#chapter_16--prepare",
+  "talk-lessons/index.html#chapter_17--entry",
+  "talk-lessons/index.html#chapter_18--want",
+  "talk-lessons/index.html#chapter_34--example"
+ ],
+ "intro/scratch-stage": [
+  "talk-lessons/index.html#chapter_01--prepare",
+  "talk-lessons/index.html#chapter_03--capability",
+  "talk-lessons/index.html#chapter_04--want",
+  "talk-lessons/index.html#chapter_05--try",
+  "talk-lessons/index.html#chapter_12--capability",
+  "talk-lessons/index.html#chapter_13--capability",
+  "talk-lessons/index.html#chapter_16--example",
+  "talk-lessons/index.html#chapter_21--want",
+  "talk-lessons/index.html#chapter_23--example",
+  "talk-lessons/index.html#chapter_28--how",
+  "talk-lessons/index.html#chapter_53--clarify",
+  "talk-lessons/index.html#chapter_55--prepare"
+ ],
+ "intro/step-execution": [
+  "talk-lessons/index.html#chapter_34--example"
+ ],
+ "intro/sprite": [
+  "talk-lessons/index.html#chapter_01--entry",
+  "talk-lessons/index.html#chapter_03--want",
+  "talk-lessons/index.html#chapter_04--clarify",
+  "talk-lessons/index.html#chapter_06--entry",
+  "talk-lessons/index.html#chapter_09--example",
+  "talk-lessons/index.html#chapter_12--answer",
+  "talk-lessons/index.html#chapter_14--want",
+  "talk-lessons/index.html#chapter_16--example",
+  "talk-lessons/index.html#chapter_21--clarify",
+  "talk-lessons/index.html#chapter_23--example",
+  "talk-lessons/index.html#keyword-search--scope",
+  "talk-lessons/index.html#chapter_26--clarify",
+  "talk-lessons/index.html#chapter_28--how",
+  "talk-lessons/index.html#chapter_44--entry",
+  "talk-lessons/index.html#chapter_45--entry",
+  "talk-lessons/index.html#chapter_53--capability",
+  "talk-lessons/index.html#chapter_54--entry"
+ ],
+ "intro/sprite-list": [
+  "talk-lessons/index.html#chapter_03--capability",
+  "talk-lessons/index.html#chapter_04--capability",
+  "talk-lessons/index.html#chapter_12--entry",
+  "talk-lessons/index.html#chapter_21--prepare"
+ ],
+ "intro/sprite-variable": [
+  "talk-lessons/index.html#chapter_21--example",
+  "talk-lessons/index.html#chapter_23--capability"
+ ],
+ "intro/thread": [
+  "talk-lessons/index.html#chapter_34--example"
+ ],
+ "intro/source-data": [
+  "talk-lessons/index.html#chapter_40--entry"
+ ],
+ "intro/asset": [
+  "talk-lessons/index.html#chapter_02--answer",
+  "talk-lessons/index.html#chapter_04--capability",
+  "talk-lessons/index.html#chapter_06--capability",
+  "talk-lessons/index.html#chapter_13--answer",
+  "talk-lessons/index.html#chapter_26--review",
+  "talk-lessons/index.html#chapter_28--example",
+  "talk-lessons/index.html#chapter_29--clarify",
+  "talk-lessons/index.html#chapter_33--want",
+  "talk-lessons/index.html#chapter_40--want",
+  "talk-lessons/index.html#chapter_44--entry"
+ ],
+ "intro/turbowarp-test": [
+  "talk-lessons/index.html#chapter_29--check",
+  "talk-lessons/index.html#chapter_35--prepare"
+ ],
+ "intro/turbowarp-plus": [
+  "talk-lessons/index.html#chapter_01--plus-explain",
+  "talk-lessons/index.html#chapter_02--capability",
+  "talk-lessons/index.html#chapter_29--capability",
+  "talk-lessons/index.html#chapter_34--entry",
+  "talk-lessons/index.html#chapter_55--capability",
+  "talk-lessons/index.html#chapter_56--entry"
+ ],
+ "intro/fallback-font": [
+  "talk-lessons/index.html#chapter_27--capability"
+ ],
+ "intro/lesson-script": [
+  "talk-lessons/index.html#chapter_02--prepare",
+  "talk-lessons/index.html#chapter_32--want"
+ ],
+ "intro/tile": [
+  "talk-lessons/index.html#chapter_12--entry",
+  "talk-lessons/index.html#chapter_13--entry"
+ ],
+ "intro/tag": [],
+ "intro/replace": [
+  "talk-lessons/index.html#chapter_25--capability"
+ ],
+ "intro/tracking": [],
+ "intro/upstream-branch": [],
+ "intro/layout-view": [
+  "talk-lessons/index.html#chapter_15--example",
+  "talk-lessons/index.html#chapter_18--entry"
+ ],
+ "intro/tooltip": [],
+ "intro/definition": [
+  "talk-lessons/index.html#chapter_06--want",
+  "talk-lessons/index.html#chapter_17--check",
+  "talk-lessons/index.html#chapter_11--check",
+  "talk-lessons/index.html#chapter_19--capability"
+ ],
+ "intro/data-url": [],
+ "intro/desktop": [
+  "talk-lessons/index.html#chapter_37--check"
+ ],
+ "intro/test": [
+  "talk-lessons/index.html#chapter_29--clarify",
+  "talk-lessons/index.html#chapter_35--capability",
+  "talk-lessons/index.html#chapter_36--want",
+  "talk-lessons/index.html#chapter_55--try"
+ ],
+ "intro/test-hat": [
+  "talk-lessons/index.html#chapter_35--entry"
+ ],
+ "intro/device-code": [],
+ "intro/debugger": [
+  "talk-lessons/index.html#chapter_34--capability"
+ ],
+ "intro/deploy": [],
+ "intro/merge-variables": [
+  "talk-lessons/index.html#chapter_22--example",
+  "talk-lessons/index.html#chapter_25--check",
+  "talk-lessons/index.html#chapter_49--check"
+ ],
+ "intro/bundle": [
+  "talk-lessons/index.html#chapter_28--capability",
+  "talk-lessons/index.html#chapter_40--example"
+ ],
+ "intro/token": [],
+ "intro/undock": [],
+ "intro/sprite3-stage3": [],
+ "intro/blocks3": [],
+ "intro/popout-guide": [
+  "talk-lessons/index.html#chapter_02--guide-off",
+  "talk-lessons/index.html#chapter_53--entry"
+ ],
+ "intro/driver-navigator": [],
+ "intro/undo-history": [
+  "talk-lessons/index.html#chapter_14--entry"
+ ],
+ "intro/merge-target": [
+  "talk-lessons/index.html#chapter_50--entry",
+  "talk-lessons/index.html#chapter_51--capability"
+ ],
+ "intro/drawer": [],
+ "intro/authentication": [
+  "talk-lessons/index.html#chapter_48--entry",
+  "talk-lessons/index.html#chapter_50--prepare"
+ ],
+ "intro/nodejs": [
+  "talk-lessons/index.html#chapter_32--check"
+ ],
+ "intro/noreply-address": [
+  "talk-lessons/index.html#chapter_46--check"
+ ],
+ "intro/backdrop": [
+  "talk-lessons/index.html#chapter_04--want",
+  "talk-lessons/index.html#chapter_13--clarify",
+  "talk-lessons/index.html#chapter_28--want"
+ ],
+ "intro/distribution-origin": [],
+ "intro/backpack": [],
+ "intro/packager": [
+  "talk-lessons/index.html#chapter_27--example",
+  "talk-lessons/index.html#chapter_41--entry"
+ ],
+ "intro/hat-block": [
+  "talk-lessons/index.html#chapter_17--capability",
+  "talk-lessons/index.html#chapter_35--entry"
+ ],
+ "intro/pat": [],
+ "intro/fast-forward": [],
+ "intro/palette": [
+  "talk-lessons/index.html#chapter_07--capability",
+  "talk-lessons/index.html#chapter_08--answer",
+  "talk-lessons/index.html#chapter_09--clarify",
+  "talk-lessons/index.html#chapter_11--check",
+  "talk-lessons/index.html#chapter_12--example",
+  "talk-lessons/index.html#chapter_23--entry",
+  "talk-lessons/index.html#chapter_29--want"
+ ],
+ "intro/palette-search": [
+  "talk-lessons/index.html#chapter_07--check"
+ ],
+ "intro/version": [
+  "talk-lessons/index.html#chapter_29--check",
+  "talk-lessons/index.html#chapter_37--entry",
+  "talk-lessons/index.html#chapter_38--example",
+  "talk-lessons/index.html#chapter_39--answer",
+  "talk-lessons/index.html#chapter_42--want",
+  "talk-lessons/index.html#chapter_45--entry",
+  "talk-lessons/index.html#chapter_47--want",
+  "talk-lessons/index.html#chapter_51--clarify",
+  "talk-lessons/index.html#chapter_52--want"
+ ],
+ "intro/version-name": [
+  "talk-lessons/index.html#chapter_52--capability"
+ ],
+ "intro/pull-request": [
+  "talk-lessons/index.html#chapter_50--capability",
+  "talk-lessons/index.html#chapter_51--capability"
+ ],
+ "intro/argument": [
+  "talk-lessons/index.html#chapter_06--answer",
+  "talk-lessons/index.html#chapter_10--capability",
+  "talk-lessons/index.html#chapter_31--want"
+ ],
+ "intro/stage-drawer": [
+  "talk-lessons/index.html#chapter_05--example"
+ ],
+ "intro/file-system-access": [],
+ "intro/vscode": [
+  "talk-lessons/index.html#chapter_32--example",
+  "talk-lessons/index.html#chapter_44--want"
+ ],
+ "intro/vm": [],
+ "intro/fetch": [
+  "talk-lessons/index.html#chapter_49--capability",
+  "talk-lessons/index.html#chapter_51--example"
+ ],
+ "intro/focus": [
+  "talk-lessons/index.html#chapter_05--check"
+ ],
+ "intro/form": [
+  "talk-lessons/index.html#chapter_31--capability",
+  "talk-lessons/index.html#chapter_33--entry"
+ ],
+ "intro/restore-point": [
+  "talk-lessons/index.html#chapter_38--capability"
+ ],
+ "intro/composite-extension": [],
+ "intro/push": [
+  "talk-lessons/index.html#chapter_46--check",
+  "talk-lessons/index.html#chapter_49--entry"
+ ],
+ "intro/browser-storage": [
+  "talk-lessons/index.html#chapter_43--check"
+ ],
+ "intro/branch": [
+  "talk-lessons/index.html#chapter_45--entry",
+  "talk-lessons/index.html#chapter_47--capability",
+  "talk-lessons/index.html#chapter_46--entry",
+  "talk-lessons/index.html#chapter_49--capability",
+  "talk-lessons/index.html#chapter_50--example",
+  "talk-lessons/index.html#chapter_51--answer"
+ ],
+ "intro/pull": [
+  "talk-lessons/index.html#chapter_49--capability",
+  "talk-lessons/index.html#chapter_51--example"
+ ],
+ "intro/player": [],
+ "intro/breakpoint": [
+  "talk-lessons/index.html#chapter_34--entry"
+ ],
+ "intro/frame": [],
+ "intro/project-list": [
+  "talk-lessons/index.html#chapter_42--capability"
+ ],
+ "intro/block": [
+  "talk-lessons/index.html#chapter_02--prepare",
+  "talk-lessons/index.html#chapter_06--want",
+  "talk-lessons/index.html#chapter_07--clarify",
+  "talk-lessons/index.html#chapter_08--clarify",
+  "talk-lessons/index.html#chapter_09--prepare",
+  "talk-lessons/index.html#chapter_10--want",
+  "talk-lessons/index.html#chapter_11--want",
+  "talk-lessons/index.html#chapter_12--example",
+  "talk-lessons/index.html#chapter_13--example",
+  "talk-lessons/index.html#chapter_15--review",
+  "talk-lessons/index.html#chapter_16--entry",
+  "talk-lessons/index.html#chapter_17--want",
+  "talk-lessons/index.html#chapter_20--prepare",
+  "talk-lessons/index.html#chapter_22--answer",
+  "talk-lessons/index.html#chapter_23--check",
+  "talk-lessons/index.html#keyword-search--want",
+  "talk-lessons/index.html#chapter_29--want",
+  "talk-lessons/index.html#chapter_30--answer",
+  "talk-lessons/index.html#chapter_31--prepare",
+  "talk-lessons/index.html#chapter_32--example",
+  "talk-lessons/index.html#chapter_33--want",
+  "talk-lessons/index.html#chapter_34--answer",
+  "talk-lessons/index.html#chapter_35--entry",
+  "talk-lessons/index.html#chapter_36--capability",
+  "talk-lessons/index.html#chapter_45--clarify",
+  "talk-lessons/index.html#chapter_46--answer",
+  "talk-lessons/index.html#chapter_53--example",
+  "talk-lessons/index.html#chapter_54--capability",
+  "talk-lessons/index.html#chapter_55--want"
+ ],
+ "intro/block-group": [
+  "talk-lessons/index.html#chapter_09--capability"
+ ],
+ "intro/property": [
+  "talk-lessons/index.html#chapter_21--entry"
+ ],
+ "intro/pair-programming": [],
+ "intro/pane": [
+  "talk-lessons/index.html#chapter_26--example",
+  "talk-lessons/index.html#chapter_32--entry"
+ ],
+ "intro/paint-editor": [
+  "talk-lessons/index.html#chapter_27--capability"
+ ],
+ "intro/head": [],
+ "intro/edit-target": [
+  "talk-lessons/index.html#chapter_04--capability",
+  "talk-lessons/index.html#chapter_09--capability",
+  "talk-lessons/index.html#chapter_14--capability",
+  "talk-lessons/index.html#chapter_26--review"
+ ],
+ "intro/edit-panel": [
+  "talk-lessons/index.html#chapter_03--capability",
+  "talk-lessons/index.html#chapter_06--capability",
+  "talk-lessons/index.html#chapter_11--entry",
+  "talk-lessons/index.html#chapter_17--entry",
+  "talk-lessons/index.html#chapter_18--entry",
+  "talk-lessons/index.html#chapter_19--entry",
+  "talk-lessons/index.html#chapter_20--entry",
+  "talk-lessons/index.html#chapter_21--entry",
+  "talk-lessons/index.html#chapter_26--capability"
+ ],
+ "intro/variable": [
+  "talk-lessons/index.html#chapter_04--example",
+  "talk-lessons/index.html#chapter_12--check",
+  "talk-lessons/index.html#chapter_13--check",
+  "talk-lessons/index.html#chapter_21--clarify",
+  "talk-lessons/index.html#chapter_22--capability",
+  "talk-lessons/index.html#chapter_23--capability",
+  "talk-lessons/index.html#keyword-search--clarify",
+  "talk-lessons/index.html#chapter_25--want",
+  "talk-lessons/index.html#chapter_34--capability",
+  "talk-lessons/index.html#chapter_35--clarify",
+  "talk-lessons/index.html#chapter_45--example"
+ ],
+ "intro/variable-panel": [
+  "talk-lessons/index.html#chapter_34--entry"
+ ],
+ "intro/host": [
+  "talk-lessons/index.html#chapter_06--check"
+ ],
+ "intro/save-name": [
+  "talk-lessons/index.html#chapter_39--example"
+ ],
+ "intro/merge": [
+  "talk-lessons/index.html#chapter_50--example",
+  "talk-lessons/index.html#chapter_51--clarify"
+ ],
+ "intro/merge-commit": [],
+ "intro/merge-base": [],
+ "intro/green-flag": [
+  "talk-lessons/index.html#chapter_35--check",
+  "talk-lessons/index.html#chapter_36--check"
+ ],
+ "intro/minimap": [
+  "talk-lessons/index.html#chapter_15--capability"
+ ],
+ "intro/main": [
+  "talk-lessons/index.html#chapter_45--entry",
+  "talk-lessons/index.html#chapter_46--entry",
+  "talk-lessons/index.html#chapter_47--entry",
+  "talk-lessons/index.html#chapter_50--entry",
+  "talk-lessons/index.html#chapter_51--entry"
+ ],
+ "intro/metadata": [],
+ "intro/message": [
+  "talk-lessons/index.html#chapter_16--example",
+  "talk-lessons/index.html#chapter_20--clarify",
+  "talk-lessons/index.html#chapter_46--review"
+ ],
+ "intro/menu-bar": [
+  "talk-lessons/index.html#chapter_05--entry",
+  "talk-lessons/index.html#chapter_37--example"
+ ],
+ "intro/string": [
+  "talk-lessons/index.html#chapter_10--prepare",
+  "talk-lessons/index.html#chapter_25--capability",
+  "talk-lessons/index.html#chapter_31--clarify"
+ ],
+ "intro/undo": [
+  "talk-lessons/index.html#chapter_14--entry",
+  "talk-lessons/index.html#chapter_16--check",
+  "talk-lessons/index.html#chapter_38--want"
+ ],
+ "intro/return-value": [],
+ "intro/yaml": [
+  "talk-lessons/index.html#chapter_32--entry",
+  "talk-lessons/index.html#chapter_40--entry"
+ ],
+ "intro/uri": [],
+ "intro/url-encode": [],
+ "intro/call-graph": [
+  "talk-lessons/index.html#chapter_19--entry"
+ ],
+ "intro/caller": [
+  "talk-lessons/index.html#chapter_19--capability"
+ ],
+ "intro/readme": [
+  "talk-lessons/index.html#chapter_44--try",
+  "talk-lessons/index.html#chapter_46--try"
+ ],
+ "intro/list": [
+  "talk-lessons/index.html#chapter_21--capability",
+  "talk-lessons/index.html#chapter_22--capability",
+  "talk-lessons/index.html#chapter_23--capability"
+ ],
+ "intro/repository": [
+  "talk-lessons/index.html#chapter_39--example",
+  "talk-lessons/index.html#chapter_48--clarify",
+  "talk-lessons/index.html#chapter_49--prepare",
+  "talk-lessons/index.html#chapter_50--entry"
+ ],
+ "intro/remote": [
+  "talk-lessons/index.html#chapter_49--entry"
+ ],
+ "intro/release": [
+  "talk-lessons/index.html#chapter_52--prepare"
+ ],
+ "intro/history": [
+  "talk-lessons/index.html#chapter_38--example",
+  "talk-lessons/index.html#chapter_39--example",
+  "talk-lessons/index.html#chapter_45--entry",
+  "talk-lessons/index.html#chapter_46--capability",
+  "talk-lessons/index.html#chapter_49--clarify",
+  "talk-lessons/index.html#chapter_53--entry"
+ ],
+ "intro/review": [
+  "talk-lessons/index.html#chapter_50--capability",
+  "talk-lessons/index.html#chapter_51--want"
+ ],
+ "intro/local": [
+  "talk-lessons/index.html#chapter_46--capability"
+ ],
+ "intro/local-git": [
+  "talk-lessons/index.html#chapter_45--entry",
+  "talk-lessons/index.html#chapter_46--entry"
+ ],
+ "intro/local-bridge": [
+  "talk-lessons/index.html#chapter_32--example"
+ ],
+ "intro/logical-name": [],
+ "intro/workflow": [],
+ "git/issue": [
+  "talk-lessons/index.html#git-pr-review--feature-0"
+ ],
+ "git/index": [
+  "talk-lessons/index.html#git-snapshot--index-definition",
+  "talk-lessons/index.html#git-stage--stage-definition"
+ ],
+ "git/sb3": [
+  "talk-lessons/index.html#git-repository--sb3-definition",
+  "talk-lessons/index.html#git-clone--want"
+ ],
+ "git/parent": [
+  "talk-lessons/index.html#git-history--feature-2",
+  "talk-lessons/index.html#git-merge--merge-two-parents",
+  "talk-lessons/index.html#git-conflict--practice-4"
+ ],
+ "git/origin": [
+  "talk-lessons/index.html#git-clone--feature-2",
+  "talk-lessons/index.html#git-remote--practice-0"
+ ],
+ "git/origin-main": [
+  "talk-lessons/index.html#git-remote--feature-0"
+ ],
+ "git/external-git": [
+  "talk-lessons/index.html#git-repository--external-git-definition",
+  "talk-lessons/index.html#git-snapshot--index-definition",
+  "talk-lessons/index.html#git-stage--stage-definition",
+  "talk-lessons/index.html#git-history--caution-1",
+  "talk-lessons/index.html#git-recovery--revert-definition",
+  "talk-lessons/index.html#git-branch--practice-1",
+  "talk-lessons/index.html#git-merge--practice-0",
+  "talk-lessons/index.html#git-conflict--prepare",
+  "talk-lessons/index.html#git-clone--practice-0",
+  "talk-lessons/index.html#git-remote--remote-diverged-answer"
+ ],
+ "git/git": [
+  "talk-lessons/index.html#git-repository--git-definition",
+  "talk-lessons/index.html#git-snapshot--want",
+  "talk-lessons/index.html#git-diff--capability",
+  "talk-lessons/index.html#git-stage--what-stage",
+  "talk-lessons/index.html#git-history--clarify",
+  "talk-lessons/index.html#git-history-intro--practice-1",
+  "talk-lessons/index.html#git-branch--clarify",
+  "talk-lessons/index.html#git-merge--feature-0",
+  "talk-lessons/index.html#git-conflict--clarify",
+  "talk-lessons/index.html#git-clone--clarify",
+  "talk-lessons/index.html#git-publish-safely--capability"
+ ],
+ "git/gitignore": [
+  "talk-lessons/index.html#git-publish-safely--feature-2"
+ ],
+ "git/github": [
+  "talk-lessons/index.html#git-repository--git-local",
+  "talk-lessons/index.html#git-snapshot--practice-4",
+  "talk-lessons/index.html#git-merge--practice-4",
+  "talk-lessons/index.html#git-clone--feature-2",
+  "talk-lessons/index.html#git-remote--question",
+  "talk-lessons/index.html#git-pr-review--answer",
+  "talk-lessons/index.html#git-pr-merge--question"
+ ],
+ "git/conflict": [
+  "talk-lessons/index.html#git-conflict--clarify",
+  "talk-lessons/index.html#git-pr-merge--caution-0"
+ ],
+ "git/common-ancestor": [
+  "talk-lessons/index.html#git-merge--feature-0"
+ ],
+ "git/shared-destination": [
+  "talk-lessons/index.html#git-repository--git-local",
+  "talk-lessons/index.html#git-history-intro--explanation",
+  "talk-lessons/index.html#git-recovery--revert-warning",
+  "talk-lessons/index.html#git-clone--feature-2",
+  "talk-lessons/index.html#git-remote--clarify",
+  "talk-lessons/index.html#git-pr-merge--explanation",
+  "talk-lessons/index.html#git-publish-safely--feature-0"
+ ],
+ "git/shared-repository": [
+  "talk-lessons/index.html#git-clone--feature-0"
+ ],
+ "git/clone": [
+  "talk-lessons/index.html#git-clone--clarify"
+ ],
+ "git/published-editor": [
+  "talk-lessons/index.html#git-repository--caution-0",
+  "talk-lessons/index.html#git-remote--caution-0"
+ ],
+ "git/commit": [
+  "talk-lessons/index.html#git-repository--commit-definition",
+  "talk-lessons/index.html#git-snapshot--capability",
+  "talk-lessons/index.html#git-diff--clarify",
+  "talk-lessons/index.html#git-stage--want",
+  "talk-lessons/index.html#git-history--clarify",
+  "talk-lessons/index.html#git-history-intro--feature-0",
+  "talk-lessons/index.html#git-recovery--clarify",
+  "talk-lessons/index.html#git-branch--feature-0",
+  "talk-lessons/index.html#git-merge--feature-1",
+  "talk-lessons/index.html#git-remote--capability",
+  "talk-lessons/index.html#git-pr-review--practice-4",
+  "talk-lessons/index.html#git-pr-merge--feature-0",
+  "talk-lessons/index.html#git-publish-safely--question"
+ ],
+ "git/commit-id": [
+  "talk-lessons/index.html#git-history--feature-0",
+  "talk-lessons/index.html#git-pr-merge--caution-1"
+ ],
+ "git/commit-graph": [
+  "talk-lessons/index.html#git-merge--practice-0"
+ ],
+ "git/commit-message": [
+  "talk-lessons/index.html#git-stage--commit-message",
+  "talk-lessons/index.html#git-history--feature-0"
+ ],
+ "git/working-tree": [
+  "talk-lessons/index.html#git-snapshot--feature-0"
+ ],
+ "git/author": [
+  "talk-lessons/index.html#git-repository--practice-3",
+  "talk-lessons/index.html#git-publish-safely--feature-0"
+ ],
+ "git/project-folder": [
+  "talk-lessons/index.html#git-repository--feature-0"
+ ],
+ "git/diff": [
+  "talk-lessons/index.html#git-snapshot--feature-2",
+  "talk-lessons/index.html#git-diff--clarify",
+  "talk-lessons/index.html#git-stage--feature-2",
+  "talk-lessons/index.html#git-history--clarify",
+  "talk-lessons/index.html#git-recovery--capability",
+  "talk-lessons/index.html#git-branch--practice-2",
+  "talk-lessons/index.html#git-pr-review--feature-2",
+  "talk-lessons/index.html#git-pr-merge--practice-0"
+ ],
+ "git/ci": [
+  "talk-lessons/index.html#git-pr-merge--clarify"
+ ],
+ "git/status-list": [
+  "talk-lessons/index.html#git-diff--feature-0"
+ ],
+ "git/init": [
+  "talk-lessons/index.html#git-repository--init-definition"
+ ],
+ "git/squash": [
+  "talk-lessons/index.html#git-merge--merge-squash-answer",
+  "talk-lessons/index.html#git-pr-merge--feature-2"
+ ],
+ "git/stage": [
+  "talk-lessons/index.html#git-stage--stage-definition"
+ ],
+ "git/tag": [
+  "talk-lessons/index.html#git-publish-safely--practice-3"
+ ],
+ "git/tracking": [
+  "talk-lessons/index.html#git-publish-safely--feature-2"
+ ],
+ "git/version-control": [
+  "talk-lessons/index.html#git-repository--git-definition"
+ ],
+ "git/fast-forward": [
+  "talk-lessons/index.html#git-merge--feature-2",
+  "talk-lessons/index.html#git-remote--remote-diverged-answer"
+ ],
+ "git/version": [
+  "talk-lessons/index.html#git-repository--history-definition",
+  "talk-lessons/index.html#git-snapshot--clarify",
+  "talk-lessons/index.html#git-diff--prepare",
+  "talk-lessons/index.html#git-history--feature-0",
+  "talk-lessons/index.html#git-history-intro--answer",
+  "talk-lessons/index.html#git-recovery--want",
+  "talk-lessons/index.html#git-branch--clarify",
+  "talk-lessons/index.html#git-merge--explanation",
+  "talk-lessons/index.html#git-remote--takeaway",
+  "talk-lessons/index.html#git-pr-merge--how",
+  "talk-lessons/index.html#git-publish-safely--answer"
+ ],
+ "git/pull-request": [
+  "talk-lessons/index.html#git-pr-review--capability",
+  "talk-lessons/index.html#git-pr-merge--prepare"
+ ],
+ "git/fetch": [
+  "talk-lessons/index.html#git-remote--capability",
+  "talk-lessons/index.html#git-pr-merge--practice-3"
+ ],
+ "git/restore": [
+  "talk-lessons/index.html#git-history--caution-0",
+  "talk-lessons/index.html#git-history-intro--clarify",
+  "talk-lessons/index.html#git-recovery--want",
+  "talk-lessons/index.html#git-branch--branch-head-answer",
+  "talk-lessons/index.html#git-publish-safely--safety-exposure-answer"
+ ],
+ "git/push": [
+  "talk-lessons/index.html#git-snapshot--push-definition",
+  "talk-lessons/index.html#git-remote--capability",
+  "talk-lessons/index.html#git-pr-review--practice-4"
+ ],
+ "git/branch": [
+  "talk-lessons/index.html#git-branch--clarify",
+  "talk-lessons/index.html#git-merge--question",
+  "talk-lessons/index.html#git-clone--explanation",
+  "talk-lessons/index.html#git-pr-merge--practice-4"
+ ],
+ "git/pull": [
+  "talk-lessons/index.html#git-remote--feature-2",
+  "talk-lessons/index.html#git-pr-merge--practice-3"
+ ],
+ "git/player": [
+  "talk-lessons/index.html#git-history--practice-3",
+  "talk-lessons/index.html#git-history-intro--feature-2"
+ ],
+ "git/project-source": [
+  "talk-lessons/index.html#git-stage--practice-1",
+  "talk-lessons/index.html#git-conflict--practice-0"
+ ],
+ "git/base-head": [
+  "talk-lessons/index.html#git-pr-review--feature-0"
+ ],
+ "git/head": [
+  "talk-lessons/index.html#git-diff--feature-2",
+  "talk-lessons/index.html#git-branch--feature-2",
+  "talk-lessons/index.html#git-conflict--practice-2",
+  "talk-lessons/index.html#git-publish-safely--practice-2"
+ ],
+ "git/merge": [
+  "talk-lessons/index.html#git-merge--clarify",
+  "talk-lessons/index.html#git-conflict--conflict-abort-answer",
+  "talk-lessons/index.html#git-pr-review--caution-0",
+  "talk-lessons/index.html#git-pr-merge--want"
+ ],
+ "git/merge-commit": [
+  "talk-lessons/index.html#git-merge--merge-two-parents"
+ ],
+ "git/main": [
+  "talk-lessons/index.html#git-repository--main-explain",
+  "talk-lessons/index.html#git-branch--capability",
+  "talk-lessons/index.html#git-merge--capability",
+  "talk-lessons/index.html#git-conflict--feature-0",
+  "talk-lessons/index.html#git-remote--feature-0",
+  "talk-lessons/index.html#git-pr-review--want",
+  "talk-lessons/index.html#git-pr-merge--feature-2"
+ ],
+ "git/revert": [
+  "talk-lessons/index.html#git-recovery--revert-definition"
+ ],
+ "git/repository": [
+  "talk-lessons/index.html#git-repository--capability",
+  "talk-lessons/index.html#git-clone--clarify"
+ ],
+ "git/remote": [
+  "talk-lessons/index.html#git-clone--feature-2"
+ ],
+ "git/history": [
+  "talk-lessons/index.html#git-repository--history-definition",
+  "talk-lessons/index.html#git-snapshot--want",
+  "talk-lessons/index.html#git-stage--commit-message",
+  "talk-lessons/index.html#git-history--clarify",
+  "talk-lessons/index.html#git-history-intro--want",
+  "talk-lessons/index.html#git-recovery--feature-2",
+  "talk-lessons/index.html#git-branch--practice-1",
+  "talk-lessons/index.html#git-merge--how",
+  "talk-lessons/index.html#git-clone--want",
+  "talk-lessons/index.html#git-remote--remote-diverged-answer",
+  "talk-lessons/index.html#git-pr-merge--feature-2",
+  "talk-lessons/index.html#git-publish-safely--clarify"
+ ],
+ "git/reviewer": [
+  "talk-lessons/index.html#git-pr-review--how"
+ ],
+ "git/review": [
+  "talk-lessons/index.html#git-pr-review--clarify",
+  "talk-lessons/index.html#git-pr-merge--want"
+ ],
+ "git/local-git": [
+  "talk-lessons/index.html#git-repository--practice-2",
+  "talk-lessons/index.html#git-snapshot--selection-distinction",
+  "talk-lessons/index.html#git-diff--capability"
+ ],
+ "git/local-repository": [
+  "talk-lessons/index.html#git-repository--feature-2",
+  "talk-lessons/index.html#git-clone--capability"
+ ],
+ "debugging/write": [
+  "talk-lessons/index.html#debugging-reproduce--feature-2",
+  "talk-lessons/index.html#debugging-find--clarify"
+ ],
+ "debugging/check-script": [
+  "talk-lessons/index.html#debugging-regression--feature-1"
+ ],
+ "debugging/expected": [
+  "talk-lessons/index.html#debugging-reproduce--explanation",
+  "talk-lessons/index.html#debugging-regression--explanation",
+  "talk-lessons/index.html#debugging-handoff--caution-1"
+ ],
+ "debugging/hypothesis": [
+  "talk-lessons/index.html#debugging-pause--explanation",
+  "talk-lessons/index.html#debugging-repair--capability"
+ ],
+ "debugging/reproduce": [
+  "talk-lessons/index.html#debugging-reproduce--want",
+  "talk-lessons/index.html#debugging-find--prepare",
+  "talk-lessons/index.html#debugging-pause--prepare",
+  "talk-lessons/index.html#debugging-repair--capability",
+  "talk-lessons/index.html#debugging-regression--prepare",
+  "talk-lessons/index.html#debugging-handoff--prepare"
+ ],
+ "debugging/regression": [
+  "talk-lessons/index.html#debugging-regression--capability"
+ ],
+ "debugging/diff": [
+  "talk-lessons/index.html#debugging-handoff--practice-3"
+ ],
+ "debugging/actual": [
+  "talk-lessons/index.html#debugging-reproduce--explanation"
+ ],
+ "debugging/receiver": [
+  "talk-lessons/index.html#debugging-find--feature-2",
+  "talk-lessons/index.html#debugging-pause--practice-3",
+  "talk-lessons/index.html#debugging-handoff--feature-1"
+ ],
+ "debugging/initialize": [
+  "talk-lessons/index.html#debugging-reproduce--feature-3",
+  "talk-lessons/index.html#debugging-find--practice-3",
+  "talk-lessons/index.html#debugging-repair--clarify"
+ ],
+ "debugging/initial-state": [
+  "talk-lessons/index.html#debugging-reproduce--capability"
+ ],
+ "debugging/thread": [
+  "talk-lessons/index.html#debugging-pause--feature-2"
+ ],
+ "debugging/test": [
+  "talk-lessons/index.html#debugging-regression--how",
+  "talk-lessons/index.html#debugging-handoff--feature-2"
+ ],
+ "debugging/debugger": [
+  "talk-lessons/index.html#debugging-pause--feature-1"
+ ],
+ "debugging/bug": [
+  "talk-lessons/index.html#debugging-reproduce--feature-0",
+  "talk-lessons/index.html#debugging-regression--feature-2"
+ ],
+ "debugging/breakpoint": [
+  "talk-lessons/index.html#debugging-pause--feature-1"
+ ],
+ "debugging/concurrency": [
+  "talk-lessons/index.html#debugging-pause--caution-0"
+ ],
+ "debugging/variable": [
+  "talk-lessons/index.html#debugging-reproduce--practice-0",
+  "talk-lessons/index.html#debugging-find--question",
+  "talk-lessons/index.html#debugging-pause--capability"
+ ],
+ "debugging/read": [
+  "talk-lessons/index.html#debugging-find--practice-3"
+ ],
+ "events/broadcast": [
+  "talk-lessons/index.html#events-entry--prepare",
+  "talk-lessons/index.html#events-message--prepare",
+  "talk-lessons/index.html#events-parallel--capability",
+  "talk-lessons/index.html#events-race--prepare",
+  "talk-lessons/index.html#events-guard--prepare",
+  "talk-lessons/index.html#events-ownership--prepare"
+ ],
+ "events/broadcast-wait": [
+  "talk-lessons/index.html#events-entry--prepare",
+  "talk-lessons/index.html#events-message--prepare",
+  "talk-lessons/index.html#events-parallel--capability",
+  "talk-lessons/index.html#events-race--prepare",
+  "talk-lessons/index.html#events-guard--prepare",
+  "talk-lessons/index.html#events-ownership--prepare"
+ ],
+ "events/start-rule": [
+  "talk-lessons/index.html#events-ownership--explanation"
+ ],
+ "events/entry": [
+  "talk-lessons/index.html#events-entry--feature-1"
+ ],
+ "events/duplicate": [
+  "talk-lessons/index.html#events-guard--caution-1"
+ ],
+ "events/identifier": [
+  "talk-lessons/index.html#events-entry--prepare",
+  "talk-lessons/index.html#events-message--prepare",
+  "talk-lessons/index.html#events-parallel--prepare",
+  "talk-lessons/index.html#events-race--prepare",
+  "talk-lessons/index.html#events-guard--prepare",
+  "talk-lessons/index.html#events-ownership--prepare"
+ ],
+ "events/order": [
+  "talk-lessons/index.html#events-entry--caution-0"
+ ],
+ "events/end-signal": [
+  "talk-lessons/index.html#events-race--capability"
+ ],
+ "events/receive": [
+  "talk-lessons/index.html#events-entry--clarify",
+  "talk-lessons/index.html#events-message--capability",
+  "talk-lessons/index.html#events-parallel--clarify",
+  "talk-lessons/index.html#events-race--feature-2",
+  "talk-lessons/index.html#events-guard--practice-1",
+  "talk-lessons/index.html#events-ownership--answer"
+ ],
+ "events/condition": [
+  "talk-lessons/index.html#events-guard--feature-2"
+ ],
+ "events/state": [
+  "talk-lessons/index.html#events-parallel--caution-0",
+  "talk-lessons/index.html#events-race--practice-2",
+  "talk-lessons/index.html#events-guard--clarify",
+  "talk-lessons/index.html#events-ownership--want"
+ ],
+ "events/reset": [
+  "talk-lessons/index.html#events-entry--prepare",
+  "talk-lessons/index.html#events-message--prepare",
+  "talk-lessons/index.html#events-parallel--prepare",
+  "talk-lessons/index.html#events-race--prepare",
+  "talk-lessons/index.html#events-guard--prepare",
+  "talk-lessons/index.html#events-ownership--prepare"
+ ],
+ "events/script": [
+  "talk-lessons/index.html#events-entry--feature-2",
+  "talk-lessons/index.html#events-parallel--feature-1",
+  "talk-lessons/index.html#events-race--question"
+ ],
+ "events/generation": [
+  "talk-lessons/index.html#events-guard--caution-1"
+ ],
+ "events/send": [
+  "talk-lessons/index.html#events-entry--practice-0",
+  "talk-lessons/index.html#events-message--capability",
+  "talk-lessons/index.html#events-parallel--clarify"
+ ],
+ "events/wait": [
+  "talk-lessons/index.html#events-entry--practice-1",
+  "talk-lessons/index.html#events-parallel--practice-3",
+  "talk-lessons/index.html#events-race--practice-3",
+  "talk-lessons/index.html#events-guard--feature-3"
+ ],
+ "events/variable": [
+  "talk-lessons/index.html#events-entry--caution-1",
+  "talk-lessons/index.html#events-parallel--practice-0",
+  "talk-lessons/index.html#events-guard--practice-1"
+ ],
+ "events/hat": [
+  "talk-lessons/index.html#events-entry--practice-0",
+  "talk-lessons/index.html#events-message--practice-0"
+ ],
+ "events/message": [
+  "talk-lessons/index.html#events-entry--capability",
+  "talk-lessons/index.html#events-message--feature-1",
+  "talk-lessons/index.html#events-parallel--want",
+  "talk-lessons/index.html#events-race--prepare",
+  "talk-lessons/index.html#events-guard--prepare",
+  "talk-lessons/index.html#events-ownership--prepare"
+ ],
+ "functions/function": [
+  "talk-lessons/index.html#functions-role--feature-0",
+  "talk-lessons/index.html#functions-inputs--feature-9",
+  "talk-lessons/index.html#functions-cohesion--feature-0",
+  "talk-lessons/index.html#functions-effects--feature-0",
+  "talk-lessons/index.html#functions-refactor--feature-3"
+ ],
+ "functions/expected": [
+  "talk-lessons/index.html#functions-testing--capability"
+ ],
+ "functions/boundary": [
+  "talk-lessons/index.html#functions-testing--capability"
+ ],
+ "functions/shared-state": [
+  "talk-lessons/index.html#functions-effects--feature-7"
+ ],
+ "functions/contract": [
+  "talk-lessons/index.html#functions-testing--feature-1"
+ ],
+ "functions/reuse": [
+  "talk-lessons/index.html#functions-role--takeaway"
+ ],
+ "functions/diff": [
+  "talk-lessons/index.html#functions-refactor--feature-8"
+ ],
+ "functions/implementation": [
+  "talk-lessons/index.html#functions-testing--capability"
+ ],
+ "functions/definition": [
+  "talk-lessons/index.html#functions-role--capability",
+  "talk-lessons/index.html#functions-inputs--feature-3",
+  "talk-lessons/index.html#functions-cohesion--want",
+  "talk-lessons/index.html#functions-effects--practice-1",
+  "talk-lessons/index.html#functions-testing--practice-3",
+  "talk-lessons/index.html#functions-refactor--practice-1"
+ ],
+ "functions/argument": [
+  "talk-lessons/index.html#functions-inputs--capability",
+  "talk-lessons/index.html#functions-cohesion--feature-6",
+  "talk-lessons/index.html#functions-effects--feature-8",
+  "talk-lessons/index.html#functions-refactor--feature-7"
+ ],
+ "functions/side-effect": [
+  "talk-lessons/index.html#functions-effects--feature-0"
+ ],
+ "functions/behavior": [
+  "talk-lessons/index.html#functions-testing--feature-9",
+  "talk-lessons/index.html#functions-refactor--capability"
+ ],
+ "functions/split": [
+  "talk-lessons/index.html#functions-cohesion--practice-3"
+ ],
+ "functions/return-value": [
+  "talk-lessons/index.html#functions-inputs--feature-1"
+ ],
+ "functions/call": [
+  "talk-lessons/index.html#functions-role--capability",
+  "talk-lessons/index.html#functions-inputs--explanation",
+  "talk-lessons/index.html#functions-cohesion--capability",
+  "talk-lessons/index.html#functions-refactor--practice-2"
+ ],
+ "functions/random": [
+  "talk-lessons/index.html#functions-effects--feature-9"
+ ],
+ "functions/refactor": [
+  "talk-lessons/index.html#functions-refactor--feature-0"
+ ],
+ "functions/local-variable": [
+  "talk-lessons/index.html#functions-inputs--caution-0"
+ ],
+ "state-design/write": [
+  "talk-lessons/index.html#state-design-owners--explanation"
+ ],
+ "state-design/share": [
+  "talk-lessons/index.html#state-design-model--practice-3",
+  "talk-lessons/index.html#state-design-scope--want",
+  "talk-lessons/index.html#state-design-clones--caution-0"
+ ],
+ "state-design/global": [
+  "talk-lessons/index.html#state-design-scope--caution-0",
+  "talk-lessons/index.html#state-design-clones--caution-0"
+ ],
+ "state-design/clone": [
+  "talk-lessons/index.html#state-design-scope--feature-2",
+  "talk-lessons/index.html#state-design-clones--clarify"
+ ],
+ "state-design/current": [
+  "talk-lessons/index.html#state-design-lists--capability"
+ ],
+ "state-design/update": [
+  "talk-lessons/index.html#state-design-owners--capability"
+ ],
+ "state-design/item": [
+  "talk-lessons/index.html#state-design-model--practice-3",
+  "talk-lessons/index.html#state-design-scope--practice-1",
+  "talk-lessons/index.html#state-design-lists--feature-1"
+ ],
+ "state-design/resume": [
+  "talk-lessons/index.html#state-design-reset--feature-1"
+ ],
+ "state-design/state": [
+  "talk-lessons/index.html#state-design-model--capability",
+  "talk-lessons/index.html#state-design-scope--feature-2",
+  "talk-lessons/index.html#state-design-lists--prepare",
+  "talk-lessons/index.html#state-design-owners--prepare",
+  "talk-lessons/index.html#state-design-reset--clarify",
+  "talk-lessons/index.html#state-design-clones--capability"
+ ],
+ "state-design/initialize": [
+  "talk-lessons/index.html#state-design-model--feature-2",
+  "talk-lessons/index.html#state-design-lists--practice-0",
+  "talk-lessons/index.html#state-design-owners--answer",
+  "talk-lessons/index.html#state-design-reset--clarify"
+ ],
+ "state-design/initial": [
+  "talk-lessons/index.html#state-design-model--capability",
+  "talk-lessons/index.html#state-design-reset--caution-0"
+ ],
+ "state-design/script": [
+  "talk-lessons/index.html#state-design-owners--want"
+ ],
+ "state-design/scope": [
+  "talk-lessons/index.html#state-design-model--caution-0",
+  "talk-lessons/index.html#state-design-scope--practice-3"
+ ],
+ "state-design/private": [
+  "talk-lessons/index.html#state-design-scope--caution-0",
+  "talk-lessons/index.html#state-design-clones--capability"
+ ],
+ "state-design/green-flag": [
+  "talk-lessons/index.html#state-design-reset--caution-0"
+ ],
+ "state-design/owner": [
+  "talk-lessons/index.html#state-design-model--capability"
+ ],
+ "state-design/read": [
+  "talk-lessons/index.html#state-design-owners--question"
+ ],
+ "state-design/list": [
+  "talk-lessons/index.html#state-design-model--prepare",
+  "talk-lessons/index.html#state-design-scope--prepare",
+  "talk-lessons/index.html#state-design-lists--clarify",
+  "talk-lessons/index.html#state-design-owners--prepare",
+  "talk-lessons/index.html#state-design-reset--prepare",
+  "talk-lessons/index.html#state-design-clones--prepare"
+ ],
+ "state-design/local": [
+  "talk-lessons/index.html#state-design-scope--feature-2"
+ ],
+ "remix/dependency": [
+  "talk-lessons/index.html#remix-source--caution-0",
+  "talk-lessons/index.html#remix-dependencies--practice-3"
+ ],
+ "remix/modify": [
+  "talk-lessons/index.html#remix-transfer--clarify",
+  "talk-lessons/index.html#remix-adapt--capability",
+  "talk-lessons/index.html#remix-credit--want"
+ ],
+ "remix/adapt": [
+  "talk-lessons/index.html#remix-permission--feature-1",
+  "talk-lessons/index.html#remix-credit--explanation"
+ ],
+ "remix/extension": [
+  "talk-lessons/index.html#remix-source--caution-0",
+  "talk-lessons/index.html#remix-dependencies--capability",
+  "talk-lessons/index.html#remix-credit--practice-3"
+ ],
+ "remix/credit": [
+  "talk-lessons/index.html#remix-permission--caution-1",
+  "talk-lessons/index.html#remix-credit--clarify"
+ ],
+ "remix/clone": [
+  "talk-lessons/index.html#remix-source--practice-2",
+  "talk-lessons/index.html#remix-dependencies--feature-3",
+  "talk-lessons/index.html#remix-transfer--practice-2"
+ ],
+ "remix/original": [
+  "talk-lessons/index.html#remix-source--prepare",
+  "talk-lessons/index.html#remix-permission--prepare",
+  "talk-lessons/index.html#remix-dependencies--prepare",
+  "talk-lessons/index.html#remix-transfer--prepare",
+  "talk-lessons/index.html#remix-adapt--want",
+  "talk-lessons/index.html#remix-credit--feature-2"
+ ],
+ "remix/costume": [
+  "talk-lessons/index.html#remix-source--feature-2",
+  "talk-lessons/index.html#remix-dependencies--feature-1",
+  "talk-lessons/index.html#remix-transfer--caution-1"
+ ],
+ "remix/reproduce": [
+  "talk-lessons/index.html#remix-credit--capability"
+ ],
+ "remix/redistribute": [
+  "talk-lessons/index.html#remix-permission--clarify"
+ ],
+ "remix/reuse": [
+  "talk-lessons/index.html#remix-source--capability"
+ ],
+ "remix/source": [
+  "talk-lessons/index.html#remix-permission--capability",
+  "talk-lessons/index.html#remix-adapt--caution-1",
+  "talk-lessons/index.html#remix-credit--capability"
+ ],
+ "remix/sprite": [
+  "talk-lessons/index.html#remix-source--feature-0",
+  "talk-lessons/index.html#remix-permission--prepare",
+  "talk-lessons/index.html#remix-dependencies--prepare",
+  "talk-lessons/index.html#remix-transfer--capability",
+  "talk-lessons/index.html#remix-adapt--prepare",
+  "talk-lessons/index.html#remix-credit--prepare"
+ ],
+ "remix/asset": [
+  "talk-lessons/index.html#remix-permission--want",
+  "talk-lessons/index.html#remix-dependencies--capability"
+ ],
+ "remix/definition": [
+  "talk-lessons/index.html#remix-source--practice-1",
+  "talk-lessons/index.html#remix-dependencies--want",
+  "talk-lessons/index.html#remix-transfer--practice-2",
+  "talk-lessons/index.html#remix-adapt--clarify"
+ ],
+ "remix/notice": [
+  "talk-lessons/index.html#remix-permission--practice-0",
+  "talk-lessons/index.html#remix-credit--feature-2"
+ ],
+ "remix/duplicate": [
+  "talk-lessons/index.html#remix-source--caution-1",
+  "talk-lessons/index.html#remix-transfer--capability",
+  "talk-lessons/index.html#remix-credit--feature-2"
+ ],
+ "remix/variable": [
+  "talk-lessons/index.html#remix-source--caution-0",
+  "talk-lessons/index.html#remix-dependencies--capability",
+  "talk-lessons/index.html#remix-transfer--practice-2"
+ ],
+ "remix/message": [
+  "talk-lessons/index.html#remix-source--caution-0",
+  "talk-lessons/index.html#remix-dependencies--capability",
+  "talk-lessons/index.html#remix-transfer--caution-1"
+ ],
+ "remix/call": [
+  "talk-lessons/index.html#remix-source--practice-2",
+  "talk-lessons/index.html#remix-dependencies--feature-1",
+  "talk-lessons/index.html#remix-adapt--feature-1"
+ ],
+ "remix/license": [
+  "talk-lessons/index.html#remix-permission--practice-0",
+  "talk-lessons/index.html#remix-credit--practice-0"
+ ],
+ "remix/terms": [
+  "talk-lessons/index.html#remix-permission--capability",
+  "talk-lessons/index.html#remix-credit--capability"
+ ],
+ "playtesting/player": [
+  "talk-lessons/index.html#playtesting-question--prepare",
+  "talk-lessons/index.html#playtesting-observe--prepare",
+  "talk-lessons/index.html#playtesting-ask--clarify",
+  "talk-lessons/index.html#playtesting-change--prepare",
+  "talk-lessons/index.html#playtesting-again--prepare",
+  "talk-lessons/index.html#playtesting-iterate--prepare"
+ ],
+ "playtesting/instructions": [
+  "talk-lessons/index.html#playtesting-question--prepare",
+  "talk-lessons/index.html#playtesting-observe--prepare",
+  "talk-lessons/index.html#playtesting-ask--prepare",
+  "talk-lessons/index.html#playtesting-change--answer",
+  "talk-lessons/index.html#playtesting-again--prepare",
+  "talk-lessons/index.html#playtesting-iterate--prepare"
+ ],
+ "playtesting/interpretation": [
+  "talk-lessons/index.html#playtesting-observe--clarify",
+  "talk-lessons/index.html#playtesting-ask--practice-2"
+ ],
+ "playtesting/hypothesis": [
+  "talk-lessons/index.html#playtesting-observe--feature-3",
+  "talk-lessons/index.html#playtesting-ask--practice-3"
+ ],
+ "playtesting/observation": [
+  "talk-lessons/index.html#playtesting-question--clarify",
+  "talk-lessons/index.html#playtesting-observe--clarify",
+  "talk-lessons/index.html#playtesting-ask--feature-2",
+  "talk-lessons/index.html#playtesting-change--prepare",
+  "talk-lessons/index.html#playtesting-again--capability",
+  "talk-lessons/index.html#playtesting-iterate--want"
+ ],
+ "playtesting/log": [
+  "talk-lessons/index.html#playtesting-again--practice-0"
+ ],
+ "playtesting/evidence": [
+  "talk-lessons/index.html#playtesting-iterate--answer"
+ ],
+ "playtesting/fact": [
+  "talk-lessons/index.html#playtesting-question--caution-1",
+  "talk-lessons/index.html#playtesting-observe--practice-1",
+  "talk-lessons/index.html#playtesting-iterate--practice-0"
+ ],
+ "playtesting/stage": [
+  "talk-lessons/index.html#playtesting-question--prepare",
+  "talk-lessons/index.html#playtesting-observe--prepare",
+  "talk-lessons/index.html#playtesting-ask--prepare",
+  "talk-lessons/index.html#playtesting-change--prepare",
+  "talk-lessons/index.html#playtesting-again--prepare",
+  "talk-lessons/index.html#playtesting-iterate--prepare"
+ ],
+ "playtesting/guess": [
+  "talk-lessons/index.html#playtesting-observe--feature-2"
+ ],
+ "playtesting/constraints": [
+  "talk-lessons/index.html#playtesting-again--caution-0",
+  "talk-lessons/index.html#playtesting-iterate--caution-1"
+ ],
+ "playtesting/rules": [
+  "talk-lessons/index.html#playtesting-change--capability"
+ ],
+ "playtesting/question": [
+  "talk-lessons/index.html#playtesting-question--capability",
+  "talk-lessons/index.html#playtesting-again--clarify",
+  "talk-lessons/index.html#playtesting-iterate--capability"
+ ],
+ "playtesting/input-conditions": [
+  "talk-lessons/index.html#playtesting-observe--practice-0",
+  "talk-lessons/index.html#playtesting-again--practice-1"
+ ],
+ "playtesting/version-control": [
+  "talk-lessons/index.html#playtesting-iterate--practice-3"
+ ],
+ "playtesting/variable": [
+  "talk-lessons/index.html#playtesting-question--prepare",
+  "talk-lessons/index.html#playtesting-observe--prepare",
+  "talk-lessons/index.html#playtesting-ask--prepare",
+  "talk-lessons/index.html#playtesting-change--feature-2",
+  "talk-lessons/index.html#playtesting-again--prepare",
+  "talk-lessons/index.html#playtesting-iterate--prepare"
+ ],
+ "playtesting/unverified": [
+  "talk-lessons/index.html#playtesting-again--practice-3"
+ ],
+ "playtesting/leading": [
+  "talk-lessons/index.html#playtesting-ask--capability"
+ ],
+ "distribution/recipient": [
+  "talk-lessons/index.html#distribution-audience--capability",
+  "talk-lessons/index.html#distribution-format--capability",
+  "talk-lessons/index.html#distribution-version--caution-1",
+  "talk-lessons/index.html#distribution-fresh-open--caution-0"
+ ],
+ "distribution/html": [
+  "talk-lessons/index.html#distribution-format--want"
+ ],
+ "distribution/sb3": [
+  "talk-lessons/index.html#distribution-format--want"
+ ],
+ "distribution/extension": [
+  "talk-lessons/index.html#distribution-audience--feature-2",
+  "talk-lessons/index.html#distribution-format--answer",
+  "talk-lessons/index.html#distribution-version--prepare",
+  "talk-lessons/index.html#distribution-instructions--prepare",
+  "talk-lessons/index.html#distribution-fresh-open--feature-2",
+  "talk-lessons/index.html#distribution-showcase--prepare"
+ ],
+ "distribution/launch": [
+  "talk-lessons/index.html#distribution-instructions--feature-1",
+  "talk-lessons/index.html#distribution-showcase--feature-2"
+ ],
+ "distribution/visibility": [
+  "talk-lessons/index.html#distribution-showcase--caution-1"
+ ],
+ "distribution/compatibility": [
+  "talk-lessons/index.html#distribution-audience--caution-0"
+ ],
+ "distribution/privacy": [
+  "talk-lessons/index.html#distribution-showcase--caution-1"
+ ],
+ "distribution/stage": [
+  "talk-lessons/index.html#distribution-instructions--feature-2"
+ ],
+ "distribution/runtime": [
+  "talk-lessons/index.html#distribution-audience--practice-2",
+  "talk-lessons/index.html#distribution-format--question"
+ ],
+ "distribution/initial-state": [
+  "talk-lessons/index.html#distribution-version--caution-1"
+ ],
+ "distribution/instructions": [
+  "talk-lessons/index.html#distribution-audience--caution-1",
+  "talk-lessons/index.html#distribution-version--feature-2",
+  "talk-lessons/index.html#distribution-showcase--feature-2"
+ ],
+ "distribution/test": [
+  "talk-lessons/index.html#distribution-fresh-open--feature-1"
+ ],
+ "distribution/input": [
+  "talk-lessons/index.html#distribution-audience--capability"
+ ],
+ "distribution/credentials": [
+  "talk-lessons/index.html#distribution-showcase--caution-1"
+ ],
+ "distribution/distribution": [
+  "talk-lessons/index.html#distribution-audience--feature-2",
+  "talk-lessons/index.html#distribution-format--how",
+  "talk-lessons/index.html#distribution-version--how",
+  "talk-lessons/index.html#distribution-fresh-open--practice-0",
+  "talk-lessons/index.html#distribution-showcase--practice-1"
+ ],
+ "distribution/package": [
+  "talk-lessons/index.html#distribution-fresh-open--clarify"
+ ],
+ "distribution/presentation": [
+  "talk-lessons/index.html#distribution-version--want",
+  "talk-lessons/index.html#distribution-fresh-open--feature-0",
+  "talk-lessons/index.html#distribution-showcase--want"
+ ],
+ "distribution/version": [
+  "talk-lessons/index.html#distribution-version--feature-1"
+ ],
+ "distribution/editable": [
+  "talk-lessons/index.html#distribution-format--capability"
+ ],
+ "pair-programming/account": [
+  "talk-lessons/index.html#pair-programming-roles--want",
+  "talk-lessons/index.html#pair-programming-switch--caution-2"
+ ],
+ "pair-programming/conditions": [
+  "talk-lessons/index.html#pair-programming-disagree--capability"
+ ],
+ "pair-programming/git": [
+  "talk-lessons/index.html#pair-programming-roles--feature-1",
+  "talk-lessons/index.html#pair-programming-disagree--caution-0"
+ ],
+ "pair-programming/github": [
+  "talk-lessons/index.html#pair-programming-roles--practice-1",
+  "talk-lessons/index.html#pair-programming-handoff--caution-2"
+ ],
+ "pair-programming/co-commit": [
+  "talk-lessons/index.html#pair-programming-handoff--feature-3"
+ ],
+ "pair-programming/committer": [
+  "talk-lessons/index.html#pair-programming-handoff--practice-2"
+ ],
+ "pair-programming/commit": [
+  "talk-lessons/index.html#pair-programming-roles--clarify",
+  "talk-lessons/index.html#pair-programming-switch--practice-1",
+  "talk-lessons/index.html#pair-programming-handoff--practice-1"
+ ],
+ "pair-programming/interval": [
+  "talk-lessons/index.html#pair-programming-roles--caution-2",
+  "talk-lessons/index.html#pair-programming-goal--feature-7",
+  "talk-lessons/index.html#pair-programming-handoff--feature-3"
+ ],
+ "pair-programming/project-folder": [
+  "talk-lessons/index.html#pair-programming-roles--feature-1"
+ ],
+ "pair-programming/diff": [
+  "talk-lessons/index.html#pair-programming-handoff--practice-0"
+ ],
+ "pair-programming/json": [
+  "talk-lessons/index.html#pair-programming-handoff--feature-7"
+ ],
+ "pair-programming/credentials": [
+  "talk-lessons/index.html#pair-programming-handoff--caution-0"
+ ],
+ "pair-programming/representative": [
+  "talk-lessons/index.html#pair-programming-roles--capability",
+  "talk-lessons/index.html#pair-programming-switch--caution-2",
+  "talk-lessons/index.html#pair-programming-handoff--feature-3"
+ ],
+ "pair-programming/timeline": [
+  "talk-lessons/index.html#pair-programming-goal--capability",
+  "talk-lessons/index.html#pair-programming-handoff--feature-7"
+ ],
+ "pair-programming/definition": [
+  "talk-lessons/index.html#pair-programming-goal--practice-2",
+  "talk-lessons/index.html#pair-programming-talk-edit--feature-1",
+  "talk-lessons/index.html#pair-programming-disagree--practice-2"
+ ],
+ "pair-programming/driver": [
+  "talk-lessons/index.html#pair-programming-roles--capability",
+  "talk-lessons/index.html#pair-programming-goal--practice-2",
+  "talk-lessons/index.html#pair-programming-talk-edit--clarify",
+  "talk-lessons/index.html#pair-programming-switch--feature-3"
+ ],
+ "pair-programming/navigator": [
+  "talk-lessons/index.html#pair-programming-roles--capability",
+  "talk-lessons/index.html#pair-programming-goal--practice-1",
+  "talk-lessons/index.html#pair-programming-talk-edit--clarify",
+  "talk-lessons/index.html#pair-programming-switch--feature-3"
+ ],
+ "pair-programming/auth": [
+  "talk-lessons/index.html#pair-programming-roles--feature-8",
+  "talk-lessons/index.html#pair-programming-goal--prepare",
+  "talk-lessons/index.html#pair-programming-talk-edit--prepare",
+  "talk-lessons/index.html#pair-programming-switch--prepare",
+  "talk-lessons/index.html#pair-programming-disagree--prepare",
+  "talk-lessons/index.html#pair-programming-handoff--prepare"
+ ],
+ "pair-programming/push": [
+  "talk-lessons/index.html#pair-programming-roles--practice-2",
+  "talk-lessons/index.html#pair-programming-handoff--practice-2"
+ ],
+ "pair-programming/branch": [
+  "talk-lessons/index.html#pair-programming-switch--feature-7",
+  "talk-lessons/index.html#pair-programming-disagree--feature-7"
+ ],
+ "pair-programming/pair-programming": [
+  "talk-lessons/index.html#pair-programming-roles--feature-0"
+ ],
+ "pair-programming/pending": [
+  "talk-lessons/index.html#pair-programming-switch--capability"
+ ],
+ "pair-programming/call": [
+  "talk-lessons/index.html#pair-programming-talk-edit--feature-1"
+ ],
+ "extension-authoring/arguments": [
+  "talk-lessons/index.html#extension-authoring-contract--practice-0",
+  "talk-lessons/index.html#extension-authoring-arguments--feature-1"
+ ],
+ "extension-authoring/name": [
+  "talk-lessons/index.html#extension-authoring-contract--practice-1",
+  "talk-lessons/index.html#extension-authoring-arguments--feature-1"
+ ],
+ "extension-authoring/id": [
+  "talk-lessons/index.html#extension-authoring-contract--feature-1",
+  "talk-lessons/index.html#extension-authoring-share--practice-0"
+ ],
+ "extension-authoring/instance": [
+  "talk-lessons/index.html#extension-authoring-first--feature-7",
+  "talk-lessons/index.html#extension-authoring-state--feature-1"
+ ],
+ "extension-authoring/api": [
+  "talk-lessons/index.html#extension-authoring-first--explanation",
+  "talk-lessons/index.html#extension-authoring-async--feature-9",
+  "talk-lessons/index.html#extension-authoring-share--feature-3"
+ ],
+ "extension-authoring/opcode": [
+  "talk-lessons/index.html#extension-authoring-contract--capability",
+  "talk-lessons/index.html#extension-authoring-share--feature-6"
+ ],
+ "extension-authoring/extension": [
+  "talk-lessons/index.html#extension-authoring-first--feature-1"
+ ],
+ "extension-authoring/info": [
+  "talk-lessons/index.html#extension-authoring-first--feature-7",
+  "talk-lessons/index.html#extension-authoring-contract--feature-0"
+ ],
+ "extension-authoring/permission": [
+  "talk-lessons/index.html#extension-authoring-first--caution-0",
+  "talk-lessons/index.html#extension-authoring-share--answer"
+ ],
+ "extension-authoring/command": [
+  "talk-lessons/index.html#extension-authoring-contract--feature-7"
+ ],
+ "extension-authoring/sandbox": [
+  "talk-lessons/index.html#extension-authoring-share--feature-1"
+ ],
+ "extension-authoring/javascript": [
+  "talk-lessons/index.html#extension-authoring-first--capability",
+  "talk-lessons/index.html#extension-authoring-contract--prepare",
+  "talk-lessons/index.html#extension-authoring-arguments--prepare",
+  "talk-lessons/index.html#extension-authoring-state--feature-4",
+  "talk-lessons/index.html#extension-authoring-async--prepare",
+  "talk-lessons/index.html#extension-authoring-share--prepare"
+ ],
+ "extension-authoring/default": [
+  "talk-lessons/index.html#extension-authoring-arguments--feature-1",
+  "talk-lessons/index.html#extension-authoring-state--feature-9"
+ ],
+ "extension-authoring/timeout": [
+  "talk-lessons/index.html#extension-authoring-async--feature-7"
+ ],
+ "extension-authoring/count": [
+  "talk-lessons/index.html#extension-authoring-state--feature-2"
+ ],
+ "extension-authoring/argument": [
+  "talk-lessons/index.html#extension-authoring-contract--capability",
+  "talk-lessons/index.html#extension-authoring-arguments--takeaway",
+  "talk-lessons/index.html#extension-authoring-share--feature-6"
+ ],
+ "extension-authoring/async": [
+  "talk-lessons/index.html#extension-authoring-async--feature-1"
+ ],
+ "extension-authoring/field": [
+  "talk-lessons/index.html#extension-authoring-state--feature-1"
+ ],
+ "extension-authoring/boolean": [
+  "talk-lessons/index.html#extension-authoring-contract--feature-7"
+ ],
+ "extension-authoring/custom": [
+  "talk-lessons/index.html#extension-authoring-first--feature-2"
+ ],
+ "extension-authoring/promise": [
+  "talk-lessons/index.html#extension-authoring-async--capability"
+ ],
+ "extension-authoring/method": [
+  "talk-lessons/index.html#extension-authoring-first--feature-7",
+  "talk-lessons/index.html#extension-authoring-contract--clarify"
+ ],
+ "extension-authoring/license": [
+  "talk-lessons/index.html#extension-authoring-share--feature-8"
+ ],
+ "extension-authoring/return": [
+  "talk-lessons/index.html#extension-authoring-contract--practice-1",
+  "talk-lessons/index.html#extension-authoring-arguments--feature-3"
+ ],
+ "extension-authoring/reporter": [
+  "talk-lessons/index.html#extension-authoring-contract--feature-7",
+  "talk-lessons/index.html#extension-authoring-arguments--feature-3"
+ ],
+ "kamishibai-authoring/advance": [
+  "blocks/reader.html#block-reader--feature-1"
+ ],
+ "kamishibai-authoring/include": [
+  "blocks/include.html#block-include--motivation-3"
+ ],
+ "kamishibai-authoring/wait": [
+  "blocks/reader.html#block-reader--feature-1"
+ ],
+ "kamishibai-authoring/sb3": [
+  "talk-lessons/index.html#kamishibai-authoring-finish--capability",
+  "blocks/include.html#block-include--more-4",
+  "blocks/finale.html#block-finale--practice-8"
+ ],
+ "kamishibai-authoring/guide": [
+  "talk-lessons/index.html#kamishibai-authoring-guide--feature-1"
+ ],
+ "kamishibai-authoring/broadcast-wait": [
+  "blocks/signal.html#block-signal--feature-1"
+ ],
+ "kamishibai-authoring/card": [
+  "blocks/include.html#block-include--feature-3",
+  "blocks/ending.html#block-ending--motivation-2",
+  "blocks/finale.html#block-finale--feature-3"
+ ],
+ "kamishibai-authoring/loop-count": [
+  "blocks/repeat.html#block-repeat--motivation-2",
+  "blocks/sparkle.html#block-sparkle--practice-2"
+ ],
+ "kamishibai-authoring/layer": [
+  "blocks/faces.html#block-faces--feature-3"
+ ],
+ "kamishibai-authoring/story": [
+  "talk-lessons/index.html#kamishibai-authoring-plan--want",
+  "talk-lessons/index.html#kamishibai-authoring-scene--play",
+  "talk-lessons/index.html#kamishibai-authoring-navigate--want",
+  "talk-lessons/index.html#kamishibai-authoring-guide--answer",
+  "talk-lessons/index.html#kamishibai-authoring-finish--clarify",
+  "blocks/include.html#block-include--feature-1",
+  "blocks/variable.html#block-variable--motivation-1",
+  "blocks/ending.html#block-ending--practice-1",
+  "blocks/finale.html#block-finale--practice-1"
+ ],
+ "kamishibai-authoring/settings": [
+  "talk-lessons/index.html#kamishibai-authoring-plan--practice-2",
+  "blocks/include.html#block-include--motivation-2",
+  "blocks/ending.html#block-ending--feature-1",
+  "blocks/finale.html#block-finale--practice-6"
+ ],
+ "kamishibai-authoring/greet": [
+  "talk-lessons/index.html#kamishibai-authoring-plan--feature-1",
+  "talk-lessons/index.html#kamishibai-authoring-scene--prepare",
+  "talk-lessons/index.html#kamishibai-authoring-navigate--practice-0",
+  "talk-lessons/index.html#kamishibai-authoring-finish--prepare",
+  "blocks/macro.html#block-macro--feature-5"
+ ],
+ "kamishibai-authoring/effect": [
+  "blocks/sound.html#block-sound--motivation-2"
+ ],
+ "kamishibai-authoring/costume": [
+  "talk-lessons/index.html#kamishibai-authoring-assets--feature-2",
+  "blocks/faces.html#block-faces--motivation-2"
+ ],
+ "kamishibai-authoring/scene": [
+  "talk-lessons/index.html#kamishibai-authoring-plan--feature-1",
+  "talk-lessons/index.html#kamishibai-authoring-navigate--clarify",
+  "blocks/include.html#block-include--feature-3",
+  "blocks/macro.html#block-macro--practice-5",
+  "blocks/click.html#block-click--feature-5",
+  "blocks/condition.html#block-condition--practice-3",
+  "blocks/memory.html#block-memory--practice-3",
+  "blocks/language.html#block-language--feature-1",
+  "blocks/finale.html#block-finale--feature-3"
+ ],
+ "kamishibai-authoring/transition": [
+  "talk-lessons/index.html#kamishibai-authoring-navigate--feature-2",
+  "blocks/include.html#block-include--feature-6",
+  "blocks/click.html#block-click--feature-4",
+  "blocks/pose.html#block-pose--feature-4"
+ ],
+ "kamishibai-authoring/scene-id": [
+  "blocks/include.html#block-include--more-2",
+  "blocks/click.html#block-click--feature-3",
+  "blocks/pose.html#block-pose--more-1"
+ ],
+ "kamishibai-authoring/json": [
+  "blocks/macro.html#block-macro--feature-2"
+ ],
+ "kamishibai-authoring/condition": [
+  "blocks/condition.html#block-condition--feature-1"
+ ],
+ "kamishibai-authoring/stars": [
+  "blocks/variable.html#block-variable--motivation-2",
+  "blocks/repeat.html#block-repeat--feature-3",
+  "blocks/condition.html#block-condition--motivation-2"
+ ],
+ "kamishibai-authoring/stage": [
+  "talk-lessons/index.html#kamishibai-authoring-plan--practice-2",
+  "talk-lessons/index.html#kamishibai-authoring-scene--prepare",
+  "talk-lessons/index.html#kamishibai-authoring-assets--feature-1",
+  "talk-lessons/index.html#kamishibai-authoring-navigate--prepare",
+  "talk-lessons/index.html#kamishibai-authoring-finish--prepare",
+  "blocks/include.html#block-include--feature-1",
+  "blocks/variable.html#block-variable--practice-1",
+  "blocks/signal.html#block-signal--practice-2"
+ ],
+ "kamishibai-authoring/string": [
+  "blocks/macro.html#block-macro--feature-2"
+ ],
+ "kamishibai-authoring/sprite": [
+  "talk-lessons/index.html#kamishibai-authoring-guide--practice-0",
+  "blocks/signal.html#block-signal--motivation-2"
+ ],
+ "kamishibai-authoring/seconds": [
+  "blocks/macro.html#block-macro--practice-3",
+  "blocks/sparkle.html#block-sparkle--feature-3",
+  "blocks/ending.html#block-ending--feature-3"
+ ],
+ "kamishibai-authoring/speech": [
+  "talk-lessons/index.html#kamishibai-authoring-plan--why-script-answer",
+  "talk-lessons/index.html#kamishibai-authoring-scene--clarify",
+  "talk-lessons/index.html#kamishibai-authoring-assets--prepare",
+  "talk-lessons/index.html#kamishibai-authoring-navigate--practice-1",
+  "talk-lessons/index.html#kamishibai-authoring-finish--capability",
+  "blocks/include.html#block-include--feature-3",
+  "blocks/macro.html#block-macro--feature-4",
+  "blocks/variable.html#block-variable--feature-5",
+  "blocks/repeat.html#block-repeat--practice-5",
+  "blocks/click.html#block-click--more-3",
+  "blocks/pose.html#block-pose--practice-1",
+  "blocks/condition.html#block-condition--feature-3",
+  "blocks/list.html#block-list--feature-3",
+  "blocks/reader.html#block-reader--feature-1",
+  "blocks/sound.html#block-sound--feature-3",
+  "blocks/signal.html#block-signal--practice-3",
+  "blocks/ending.html#block-ending--practice-5",
+  "blocks/language.html#block-language--feature-3",
+  "blocks/finale.html#block-finale--practice-5"
+ ],
+ "kamishibai-authoring/choice": [
+  "blocks/choice.html#block-choice--motivation-2",
+  "blocks/language.html#block-language--motivation-2"
+ ],
+ "kamishibai-authoring/script": [
+  "talk-lessons/index.html#kamishibai-authoring-plan--capability",
+  "talk-lessons/index.html#kamishibai-authoring-assets--feature-1",
+  "talk-lessons/index.html#kamishibai-authoring-navigate--clarify",
+  "talk-lessons/index.html#kamishibai-authoring-finish--feature-1",
+  "blocks/include.html#block-include--motivation-3",
+  "blocks/variable.html#block-variable--motivation-2",
+  "blocks/choice.html#block-choice--more-4",
+  "blocks/memory.html#block-memory--feature-3",
+  "blocks/signal.html#block-signal--motivation-2",
+  "blocks/ending.html#block-ending--feature-2"
+ ],
+ "kamishibai-authoring/day": [
+  "talk-lessons/index.html#kamishibai-authoring-plan--practice-2",
+  "talk-lessons/index.html#kamishibai-authoring-scene--practice-0",
+  "talk-lessons/index.html#kamishibai-authoring-assets--feature-1",
+  "blocks/ending.html#block-ending--practice-3"
+ ],
+ "kamishibai-authoring/text": [
+  "blocks/choice.html#block-choice--feature-3",
+  "blocks/reader.html#block-reader--feature-1"
+ ],
+ "kamishibai-authoring/touch": [
+  "blocks/click.html#block-click--feature-1"
+ ],
+ "kamishibai-authoring/transparency": [
+  "blocks/sparkle.html#block-sparkle--feature-1"
+ ],
+ "kamishibai-authoring/night": [
+  "talk-lessons/index.html#kamishibai-authoring-assets--feature-1",
+  "talk-lessons/index.html#kamishibai-authoring-navigate--practice-1",
+  "blocks/move.html#block-move--feature-3"
+ ],
+ "kamishibai-authoring/backdrop": [
+  "talk-lessons/index.html#kamishibai-authoring-plan--practice-2",
+  "talk-lessons/index.html#kamishibai-authoring-scene--answer",
+  "talk-lessons/index.html#kamishibai-authoring-assets--capability",
+  "talk-lessons/index.html#kamishibai-authoring-finish--feature-1",
+  "blocks/click.html#block-click--feature-3",
+  "blocks/reader.html#block-reader--more-3",
+  "blocks/move.html#block-move--feature-3",
+  "blocks/sparkle.html#block-sparkle--motivation-2",
+  "blocks/signal.html#block-signal--why-lost",
+  "blocks/ending.html#block-ending--practice-3",
+  "blocks/language.html#block-language--feature-2"
+ ],
+ "kamishibai-authoring/back": [
+  "blocks/faces.html#block-faces--feature-3"
+ ],
+ "kamishibai-authoring/params": [
+  "blocks/macro.html#block-macro--feature-2"
+ ],
+ "kamishibai-authoring/bgm": [
+  "blocks/sound.html#block-sound--motivation-2"
+ ],
+ "kamishibai-authoring/cover": [
+  "blocks/include.html#block-include--motivation-2",
+  "blocks/ending.html#block-ending--motivation-2",
+  "blocks/finale.html#block-finale--feature-3"
+ ],
+ "kamishibai-authoring/clue": [
+  "blocks/list.html#block-list--feature-3"
+ ],
+ "kamishibai-authoring/list-entry": [
+  "blocks/list.html#block-list--feature-3"
+ ],
+ "kamishibai-authoring/find": [
+  "talk-lessons/index.html#kamishibai-authoring-plan--feature-1",
+  "talk-lessons/index.html#kamishibai-authoring-assets--practice-3",
+  "talk-lessons/index.html#kamishibai-authoring-navigate--feature-0",
+  "talk-lessons/index.html#kamishibai-authoring-finish--prepare",
+  "blocks/include.html#block-include--feature-6",
+  "blocks/macro.html#block-macro--feature-5",
+  "blocks/click.html#block-click--feature-2",
+  "blocks/pose.html#block-pose--practice-1",
+  "blocks/condition.html#block-condition--practice-3",
+  "blocks/list.html#block-list--practice-2",
+  "blocks/sound.html#block-sound--more-2",
+  "blocks/signal.html#block-signal--practice-2",
+  "blocks/faces.html#block-faces--practice-2"
+ ],
+ "kamishibai-authoring/finish": [
+  "blocks/choice.html#block-choice--feature-4",
+  "blocks/memory.html#block-memory--feature-4",
+  "blocks/language.html#block-language--feature-3",
+  "blocks/finale.html#block-finale--feature-3"
+ ],
+ "kamishibai-authoring/fade-out": [
+  "blocks/move.html#block-move--feature-3"
+ ],
+ "kamishibai-authoring/fade-in": [
+  "blocks/move.html#block-move--feature-3"
+ ],
+ "kamishibai-authoring/pura-idle": [
+  "talk-lessons/index.html#kamishibai-authoring-scene--feature-1",
+  "talk-lessons/index.html#kamishibai-authoring-assets--feature-2"
+ ],
+ "kamishibai-authoring/search": [
+  "talk-lessons/index.html#kamishibai-authoring-guide--feature-2"
+ ],
+ "kamishibai-authoring/block": [
+  "talk-lessons/index.html#kamishibai-authoring-plan--practice-0",
+  "talk-lessons/index.html#kamishibai-authoring-scene--feature-0",
+  "talk-lessons/index.html#kamishibai-authoring-guide--caution-1",
+  "talk-lessons/index.html#kamishibai-authoring-finish--feature-1",
+  "blocks/include.html#block-include--motivation-1",
+  "blocks/macro.html#block-macro--motivation-1",
+  "blocks/variable.html#block-variable--feature-1",
+  "blocks/choice.html#block-choice--feature-4",
+  "blocks/memory.html#block-memory--more-2",
+  "blocks/list.html#block-list--motivation-1",
+  "blocks/move.html#block-move--practice-2",
+  "blocks/signal.html#block-signal--feature-1",
+  "blocks/finale.html#block-finale--practice-6"
+ ],
+ "kamishibai-authoring/front": [
+  "blocks/faces.html#block-faces--feature-3"
+ ],
+ "kamishibai-authoring/branch": [
+  "blocks/click.html#block-click--practice-6",
+  "blocks/memory.html#block-memory--feature-3"
+ ],
+ "kamishibai-authoring/variable": [
+  "talk-lessons/index.html#kamishibai-authoring-guide--practice-1",
+  "blocks/variable.html#block-variable--motivation-2",
+  "blocks/condition.html#block-condition--motivation-2",
+  "blocks/memory.html#block-memory--motivation-2"
+ ],
+ "kamishibai-authoring/save": [
+  "talk-lessons/index.html#kamishibai-authoring-plan--prepare",
+  "talk-lessons/index.html#kamishibai-authoring-navigate--save-night-line",
+  "talk-lessons/index.html#kamishibai-authoring-guide--takeaway",
+  "talk-lessons/index.html#kamishibai-authoring-finish--clarify",
+  "blocks/include.html#block-include--more-4",
+  "blocks/memory.html#block-memory--practice-5",
+  "blocks/language.html#block-language--practice-5",
+  "blocks/finale.html#block-finale--practice-8"
+ ],
+ "kamishibai-authoring/button": [
+  "blocks/choice.html#block-choice--feature-2"
+ ],
+ "kamishibai-authoring/volume": [
+  "blocks/sound.html#block-sound--feature-1"
+ ],
+ "kamishibai-authoring/macro": [
+  "blocks/macro.html#block-macro--motivation-2"
+ ],
+ "kamishibai-authoring/message": [
+  "blocks/signal.html#block-signal--motivation-2"
+ ],
+ "kamishibai-authoring/model": [
+  "blocks/pose.html#block-pose--feature-1"
+ ],
+ "kamishibai-authoring/language": [
+  "blocks/language.html#block-language--feature-1"
+ ],
+ "kamishibai-authoring/reset": [
+  "blocks/repeat.html#block-repeat--feature-1"
+ ],
+ "kamishibai-authoring/route": [
+  "blocks/memory.html#block-memory--motivation-2"
+ ],
+ "kamishibai-authoring/loop": [
+  "blocks/sound.html#block-sound--feature-1"
+ ],
+ "kamishibai-authoring/recognition": [
+  "blocks/pose.html#block-pose--feature-1"
+ ],
+ "vibe-coding/assets": [
+  "talk-lessons/index.html#vibe-project-folder--feature-02"
+ ],
+ "vibe-coding/issue": [
+  "talk-lessons/index.html#vibe-decompose--feature-01",
+  "talk-lessons/index.html#vibe-pr-review--feature-01"
+ ],
+ "vibe-coding/dependency": [
+  "talk-lessons/index.html#vibe-decompose--feature-03"
+ ],
+ "vibe-coding/ai": [
+  "talk-lessons/index.html#vibe-intro--motivation-03",
+  "talk-lessons/index.html#vibe-first-request--motivation-01",
+  "talk-lessons/index.html#vibe-iterate--feature-01",
+  "talk-lessons/index.html#vibe-project-folder--motivation-01",
+  "talk-lessons/index.html#vibe-prompt--motivation-02",
+  "talk-lessons/index.html#vibe-spec--practice-06",
+  "talk-lessons/index.html#vibe-decompose--motivation-01",
+  "talk-lessons/index.html#vibe-rules--motivation-01",
+  "talk-lessons/index.html#vibe-review-diff--review-diff-motivation-01",
+  "talk-lessons/index.html#vibe-testing--testing-motivation-01",
+  "talk-lessons/index.html#vibe-restore--restore-motivation-01",
+  "talk-lessons/index.html#vibe-debug--debug-motivation-02",
+  "talk-lessons/index.html#vibe-alternatives--motivation-03",
+  "talk-lessons/index.html#vibe-pr-review--motivation-01",
+  "talk-lessons/index.html#vibe-showcase--motivation-03"
+ ],
+ "vibe-coding/agent": [
+  "talk-lessons/index.html#vibe-rules--feature-01"
+ ],
+ "vibe-coding/rules": [
+  "talk-lessons/index.html#vibe-rules--feature-01"
+ ],
+ "vibe-coding/sb3": [
+  "talk-lessons/index.html#vibe-project-folder--feature-01",
+  "talk-lessons/index.html#vibe-rules--practice-03",
+  "talk-lessons/index.html#vibe-pr-review--practice-06"
+ ],
+ "vibe-coding/coordinate": [
+  "talk-lessons/index.html#vibe-first-request--motivation-04"
+ ],
+ "vibe-coding/opfs": [
+  "talk-lessons/index.html#vibe-project-folder--feature-04"
+ ],
+ "vibe-coding/regression": [
+  "talk-lessons/index.html#vibe-testing--testing-feature-04",
+  "talk-lessons/index.html#vibe-pr-review--practice-07a"
+ ],
+ "vibe-coding/constraints": [
+  "talk-lessons/index.html#vibe-iterate--practice-07",
+  "talk-lessons/index.html#vibe-prompt--feature-03"
+ ],
+ "vibe-coding/observation": [
+  "talk-lessons/index.html#vibe-intro--more-05",
+  "talk-lessons/index.html#vibe-first-request--more-05",
+  "talk-lessons/index.html#vibe-iterate--feature-04",
+  "talk-lessons/index.html#vibe-project-folder--practice-04",
+  "talk-lessons/index.html#vibe-prompt--practice-06",
+  "talk-lessons/index.html#vibe-spec--practice-03",
+  "talk-lessons/index.html#vibe-decompose--practice-06",
+  "talk-lessons/index.html#vibe-debug--debug-practice-07",
+  "talk-lessons/index.html#vibe-alternatives--feature-05",
+  "talk-lessons/index.html#vibe-pr-review--practice-07b",
+  "talk-lessons/index.html#vibe-showcase--practice-05"
+ ],
+ "vibe-coding/acceptance": [
+  "talk-lessons/index.html#vibe-prompt--feature-03",
+  "talk-lessons/index.html#vibe-spec--more-01",
+  "talk-lessons/index.html#vibe-decompose--practice-01"
+ ],
+ "vibe-coding/base": [
+  "talk-lessons/index.html#vibe-prompt--practice-01",
+  "talk-lessons/index.html#vibe-review-diff--review-diff-practice-03",
+  "talk-lessons/index.html#vibe-alternatives--feature-01"
+ ],
+ "vibe-coding/git": [
+  "talk-lessons/index.html#vibe-intro--practice-07",
+  "talk-lessons/index.html#vibe-project-folder--feature-04",
+  "talk-lessons/index.html#vibe-decompose--feature-04",
+  "talk-lessons/index.html#vibe-review-diff--review-diff-practice-03",
+  "talk-lessons/index.html#vibe-restore--restore-practice-01-author",
+  "talk-lessons/index.html#vibe-showcase--more-04"
+ ],
+ "vibe-coding/github": [
+  "talk-lessons/index.html#vibe-intro--practice-08-author",
+  "talk-lessons/index.html#vibe-project-folder--feature-07"
+ ],
+ "vibe-coding/hypothesis": [
+  "talk-lessons/index.html#vibe-debug--debug-feature-01"
+ ],
+ "vibe-coding/code": [
+  "talk-lessons/index.html#vibe-intro--feature-03",
+  "talk-lessons/index.html#vibe-first-request--practice-05",
+  "talk-lessons/index.html#vibe-iterate--more-03",
+  "talk-lessons/index.html#vibe-review-diff--review-diff-feature-03",
+  "talk-lessons/index.html#vibe-debug--debug-practice-02",
+  "talk-lessons/index.html#vibe-pr-review--practice-04"
+ ],
+ "vibe-coding/commit": [
+  "talk-lessons/index.html#vibe-intro--practice-08",
+  "talk-lessons/index.html#vibe-project-folder--practice-02",
+  "talk-lessons/index.html#vibe-restore--restore-feature-03",
+  "talk-lessons/index.html#vibe-alternatives--feature-07",
+  "talk-lessons/index.html#vibe-showcase--practice-06"
+ ],
+ "vibe-coding/steps": [
+  "talk-lessons/index.html#vibe-review-diff--review-diff-more-04",
+  "talk-lessons/index.html#vibe-testing--testing-practice-06",
+  "talk-lessons/index.html#vibe-debug--debug-feature-01"
+ ],
+ "vibe-coding/least": [
+  "talk-lessons/index.html#vibe-rules--feature-03"
+ ],
+ "vibe-coding/folder": [
+  "talk-lessons/index.html#vibe-project-folder--feature-01",
+  "talk-lessons/index.html#vibe-rules--practice-06",
+  "talk-lessons/index.html#vibe-review-diff--review-diff-feature-03"
+ ],
+ "vibe-coding/diff": [
+  "talk-lessons/index.html#vibe-intro--practice-08",
+  "talk-lessons/index.html#vibe-iterate--more-03",
+  "talk-lessons/index.html#vibe-project-folder--more-03",
+  "talk-lessons/index.html#vibe-prompt--practice-02",
+  "talk-lessons/index.html#vibe-review-diff--review-diff-feature-01",
+  "talk-lessons/index.html#vibe-restore--restore-practice-04",
+  "talk-lessons/index.html#vibe-debug--debug-practice-05",
+  "talk-lessons/index.html#vibe-alternatives--practice-04",
+  "talk-lessons/index.html#vibe-pr-review--practice-04",
+  "talk-lessons/index.html#vibe-showcase--practice-07"
+ ],
+ "vibe-coding/ci": [
+  "talk-lessons/index.html#vibe-testing--testing-more-01",
+  "talk-lessons/index.html#vibe-pr-review--feature-04"
+ ],
+ "vibe-coding/symptom": [
+  "talk-lessons/index.html#vibe-iterate--practice-07",
+  "talk-lessons/index.html#vibe-debug--debug-motivation-03"
+ ],
+ "vibe-coding/state": [
+  "talk-lessons/index.html#vibe-project-folder--more-02",
+  "talk-lessons/index.html#vibe-spec--feature-01",
+  "talk-lessons/index.html#vibe-decompose--feature-02",
+  "talk-lessons/index.html#vibe-testing--testing-feature-02",
+  "talk-lessons/index.html#vibe-debug--debug-more-04",
+  "talk-lessons/index.html#vibe-alternatives--feature-03",
+  "talk-lessons/index.html#vibe-showcase--feature-02"
+ ],
+ "vibe-coding/script": [
+  "talk-lessons/index.html#vibe-first-request--practice-04",
+  "talk-lessons/index.html#vibe-project-folder--motivation-02",
+  "talk-lessons/index.html#vibe-prompt--feature-02",
+  "talk-lessons/index.html#vibe-decompose--practice-03",
+  "talk-lessons/index.html#vibe-rules--feature-02",
+  "talk-lessons/index.html#vibe-debug--debug-practice-02"
+ ],
+ "vibe-coding/normal": [
+  "talk-lessons/index.html#vibe-testing--testing-feature-02"
+ ],
+ "vibe-coding/dsl": [
+  "talk-lessons/index.html#vibe-showcase--more-04"
+ ],
+ "vibe-coding/test": [
+  "talk-lessons/index.html#vibe-first-request--more-01",
+  "talk-lessons/index.html#vibe-spec--motivation-01",
+  "talk-lessons/index.html#vibe-review-diff--review-diff-more-02",
+  "talk-lessons/index.html#vibe-testing--testing-motivation-01",
+  "talk-lessons/index.html#vibe-restore--restore-more-03",
+  "talk-lessons/index.html#vibe-debug--debug-feature-05",
+  "talk-lessons/index.html#vibe-pr-review--motivation-01",
+  "talk-lessons/index.html#vibe-showcase--feature-04"
+ ],
+ "vibe-coding/debug": [
+  "talk-lessons/index.html#vibe-debug--debug-more-05",
+  "talk-lessons/index.html#vibe-showcase--more-04"
+ ],
+ "vibe-coding/vibe": [
+  "talk-lessons/index.html#vibe-intro--feature-01"
+ ],
+ "vibe-coding/pr": [
+  "talk-lessons/index.html#vibe-pr-review--feature-01"
+ ],
+ "vibe-coding/build": [
+  "talk-lessons/index.html#vibe-pr-review--feature-03"
+ ],
+ "vibe-coding/restore": [
+  "talk-lessons/index.html#vibe-intro--practice-01",
+  "talk-lessons/index.html#vibe-restore--restore-feature-03",
+  "talk-lessons/index.html#vibe-showcase--practice-05"
+ ],
+ "vibe-coding/branch": [
+  "talk-lessons/index.html#vibe-restore--restore-feature-02",
+  "talk-lessons/index.html#vibe-alternatives--feature-02",
+  "talk-lessons/index.html#vibe-pr-review--feature-01"
+ ],
+ "vibe-coding/merge": [
+  "talk-lessons/index.html#vibe-project-folder--practice-03",
+  "talk-lessons/index.html#vibe-pr-review--feature-07"
+ ],
+ "vibe-coding/license": [
+  "talk-lessons/index.html#vibe-showcase--feature-05"
+ ],
+ "vibe-coding/repo": [
+  "talk-lessons/index.html#vibe-project-folder--feature-04",
+  "talk-lessons/index.html#vibe-alternatives--practice-01"
+ ],
+ "vibe-coding/review": [
+  "talk-lessons/index.html#vibe-pr-review--feature-06"
+ ],
+ "parallel/id": [
+  "talk-lessons/05.html#parallel-05--u05-practice-0"
+ ],
+ "parallel/as": [
+  "talk-lessons/11.html#parallel-11--u11-feature-0"
+ ],
+ "parallel/yield": [
+  "talk-lessons/03.html#parallel-03--u03-feature-0",
+  "talk-lessons/15.html#parallel-15--u15-more-1"
+ ],
+ "parallel/iterations": [
+  "talk-lessons/02.html#parallel-02--u02-practice-0",
+  "talk-lessons/07.html#parallel-07--u07-more-1",
+  "talk-lessons/14.html#parallel-14--u14-more-1"
+ ],
+ "parallel/wasm": [
+  "talk-lessons/11.html#parallel-11--u11-feature-0"
+ ],
+ "parallel/pixel": [
+  "talk-lessons/04.html#parallel-04--u04-practice-1",
+  "talk-lessons/06.html#parallel-06--u06-practice-0",
+  "talk-lessons/07.html#parallel-07--u07-more-0",
+  "talk-lessons/11.html#parallel-11--u11-more-0",
+  "talk-lessons/13.html#parallel-13--u13-motivation-0",
+  "talk-lessons/14.html#parallel-14--u14-practice-0"
+ ],
+ "parallel/queue": [
+  "talk-lessons/07.html#parallel-07--u07-practice-1",
+  "talk-lessons/08.html#parallel-08--u08-feature-0"
+ ],
+ "parallel/speedup": [
+  "talk-lessons/12.html#parallel-12--u12-feature-0"
+ ],
+ "parallel/efficiency": [
+  "talk-lessons/12.html#parallel-12--u12-feature-0"
+ ],
+ "parallel/copy": [
+  "talk-lessons/09.html#parallel-09--u09-feature-0"
+ ],
+ "parallel/comlink": [
+  "talk-lessons/05.html#parallel-05--u05-feature-0"
+ ],
+ "parallel/cpu": [
+  "talk-lessons/01.html#parallel-01--motivation-0"
+ ],
+ "parallel/gpu": [
+  "talk-lessons/13.html#parallel-13--u13-feature-0",
+  "talk-lessons/14.html#parallel-14--u14-motivation-0"
+ ],
+ "parallel/static": [
+  "talk-lessons/06.html#parallel-06--u06-practice-0",
+  "talk-lessons/07.html#parallel-07--u07-practice-0",
+  "talk-lessons/08.html#parallel-08--u08-practice-0",
+  "talk-lessons/11.html#parallel-11--u11-more-1",
+  "talk-lessons/15.html#parallel-15--u15-practice-0"
+ ],
+ "parallel/dynamic": [
+  "talk-lessons/04.html#parallel-04--u04-practice-0",
+  "talk-lessons/05.html#parallel-05--u05-practice-0",
+  "talk-lessons/08.html#parallel-08--u08-practice-0",
+  "talk-lessons/09.html#parallel-09--u09-practice-0",
+  "talk-lessons/11.html#parallel-11--u11-practice-0",
+  "talk-lessons/12.html#parallel-12--u12-practice-0",
+  "talk-lessons/15.html#parallel-15--u15-practice-0"
+ ],
+ "parallel/wgsl": [
+  "talk-lessons/13.html#parallel-13--u13-feature-0"
+ ],
+ "parallel/median": [
+  "talk-lessons/12.html#parallel-12--u12-practice-0",
+  "talk-lessons/15.html#parallel-15--u15-more-0"
+ ],
+ "parallel/allocation": [
+  "talk-lessons/08.html#parallel-08--u08-feature-0"
+ ],
+ "parallel/transfer": [
+  "talk-lessons/09.html#parallel-09--u09-feature-0"
+ ],
+ "parallel/buffer": [
+  "talk-lessons/09.html#parallel-09--u09-feature-0"
+ ],
+ "parallel/band": [
+  "talk-lessons/04.html#parallel-04--u04-more-1",
+  "talk-lessons/08.html#parallel-08--u08-practice-0"
+ ],
+ "parallel/async": [
+  "talk-lessons/05.html#parallel-05--u05-feature-0"
+ ],
+ "parallel/frame": [
+  "talk-lessons/02.html#parallel-02--u02-practice-1",
+  "talk-lessons/03.html#parallel-03--u03-practice-1",
+  "talk-lessons/15.html#parallel-15--u15-practice-0"
+ ],
+ "parallel/promise": [
+  "talk-lessons/05.html#parallel-05--u05-feature-0"
+ ],
+ "parallel/concurrency": [
+  "talk-lessons/01.html#parallel-01--feature-0",
+  "talk-lessons/09.html#parallel-09--u09-more-0"
+ ],
+ "parallel/parallelism": [
+  "talk-lessons/01.html#parallel-01--feature-2"
+ ],
+ "parallel/map": [
+  "talk-lessons/10.html#parallel-10--u10-feature-0"
+ ],
+ "parallel/mandelbrot": [
+  "talk-lessons/02.html#parallel-02--u02-practice-0",
+  "talk-lessons/07.html#parallel-07--u07-feature-0"
+ ],
+ "parallel/mismatch": [
+  "talk-lessons/13.html#parallel-13--u13-practice-0"
+ ],
+ "parallel/ms": [
+  "talk-lessons/02.html#parallel-02--u02-more-0",
+  "talk-lessons/09.html#parallel-09--u09-practice-0",
+  "talk-lessons/14.html#parallel-14--u14-practice-0"
+ ],
+ "parallel/main": [
+  "talk-lessons/02.html#parallel-02--u02-practice-0",
+  "talk-lessons/03.html#parallel-03--u03-practice-0",
+  "talk-lessons/11.html#parallel-11--u11-more-1",
+  "talk-lessons/15.html#parallel-15--u15-more-1"
+ ],
+ "parallel/main-thread": [
+  "talk-lessons/02.html#parallel-02--u02-feature-0",
+  "talk-lessons/04.html#parallel-04--u04-feature-0"
+ ],
+ "parallel/readback": [
+  "talk-lessons/14.html#parallel-14--u14-feature-0"
+ ],
+ "parallel/reduce": [
+  "talk-lessons/10.html#parallel-10--u10-feature-0"
+ ],
+ "parallel/worker": [
+  "talk-lessons/04.html#parallel-04--u04-feature-0",
+  "talk-lessons/08.html#parallel-08--u08-feature-0",
+  "talk-lessons/11.html#parallel-11--u11-practice-1",
+  "talk-lessons/15.html#parallel-15--u15-more-1"
+ ],
+ "refactoring/broadcast-wait": [
+  "talk-lessons/index.html#refactoring-rename--practice-2"
+ ],
+ "refactoring/expected-value": [
+  "talk-lessons/index.html#refactoring-steps--practice-3"
+ ],
+ "refactoring/git": [
+  "talk-lessons/index.html#refactoring-steps--practice-2"
+ ],
+ "refactoring/repeat": [
+  "talk-lessons/index.html#refactoring-baseline--practice-3"
+ ],
+ "refactoring/commit": [
+  "talk-lessons/index.html#refactoring-steps--practice-2"
+ ],
+ "refactoring/project-folder": [
+  "talk-lessons/index.html#refactoring-steps--practice-2"
+ ],
+ "refactoring/diff": [
+  "talk-lessons/index.html#refactoring-steps--practice-4"
+ ],
+ "refactoring/receiver": [
+  "talk-lessons/index.html#refactoring-extract--want",
+  "talk-lessons/index.html#refactoring-duplicate--want"
+ ],
+ "refactoring/script": [
+  "talk-lessons/index.html#refactoring-extract--feature-0"
+ ],
+ "refactoring/scratch-stage": [
+  "talk-lessons/index.html#refactoring-baseline--practice-0",
+  "talk-lessons/index.html#refactoring-rename--question",
+  "talk-lessons/index.html#refactoring-extract--question",
+  "talk-lessons/index.html#refactoring-duplicate--question",
+  "talk-lessons/index.html#refactoring-move--question",
+  "talk-lessons/index.html#refactoring-steps--question"
+ ],
+ "refactoring/sprite": [
+  "talk-lessons/index.html#refactoring-baseline--prepare",
+  "talk-lessons/index.html#refactoring-rename--prepare",
+  "talk-lessons/index.html#refactoring-extract--prepare",
+  "talk-lessons/index.html#refactoring-duplicate--prepare",
+  "talk-lessons/index.html#refactoring-move--prepare",
+  "talk-lessons/index.html#refactoring-steps--prepare"
+ ],
+ "refactoring/responsibility": [
+  "talk-lessons/index.html#refactoring-move--capability"
+ ],
+ "refactoring/duplicate": [
+  "talk-lessons/index.html#refactoring-duplicate--capability"
+ ],
+ "refactoring/unused": [
+  "talk-lessons/index.html#refactoring-steps--capability"
+ ],
+ "refactoring/rename": [
+  "talk-lessons/index.html#refactoring-rename--capability"
+ ],
+ "refactoring/hat": [
+  "talk-lessons/index.html#refactoring-rename--practice-2",
+  "talk-lessons/index.html#refactoring-extract--feature-2",
+  "talk-lessons/index.html#refactoring-move--practice-3"
+ ],
+ "refactoring/palette": [
+  "talk-lessons/index.html#refactoring-baseline--practice-1",
+  "talk-lessons/index.html#refactoring-rename--practice-0",
+  "talk-lessons/index.html#refactoring-extract--practice-2"
+ ],
+ "refactoring/custom": [
+  "talk-lessons/index.html#refactoring-extract--capability"
+ ],
+ "refactoring/variable": [
+  "talk-lessons/index.html#refactoring-rename--want",
+  "talk-lessons/index.html#refactoring-move--capability"
+ ],
+ "refactoring/message": [
+  "talk-lessons/index.html#refactoring-rename--want",
+  "talk-lessons/index.html#refactoring-steps--feature-2"
+ ],
+ "refactoring/call": [
+  "talk-lessons/index.html#refactoring-extract--capability",
+  "talk-lessons/index.html#refactoring-duplicate--practice-2"
+ ],
+ "refactoring/refactor": [
+  "talk-lessons/index.html#refactoring-baseline--feature-2"
+ ]
+}
