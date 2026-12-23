@@ -12,6 +12,7 @@ const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&g
 const json=file=>JSON.parse(read(file));
 const curriculum='https://github.com/kubohiroya/turbowarp-plus-curriculum';
 const labels={'mext-jhs-d':'中学校 技術D','mext-i':'情報Ⅰ','mext-ii':'情報Ⅱ',j17:'J17-CS'};
+const groupsByCourse={...courses,template:'観察実習（補助教材）'};
 const levels=['未確認','説明','利用・実装','比較・評価'];
 
 export function project(data,revision){
@@ -58,8 +59,14 @@ export function joinLessons(entries,occurrences=json('occurrences.json'),catalog
   }
   assert.deepEqual(new Set(Object.keys(occurrences)),refs);
   assert.deepEqual(new Set(Object.keys(titles)),new Set(units.keys()));
-  for(const key of Object.keys(catalog.units))assert.ok(units.has(key),key);
-  const order=Object.keys(courses);
+  // The two exercises are standalone templates with no glossary conversations.
+  // Keep the course glossary's term and title inventories independent.
+  const labs=['template/binary-search','template/bubble-sort'];
+  for(const [key,record] of Object.entries(catalog.units)){
+    if(labs.includes(key))units.set(key,{key,course:'template',number:labs.indexOf(key)+1,title:record.title,record,terms:new Map()});
+    assert.ok(units.has(key),key);
+  }
+  const order=Object.keys(groupsByCourse);
   return [...units.values()].sort((a,b)=>order.indexOf(a.course)-order.indexOf(b.course)||a.number-b.number);
 }
 
@@ -94,8 +101,8 @@ function renderUnit(u,items){
   const routes=u.paths.map(p=>`<a data-step="${p.step}" href="curriculum/#path-${p.id}">${esc(p.title)}（${p.step}/${p.total}）</a>`).join(' ／ ');
   const tags=terms.map(t=>`<span class="pair" data-key="${esc(t.key)}" data-name="${esc([t.name,t.kana,...t.aliases].join(' '))}"><a href="glossary.html#term-${esc(t.key)}">${esc(t.name)}</a><a class="speech" aria-label="${esc(t.name)}が登場する会話" href="${esc(t.href)}">会話 ↗</a></span>`).join('');
   return `<article id="lesson-${u.key.replace('/','--')}" data-course="${u.course}" data-paths="${u.paths.map(p=>p.id).join(' ')}" data-items="${links.flatMap(l=>[l.item,items[l.item].standard]).join(' ')}" data-status="対応あり" data-transfer="${task?'yes':'no'}">
-    <small>${courses[u.course]}　／　第${u.number}単元</small><h3>${esc(u.title.replace(/^第\d+単元\s*/,''))}</h3>
-    <div class="tags">${tags}</div>
+    <small>${groupsByCourse[u.course]}　／　第${u.number}単元</small><h3>${esc(u.title.replace(/^第\d+単元\s*/,''))}</h3>
+    <div class="tags">${tags||'<small>補助教材です。下の学習経路から作品を開けます。</small>'}</div>
     ${routes?'<p class="aliases">学習経路　'+routes+'</p>':''}
     <details><summary>${task?'応用課題と関連する基準':'単元に関連する基準と根拠'}</summary>${exercise}<ul>${criteria}</ul></details>
   </article>`;
@@ -117,7 +124,7 @@ export function renderMap(entries=compile()){
   const options=o=>Object.entries(o).map(([id,title])=>`<option value="${esc(id)}">${esc(title)}</option>`).join('');
   const groups=Object.entries(labels).map(([id,name])=>`<optgroup label="${name}">${options({[id]:name+' すべて'})}${options(Object.fromEntries(Object.entries(data.items).filter(([,v])=>v.standard===id).map(([k,v])=>[k,v.title])))}</optgroup>`).join('');
   return read('lessons.html').replace('<!--style-->',()=>read('style.css')).replace('<!--script-->',()=>read('lessons.js'))
-    .replace('<!--paths-->',()=>options(paths)).replace('<!--courses-->',()=>options(courses)).replace('<!--standards-->',()=>groups)
+    .replace('<!--paths-->',()=>options(paths)).replace('<!--courses-->',()=>options(groupsByCourse)).replace('<!--standards-->',()=>groups)
     .replace('<!--lessons-->',()=>[...byKey.values()].map(u=>renderUnit(u,data.items)).join('\n'))
     .replace('@REV@',curriculum+'/tree/'+data.revision).replace('@SIZE@',String(units.length));
 }
