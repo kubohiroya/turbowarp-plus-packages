@@ -203,3 +203,16 @@ overrides:
     );
   }
 });
+
+test('pinnedManifests names nested manifests with a reason', async () => {
+  const load = async (value: string) => (await loadCatalog(await catalog(`${BASE}
+overrides:
+  hidden-site:
+    pinnedManifests: ${value}
+`))).entries;
+  assert.deepEqual((await load('{ course/template/package.json: learners copy it }'))
+    .find((entry) => entry.repo === 'hidden-site')?.pinnedManifests, { 'course/template/package.json': 'learners copy it' });
+  for (const value of ['{}', '[a/package.json]', '{ package.json: root }', '{ ../a/package.json: outside }', '{ a/package.json: " " }']) {
+    await assert.rejects(load(value), /"pinnedManifests" for "hidden-site" must map nested package\.json paths/);
+  }
+});

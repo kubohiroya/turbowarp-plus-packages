@@ -336,6 +336,10 @@ publish to npm. There is no `--apply` option.
   catalog.yaml, which avoids a repository commit that would itself be a reason
   to publish. Collect reports a name that is not a devDependency, or that is
   also a regular or peer dependency.
+- Declare family dependencies in the root package.json. Collect reports the ones in
+  nested package.json files, because dependency releases never update them. A file that
+  pins its versions on purpose, such as a template learners copy, is listed with the
+  reason under `pinnedManifests` in catalog.yaml.
 - Preserve compatible peer ranges. For excluded versions, preserve exact/caret/tilde
   styles, or replace a complex peer range with `^<target>` (appending `|| <target>`
   would hide which versions were verified). These are proposals;

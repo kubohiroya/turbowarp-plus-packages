@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import type { DashboardPackage, DashboardReport } from '../scripts/lib/types.ts';
 
-async function renderWarning(packages: DashboardPackage[]) {
+async function renderWarning(packages: DashboardPackage[], pattern = /<p class="data-warning" role="status">([\s\S]*?)<\/p>/) {
   const root = await mkdtemp(join(tmpdir(), 'dashboard-collection-errors-'));
   // A recent snapshot of the current catalog, so only collection can warn.
   const catalog = 'owner: test\n';
@@ -31,7 +31,7 @@ async function renderWarning(packages: DashboardPackage[]) {
     });
     assert.equal(result.status, 0, result.stderr);
     const html = await readFile(join(root, 'site/dashboard.html'), 'utf8');
-    return html.match(/<p class="data-warning" role="status">([\s\S]*?)<\/p>/)?.[1] ?? null;
+    return html.match(pattern)?.[1] ?? null;
   } finally {
     await rm(root, { recursive: true, force: true });
   }
@@ -56,4 +56,16 @@ test('the freshness warning names each package that failed to collect', async ()
 
 test('no freshness warning when every package was collected', async () => {
   assert.equal(await renderWarning([pkg('healthy')]), null);
+});
+
+test('a misplaced dependency declaration is not called a failed collection', async () => {
+  const issue = 'apps/demo/package.json: family dependencies outside the root package.json';
+  const misdeclared = { ...pkg('misdeclared', [issue]), dependencyIssues: [issue] };
+  assert.equal(await renderWarning([misdeclared]), null);
+  const notice = await renderWarning([misdeclared], /<p class="data-warning" role="status" data-dependency-issues>([\s\S]*?)<\/p>/);
+  assert.ok(notice);
+  assert.match(notice, /依存の書き方に確認が必要なパッケージがあります：misdeclared。/);
+  const both = await renderWarning([{ ...misdeclared, errors: [issue, 'npm: timeout'] }]);
+  assert.ok(both);
+  assert.match(both, /1件のパッケージを取得できませんでした：misdeclared。/);
 });

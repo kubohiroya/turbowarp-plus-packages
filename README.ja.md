@@ -292,6 +292,9 @@ npm run --silent bump -- turbowarp-title-menu --json > /tmp/release-plan.json
   リポジトリにコミットすると、それ自体が公開の理由になるので、既存のリポジトリには
   catalog.yaml での宣言を使います。devDependencies にない名前や、通常依存・peer にもある
   名前は、collect がエラーとして報告します。
+- ファミリー依存はルートの package.json に書きます。入れ子の package.json にあるものは依存の更新で
+  版が上がらないため、collect が報告します。学習者が複製するテンプレートのように、意図して版を固定する
+  ファイルは、catalog.yaml の `pinnedManifests` に理由を付けて挙げます。
 - peerは対象版を許容する場合に維持し、許容しない場合は完全固定・`^`・`~` の記法を保って
   対象版へ更新する案を出します。複雑なpeerレンジは `^<対象版>` へ置き換える案です。
   `|| <対象版>` を追加すると、どの版で確認したのかが読み取れなくなるためです。

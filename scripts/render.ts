@@ -1886,7 +1886,9 @@ async function main() {
   const catalogMatches = Boolean(catalogHash && report.catalog?.sha256 === catalogHash);
   const snapshotTime = Date.parse(report.generatedAt);
   const recent = Number.isFinite(snapshotTime) && snapshotTime <= Date.now() + 60_000 && Date.now() - snapshotTime <= 86_400_000;
-  const failedPackages = report.packages.filter((pkg) => pkg.errors.length);
+  // A dependency declared in the wrong place is not a failed collection: the data is current.
+  const failedPackages = report.packages.filter((pkg) => pkg.errors.some((error) => !pkg.dependencyIssues?.includes(error)));
+  const misdeclaredPackages = report.packages.filter((pkg) => pkg.dependencyIssues?.length);
   const verified = catalogMatches && recent && failedPackages.length === 0;
   const issues: [string, string][] = [];
   if (!catalogMatches) issues.push(report.catalog && catalogHash
@@ -1905,6 +1907,9 @@ async function main() {
   const freshness = `<div class="data-as-of" data-freshness="${verified ? 'verified' : 'warning'}">
     <p>${t('Data acquired', 'データ取得')}: <time datetime="${esc(report.generatedAt)}">${esc(timeLabel)}</time></p>
     ${issues.length ? `<p class="data-warning" role="status">${issues.map(([en, ja]) => t(en, ja)).join(' ')} ${t('The view may differ from the current state.', '現在の状況と異なる可能性があります。')}</p>` : ''}
+    ${misdeclaredPackages.length ? `<p class="data-warning" role="status" data-dependency-issues>${t(
+      `Dependency declarations need attention: ${misdeclaredPackages.map((pkg) => esc(pkg.label)).join(', ')}. The data was collected; dependency releases do not update these declarations.`,
+      `依存の書き方に確認が必要なパッケージがあります：${misdeclaredPackages.map((pkg) => esc(pkg.label)).join('、')}。データは取得済みですが、依存の自動更新の対象になりません。`)}</p>` : ''}
   </div>`;
   const provenance = `<p>${t('GitHub and npm data collected from', 'GitHub・npmの収集期間')}: ${esc(report.collectionStartedAt ?? report.generatedAt)} → ${esc(report.generatedAt)}</p>
     ${report.catalog ? `<p>catalog SHA-256: <code>${esc(report.catalog.sha256)}</code>${report.catalog.revision ? `<br/>${t('Catalog revision', 'カテゴリ定義のリビジョン')}: <code>${esc(report.catalog.revision)}</code>` : ''}</p>` : ''}`;

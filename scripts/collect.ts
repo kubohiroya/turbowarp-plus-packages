@@ -371,7 +371,11 @@ async function main() {
     const sha = revision?.head?.oid ?? null;
     const nested = await collectNestedManifests(owner, entry.repo, sha);
     if (nested) {
-      record.errors.push(...nestedFamilyDependencies(nested.manifests, (name) => npmToRepo.has(name)));
+      const issues = nestedFamilyDependencies(nested.manifests, (name) => npmToRepo.has(name), entry.pinnedManifests);
+      if (issues.length) {
+        record.errors.push(...issues);
+        record.dependencyIssues = issues;
+      }
       if (nested.truncated) record.errors.push('repository tree is truncated; nested package.json files were not all checked');
       if (entry.workspacePackages && sha) {
         const workspaces = workspacePackages(nested.manifests, entry.workspacePackages,
