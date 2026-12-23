@@ -1160,6 +1160,10 @@ function workTable(packages: DashboardPackage[], editorUrl: string, thumbs: Read
     const {en = '', ja = ''} = pkg.descriptions ?? {};
     const search = [pkg.repo, title, titleJa, en, ja, pkg.npm?.name, pkg.category,
       ...editions.flatMap(({name, title, titleJa}) => [name, title, titleJa])].filter(Boolean).join(' ').toLowerCase();
+    const parts = pkg.repo === 'turbowarp-plus-guides-parallel'
+      ? '<div class="work-description">' + ['01–05', '06–10', '11–15'].map((range, i) =>
+        `<a href="https://kubohiroya.github.io/turbowarp-plus-guides-parallel/talk-lessons/index.html#p${i + 1}">${t('Part ' + (i + 1), ['前編','中編','後編'][i]!)} ${range}</a>`).join(' · ') + '</div>'
+      : '';
     const description = en || ja ? `<div class="work-description">${ja && ja !== en ? t(esc(en), esc(ja)) : esc(en || ja)}</div>` : '';
     const development = `<details class="work-details"><summary>${t('Development info', '開発情報')}</summary><dl>
       <div><dt>${t('Issues', 'Issue')}</dt><dd>${issuesCell(pkg)}</dd></div>
@@ -1181,7 +1185,7 @@ function workTable(packages: DashboardPackage[], editorUrl: string, thumbs: Read
     const guide = course ? pagesCell(pkg, undefined) : '';
     const thumbnail = pagesUrl ? pageThumbnail(pagesUrl, thumbs.get(pkg.repo), titleJa) : '';
     return `<tr data-work="${esc(pkg.repo)}" data-search="${esc(search)}" data-repo="${esc(pkg.repo)}" data-npm-version="${esc(pkg.npm?.latest ?? '')}" data-flags="${esc(flagsFor(pkg).join(' '))}" id="package-${esc(pkg.repo)}" tabindex="-1">
-      <td class="work-name">${thumbnail ? `<div>${thumbnail}</div>` : ''}${workUrl ? `<a class="work-page-link" href="${esc(workUrl)}">${titleHtml}</a>` : titleHtml}${description}
+      <td class="work-name">${thumbnail ? `<div>${thumbnail}</div>` : ''}${workUrl ? `<a class="work-page-link" href="${esc(workUrl)}">${titleHtml}</a>` : titleHtml}${description}${parts}
         ${course || editions.length ? '' : workRuntime(pkg.demo)}${editionList}
         ${demo || guide ? `<div class="work-actions">${demo}${guide}</div>` : ''}${development}</td>
       <td>${sourceUrl ? `<a class="work-source-link" href="${esc(sourceUrl)}">${t('Source', 'ソース')}</a>` : '—'}</td>

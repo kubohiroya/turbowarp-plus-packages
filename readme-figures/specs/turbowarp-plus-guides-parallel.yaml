@@ -1,0 +1,10 @@
+kind: demo
+project: https://raw.githubusercontent.com/kubohiroya/turbowarp-plus-guides-parallel/main/docs/talk-lessons/parallel-01.sb3
+alt:
+  en: "Two sprites moving in parallel lanes in the first practice project"
+  ja: "第1回の実習で、同じ緑の旗で出発する2つのスプライト"
+steps:
+  - flag: true
+  - wait: 1200
+clip:
+  - stage: [0, 0, 480, 360]
