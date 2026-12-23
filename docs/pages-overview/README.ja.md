@@ -42,3 +42,12 @@
 - `scripts/thumbnails.ts` は対象要素を撮影する。通常のページには既存のビューポート撮影を使う。収集したトップHTMLの変更、または導入済みパッケージのリビジョン変更で再撮影する。
 
 ![3拡張の日本語・英語、ライト・ダークでの136×85px表示](actual-size.png)
+
+## 入出力が対になる拡張の例
+
+| 拡張 | 用途の見出し | 冒頭の図 |
+| --- | --- | --- |
+| [QR Display](https://kubohiroya.github.io/turbowarp-qr-display/ja/) | 文字をQRコードにする | `HELLO` → スプライトに表示するQRコード |
+| [ZXing](https://kubohiroya.github.io/turbowarp-zxing/ja/) | カメラでQRコードを読む | カメラに映った同じQRコード → `HELLO` |
+
+この2件では、同じ文字列と実際にその文字列を格納したQRコードを使う。英語版でも日本語版でも、矢印をたどると何を与えて何が得られるかが分かる。
