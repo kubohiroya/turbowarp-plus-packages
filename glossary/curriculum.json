@@ -221,34 +221,6 @@
    "kind": "unit",
    "locator": "BOK p.109 SDF/Algorithms and Design"
   },
-  "j17.IS.basic-search-strategies.outcome1": {
-   "standard": "j17",
-   "title": "Basic Search Strategies / 到達目標 1",
-   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=62",
-   "kind": "outcome",
-   "locator": "BOK p.62 IS/Basic Search Strategies outcome 1"
-  },
-  "j17.IS.basic-search-strategies.outcome4": {
-   "standard": "j17",
-   "title": "Basic Search Strategies / 到達目標 4",
-   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=62",
-   "kind": "outcome",
-   "locator": "BOK p.62 IS/Basic Search Strategies outcome 4"
-  },
-  "j17.IS.basic-machine-learning.outcome2": {
-   "standard": "j17",
-   "title": "Basic Machine Learning / 到達目標 2",
-   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=63",
-   "kind": "outcome",
-   "locator": "BOK p.63 IS/Basic Machine Learning outcome 2"
-  },
-  "j17.IS.perception-and-computer-vision.outcome1": {
-   "standard": "j17",
-   "title": "Perception and Computer Vision / 到達目標 1",
-   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=69",
-   "kind": "outcome",
-   "locator": "BOK p.69 IS/Perception and Computer Vision outcome 1"
-  },
   "j17.AL": {
    "standard": "j17",
    "title": "アルゴリズムと計算量",
@@ -667,97 +639,6 @@
    "url": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=196",
    "kind": "thinking-judgement-expression",
    "locator": "第2章 第10節 第2款 第2 2(4)イ(イ) p.194"
-  },
-  "j17.IAS.foundational-concepts-in-security.outcome3": {
-   "standard": "j17",
-   "title": "Foundational Concepts in Security / 到達目標 3",
-   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=42",
-   "kind": "outcome",
-   "locator": "BOK p.42 IAS/Foundational Concepts in Security outcome 3"
-  },
-  "j17.IAS.principles-of-secure-design.outcome1": {
-   "standard": "j17",
-   "title": "Principles of Secure Design / 到達目標 1",
-   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=43",
-   "kind": "outcome",
-   "locator": "BOK p.43 IAS/Principles of Secure Design outcome 1"
-  },
-  "j17.IAS.principles-of-secure-design.outcome2": {
-   "standard": "j17",
-   "title": "Principles of Secure Design / 到達目標 2",
-   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=43",
-   "kind": "outcome",
-   "locator": "BOK p.43 IAS/Principles of Secure Design outcome 2"
-  },
-  "j17.IAS.principles-of-secure-design.outcome6": {
-   "standard": "j17",
-   "title": "Principles of Secure Design / 到達目標 6",
-   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=43",
-   "kind": "outcome",
-   "locator": "BOK p.43 IAS/Principles of Secure Design outcome 6"
-  },
-  "j17.IAS.defensive-programming.outcome3": {
-   "standard": "j17",
-   "title": "Defensive Programming / 到達目標 3",
-   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=44",
-   "kind": "outcome",
-   "locator": "BOK p.44 IAS/Defensive Programming outcome 3"
-  },
-  "j17.IAS.defensive-programming.outcome4": {
-   "standard": "j17",
-   "title": "Defensive Programming / 到達目標 4",
-   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=44",
-   "kind": "outcome",
-   "locator": "BOK p.44 IAS/Defensive Programming outcome 4"
-  },
-  "j17.IAS.defensive-programming.outcome11": {
-   "standard": "j17",
-   "title": "Defensive Programming / 到達目標 11",
-   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=44",
-   "kind": "outcome",
-   "locator": "BOK p.44 IAS/Defensive Programming outcome 11"
-  },
-  "j17.IAS.threats-and-attacks.outcome5": {
-   "standard": "j17",
-   "title": "Threats and Attacks / 到達目標 5",
-   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=45",
-   "kind": "outcome",
-   "locator": "BOK p.45 IAS/Threats and Attacks outcome 5"
-  },
-  "j17.IAS.web-security.outcome4": {
-   "standard": "j17",
-   "title": "Web Security / 到達目標 4",
-   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=48",
-   "kind": "outcome",
-   "locator": "BOK p.48 IAS/Web Security outcome 4"
-  },
-  "j17.IAS.security-policy-and-governance.outcome1": {
-   "standard": "j17",
-   "title": "Security Policy and Governance / 到達目標 1",
-   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=49",
-   "kind": "outcome",
-   "locator": "BOK p.49 IAS/Security Policy and Governance outcome 1"
-  },
-  "j17.IAS.security-policy-and-governance.outcome5": {
-   "standard": "j17",
-   "title": "Security Policy and Governance / 到達目標 5",
-   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=49",
-   "kind": "outcome",
-   "locator": "BOK p.49 IAS/Security Policy and Governance outcome 5"
-  },
-  "j17.IAS.secure-software-engineering.outcome1": {
-   "standard": "j17",
-   "title": "Secure Software Engineering / 到達目標 1",
-   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=50",
-   "kind": "outcome",
-   "locator": "BOK p.50 IAS/Secure Software Engineering outcome 1"
-  },
-  "j17.IAS.secure-software-engineering.outcome3": {
-   "standard": "j17",
-   "title": "Secure Software Engineering / 到達目標 3",
-   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=50",
-   "kind": "outcome",
-   "locator": "BOK p.50 IAS/Secure Software Engineering outcome 3"
   }
  },
  "units": {
@@ -1208,13 +1089,6 @@
    "title": "グラフ：関係を表す",
    "links": [
     {
-     "item": "j17.IS.basic-search-strategies.outcome1",
-     "status": "partial",
-     "level": 2,
-     "reason": "地点と移動可能な辺を隣接行列で表す。自然言語の問題から初期状態・目標・操作を定義する。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/graph.k4.yml#L254"
-    },
-    {
      "item": "j17.AL",
      "status": "partial",
      "level": 1,
@@ -1247,13 +1121,6 @@
   "algorithms/graph-search": {
    "title": "幅優先探索と深さ優先探索",
    "links": [
-    {
-     "item": "j17.IS.basic-search-strategies.outcome4",
-     "status": "partial",
-     "level": 2,
-     "reason": "幅優先と深さ優先の訪問順と閉路の停止条件を比べる。探索を自分で選択・実装し時間と空間の計算量を示す。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/graph-search.k4.yml#L254"
-    },
     {
      "item": "j17.AL",
      "status": "partial",
@@ -1698,13 +1565,6 @@
      "level": 1,
      "reason": "評価対象：終了あり・なしの二条件で星の数を比較し、必要な処理は残ったか示す。",
      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-events/blob/a5aebf24d1829498bf6ffb523d3bad776f45dadf/story/lessons/events-guard.k4.yml#L113"
-    },
-    {
-     "item": "j17.IAS.defensive-programming.outcome4",
-     "status": "partial",
-     "level": 2,
-     "reason": "待機後の条件を修正し終了後の加算を防ぐ。別の入力順で競合を防ぐ処理を実装する。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-events/blob/a5aebf24d1829498bf6ffb523d3bad776f45dadf/story/lessons/events-guard.k4.yml#L113"
     }
    ]
   },
@@ -1777,20 +1637,6 @@
      "level": 1,
      "reason": "評価対象：待って結果を読む場合と停止する場合を比較し、この例には取消処理がないことを説明する。",
      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-extension-authoring/blob/4aee184420c412403380e64e420e3e6e1d8811c2/story/lessons/extension-authoring-async.k4.yml#L143"
-    },
-    {
-     "item": "j17.IAS.defensive-programming.outcome3",
-     "status": "partial",
-     "level": 1,
-     "reason": "秒数を数値化し範囲内に収めるコードを読む。形式と範囲の誤りを分類し自分で検査を書く。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-extension-authoring/blob/4aee184420c412403380e64e420e3e6e1d8811c2/story/lessons/extension-authoring-async.k4.yml#L143"
-    },
-    {
-     "item": "j17.IAS.defensive-programming.outcome11",
-     "status": "partial",
-     "level": 2,
-     "reason": "負値・ゼロ・上限超過で待ち時間の補正を確認する。型違いを含む検査を設計する。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-extension-authoring/blob/4aee184420c412403380e64e420e3e6e1d8811c2/story/lessons/extension-authoring-async.k4.yml#L143"
     }
    ]
   },
@@ -1809,13 +1655,6 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：配布する版、必要権限、動作確認条件、利用条件、未確認項目を受け手向けにまとめる。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-extension-authoring/blob/4aee184420c412403380e64e420e3e6e1d8811c2/story/lessons/extension-authoring-share.k4.yml#L142"
-    },
-    {
-     "item": "j17.IAS.principles-of-secure-design.outcome6",
-     "status": "partial",
-     "level": 1,
-     "reason": "配布に必要な権限と更新時の互換性を点検する。企画から終了までの保護を説明する。",
      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-extension-authoring/blob/4aee184420c412403380e64e420e3e6e1d8811c2/story/lessons/extension-authoring-share.k4.yml#L142"
     }
    ]
@@ -2110,27 +1949,6 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：公開可否を理由付きで判断。実公開は任意。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-publish-safely.k4.yml#L191"
-    },
-    {
-     "item": "j17.IAS.threats-and-attacks.outcome5",
-     "status": "partial",
-     "level": 2,
-     "reason": "作者名とメールを確認し記録済みの情報が残ることを確かめる。他の情報との照合で匿名性が失われる場合も説明する。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-publish-safely.k4.yml#L191"
-    },
-    {
-     "item": "j17.IAS.security-policy-and-governance.outcome1",
-     "status": "partial",
-     "level": 2,
-     "reason": "公開範囲と作者情報を確認し公開の可否を判断する。本人の意向と利用目的を突き合わせる。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-publish-safely.k4.yml#L191"
-    },
-    {
-     "item": "j17.IAS.security-policy-and-governance.outcome5",
-     "status": "partial",
-     "level": 2,
-     "reason": "除外設定後も追跡済みの内容が履歴に残ることを確認する。保存期限による利益と影響を比較する。",
      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-publish-safely.k4.yml#L191"
     }
    ]
@@ -2976,13 +2794,6 @@
      "level": 1,
      "reason": "評価対象：接続方法と権限を区別する。認証できない場合は図解のみと記録する。",
      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/lessons/chapter_48.k4.yml#L102"
-    },
-    {
-     "item": "j17.IAS.foundational-concepts-in-security.outcome3",
-     "status": "partial",
-     "level": 1,
-     "reason": "接続の認証と書込み・公開権限を区別する。操作ごとのアクセス制御を説明する。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/lessons/chapter_48.k4.yml#L102"
     }
    ]
   },
@@ -3249,31 +3060,10 @@
    "title": "第12単元　ポーズで物語を進める",
    "links": [
     {
-     "item": "j17.IS.basic-machine-learning.outcome2",
-     "status": "partial",
-     "level": 1,
-     "reason": "腕の位置が異なる二つの姿勢を見分け、進行の変化を確認する。入力特徴と出力ラベルを明記し別の分類例を示す。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/011cd2d5fbd697ec80c3ef13521adfe871352f7c/story/blocks/pose.k4.yml#L110"
-    },
-    {
-     "item": "j17.IS.perception-and-computer-vision.outcome1",
-     "status": "partial",
-     "level": 1,
-     "reason": "姿勢の判定で場面が進む応用例を体験する。複数の画像認識の応用と役割を説明する。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/011cd2d5fbd697ec80c3ef13521adfe871352f7c/story/blocks/pose.k4.yml#L110"
-    },
-    {
      "item": "j17.HCI",
      "status": "partial",
      "level": 1,
      "reason": "評価対象：手動練習で進行順を確認する。カメラを使う場合は許可を得てカメラ版を試し、未実施なら区別する。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/011cd2d5fbd697ec80c3ef13521adfe871352f7c/story/blocks/pose.k4.yml#L110"
-    },
-    {
-     "item": "j17.IAS.web-security.outcome4",
-     "status": "partial",
-     "level": 2,
-     "reason": "許可を得てカメラ版を試し未実施と区別する。許可の拒否と停止を含む処理を自作する。",
      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/011cd2d5fbd697ec80c3ef13521adfe871352f7c/story/blocks/pose.k4.yml#L110"
     }
    ]
@@ -4323,13 +4113,6 @@
      "level": 2,
      "reason": "評価対象：状態と境界条件を表にして、仕様に対応する検査を定義する。",
      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/blob/855bf0560c8a50f177473dd1b12d31506c7df4e6/story/lessons/vibe-spec.k4.yml#L99"
-    },
-    {
-     "item": "j17.IAS.secure-software-engineering.outcome3",
-     "status": "partial",
-     "level": 2,
-     "reason": "仕様を時間と状態ごとの実行経路と検査に分ける。権限のない場合も含め機能仕様を自分で記述する。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/blob/855bf0560c8a50f177473dd1b12d31506c7df4e6/story/lessons/vibe-spec.k4.yml#L99"
     }
    ]
   },
@@ -4360,27 +4143,6 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：作業範囲・権限・検査・人の承認・秘密保護のルールをまとめる。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/blob/855bf0560c8a50f177473dd1b12d31506c7df4e6/story/lessons/vibe-rules.k4.yml#L93"
-    },
-    {
-     "item": "j17.IAS.principles-of-secure-design.outcome1",
-     "status": "partial",
-     "level": 2,
-     "reason": "変更範囲を限定し外部送信と公開を制限する。権限を分離し領域の隔離を設計する。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/blob/855bf0560c8a50f177473dd1b12d31506c7df4e6/story/lessons/vibe-rules.k4.yml#L93"
-    },
-    {
-     "item": "j17.IAS.principles-of-secure-design.outcome2",
-     "status": "partial",
-     "level": 2,
-     "reason": "未承認の操作を行わないルールを定める。設定を読めないときの既定拒否を設計する。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/blob/855bf0560c8a50f177473dd1b12d31506c7df4e6/story/lessons/vibe-rules.k4.yml#L93"
-    },
-    {
-     "item": "j17.IAS.secure-software-engineering.outcome1",
-     "status": "partial",
-     "level": 2,
-     "reason": "作業範囲と秘密の扱い・人の承認を開発ルールに組み込む。配布後の工程にも保護要件を設定する。",
      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/blob/855bf0560c8a50f177473dd1b12d31506c7df4e6/story/lessons/vibe-rules.k4.yml#L93"
     }
    ]
