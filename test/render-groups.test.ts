@@ -15,7 +15,7 @@ test('dashboard separates runnable extensions, support and forks without losing 
     const packages: DashboardPackage[] = catalog.entries.map((entry) => ({
       repo: entry.repo, label: entry.label, category: entry.category,
       dashboardGroup: entry.dashboardGroup, note: null, errors: [],
-      workPageUrl: entry.workPageUrl,
+      workPageUrl: entry.workPageUrl, practiceFor: entry.practiceFor, workTitle: entry.workTitle,
       manifest: {name: entry.npm, private: false, version: null, license: null},
     }));
     // A held, unpublished extension still belongs with runnable extensions.
@@ -66,6 +66,10 @@ test('dashboard separates runnable extensions, support and forks without losing 
     assert.match(stories, /<h1[^>]*><span lang="en">Kamishibai Works<\/span><span lang="ja">紙芝居作品/);
     assert.match(courses, /<h1[^>]*><span lang="en">Tutorial Works<\/span><span lang="ja">講座作品/);
     for (const [file, page] of [['dashboard', html], ['kamishibai-works', stories], ['courses', courses]]) {
+      assert.match(page, /data-filter="stale-family".*更新あり（ファミリー内）/);
+      assert.match(page, /data-filter="stale-external".*更新あり（ファミリー外）/);
+      assert.match(page, /id="external".*ファミリー外の依存もすべて表示/);
+      assert.doesNotMatch(page, /他社/);
       const nav = page.match(/<nav class="page-nav"[\s\S]*?<\/nav>/)![0];
       assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(([, href]) => href),
         ['dashboard.html', 'kamishibai-works.html', 'courses.html', 'curriculum/index.html', 'glossary.html']);
@@ -74,7 +78,11 @@ test('dashboard separates runnable extensions, support and forks without losing 
       assert.match(page, /<input id="q" type="search"/);
     }
     const workRepos = (page: string) => [...page.matchAll(/<tr data-work="([^"]+)"/g)].map(([, repo]) => repo);
-    assert.deepEqual(workRepos(stories), packages.filter(pkg => pkg.category === 'kamishibai' && pkg.workPageUrl).map(pkg => pkg.repo));
+    assert.deepEqual(workRepos(stories), packages.filter(pkg => pkg.category === 'kamishibai' && pkg.workPageUrl && !pkg.practiceFor).map(pkg => pkg.repo));
+    const urashima = stories.match(/<tr data-work="turbowarp-kamishibai-samples-urashima"[\s\S]*?<\/tr>/)![0];
+    assert.match(urashima, /実習用ファイル[\s\S]*>my-urashima<\/a>/);
+    assert.match(urashima, /id="package-turbowarp-kamishibai-samples-my-urashima"/);
+    assert.doesNotMatch(stories, /data-work="turbowarp-kamishibai-samples-my-urashima"/);
     assert.deepEqual(workRepos(courses), packages.filter(pkg => pkg.category === 'courses').map(pkg => pkg.repo));
     assert.match(html, /data-anchors="category-courses package-turbowarp-plus-guides-intro/);
     const repos = (group: string) => [...groups.get(group)!.matchAll(/<tr [^>]*data-repo="([^"]+)"/g)].map(([, repo]) => repo!);
@@ -97,7 +105,8 @@ test('dashboard separates runnable extensions, support and forks without losing 
       assert.ok(repos('infrastructure').includes(repo), repo);
     }
     assert.ok(repos('toolchain').includes('turbowarp-app-template'));
-    const rows = [...groups.keys()].flatMap(repos).concat(workRepos(stories), workRepos(courses));
+    const rows = [...groups.keys()].flatMap(repos).concat(workRepos(stories), workRepos(courses),
+      [...stories.matchAll(/class="practice-file" id="package-([^"]+)"/g)].map(([, repo]) => repo));
     assert.equal(rows.length, packages.length - 1);
     assert.equal(new Set(rows).size, rows.length);
     assert.ok(workRepos(stories).includes('turbowarp-kamishibai-samples-urashima'));
