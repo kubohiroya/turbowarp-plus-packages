@@ -34,7 +34,7 @@ test('renders a collapsed optional category overview and preserves detailed dial
       cwd: fileURLToPath(new URL('..', import.meta.url)), encoding: 'utf8', timeout: 10000,
     });
     assert.equal(result.status, 0, result.stderr);
-    const html = await readFile(join(root, 'site/index.html'), 'utf8');
+    const html = await readFile(join(root, 'site/dashboard.html'), 'utf8');
     assert.doesNotMatch(html, /class="content-nav"|role="tab"|id="package-relationships"|id="graph-category"/);
     const list = html.indexOf('<section id="package-list"');
     const disclosure = html.match(/<details class="category-overview-toggle"[^>]*>/)![0];
@@ -129,7 +129,7 @@ test('renders a collapsed optional category overview and preserves detailed dial
         cwd: fileURLToPath(new URL('..', import.meta.url)), encoding: 'utf8', timeout: 10000,
       });
       assert.equal(result.status, 0, result.stderr);
-      return readFile(join(root, 'site/index.html'), 'utf8');
+      return readFile(join(root, 'site/dashboard.html'), 'utf8');
     };
     assert.equal([...(await rerender()).matchAll(/data-freshness="verified"/g)].length, 4);
     await writeFile(join(root, 'catalog.yaml'), catalogSource + 'changed');

@@ -12,7 +12,7 @@ Editor向け: [機能拡張メタデータJSONと依存関係の契約](docs/edi
 
 Editorの構成: [TurboWarp-Plus-Editorの構成・責務・ライセンスの切り分け](docs/editor-architecture.ja.md)。
 
-[**ダッシュボード → kubohiroya.github.io/turbowarp-plus-packages**](https://kubohiroya.github.io/turbowarp-plus-packages/)
+[**入口ページ → kubohiroya.github.io/turbowarp-plus-packages**](https://kubohiroya.github.io/turbowarp-plus-packages/) · [パッケージのダッシュボード](https://kubohiroya.github.io/turbowarp-plus-packages/dashboard.html)
 
 [TurboWarp](https://turbowarp.org/) に機能を足す拡張・ツールチェーン・アプリケーション・
 ドキュメントサイト群「TurboWarp Plus」の索引です。
@@ -31,7 +31,11 @@ Editorの構成: [TurboWarp-Plus-Editorの構成・責務・ライセンスの�
 開発時のみの関係も切り替えて表示できます。中央の箱からパッケージ相関図を開けます。
 「**全カテゴリの依存を一覧**」を開くと、行を利用側、列を依存先としてパッケージの組数を確認できます。
 
-上部のナビゲーションで、ダッシュボード、紙芝居作品（`kamishibai-works.html`）、
+`site/index.html` は、作る人・学ぶ人・紙芝居を使う人に向けた入口ページで、手で編集します（日英）。
+ダッシュボードは `dashboard.html` です。以前の住所に付いた `#category-…` や `#package-…` などの
+ブックマークは、入口ページがダッシュボードへ転送します。
+
+上部のナビゲーションで、ダッシュボード（`dashboard.html`）、紙芝居作品（`kamishibai-works.html`）、
 講座作品（`courses.html`）を切り替えます。検索と絞り込みは表示中の一覧が対象です。
 ダッシュボードの集計と依存関係図には両方の作品も含みます。相関図の作品へのリンクと
 従来の作品一覧のブックマークは、それぞれの画面に移動します。
@@ -381,7 +385,7 @@ jobs:
 [`.github/workflows/pages.yml`](.github/workflows/pages.yml) が `main` への push、
 1 日 1 回のスケジュール、および手動実行でパイプライン全体を回し、`site/` を
 GitHub Pages にデプロイします。生成物はコミットしません。`data/`、
-`site/index.html`、`site/kamishibai-works.html`、`site/courses.html`、`site/thumbs/` は毎回作り直されます。
+`site/dashboard.html`、`site/kamishibai-works.html`、`site/courses.html`、`site/thumbs/` は毎回作り直されます。
 
 ## ブランド素材
 

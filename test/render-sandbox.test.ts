@@ -33,7 +33,7 @@ test('renders distinct bilingual sandbox requirements and supports older snapsho
       cwd: fileURLToPath(new URL('..', import.meta.url)), encoding: 'utf8', timeout: 10000,
     });
     assert.equal(result.status, 0, result.stderr);
-    const html = await readFile(join(root, 'site/index.html'), 'utf8');
+    const html = await readFile(join(root, 'site/dashboard.html'), 'utf8');
     const rows = [...html.matchAll(/<tr data-search=[\s\S]*?<\/tr>/g)].map(([row]) => row);
     // Display groups can reorder categories; identify rows by package instead.
     const rowFor = (repo: string) => {

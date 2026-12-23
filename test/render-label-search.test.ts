@@ -27,7 +27,7 @@ test('the filter can find a renamed package by the former name in its displayed 
       cwd: fileURLToPath(new URL('..', import.meta.url)), encoding: 'utf8', timeout: 10000,
     });
     assert.equal(result.status, 0, result.stderr);
-    const html = await readFile(join(root, 'site/index.html'), 'utf8');
+    const html = await readFile(join(root, 'site/dashboard.html'), 'utf8');
     const search = html.match(/<tr data-search="([^"]+)" data-repo="turbowarp-document-source"/);
     assert.ok(search, 'the package row must expose its filter text');
     assert.ok(search[1].includes('turbowarp-embedded-yaml'), 'the visible former name must match the search filter');

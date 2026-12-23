@@ -34,7 +34,7 @@ test('Demo precedes Issues and opens only available SB3s in TurboWarp-Plus-Edito
         cwd: fileURLToPath(new URL('..', import.meta.url)), encoding: 'utf8', timeout: 10000,
       });
       assert.equal(result.status, 0, result.stderr);
-      return readFile(join(root, 'site/index.html'), 'utf8');
+      return readFile(join(root, 'site/dashboard.html'), 'utf8');
     }
     const html = await render();
     assert.match(html, /<th><span lang="en">Demo<\/span><span lang="ja">Demo<\/span><\/th><th><span lang="en">Issues/);

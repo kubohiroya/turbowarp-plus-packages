@@ -46,7 +46,7 @@ test('render prefers app favicons, escapes URLs, and preserves other icons and m
       cwd: fileURLToPath(new URL('..', import.meta.url)), encoding: 'utf8', timeout: 10000,
     });
     assert.equal(result.status, 0, result.stderr);
-    const html = await readFile(join(root, 'site/index.html'), 'utf8');
+    const html = await readFile(join(root, 'site/dashboard.html'), 'utf8');
     const rows = [...html.matchAll(/<tr data-search=[\s\S]*?<\/tr>/g)].map((row) => row[0]);
     assert.equal(rows.length, 9);
     assert.match(rows[0], /<img class="icon" src="https:\/\/example.org\/icon.svg\?a=1&amp;b=&quot;2&quot;" alt="" width="20" height="20">/);
