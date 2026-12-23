@@ -47,6 +47,18 @@ try {
     await target.locator('summary').click();
     assert.equal(await page.locator('[data-path-course="programming"]').getAttribute('href'),'https://kubohiroya.github.io/turbowarp-plus-guides-intro/programming/');
     assert.equal(await page.locator('[data-course-id="programming"] .work-page-link').getAttribute('href'),'https://kubohiroya.github.io/turbowarp-plus-guides-intro/programming/');
+    const basics=page.locator('[data-course-id="programming-basics"]');
+    assert.equal(await basics.getAttribute('data-course-units'),'16');
+    assert.equal(await basics.getAttribute('data-course-entry'),'beginner');
+    assert.equal(await basics.getAttribute('data-course-exit'),'intermediate');
+    assert.equal(await page.locator('[data-path-course="programming-basics"]').getAttribute('href'),'https://kubohiroya.github.io/turbowarp-plus-guides-programming-basics/');
+    const basicsDetails=basics.locator('.course-unit-details');
+    await basicsDetails.locator('summary').click();
+    const basicsLinks=basicsDetails.locator('[data-learning-unit] > [data-unit-link]');
+    assert.equal(await basicsLinks.count(),16);
+    assert.equal(await basicsLinks.first().getAttribute('href'),'https://kubohiroya.github.io/turbowarp-plus-guides-programming-basics/talk-lessons/#chapter-01');
+    assert.equal(await basicsLinks.last().getAttribute('href'),'https://kubohiroya.github.io/turbowarp-plus-guides-programming-basics/talk-lessons/#chapter-16');
+    await basicsDetails.locator('summary').click();
     assert.equal(await page.locator('h1 [lang="ja"]').innerText(),'講座一覧');
     assert.ok(await page.locator('[data-course-node="programming"]').isVisible());
     assert.ok(await page.locator('.course-node').evaluateAll(els=>els.every(el=>{
