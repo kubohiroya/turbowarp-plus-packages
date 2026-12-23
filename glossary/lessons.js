@@ -9,6 +9,8 @@ const cards=[...document.querySelectorAll('article')].map(el=>{
 });
 const params=new URLSearchParams(location.search);
 for(const field of [q,course,item,path])field.value=params.get(field.name)||'';
+// Keep bookmarks for the former set of 26 pending lessons useful.
+if(params.get('item')==='対応未設定')item.value='transfer';
 let key=params.get('term');
 if(key){
   const term=cards.flatMap(c=>c.terms).find(t=>t.pair.dataset.key===key);
@@ -29,13 +31,13 @@ function apply(){
   for(const {el,terms,text,criteria,details} of cards){
     const criterion=item.value && criteria.includes(item.value);
     el.hidden=!!((path.value && !el.dataset.paths.split(' ').includes(path.value)) || (course.value && course.value!==el.dataset.course) ||
-      (item.value && !criterion && item.value!==el.dataset.status) ||
+      (item.value==='transfer'?el.dataset.transfer!=='yes':item.value && !criterion && item.value!==el.dataset.status) ||
       (key?!terms.some(t=>t.pair.dataset.key===key):!words.every(w=>text.includes(w))));
     if(el.hidden)continue;
     count++;
     for(const t of terms)t.pair.classList.toggle('hit',key?t.pair.dataset.key===key:words.some(w=>t.text.includes(w)));
     if(details){
-      details.open=!!criterion || item.value==='対応未設定';
+      details.open=!!criterion || item.value==='transfer';
       for(const li of details.querySelectorAll('li'))li.hidden=!!criterion && !li.dataset.match.split(' ').includes(item.value);
     }
   }
