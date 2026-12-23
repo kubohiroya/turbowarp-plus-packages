@@ -1,5 +1,5 @@
 {
- "revision": "36f12a2c5343fc9876e2add887fe5f26ff376e8c",
+ "revision": "622ac1be84d458bbecd3c57d115dd39299fbb00e",
  "items": {
   "j17.SDF": {
    "standard": "j17",
@@ -83,19 +83,19 @@
    "kind": "area",
    "locator": "表1 SP"
   },
-  "j17.IAS": {
-   "standard": "j17",
-   "title": "情報保証とセキュリティ",
-   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/report-180326.pdf#page=4",
-   "kind": "area",
-   "locator": "表1 IAS"
-  },
   "j17.MR": {
    "standard": "j17",
    "title": "メディア表現",
    "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/report-180326.pdf#page=4",
    "kind": "area",
    "locator": "表1 MR"
+  },
+  "j17.IAS": {
+   "standard": "j17",
+   "title": "情報保証とセキュリティ",
+   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/report-180326.pdf#page=4",
+   "kind": "area",
+   "locator": "表1 IAS"
   },
   "mext-i-2-i-3": {
    "standard": "mext-i",
@@ -572,7 +572,7 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：Git有効の練習作品フォルダ、main、コミットなし。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/b437142349057321563998f6050c02cb76baaca6/story/lessons/git-repository.k4.yml#L226"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-repository.k4.yml#L226"
     }
    ]
   },
@@ -584,7 +584,7 @@
      "status": "partial",
      "level": 2,
      "reason": "評価対象：A=5/60、B=6/60、未送信。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/b437142349057321563998f6050c02cb76baaca6/story/lessons/git-snapshot.k4.yml#L195"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-snapshot.k4.yml#L195"
     }
    ]
   },
@@ -596,7 +596,7 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：間隔50と背景変更を未コミットで残す。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/b437142349057321563998f6050c02cb76baaca6/story/lessons/git-diff.k4.yml#L202"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-diff.k4.yml#L202"
     }
    ]
   },
@@ -608,7 +608,7 @@
      "status": "partial",
      "level": 2,
      "reason": "評価対象：C=6/50、背景変更は未コミット。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/b437142349057321563998f6050c02cb76baaca6/story/lessons/git-stage.k4.yml#L194"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-stage.k4.yml#L194"
     }
    ]
   },
@@ -620,7 +620,7 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：HEADと作業ツリーを変えずにB/Cを比較。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/b437142349057321563998f6050c02cb76baaca6/story/lessons/git-history.k4.yml#L192"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-history.k4.yml#L192"
     }
    ]
   },
@@ -632,7 +632,7 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：Cの後にR=5/60を作成、A・B・Cを保持。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/b437142349057321563998f6050c02cb76baaca6/story/lessons/git-history-intro.k4.yml#L184"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-history-intro.k4.yml#L184"
     }
    ]
   },
@@ -644,7 +644,7 @@
      "status": "partial",
      "level": 2,
      "reason": "評価対象：Cの後にR=6/60を作成、過去履歴保持。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/b437142349057321563998f6050c02cb76baaca6/story/lessons/git-recovery.k4.yml#L190"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-recovery.k4.yml#L190"
     }
    ]
   },
@@ -656,7 +656,7 @@
      "status": "partial",
      "level": 2,
      "reason": "評価対象：main=E（説明変更）、experiment=D（6/50）。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/b437142349057321563998f6050c02cb76baaca6/story/lessons/git-branch.k4.yml#L189"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-branch.k4.yml#L189"
     }
    ]
   },
@@ -668,7 +668,7 @@
      "status": "partial",
      "level": 2,
      "reason": "評価対象：mainがDまたは統合Mを指す。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/b437142349057321563998f6050c02cb76baaca6/story/lessons/git-merge.k4.yml#L200"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-merge.k4.yml#L200"
     }
    ]
   },
@@ -680,7 +680,7 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：合意した7個で解消、または安全に中止。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/b437142349057321563998f6050c02cb76baaca6/story/lessons/git-conflict.k4.yml#L191"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-conflict.k4.yml#L191"
     }
    ]
   },
@@ -692,7 +692,7 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：プラ・モコの別々のコピーがBを持つ。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/b437142349057321563998f6050c02cb76baaca6/story/lessons/git-clone.k4.yml#L190"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-clone.k4.yml#L190"
     }
    ]
   },
@@ -704,7 +704,7 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：送信・取得・取り込み後の版を各コピーで確認。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/b437142349057321563998f6050c02cb76baaca6/story/lessons/git-remote.k4.yml#L190"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-remote.k4.yml#L190"
     }
    ]
   },
@@ -716,21 +716,21 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：レビューコメントと修正・再レビューの記録。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/b437142349057321563998f6050c02cb76baaca6/story/lessons/git-pr-review.k4.yml#L191"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-pr-review.k4.yml#L191"
     },
     {
      "item": "mext-ii-4-a-2",
      "status": "partial",
      "level": 1,
      "reason": "評価対象：レビューコメントと修正・再レビューの記録。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/b437142349057321563998f6050c02cb76baaca6/story/lessons/git-pr-review.k4.yml#L191"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-pr-review.k4.yml#L191"
     },
     {
      "item": "j17.SE.tools-and-environments.outcome3",
      "status": "partial",
      "level": 2,
      "reason": "共同作業でレビューと再確認を記録する。GitHubの利用権限と相手が必要。構成管理対象の選定は別途確認する。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/b437142349057321563998f6050c02cb76baaca6/story/lessons/git-pr-review.k4.yml#L191"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-pr-review.k4.yml#L191"
     }
    ]
   },
@@ -742,7 +742,7 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：マージ済み、両コピーのmainと作品が一致。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/b437142349057321563998f6050c02cb76baaca6/story/lessons/git-pr-merge.k4.yml#L189"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-pr-merge.k4.yml#L189"
     }
    ]
   },
@@ -754,7 +754,127 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：公開可否を理由付きで判断。実公開は任意。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/b437142349057321563998f6050c02cb76baaca6/story/lessons/git-publish-safely.k4.yml#L191"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-publish-safely.k4.yml#L191"
+    }
+   ]
+  },
+  "git/git-story-tour": {
+   "title": "Git：みんなで紙芝居を作ろう！",
+   "links": [
+    {
+     "item": "j17.MR",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：二つの結末の違いと、変えたい箇所を一つ説明できる。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-story-tour.k4.yml#L180"
+    }
+   ]
+  },
+  "git/git-story-home": {
+   "title": "Git：作品のおうちを作ろう",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 2,
+     "reason": "評価対象：班の所有者、送信先、開始コミット、上演結果を記録した。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-story-home.k4.yml#L180"
+    }
+   ]
+  },
+  "git/git-story-lines": {
+   "title": "Git：セリフを書き替えてみよう",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 2,
+     "reason": "評価対象：乙姫の一言を変え、別のコピーで変更を確認した。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-story-lines.k4.yml#L180"
+    }
+   ]
+  },
+  "git/git-story-assets": {
+   "title": "Git：絵や音を取り替えよう",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 2,
+     "reason": "評価対象：一つの演出変更を別コピーで再現し、不要な変更を戻した。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-story-assets.k4.yml#L181"
+    }
+   ]
+  },
+  "git/git-story-issues": {
+   "title": "Git：誰が何を作る？",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 2,
+     "reason": "評価対象：担当者が引き受けられるIssueと、確認担当・作業順が決まった。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-story-issues.k4.yml#L180"
+    }
+   ]
+  },
+  "git/git-story-ending": {
+   "title": "Git：もう一つの結末を作ろう",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 2,
+     "reason": "評価対象：元の結末を保ったまま、別の結末をブランチに記録した。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-story-ending.k4.yml#L180"
+    }
+   ]
+  },
+  "git/git-story-review": {
+   "title": "Git：友達の作品を見てみよう",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 2,
+     "reason": "評価対象：提案、上演に基づく意見、修正、再確認の記録がそろった。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-story-review.k4.yml#L181"
+    }
+   ]
+  },
+  "git/git-story-conflict": {
+   "title": "Git：二人とも同じセリフを直しちゃった！",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 2,
+     "reason": "評価対象：両案の意図を説明し、統合版で両者が同じ結果を確認した。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-story-conflict.k4.yml#L180"
+    }
+   ]
+  },
+  "git/git-story-checks": {
+   "title": "Git：公開前に自動で点検しよう",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 2,
+     "reason": "評価対象：失敗ログと修正後の成功結果を同じPRで説明できる。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-story-checks.k4.yml#L180"
+    }
+   ]
+  },
+  "git/git-story-publish": {
+   "title": "Git：完成した紙芝居を世界に届けよう",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 2,
+     "reason": "評価対象：公開判断、作品の版、確認結果、次の改善点を記録した。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-story-publish.k4.yml#L180"
     }
    ]
   },
@@ -1310,79 +1430,231 @@
   },
   "kamishibai-authoring/block-include": {
    "title": "第7単元　設定と台本を分ける",
-   "links": []
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 2,
+     "reason": "評価対象：シーン bye を end.k4.yml の台本に分け、昼の台本に取り込む。分ける前と同じ順に、昼、夜、「また明日ね！」まで続くことを確認する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/011cd2d5fbd697ec80c3ef13521adfe871352f7c/story/blocks/include.k4.yml#L122"
+    }
+   ]
   },
   "kamishibai-authoring/block-macro": {
    "title": "第8単元　命令のまとまりを作る",
-   "links": []
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 2,
+     "reason": "評価対象：昼と夜で異なる言葉を渡し、同じ「命令のまとまり」が使われることを確かめる。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/011cd2d5fbd697ec80c3ef13521adfe871352f7c/story/blocks/macro.k4.yml#L101"
+    }
+   ]
   },
   "kamishibai-authoring/block-variable": {
    "title": "第9単元　台本の変数で点を覚える",
-   "links": []
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：発見前と後の点数を、セリフに表示される値で比較する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/011cd2d5fbd697ec80c3ef13521adfe871352f7c/story/blocks/variable.k4.yml#L101"
+    }
+   ]
   },
   "kamishibai-authoring/block-repeat": {
    "title": "第10単元　回数を決めて繰り返す",
-   "links": []
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：繰り返す回数と最後の合計が一致し、合計表示が一回か確かめる。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/011cd2d5fbd697ec80c3ef13521adfe871352f7c/story/blocks/repeat.k4.yml#L96"
+    }
+   ]
   },
   "kamishibai-authoring/block-click": {
    "title": "第11単元　クリックで道を選ぶ",
-   "links": []
+   "links": [
+    {
+     "item": "j17.HCI",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：プラとモコの両方の道を選び、違う途中経過から同じ結末へ進むことを確認する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/011cd2d5fbd697ec80c3ef13521adfe871352f7c/story/blocks/click.k4.yml#L105"
+    }
+   ]
   },
   "kamishibai-authoring/block-pose": {
    "title": "第12単元　ポーズで物語を進める",
-   "links": []
+   "links": [
+    {
+     "item": "j17.HCI",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：手動練習で進行順を確認する。カメラを使う場合は許可を得てカメラ版を試し、未実施なら区別する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/011cd2d5fbd697ec80c3ef13521adfe871352f7c/story/blocks/pose.k4.yml#L110"
+    }
+   ]
   },
   "kamishibai-authoring/block-condition": {
    "title": "第13単元　星の数でセリフを変える",
-   "links": []
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：星の数2と3で異なるセリフになることを確かめる。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/011cd2d5fbd697ec80c3ef13521adfe871352f7c/story/blocks/condition.k4.yml#L91"
+    }
+   ]
   },
   "kamishibai-authoring/block-choice": {
    "title": "第14単元　ボタンで行き先を選ぶ",
-   "links": []
+   "links": [
+    {
+     "item": "j17.HCI",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：二つのボタンを別々に選び、表示名と行き先が対応するか確認する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/011cd2d5fbd697ec80c3ef13521adfe871352f7c/story/blocks/choice.k4.yml#L96"
+    }
+   ]
   },
   "kamishibai-authoring/block-memory": {
    "title": "第15単元　選んだ道を覚えておく",
-   "links": []
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 2,
+     "reason": "評価対象：選んだ道・変数route・結末を対応表にし、共通の夜で記録が残るか確かめる。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/011cd2d5fbd697ec80c3ef13521adfe871352f7c/story/blocks/memory.k4.yml#L91"
+    }
+   ]
   },
   "kamishibai-authoring/block-list": {
    "title": "第16単元　ヒントを順番に読む",
-   "links": []
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 2,
+     "reason": "評価対象：星の一覧に一組追加し、追加分も名前・ヒントの順に読まれるか確認する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/011cd2d5fbd697ec80c3ef13521adfe871352f7c/story/blocks/list.k4.yml#L90"
+    }
+   ]
   },
   "kamishibai-authoring/block-reader": {
    "title": "第17単元　読み終わるまで待つ",
-   "links": []
+   "links": [
+    {
+     "item": "j17.HCI",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：クリック待ちのセリフと時間で進むセリフを比較する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/011cd2d5fbd697ec80c3ef13521adfe871352f7c/story/blocks/reader.k4.yml#L86"
+    }
+   ]
   },
   "kamishibai-authoring/block-move": {
    "title": "第18単元　丘を登って夜にする",
-   "links": []
+   "links": [
+    {
+     "item": "j17.MR",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：丘への移動、暗転、背景切替の順を再生して観察する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/011cd2d5fbd697ec80c3ef13521adfe871352f7c/story/blocks/move.k4.yml#L86"
+    }
+   ]
   },
   "kamishibai-authoring/block-sound": {
    "title": "第19単元　音で星の発見を知らせる",
-   "links": []
+   "links": [
+    {
+     "item": "j17.MR",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：曲と効果音の役割を区別し、効果音が選んだ時点で一度鳴るか確認する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/011cd2d5fbd697ec80c3ef13521adfe871352f7c/story/blocks/sound.k4.yml#L86"
+    }
+   ]
   },
   "kamishibai-authoring/block-sparkle": {
    "title": "第20単元　星をゆっくり点滅させる",
-   "links": []
+   "links": [
+    {
+     "item": "j17.MR",
+     "status": "partial",
+     "level": 2,
+     "reason": "評価対象：点滅の回数または時間を調整し、変化前後を比較する。苦手なら図で予測する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/011cd2d5fbd697ec80c3ef13521adfe871352f7c/story/blocks/sparkle.k4.yml#L85"
+    }
+   ]
   },
   "kamishibai-authoring/block-signal": {
    "title": "第21単元　合図でモコを動かす",
-   "links": []
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 2,
+     "reason": "評価対象：合図を切り替えてジャンプと横移動を比べ、次の場面へ進む時点を確認する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/011cd2d5fbd697ec80c3ef13521adfe871352f7c/story/blocks/signal.k4.yml#L90"
+    }
+   ]
   },
   "kamishibai-authoring/block-faces": {
    "title": "第22単元　表情と重なりを変える",
-   "links": []
+   "links": [
+    {
+     "item": "j17.MR",
+     "status": "partial",
+     "level": 2,
+     "reason": "評価対象：表情と重なり順を変更し、どちらが手前に見えるか確認する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/011cd2d5fbd697ec80c3ef13521adfe871352f7c/story/blocks/faces.k4.yml#L85"
+    }
+   ]
   },
   "kamishibai-authoring/block-ending": {
    "title": "第23単元　表紙とおしまいを作る",
-   "links": []
+   "links": [
+    {
+     "item": "j17.HCI",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：「紙芝居の設定」で決めた題名と最後の一言が表示され、表紙に戻って再開できるか確認する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/011cd2d5fbd697ec80c3ef13521adfe871352f7c/story/blocks/ending.k4.yml#L90"
+    }
+   ]
   },
   "kamishibai-authoring/block-language": {
    "title": "第24単元　日本語と英語で届ける",
-   "links": []
+   "links": [
+    {
+     "item": "j17.HCI",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：日本語・英語をそれぞれ選んで、同じ場面のセリフが切り替わるか確認する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/011cd2d5fbd697ec80c3ef13521adfe871352f7c/story/blocks/language.k4.yml#L86"
+    }
+   ]
   },
   "kamishibai-authoring/block-finale": {
    "title": "第25単元　総合演習　自分だけの紙芝居",
-   "links": []
+   "links": [
+    {
+     "item": "j17.MR",
+     "status": "partial",
+     "level": 2,
+     "reason": "評価対象：別名保存したファイルを開き直し、両方の道で異なる結末とカード、表紙への復帰を確認する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/011cd2d5fbd697ec80c3ef13521adfe871352f7c/story/blocks/finale.k4.yml#L91"
+    }
+   ]
   },
   "pair-programming/pair-programming-roles": {
    "title": "ペアプログラミング：二人で一つの作業",
@@ -2181,5 +2453,147 @@
     }
    ]
   }
- }
+ },
+ "paths": [
+  {
+   "id": "debug-to-refactor",
+   "title": "二重加点を直し、動きを保ったまま整理する",
+   "lessons": [
+    "debugging/debugging-reproduce",
+    "debugging/debugging-find",
+    "debugging/debugging-pause",
+    "debugging/debugging-repair",
+    "debugging/debugging-regression",
+    "debugging/debugging-handoff",
+    "refactoring/refactoring-baseline",
+    "refactoring/refactoring-rename",
+    "refactoring/refactoring-extract",
+    "refactoring/refactoring-duplicate",
+    "refactoring/refactoring-move",
+    "refactoring/refactoring-steps"
+   ]
+  },
+  {
+   "id": "story",
+   "title": "二つの場面で物語を伝える",
+   "lessons": [
+    "intro/chapter_01",
+    "intro/chapter_02",
+    "intro/chapter_03",
+    "kamishibai-authoring/kamishibai-authoring-plan",
+    "kamishibai-authoring/kamishibai-authoring-scene",
+    "kamishibai-authoring/kamishibai-authoring-assets",
+    "kamishibai-authoring/kamishibai-authoring-navigate"
+   ]
+  },
+  {
+   "id": "remix",
+   "title": "作品を借りるときの約束を考える",
+   "lessons": [
+    "remix/remix-source",
+    "remix/remix-permission",
+    "remix/remix-dependencies",
+    "remix/remix-transfer",
+    "remix/remix-adapt",
+    "remix/remix-credit"
+   ]
+  },
+  {
+   "id": "design",
+   "title": "初めて遊ぶ人に伝わる案内に直す",
+   "lessons": [
+    "playtesting/playtesting-question",
+    "playtesting/playtesting-observe",
+    "playtesting/playtesting-ask",
+    "playtesting/playtesting-change",
+    "playtesting/playtesting-again",
+    "playtesting/playtesting-iterate"
+   ]
+  },
+  {
+   "id": "teams",
+   "title": "二人で修正し、根拠を残す",
+   "lessons": [
+    "pair-programming/pair-programming-roles",
+    "pair-programming/pair-programming-goal",
+    "pair-programming/pair-programming-talk-edit",
+    "pair-programming/pair-programming-switch",
+    "pair-programming/pair-programming-disagree",
+    "pair-programming/pair-programming-handoff",
+    "debugging/debugging-reproduce",
+    "debugging/debugging-find",
+    "debugging/debugging-pause",
+    "debugging/debugging-repair",
+    "debugging/debugging-regression",
+    "debugging/debugging-handoff"
+   ]
+  },
+  {
+   "id": "parallel",
+   "title": "並行処理から並列実験へ進む",
+   "lessons": [
+    "events/events-entry",
+    "events/events-message",
+    "events/events-parallel",
+    "parallel/parallel-01",
+    "parallel/parallel-02",
+    "parallel/parallel-03",
+    "parallel/parallel-04",
+    "parallel/parallel-05",
+    "parallel/parallel-06",
+    "parallel/parallel-07",
+    "parallel/parallel-08",
+    "parallel/parallel-09",
+    "parallel/parallel-10",
+    "parallel/parallel-11",
+    "parallel/parallel-12",
+    "parallel/parallel-13",
+    "parallel/parallel-14",
+    "parallel/parallel-15"
+   ]
+  },
+  {
+   "id": "git-local",
+   "title": "Git 前編｜自分の作品の変更を追う",
+   "lessons": [
+    "git/git-repository",
+    "git/git-snapshot",
+    "git/git-diff",
+    "git/git-stage",
+    "git/git-history",
+    "git/git-history-intro",
+    "git/git-recovery",
+    "git/git-branch",
+    "git/git-merge",
+    "git/git-conflict"
+   ]
+  },
+  {
+   "id": "git-remote",
+   "title": "Git 後編｜チームで変更を確認する",
+   "lessons": [
+    "git/git-clone",
+    "git/git-remote",
+    "git/git-pr-review",
+    "git/git-pr-merge",
+    "git/git-publish-safely"
+   ]
+  },
+  {
+   "id": "git-applied",
+   "title": "Git 応用編｜紙芝居を共同で制作し公開を判断する",
+   "lessons": [
+    "git/git-story-tour",
+    "git/git-story-home",
+    "git/git-story-lines",
+    "git/git-story-assets",
+    "git/git-story-issues",
+    "git/git-story-ending",
+    "git/git-story-review",
+    "git/git-story-conflict",
+    "git/git-story-checks",
+    "git/git-story-publish"
+   ]
+  }
+ ]
 }

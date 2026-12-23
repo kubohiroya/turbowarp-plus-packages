@@ -43,31 +43,42 @@ test('updates cannot silently change a reviewed definition or lose a course',()=
 import {joinLessons,renderMap,supplement} from '../scripts/glossary-curriculum.mjs';
 test('join by course and unit ID, keeping unassessed lessons separate',()=>{
   const units=joinLessons(entries);
-  assert.equal(units.length,186);
+  assert.equal(units.length,196);
   assert.equal(new Set(units.map((u:{course:string})=>u.course)).size,15);
   const html:string=renderMap();
-  for(const [status,count] of Object.entries({'対応あり':141,'対応候補':19,'対応未設定':26})){
+  for(const [status,count] of Object.entries({'対応あり':170,'対応未設定':26})){
     assert.equal(html.split('data-status="'+status+'"').length-1,count);
   }
-  assert.equal(html.split('data-match="').length-1,182);
+  assert.equal(html.split('data-match="').length-1,192);
   const glossary=render(entries);
   const keys=new Set([...html.matchAll(/data-key="([^"]+)"/g)].map(m=>m[1]));
-  assert.equal(keys.size,385);
+  assert.equal(keys.size,388);
   assert.deepEqual(keys,new Set([...glossary.matchAll(/glossary-lessons.html\?term=([^"]+)"/g)].map(m=>m[1])));
   for(const key of keys)assert.ok(glossary.includes('id="term-'+key+'"'));
   assert.throws(()=>joinLessons(entries,{}));
 });
 
 test('proposals never replace upstream assessments or count extra prompts as mappings',()=>{
-  const data=JSON.parse(readFileSync(new URL('../glossary/curriculum.json',import.meta.url),'utf8'));
+
   const extra=JSON.parse(readFileSync(new URL('../glossary/supplement.json',import.meta.url),'utf8'));
   const units=joinLessons(entries);
-  const result=supplement(units,data.items,extra);
+  const result=supplement(units,extra);
   assert.equal(result.filter((u:{exercise?:object})=>u.exercise).length,26);
   assert.equal(renderMap().split('追加の問い（提案）').length-1,26);
-  extra['parallel/parallel-01']=extra['kamishibai-authoring/block-include'];
-  assert.throws(()=>supplement(units,data.items,extra),/再確認/);
+  extra['parallel/parallel-01']=extra['intro/chapter_01'];
+  assert.throws(()=>supplement(units,extra),/再確認/);
   delete extra['parallel/parallel-01'];
-  extra['kamishibai-authoring/block-include'].title='changed';
-  assert.throws(()=>supplement(units,data.items,extra));
+  extra['intro/chapter_01'].title='changed';
+  assert.throws(()=>supplement(units,extra));
+});
+
+test('learning paths use the same revision as the published curriculum',()=>{
+  const catalog=JSON.parse(readFileSync(new URL('../glossary/curriculum.json',import.meta.url),'utf8'));
+  const workflow=readFileSync(new URL('../.github/workflows/pages.yml',import.meta.url),'utf8');
+  assert.ok(workflow.includes('ref: '+catalog.revision));
+  assert.equal(catalog.paths.length,9);
+  const html=renderMap();
+  for(const path of catalog.paths){
+    assert.equal(html.split('href="curriculum/#path-'+path.id+'"').length-1,path.lessons.length);
+  }
 });

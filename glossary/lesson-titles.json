@@ -227,6 +227,22 @@
   "number": 13,
   "title": "Git：変更を提案して相談しよう"
  },
+ "git/git-story-issues": {
+  "number": 20,
+  "title": "Git：誰が何を作る？"
+ },
+ "git/git-story-ending": {
+  "number": 21,
+  "title": "Git：もう一つの結末を作ろう"
+ },
+ "git/git-story-review": {
+  "number": 22,
+  "title": "Git：友達の作品を見てみよう"
+ },
+ "git/git-story-publish": {
+  "number": 25,
+  "title": "Git：完成した紙芝居を世界に届けよう"
+ },
  "git/git-snapshot": {
   "number": 2,
   "title": "Git：保存とコミットはどう違う？"
@@ -242,6 +258,10 @@
  "git/git-clone": {
   "number": 11,
   "title": "Git：離れていても同じ作品を作る"
+ },
+ "git/git-story-tour": {
+  "number": 16,
+  "title": "Git：みんなで紙芝居を作ろう！"
  },
  "git/git-history": {
   "number": 5,
@@ -267,6 +287,10 @@
   "number": 8,
   "title": "Git：作品の未来を枝分かれさせよう"
  },
+ "git/git-story-conflict": {
+  "number": 23,
+  "title": "Git：二人とも同じセリフを直しちゃった！"
+ },
  "git/git-diff": {
   "number": 3,
   "title": "Git：何が変わったのかな？"
@@ -282,6 +306,22 @@
  "git/git-pr-merge": {
   "number": 14,
   "title": "Git：完成した変更を取り込もう"
+ },
+ "git/git-story-home": {
+  "number": 17,
+  "title": "Git：作品のおうちを作ろう"
+ },
+ "git/git-story-checks": {
+  "number": 24,
+  "title": "Git：公開前に自動で点検しよう"
+ },
+ "git/git-story-assets": {
+  "number": 19,
+  "title": "Git：絵や音を取り替えよう"
+ },
+ "git/git-story-lines": {
+  "number": 18,
+  "title": "Git：セリフを書き替えてみよう"
  },
  "debugging/debugging-reproduce": {
   "number": 1,
