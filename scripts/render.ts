@@ -274,7 +274,24 @@ td.name .pkg .icon svg { width: 100%; height: 100%; display: block; }
 .path-group-development { border-top: 3px solid var(--runtime-edge); }
 .path-group-creative { border-top: 3px solid var(--ok-fg); }
 .path-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 184px), 1fr)); gap: 8px; padding: 0; margin: 0; list-style: none; }
+.path-lane, .path-track { min-width: 0; }
+.path-lane { display: flex; flex-direction: column; gap: 0; }
+.path-lanes { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.path-lane-label { text-align: center; font-size: 13px; font-weight: 650; color: var(--muted); margin: 0 0 8px; }
+.path-lane .path-cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 144px), 1fr)); }
 .path-track .path-cards { grid-template-columns: minmax(0, 1fr); }
+.path-levels > .path-arrow { font-size: 17px; line-height: 25px; }
+.path-group-entry, .path-group-foundation, .path-group-evaluate, .path-group-publish { border-top: 3px solid var(--accent); }
+.path-lane-creative .path-lane-label { color: var(--ok-fg); }
+.path-lane-creative .path-arrow { color: var(--ok-fg); }
+.path-lanes, .path-tracks { position: relative; }
+@media (min-width: 1001px) {
+  .path-lanes::before, .path-tracks::before { content: ''; position: absolute; top: 0; border-top: 1px solid var(--accent); pointer-events: none; }
+  .path-lanes::before { left: 33%; right: 16.5%; }
+  .path-tracks::before { left: 25%; right: 25%; }
+  .path-lane > .path-arrow, .path-track > .path-arrow { line-height: 30px; }
+}
+
 .path-course { min-width: 0; list-style: none; border: 1px solid var(--border); border-radius: 8px; padding: 10px; background: var(--panel); overflow-wrap: anywhere; scroll-margin-top: 20px; }
 .path-course:target { outline: 2px solid var(--accent); outline-offset: 2px; }
 .path-course-link { display: inline-block; font-weight: 650; font-size: 15px; line-height: 1.4; }
@@ -283,16 +300,22 @@ td.name .pkg .icon svg { width: 100%; height: 100%; display: block; }
 .path-after a { text-decoration: underline; text-underline-offset: 2px; }
 .path-arrow { text-align: center; font-size: 21px; line-height: 29px; color: var(--accent); font-weight: 600; }
 .path-split-label { margin: 12px 0 0; text-align: center; font-size: 13px; font-weight: 650; color: var(--muted); }
-.path-tracks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; }
-.path-track { min-width: 0; }
+.path-tracks { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: start; }
+.path-join { margin: 12px 0 0; text-align: center; font-size: 13px; font-weight: 650; color: var(--muted); }
+.path-join .path-arrow { margin: 2px 0 4px; }
 .path-footer { border-top: 1px solid var(--border); margin-top: 18px; padding-top: 12px; }
 .path-footer a { font-weight: 600; }
 .path-footer small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 4px; }
+@media (max-width: 1000px) {
+  .path-lanes { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .path-lane + .path-lane { border-top: 1px dashed var(--border); padding-top: 12px; }
+  .path-lane > .path-arrow { display: none; }
+}
 @media (max-width: 700px) {
   .course-paths { padding: 14px; }
   .course-paths h2 { font-size: 20px; }
   .path-tracks { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .path-track .path-arrow { display: none; }
+  .path-track > .path-arrow { display: none; }
   .path-tracks { margin-top: 8px; }
   .path-group { padding: 10px; }
 }
@@ -1236,32 +1259,57 @@ function coursePathOverview(data: CoursePathData, packages: DashboardPackage[]):
       ${node.note ? `<small class="path-note">${text(node.note)}</small>` : ''}
     </li>`;
   };
+  const arrow = '<div class="path-arrow" aria-hidden="true">↓</div>';
   const group = (id: string) => {
     const g = data.groups.find(g => g.id === id)!;
+    // Courses in the same group appear in rows ordered by their declared
+    // recommendations. Independent courses share a row; the source graph
+    // and the explicit linked recommendations below each card remain authoritative.
+    const local = new Set(g.courses.map(node => node.id));
+    const levels = new Map<string, number>();
+    const rank = (node: CoursePathNode): number => {
+      const existing = levels.get(node.id);
+      if (existing !== undefined) return existing;
+      const prior = node.after.filter(dep => local.has(dep));
+      const value = prior.length ? 1 + Math.max(...prior.map(dep => rank(nodes.get(dep)!))) : 0;
+      levels.set(node.id, value);
+      return value;
+    };
+    const rows: CoursePathNode[][] = [];
+    for (const node of g.courses) (rows[rank(node)] ??= []).push(node);
     return `<section class="path-group path-group-${id}" data-path-group="${id}" aria-labelledby="path-heading-${id}">
       <h3 id="path-heading-${id}">${text(g.title)}</h3>
       ${g.note ? `<p class="path-group-note">${text(g.note)}</p>` : ''}
-      <ul class="path-cards">${g.courses.map(card).join('')}</ul>
+      <div class="path-levels">${rows.map((row, level) => `<ul class="path-cards" data-path-level="${level}">${row.map(card).join('')}</ul>`).join(arrow)}</div>
     </section>`;
   };
-  const arrow = '<div class="path-arrow" aria-hidden="true">↓</div>';
   return `<section class="course-paths" id="recommended-learning-paths" aria-labelledby="course-path-heading">
     <header class="path-header">
-      <h2 id="course-path-heading">${t('Recommended learning paths', '推奨学習経路')}</h2>
+      <h2 id="course-path-heading">${t(`Recommended learning paths (${nodes.size} courses)`, `${nodes.size}講座の推奨学習経路`)}</h2>
       <a href="#category-courses">${t('All courses', '講座一覧へ')}</a>
     </header>
     <details class="path-details" open><summary>${t('Show / collapse the map', '流れ図を表示・折りたたむ')}</summary>
-    <p>${t('Start with the skills you need, then choose or combine the three routes. The arrows and suggested earlier courses are recommendations, not mandatory prerequisites.',
-      '必要な基礎を学び、目的に合わせて3つの経路を選択・組み合わせます。矢印や「先に学ぶとよい講座」は推奨順であり、必須の履修条件ではありません。')}</p>
+    <p>${t('Start with the introduction, then learn the foundations or begin making a project directly. Combine the routes and return to the foundations whenever needed. Arrows show broad recommendations; each course links to its suggested earlier courses, not mandatory prerequisites.',
+      '入門から基礎を学ぶ経路と、すぐに作品を作る経路に進めます。目的に合わせて併用し、必要な基礎に戻りましょう。矢印は大まかな推奨順です。各講座の「先に学ぶとよい講座」は必須の履修条件ではありません。')}</p>
     ${group('entry')}
-    ${arrow}
-    ${group('foundation')}
-    <div class="path-split-label">${t('Choose or combine routes', '目的に合わせて選択・併用')}</div>
-    <div class="path-tracks">
-      ${['science', 'development', 'creative'].map(id => `<div class="path-track">${arrow}${group(id)}</div>`).join('')}
+    <div class="path-split-label">${t('Two ways to start — choose or combine', '入門から目的に合わせて選択・併用')}</div>
+    <div class="path-lanes">
+      <div class="path-lane path-lane-foundation" data-path-start="intro">
+        ${arrow}
+        <p class="path-lane-label">${t('From introduction: learn program design', '入門から：プログラムの基礎を学ぶ')}</p>
+        ${group('foundation')}
+        <div class="path-split-label">${t('Choose or combine specializations', '専門分野を選択・併用')}</div>
+        <div class="path-tracks">
+          ${['science', 'development'].map(id => `<div class="path-track">${arrow}${group(id)}</div>`).join('')}
+        </div>
+      </div>
+      <div class="path-lane path-lane-creative" data-path-start="intro">
+        ${arrow}
+        <p class="path-lane-label">${t('From introduction: start creating directly', '入門から直接：作品を作り始める')}</p>
+        ${group('creative')}
+      </div>
     </div>
-    <div class="path-split-label">${t('Apply what you learn to a project', '学んだことを自分の作品に活かす')}</div>
-    ${arrow}
+    <div class="path-join">${t('From any route, test a working draft and improve it', 'どの経路でも、作品ができたら試して改善する')}${arrow}</div>
     ${group('evaluate')}
     ${arrow}
     ${group('publish')}
