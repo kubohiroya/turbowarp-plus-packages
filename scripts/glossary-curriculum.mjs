@@ -18,7 +18,10 @@ export function project(data,revision){
   assert.match(revision,/^[a-f0-9]{40}$/);
   const units={},items={};
   const source=new Map(data.items.map(i=>[i.id,i]));
-  for(const {course,id,title} of data.lessons) units[course+'/'+id]={title,links:[]};
+  for(const {course,id,title,transfer} of data.lessons){
+    const unit=units[course+'/'+id]={title,links:[]};
+    if(transfer)unit.transfer=transfer;
+  }
   for(const {lesson,item,reason,level,status,evidence,sha} of data.mappings){
     const it=source.get(item);
     assert.ok(it && units[lesson] && Object.hasOwn(labels,it.standard),item);
@@ -60,25 +63,23 @@ export function joinLessons(entries,occurrences=json('occurrences.json'),catalog
   return [...units.values()].sort((a,b)=>order.indexOf(a.course)-order.indexOf(b.course)||a.number-b.number);
 }
 
-// Keep index-specific proposals separate from the upstream curriculum.
-export function supplement(units,extra=json('supplement.json')){
-  const missing=new Set(units.filter(u=>!u.record?.links.length).map(u=>u.key));
-  assert.deepEqual(new Set(Object.keys(extra)),missing,'対応表の変更に合わせて補足を再確認してください');
-  return units.map(u=>{
-    if(!missing.has(u.key))return u;
-    const row=extra[u.key];
-    const {assessment,evidence,prompt}=row;
-    assert.equal(row.title,u.title,u.key);
-    assert.ok(assessment?.trim() && evidence.startsWith('https://github.com/kubohiroya/turbowarp-plus-guides-'+u.course+'/blob/'));
-    assert.match(evidence.split('/blob/')[1],/^[0-9a-f]{40}\/story\/(?:course\.tsv|(?:blocks\/)?assessment-checks\.json)#L[1-9]\d*$/);
-    assert.ok(prompt?.trim() && !row.item && u.course==='intro' && u.record && !u.record.pending);
-    return {...u,exercise:row};
-  });
+// Reviewed lesson IDs guard against silently losing a task on re-import.
+export function supplement(units,expected=json('supplement.json')){
+  assert.deepEqual(units.filter(u=>u.record?.transfer).map(u=>u.key).sort(),[...expected].sort(),'応用課題の対象を再確認してください');
+  for(const u of units){
+    assert.ok(u.record?.links.length,u.key);
+    const task=u.record.transfer;
+    if(!task)continue;
+    assert.ok(u.course==='intro' && task.task.trim() && task.record.trim(),u.key);
+    assert.ok(u.record.links.some(m=>m.evidence===task.evidence),u.key);
+    assert.match(task.evidence,/^https:\/\/github\.com\/kubohiroya\/turbowarp-plus-guides-intro\/blob\/[a-f0-9]{40}\/story\/transfer-checks\.json#L[1-9]\d*$/);
+  }
+  return units;
 }
 
 function renderUnit(u,items){
   const links=u.record?.links??[];
-  const status=links.length?'対応あり':'対応未設定';
+  const task=u.record.transfer;
   const terms=[...u.terms.values()];
   const criteria=links.map(m=>{
     const it=items[m.item];
@@ -87,16 +88,16 @@ function renderUnit(u,items){
       <p>${esc(it.summary??'')}${it.summary?'<br>':''}${esc(m.reason)}</p>
       <a href="${esc(m.evidence)}">判定に使った教材 ↗</a>　<a href="${esc(it.url)}">${esc(it.locator)} ↗</a></li>`;
   }).join('');
-  const exercise=u.exercise && `<details><summary>対応未設定 · 確認課題と追加の問い</summary>
-    <p><a href="${esc(u.exercise.evidence)}">教材の確認課題 ↗</a>　${esc(u.exercise.assessment)}</p>
-    <p><b>追加の問い（提案）</b>　${esc(u.exercise.prompt)}</p></details>`;
+  const exercise=task?`<p><b>応用課題（練習用コピー）</b>　${esc(task.task)}</p>
+    <p><b>記録すること</b>　${esc(task.record)}</p>
+    <p><a href="${base(u.course)}talk-lessons/#transfer-${esc(u.key.split('/')[1])}">入門講座で課題を開く ↗</a></p>`:'';
   const routes=u.paths.map(p=>`<a data-step="${p.step}" href="curriculum/#path-${p.id}">${esc(p.title)}（${p.step}/${p.total}）</a>`).join(' ／ ');
   const tags=terms.map(t=>`<span class="pair" data-key="${esc(t.key)}" data-name="${esc([t.name,t.kana,...t.aliases].join(' '))}"><a href="glossary.html#term-${esc(t.key)}">${esc(t.name)}</a><a class="speech" aria-label="${esc(t.name)}が登場する会話" href="${esc(t.href)}">会話 ↗</a></span>`).join('');
-  return `<article id="lesson-${u.key.replace('/','--')}" data-course="${u.course}" data-paths="${u.paths.map(p=>p.id).join(' ')}" data-items="${links.flatMap(l=>[l.item,items[l.item].standard]).join(' ')}" data-status="${status}">
+  return `<article id="lesson-${u.key.replace('/','--')}" data-course="${u.course}" data-paths="${u.paths.map(p=>p.id).join(' ')}" data-items="${links.flatMap(l=>[l.item,items[l.item].standard]).join(' ')}" data-status="対応あり" data-transfer="${task?'yes':'no'}">
     <small>${courses[u.course]}　／　第${u.number}単元</small><h3>${esc(u.title.replace(/^第\d+単元\s*/,''))}</h3>
     <div class="tags">${tags}</div>
     ${routes?'<p class="aliases">学習経路　'+routes+'</p>':''}
-    ${exercise||'<details><summary>単元に関連する基準と根拠</summary><ul>'+criteria+'</ul></details>'}
+    <details><summary>${task?'応用課題と関連する基準':'単元に関連する基準と根拠'}</summary>${exercise}<ul>${criteria}</ul></details>
   </article>`;
 }
 export function renderMap(entries=compile()){

@@ -46,10 +46,10 @@ test('join by course and unit ID, keeping unassessed lessons separate',()=>{
   assert.equal(units.length,196);
   assert.equal(new Set(units.map((u:{course:string})=>u.course)).size,15);
   const html:string=renderMap();
-  for(const [status,count] of Object.entries({'対応あり':170,'対応未設定':26})){
+  for(const [status,count] of Object.entries({'対応あり':196})){
     assert.equal(html.split('data-status="'+status+'"').length-1,count);
   }
-  assert.equal(html.split('data-match="').length-1,211);
+  assert.equal(html.split('data-match="').length-1,237);
   const glossary=render(entries);
   const keys=new Set([...html.matchAll(/data-key="([^"]+)"/g)].map(m=>m[1]));
   assert.equal(keys.size,388);
@@ -58,17 +58,16 @@ test('join by course and unit ID, keeping unassessed lessons separate',()=>{
   assert.throws(()=>joinLessons(entries,{}));
 });
 
-test('proposals never replace upstream assessments or count extra prompts as mappings',()=>{
-
-  const extra=JSON.parse(readFileSync(new URL('../glossary/supplement.json',import.meta.url),'utf8'));
+test('intro practice links require a matching lesson and evidence',()=>{
+  const extra=JSON.parse(readFileSync(new URL('../glossary/supplement.json',import.meta.url),'utf8')) as string[];
   const units=joinLessons(entries);
-  const result=supplement(units,extra);
-  assert.equal(result.filter((u:{exercise?:object})=>u.exercise).length,26);
-  assert.equal(renderMap().split('追加の問い（提案）').length-1,26);
-  extra['parallel/parallel-01']=extra['intro/chapter_01'];
-  assert.throws(()=>supplement(units,extra),/再確認/);
-  delete extra['parallel/parallel-01'];
-  extra['intro/chapter_01'].title='changed';
+  const html=renderMap();
+  assert.equal(extra.length,26);
+  assert.equal(html.split('data-transfer="yes"').length-1,26);
+  for(const key of extra)assert.ok(html.includes('guides-intro/talk-lessons/#transfer-'+key.split('/')[1]+'"'));
+  assert.throws(()=>supplement(units,extra.slice(1)),/再確認/);
+  const first=units.find((u:{key:string})=>u.key===extra[0]);
+  first.record.transfer.evidence='https://example.org/';
   assert.throws(()=>supplement(units,extra));
 });
 

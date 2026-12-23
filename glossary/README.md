@@ -31,16 +31,16 @@
 [単元・学習基準から探す](https://kubohiroya.github.io/turbowarp-plus-packages/glossary-lessons.html) はリファクタリングを加えた15講座を対象とします。597項目を432見出しにまとめ、うち102見出しが複数講座に登場します。388見出しが196単元に登場し、残りは機能ガイドから参照できます。パレット、ハットは既存の見出しに別名としてまとめました。
 
 - glossary:refresh は occurrences.json に用語ごとの各単元最初の登場箇所、lesson-titles.json に講座と単元IDに対応する番号・題名も保存します。統合した別名が同じ単元にある場合は講座索引の先の項目を優先します。
-- [対応表の参照版](https://github.com/kubohiroya/turbowarp-plus-curriculum/tree/622ac1be84d458bbecd3c57d115dd39299fbb00e) と公開する教育課程の版を揃えています。170単元に20の基準項目への部分対応192件があります。単元の課題に関する対応であり、用語単位の認定や学習者の達成を示しません。
+- [対応表の参照版](https://github.com/kubohiroya/turbowarp-plus-curriculum/tree/4053185c5b6d085d68d83f4efa45a62c8909cdfb) と公開する教育課程の版を揃えています。196単元に32の基準項目への部分対応237件があります。単元の課題に関する対応であり、用語単位の認定や学習者の達成を示しません。
 - 更新時は curriculum の対象コミットをクリーンな状態でチェックアウトし、テスト後にここで `node scripts/glossary-curriculum.mjs --import ../turbowarp-plus-curriculum` を実行します。curriculum.json の差分・根拠・参照版と上記件数を確認し、`npm run glossary:check` で結合とリンクを検査します。通常は `npm run render` で両ページを生成します。
 
 - 更新時は .github/workflows/pages.yml のカリキュラムの ref も同じ版に合わせてください。学習経路の絞り込みは対応表の単元順を保持します。
 
 ## 学習経路と単元の補足
 
-[Git応用編](https://kubohiroya.github.io/turbowarp-plus-packages/glossary-lessons.html?path=git-applied) を含む9経路を選べます。GitHub Actions、GitHub Pages、YAML は入門講座の固定リンクを維持し、テンプレートを新しい見出しとして追加しました。[入門の追加の問い26単元](https://kubohiroya.github.io/turbowarp-plus-packages/glossary-lessons.html?item=対応未設定) は索引独自の補足です。
+[Git応用編](https://kubohiroya.github.io/turbowarp-plus-packages/glossary-lessons.html?path=git-applied) を含む9経路を選べます。GitHub Actions、GitHub Pages、YAML は入門講座の固定リンクを維持し、テンプレートを新しい見出しとして追加しました。[入門の応用課題26単元](https://kubohiroya.github.io/turbowarp-plus-packages/glossary-lessons.html?item=transfer) は教材と同じ課題文を表示します。
 
 - 並列の第2〜15単元は台本の題名と course.tsv の各行を照合し、教育課程の対応表に移しました。
 - 紙芝居の第7〜25単元はブロック台本と blocks/assessment-checks.json を照合し、処理の構成、読み手の操作、映像・音の表現のうち課題の中心となる分野を選びました。
-- 入門の26単元は assessment-checks.json の操作確認から分野の対応を推定せず、別の作品での適用や判断の理由を確かめる問いを提案しています。採点や達成判定には使いません。
-- supplement.json に講座と単元のID、題名、固定版の課題と行番号、追加の問いを記録します。参照版に対応が追加されたときは重複分を照合して補足から削除します。対象集合や題名のずれは生成時に検出します。教材の更新時には参照先の課題文と単元内容を再確認します。
+- 入門の26単元は、練習用コピーでの応用課題とその記録を実施する場合に限り、J17-CSの分野に部分対応します。基本操作の確認だけで個別の到達目標を達成したとはみなしません。
+- 入門の story/transfer-checks.json を正本とし、教育課程の transfer から課題・記録項目・根拠を取り込みます。supplement.json は照合用の単元ID一覧です。更新時は課題の追加・削除を確認し、対象と出典を照合します。旧「対応未設定」のブックマークは同じ26単元に案内します。
