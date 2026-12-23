@@ -403,6 +403,14 @@ categories:
       - turbowarp-uuid
 
   # Includes: the published Pura and Moko courses opened in Plus Editor.
+  - id: education
+    title: Curriculum
+    titleJa: 授業と教材
+    description: Learning paths and curriculum alignment.
+    descriptionJa: 学校段階別の学習経路と学習基準の対応。
+    packages:
+      - turbowarp-plus-curriculum
+
   - id: courses
     title: Tutorial Works
     titleJa: 講座作品
@@ -501,6 +509,16 @@ categories:
 # repository's package.json (`turbowarpPlus.testOnlyDependencies`); declaring
 # it here avoids a commit that would itself become a reason to publish.
 overrides:
+  turbowarp-plus-curriculum:
+    application: true
+    npm: false
+    label: プラとモコの情報科学
+    description: Learning paths and curriculum alignment for teachers.
+    descriptionJa: 学習経路、学習指導要領・J17-CS対応表、実習と評価課題。
+    pagesUrl: https://kubohiroya.github.io/turbowarp-plus-packages/curriculum/
+    npmReason:
+      en: This guide is a static site.
+      ja: 教員・学習者向けの静的サイトです。
   turbowarp-plus-guides-intro:
     label: Plus Editor紹介
     description: Explore the Plus Editor in 56 short interactive chapters.

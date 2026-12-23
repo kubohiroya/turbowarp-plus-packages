@@ -1923,6 +1923,7 @@ ${packages.map((pkg) => row(pkg, thumbs.get(pkg.repo), editorUrl)).join('\n')}
     return `<nav class="page-nav" aria-label="Dashboard / ダッシュボード">
   ${link('index', 'package', t('Dashboard', 'ダッシュボード'))}
   ${workPages.map(page => link(page.id, page.icon, t(esc(page.title), esc(page.titleJa)), page.packages)).join('\n')}
+  ${courses ? link('curriculum/index', 'courses', t('Learning paths (JA)', '学習経路・教育課程')) : ''}
   ${courses ? link('glossary', 'courses', t('Course glossary (JA)', '統合用語索引')) : ''}
 </nav>`;
   };

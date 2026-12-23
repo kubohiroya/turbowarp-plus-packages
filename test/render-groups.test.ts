@@ -59,7 +59,7 @@ test('dashboard separates runnable extensions, support and forks without losing 
     for (const [file, page] of [['index', html], ['kamishibai-works', stories], ['courses', courses]]) {
       const nav = page.match(/<nav class="page-nav"[\s\S]*?<\/nav>/)![0];
       assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(([, href]) => href),
-        ['index.html', 'kamishibai-works.html', 'courses.html', 'glossary.html']);
+        ['index.html', 'kamishibai-works.html', 'courses.html', 'curriculum/index.html', 'glossary.html']);
       assert.ok(nav.includes(`href="${file}.html" aria-current="page"`));
       assert.equal(nav.match(/aria-current="page"/g)?.length, 1);
       assert.match(page, /<input id="q" type="search"/);
@@ -73,7 +73,8 @@ test('dashboard separates runnable extensions, support and forks without losing 
     assert.ok(repos('use').includes('teachable-machine-training'));
     assert.ok(repos('extensions').includes('turbowarp-teachable-machine'));
     assert.equal(repos('extensions').length, 42);
-    assert.equal(repos('infrastructure').length, 14);
+    assert.equal(repos('infrastructure').length, 15);
+    assert.ok(repos('infrastructure').includes('turbowarp-plus-curriculum'));
     assert.equal(repos('forks').length, 5);
     for (const repo of ['turbowarp-title-menu', 'turbowarp-runtime-expression', 'turbowarp-named-data',
       'turbowarp-named-functions', 'turbowarp-jotai-adapter', 'turbowarp-react-islands', 'turbowarp-diagnostic-overlay']) {

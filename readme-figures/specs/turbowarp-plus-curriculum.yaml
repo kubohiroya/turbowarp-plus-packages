@@ -1,0 +1,19 @@
+kind: concept
+alt:
+  en: Curriculum maps standards to lessons and assessment tasks.
+  ja: 学習基準から単元と評価課題を探す仕組み
+concept:
+  tagline:
+    en: Find lessons and classroom tasks for each learning objective.
+    ja: 到達目標に合う実習と評価課題を探せます。
+  leftLabel: { en: Sources, ja: 資料 }
+  left:
+    - { en: MEXT and J17-CS, ja: 学習指導要領とJ17-CS }
+    - { en: Course scripts, ja: 講座の台本 }
+  core:
+    - { en: Match lessons and outcomes, ja: 教材と目標を照合 }
+    - { en: Check evidence, ja: 評価根拠を確認 }
+  rightLabel: { en: Guides, ja: 授業資料 }
+  right:
+    - { en: Learning paths, ja: 学習経路 }
+    - { en: Coverage gaps, ja: 未整備の項目 }

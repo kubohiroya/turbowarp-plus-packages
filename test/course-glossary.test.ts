@@ -46,7 +46,7 @@ test('join by course and unit ID, keeping unassessed lessons separate',()=>{
   assert.equal(units.length,186);
   assert.equal(new Set(units.map((u:{course:string})=>u.course)).size,15);
   const html:string=renderMap();
-  for(const [status,count] of Object.entries({'対応あり':127,'対応候補':33,'対応未設定':26})){
+  for(const [status,count] of Object.entries({'対応あり':141,'対応候補':19,'対応未設定':26})){
     assert.equal(html.split('data-status="'+status+'"').length-1,count);
   }
   assert.equal(html.split('data-match="').length-1,182);
@@ -65,9 +65,9 @@ test('proposals never replace upstream assessments or count extra prompts as map
   const result=supplement(units,data.items,extra);
   assert.equal(result.filter((u:{exercise?:object})=>u.exercise).length,26);
   assert.equal(renderMap().split('追加の問い（提案）').length-1,26);
-  extra['parallel/parallel-01']=extra['parallel/parallel-02'];
+  extra['parallel/parallel-01']=extra['kamishibai-authoring/block-include'];
   assert.throws(()=>supplement(units,data.items,extra),/再確認/);
   delete extra['parallel/parallel-01'];
-  extra['parallel/parallel-02'].title='changed';
+  extra['kamishibai-authoring/block-include'].title='changed';
   assert.throws(()=>supplement(units,data.items,extra));
 });
