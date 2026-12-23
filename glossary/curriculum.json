@@ -1,6 +1,203 @@
 {
- "revision": "b5dfa64663adc6b19d05220fc2e9d5b5859f1630",
+ "revision": "d816cdfbeadfa09fdc6e03c4fa8fa89d495b7329",
  "items": {
+  "j17.SDF.algorithms-and-design.outcome4": {
+   "standard": "j17",
+   "title": "Algorithms and Design / 到達目標 4",
+   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=109",
+   "kind": "outcome",
+   "locator": "BOK p.109 SDF/Algorithms and Design outcome 4"
+  },
+  "j17.SDF.algorithms-and-design.outcome5": {
+   "standard": "j17",
+   "title": "Algorithms and Design / 到達目標 5",
+   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=109",
+   "kind": "outcome",
+   "locator": "BOK p.109 SDF/Algorithms and Design outcome 5"
+  },
+  "j17.SDF.algorithms-and-design.outcome7": {
+   "standard": "j17",
+   "title": "Algorithms and Design / 到達目標 7",
+   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=109",
+   "kind": "outcome",
+   "locator": "BOK p.109 SDF/Algorithms and Design outcome 7"
+  },
+  "j17.SDF.algorithms-and-design.outcome8": {
+   "standard": "j17",
+   "title": "Algorithms and Design / 到達目標 8",
+   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=109",
+   "kind": "outcome",
+   "locator": "BOK p.109 SDF/Algorithms and Design outcome 8"
+  },
+  "j17.SDF.algorithms-and-design.outcome9": {
+   "standard": "j17",
+   "title": "Algorithms and Design / 到達目標 9",
+   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=109",
+   "kind": "outcome",
+   "locator": "BOK p.109 SDF/Algorithms and Design outcome 9"
+  },
+  "j17.SDF.fundamental-programming-concepts.outcome8": {
+   "standard": "j17",
+   "title": "Fundamental Programming Concepts / 到達目標 8",
+   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=110",
+   "kind": "outcome",
+   "locator": "BOK p.110 SDF/Fundamental Programming Concepts outcome 8"
+  },
+  "j17.SDF.fundamental-programming-concepts.outcome9": {
+   "standard": "j17",
+   "title": "Fundamental Programming Concepts / 到達目標 9",
+   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=110",
+   "kind": "outcome",
+   "locator": "BOK p.110 SDF/Fundamental Programming Concepts outcome 9"
+  },
+  "j17.SDF.fundamental-data-structures.outcome1": {
+   "standard": "j17",
+   "title": "Fundamental Data Structures / 到達目標 1",
+   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=111",
+   "kind": "outcome",
+   "locator": "BOK p.111 SDF/Fundamental Data Structures outcome 1"
+  },
+  "j17.SDF.fundamental-data-structures.outcome2": {
+   "standard": "j17",
+   "title": "Fundamental Data Structures / 到達目標 2",
+   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=111",
+   "kind": "outcome",
+   "locator": "BOK p.111 SDF/Fundamental Data Structures outcome 2"
+  },
+  "j17.SDF.fundamental-data-structures.outcome5": {
+   "standard": "j17",
+   "title": "Fundamental Data Structures / 到達目標 5",
+   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=111",
+   "kind": "outcome",
+   "locator": "BOK p.111 SDF/Fundamental Data Structures outcome 5"
+  },
+  "j17.SDF.development-methods.outcome1": {
+   "standard": "j17",
+   "title": "Development Methods / 到達目標 1",
+   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=111",
+   "kind": "outcome",
+   "locator": "BOK p.111 SDF/Development Methods outcome 1"
+  },
+  "j17.SDF.development-methods.outcome9": {
+   "standard": "j17",
+   "title": "Development Methods / 到達目標 9",
+   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=112",
+   "kind": "outcome",
+   "locator": "BOK p.112 SDF/Development Methods outcome 9"
+  },
+  "j17.SE.software-project-management.outcome5": {
+   "standard": "j17",
+   "title": "Software Project Management / 到達目標 5",
+   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=117",
+   "kind": "outcome",
+   "locator": "BOK p.117 SE/Software Project Management outcome 5"
+  },
+  "j17.SE.software-project-management.outcome17": {
+   "standard": "j17",
+   "title": "Software Project Management / 到達目標 17",
+   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=117",
+   "kind": "outcome",
+   "locator": "BOK p.117 SE/Software Project Management outcome 17"
+  },
+  "j17.SE.tools-and-environments.outcome2": {
+   "standard": "j17",
+   "title": "Tools and Environments / 到達目標 2",
+   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=118",
+   "kind": "outcome",
+   "locator": "BOK p.118 SE/Tools and Environments outcome 2"
+  },
+  "j17.SE.tools-and-environments.outcome3": {
+   "standard": "j17",
+   "title": "Tools and Environments / 到達目標 3",
+   "summary": "小規模なチームで管理対象を特定し、ソースの版管理ツールを使う。",
+   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=118",
+   "kind": "outcome",
+   "locator": "BOK p.118 SE/Tools and Environments outcome 3"
+  },
+  "j17.SE.tools-and-environments.outcome4": {
+   "standard": "j17",
+   "title": "Tools and Environments / 到達目標 4",
+   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=118",
+   "kind": "outcome",
+   "locator": "BOK p.118 SE/Tools and Environments outcome 4"
+  },
+  "j17.SE.tools-and-environments.outcome6": {
+   "standard": "j17",
+   "title": "Tools and Environments / 到達目標 6",
+   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=118",
+   "kind": "outcome",
+   "locator": "BOK p.118 SE/Tools and Environments outcome 6"
+  },
+  "j17.SE.requirements-engineering.outcome3": {
+   "standard": "j17",
+   "title": "Requirements Engineering / 到達目標 3",
+   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=119",
+   "kind": "outcome",
+   "locator": "BOK p.119 SE/Requirements Engineering outcome 3"
+  },
+  "j17.SE.software-design.outcome22": {
+   "standard": "j17",
+   "title": "Software Design / 到達目標 22",
+   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=121",
+   "kind": "outcome",
+   "locator": "BOK p.121 SE/Software Design outcome 22"
+  },
+  "j17.SE.software-construction.outcome7": {
+   "standard": "j17",
+   "title": "Software Construction / 到達目標 7",
+   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=122",
+   "kind": "outcome",
+   "locator": "BOK p.122 SE/Software Construction outcome 7"
+  },
+  "j17.SE.software-verification-and-validation.outcome2": {
+   "standard": "j17",
+   "title": "Software Verification and Validation / 到達目標 2",
+   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=123",
+   "kind": "outcome",
+   "locator": "BOK p.123 SE/Software Verification and Validation outcome 2"
+  },
+  "j17.SE.software-verification-and-validation.outcome4": {
+   "standard": "j17",
+   "title": "Software Verification and Validation / 到達目標 4",
+   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=123",
+   "kind": "outcome",
+   "locator": "BOK p.123 SE/Software Verification and Validation outcome 4"
+  },
+  "j17.SE.software-verification-and-validation.outcome7": {
+   "standard": "j17",
+   "title": "Software Verification and Validation / 到達目標 7",
+   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=123",
+   "kind": "outcome",
+   "locator": "BOK p.123 SE/Software Verification and Validation outcome 7"
+  },
+  "j17.SE.software-verification-and-validation.outcome11": {
+   "standard": "j17",
+   "title": "Software Verification and Validation / 到達目標 11",
+   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=124",
+   "kind": "outcome",
+   "locator": "BOK p.124 SE/Software Verification and Validation outcome 11"
+  },
+  "j17.SE.software-verification-and-validation.outcome17": {
+   "standard": "j17",
+   "title": "Software Verification and Validation / 到達目標 17",
+   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=124",
+   "kind": "outcome",
+   "locator": "BOK p.124 SE/Software Verification and Validation outcome 17"
+  },
+  "j17.SE.software-evolution.outcome3": {
+   "standard": "j17",
+   "title": "Software Evolution / 到達目標 3",
+   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=124",
+   "kind": "outcome",
+   "locator": "BOK p.124 SE/Software Evolution outcome 3"
+  },
+  "j17.SE.software-evolution.outcome5": {
+   "standard": "j17",
+   "title": "Software Evolution / 到達目標 5",
+   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=124",
+   "kind": "outcome",
+   "locator": "BOK p.124 SE/Software Evolution outcome 5"
+  },
   "mext-i-3-a-2": {
    "standard": "mext-i",
    "title": "アルゴリズムの実装",
@@ -291,13 +488,157 @@
    "kind": "outcome",
    "locator": "BOK p.32 HCI/Foundations outcome 5"
   },
-  "j17.SE.tools-and-environments.outcome3": {
-   "standard": "j17",
-   "title": "Tools and Environments / 到達目標 3",
-   "summary": "小規模なチームで管理対象を特定し、ソースの版管理ツールを使う。",
-   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=118",
-   "kind": "outcome",
-   "locator": "BOK p.118 SE/Tools and Environments outcome 3"
+  "mext-jhs-d-1-i": {
+   "standard": "mext-jhs-d",
+   "title": "技術に込めた工夫",
+   "summary": "利用者の要求、安全性、費用、環境負荷を踏まえ、身近な技術の設計上の工夫を読み取る。",
+   "url": "https://www.mext.go.jp/content/20230120-mxt_kyoiku02-100002604_02.pdf#page=136",
+   "kind": "thinking-judgement-expression",
+   "locator": "第2章 第8節 第2 技術分野 2 D(1)イ p.134"
+  },
+  "mext-jhs-d-4-i": {
+   "standard": "mext-jhs-d",
+   "title": "選択と応用",
+   "summary": "技術を評価し、採用と運用の条件、別の用途への応用や新しい改良案を検討する。",
+   "url": "https://www.mext.go.jp/content/20230120-mxt_kyoiku02-100002604_02.pdf#page=137",
+   "kind": "thinking-judgement-expression",
+   "locator": "第2章 第8節 第2 技術分野 2 D(4)イ p.135"
+  },
+  "mext-i-1-a-1": {
+   "standard": "mext-i",
+   "title": "問題解決の方法",
+   "summary": "情報や媒体の特徴を生かし、問題を見つけて解決に取り組む。",
+   "url": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=192",
+   "kind": "knowledge-skills",
+   "locator": "第2章 第10節 第2款 第1 2(1)ア(ア) p.190"
+  },
+  "mext-i-1-i-1": {
+   "standard": "mext-i",
+   "title": "方法の選択",
+   "summary": "目的や制約を踏まえて、問題の発見と解決に役立つ技術の使い方を考える。",
+   "url": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=192",
+   "kind": "thinking-judgement-expression",
+   "locator": "第2章 第10節 第2款 第1 2(1)イ(ア) p.190"
+  },
+  "mext-i-1-i-2": {
+   "standard": "mext-i",
+   "title": "ルールの背景",
+   "summary": "情報の性質や流通の仕組みから、法制度やマナー、個人の責任とモラルの意味を考察する。",
+   "url": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=192",
+   "kind": "thinking-judgement-expression",
+   "locator": "第2章 第10節 第2款 第1 2(1)イ(イ) p.190"
+  },
+  "mext-i-2-a-2": {
+   "standard": "mext-i",
+   "title": "情報デザインの役割",
+   "summary": "人の理解や行動、社会の中でデザインが果たす役割を説明する。",
+   "url": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=193",
+   "kind": "knowledge-skills",
+   "locator": "第2章 第10節 第2款 第1 2(2)ア(イ) p.191"
+  },
+  "mext-i-2-a-3": {
+   "standard": "mext-i",
+   "title": "表現の技法",
+   "summary": "伝わりやすくするためのデザインの考え方を理解し、具体的な表現に使う。",
+   "url": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=193",
+   "kind": "knowledge-skills",
+   "locator": "第2章 第10節 第2款 第1 2(2)ア(ウ) p.191"
+  },
+  "mext-i-2-i-1": {
+   "standard": "mext-i",
+   "title": "伝達手段の選択",
+   "summary": "媒体と手段の関係を分析して用途に合う組み合わせを選ぶ。",
+   "url": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=193",
+   "kind": "thinking-judgement-expression",
+   "locator": "第2章 第10節 第2款 第1 2(2)イ(ア) p.191"
+  },
+  "mext-i-2-i-2": {
+   "standard": "mext-i",
+   "title": "目的に沿う設計",
+   "summary": "誰に何を伝えるかを明らかにし、効果を見込める設計を考える。",
+   "url": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=193",
+   "kind": "thinking-judgement-expression",
+   "locator": "第2章 第10節 第2款 第1 2(2)イ(イ) p.191"
+  },
+  "mext-i-3-i-1": {
+   "standard": "mext-i",
+   "title": "情報の性質と処理能力",
+   "summary": "扱う情報の特徴と計算機の能力がどう関係するかを考える。",
+   "url": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=193",
+   "kind": "thinking-judgement-expression",
+   "locator": "第2章 第10節 第2款 第1 2(3)イ(ア) p.191"
+  },
+  "mext-ii-1-a-2": {
+   "standard": "mext-ii",
+   "title": "交流の多様化",
+   "summary": "技術の進歩が人のやりとりにどのような選択肢を加えたか説明する。",
+   "url": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=195",
+   "kind": "knowledge",
+   "locator": "第2章 第10節 第2款 第2 2(1)ア(イ) p.193"
+  },
+  "mext-ii-1-a-3": {
+   "standard": "mext-ii",
+   "title": "知的活動への影響",
+   "summary": "情報技術が思考や創作などに与えた影響を説明する。",
+   "url": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=195",
+   "kind": "knowledge",
+   "locator": "第2章 第10節 第2款 第2 2(1)ア(ウ) p.193"
+  },
+  "mext-ii-2-a-1": {
+   "standard": "mext-ii",
+   "title": "伝達形式と媒体",
+   "summary": "人のやりとりの形態により、適した媒体が異なる理由を説明する。",
+   "url": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=195",
+   "kind": "knowledge-skills",
+   "locator": "第2章 第10節 第2款 第2 2(2)ア(ア) p.193"
+  },
+  "mext-ii-2-a-2": {
+   "standard": "mext-ii",
+   "title": "複合メディアの制作",
+   "summary": "文字、音、静止画、映像などを組み合わせて作品を作る。",
+   "url": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=195",
+   "kind": "knowledge-skills",
+   "locator": "第2章 第10節 第2款 第2 2(2)ア(イ) p.193"
+  },
+  "mext-ii-2-a-3": {
+   "standard": "mext-ii",
+   "title": "発信方法",
+   "summary": "多様な配信方法の特性と効果的な使い方を説明する。",
+   "url": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=195",
+   "kind": "knowledge-skills",
+   "locator": "第2章 第10節 第2款 第2 2(2)ア(ウ) p.193"
+  },
+  "mext-ii-2-i-1": {
+   "standard": "mext-ii",
+   "title": "要求分析と媒体選択",
+   "summary": "目的や場面に合う伝達形式を考え、必要な素材と組み合わせを選ぶ。",
+   "url": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=195",
+   "kind": "thinking-judgement-expression",
+   "locator": "第2章 第10節 第2款 第2 2(2)イ(ア) p.193"
+  },
+  "mext-ii-2-i-2": {
+   "standard": "mext-ii",
+   "title": "制作物の改善",
+   "summary": "情報デザインを意識して制作し、作品を評価して改善する。",
+   "url": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=195",
+   "kind": "thinking-judgement-expression",
+   "locator": "第2章 第10節 第2款 第2 2(2)イ(イ) p.193"
+  },
+  "mext-ii-2-i-3": {
+   "standard": "mext-ii",
+   "title": "発信の影響と改善",
+   "summary": "社会に及ぼす影響と効果を検討し、作品と発信方法を見直す。",
+   "url": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=195",
+   "kind": "thinking-judgement-expression",
+   "locator": "第2章 第10節 第2款 第2 2(2)イ(ウ) p.193"
+  },
+  "mext-ii-4-i-2": {
+   "standard": "mext-ii",
+   "title": "機能分割と統合",
+   "summary": "開発効率や運用を考慮して機能を分け、作ったものを統合できるよう設計する。",
+   "url": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=196",
+   "kind": "thinking-judgement-expression",
+   "locator": "第2章 第10節 第2款 第2 2(4)イ(イ) p.194"
   }
  },
  "units": {
@@ -389,6 +730,13 @@
   "algorithms/arrays": {
    "title": "配列とリスト",
    "links": [
+    {
+     "item": "j17.SDF.fundamental-data-structures.outcome1",
+     "status": "partial",
+     "level": 2,
+     "reason": "添字指定と削除で配列の変化を確認する。他の組込み構造も比較する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/arrays.k4.yml#L254"
+    },
     {
      "item": "j17.AL",
      "status": "partial",
@@ -522,6 +870,13 @@
    "title": "スタック：最後に入れたものから",
    "links": [
     {
+     "item": "j17.SDF.fundamental-data-structures.outcome2",
+     "status": "partial",
+     "level": 2,
+     "reason": "容量と取出し順を試す。優先キュー・集合・写像の利用例を補う。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/stack.k4.yml#L254"
+    },
+    {
      "item": "j17.AL",
      "status": "partial",
      "level": 1,
@@ -548,6 +903,20 @@
    "title": "キュー：先に来たものから",
    "links": [
     {
+     "item": "j17.SDF.algorithms-and-design.outcome9",
+     "status": "partial",
+     "level": 2,
+     "reason": "満杯と取出し順を操作で確認する。抽象状態と操作の仕様を記述する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/queue.k4.yml#L254"
+    },
+    {
+     "item": "j17.SDF.fundamental-data-structures.outcome2",
+     "status": "partial",
+     "level": 2,
+     "reason": "満杯時の拒否と取出しを試す。問題別に構造を選択する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/queue.k4.yml#L254"
+    },
+    {
      "item": "j17.AL",
      "status": "partial",
      "level": 1,
@@ -573,6 +942,13 @@
   "algorithms/linked-list": {
    "title": "連結リスト：順序はつなぎ方で",
    "links": [
+    {
+     "item": "j17.SDF.fundamental-data-structures.outcome5",
+     "status": "partial",
+     "level": 2,
+     "reason": "次の位置を書き換え到達順を検査する。添字による直接参照と比較する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/linked-list.k4.yml#L254"
+    },
     {
      "item": "j17.AL",
      "status": "partial",
@@ -666,6 +1042,27 @@
    "title": "再帰：小さな問題に分ける",
    "links": [
     {
+     "item": "j17.SDF.algorithms-and-design.outcome5",
+     "status": "partial",
+     "level": 2,
+     "reason": "階乗の入力を変えて結果を検査する。再帰手続きを自作する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/recursion.k4.yml#L254"
+    },
+    {
+     "item": "j17.SDF.fundamental-programming-concepts.outcome8",
+     "status": "partial",
+     "level": 2,
+     "reason": "階乗の呼出しと復帰を入力別に追う。別の再帰例で仕組みを説明する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/recursion.k4.yml#L254"
+    },
+    {
+     "item": "j17.SDF.fundamental-programming-concepts.outcome9",
+     "status": "partial",
+     "level": 2,
+     "reason": "入力ゼロと正数の挙動を比較する。基底と再帰部分をコード上で説明する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/recursion.k4.yml#L254"
+    },
+    {
      "item": "j17.AL",
      "status": "partial",
      "level": 1,
@@ -758,6 +1155,13 @@
    "title": "より効率的な整列：マージソート",
    "links": [
     {
+     "item": "j17.SDF.algorithms-and-design.outcome7",
+     "status": "partial",
+     "level": 2,
+     "reason": "奇数個でもマージソートが動くか検査する。分割と統合を自分で実装する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/merge-sort.k4.yml#L254"
+    },
+    {
      "item": "j17.AL",
      "status": "partial",
      "level": 1,
@@ -810,6 +1214,13 @@
      "level": 1,
      "reason": "完成例の予想・変更・説明：入力規模別に回数を比較し、時間との違い、前提条件と最悪・個別入力を説明する。 独力実装・一般的な証明・達成水準の評価は別課題。",
      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/complexity.k4.yml#L254"
+    },
+    {
+     "item": "mext-i-3-i-1",
+     "status": "partial",
+     "level": 1,
+     "reason": "入力規模と処理回数の関係を調べ時間との違いを説明する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/complexity.k4.yml#L254"
     }
    ]
   },
@@ -841,6 +1252,20 @@
    "title": "デバッグ・テスト：止めて通り道を見る",
    "links": [
     {
+     "item": "j17.SDF.development-methods.outcome1",
+     "status": "partial",
+     "level": 2,
+     "reason": "二つの処理の前後で得点を記録する。入力から終了までの実行過程をまとめる。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-debugging/blob/72fa85ce6f92ddba52f0910a1c555cf7d8c1c602/story/lessons/debugging-pause.k4.yml#L106"
+    },
+    {
+     "item": "j17.SDF.development-methods.outcome9",
+     "status": "partial",
+     "level": 2,
+     "reason": "デバッガーで実行を止めて変数を調べる。自作プログラムで実行から修正まで行う。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-debugging/blob/72fa85ce6f92ddba52f0910a1c555cf7d8c1c602/story/lessons/debugging-pause.k4.yml#L106"
+    },
+    {
      "item": "j17.SDF",
      "status": "partial",
      "level": 2,
@@ -867,6 +1292,13 @@
    "title": "デバッグ・テスト：一か所だけ直す",
    "links": [
     {
+     "item": "j17.SDF.algorithms-and-design.outcome4",
+     "status": "partial",
+     "level": 2,
+     "reason": "加点処理を修正して結果を確かめる。手順全体を自分で実装する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-debugging/blob/72fa85ce6f92ddba52f0910a1c555cf7d8c1c602/story/lessons/debugging-repair.k4.yml#L106"
+    },
+    {
      "item": "j17.SDF",
      "status": "partial",
      "level": 2,
@@ -892,6 +1324,20 @@
   "debugging/debugging-regression": {
    "title": "デバッグ・テスト：テストで約束を残す",
    "links": [
+    {
+     "item": "j17.SE.software-verification-and-validation.outcome7",
+     "status": "partial",
+     "level": 2,
+     "reason": "修正前後に同じ自動判定を再実行する。回帰対象を自分で選んで自動化する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-debugging/blob/72fa85ce6f92ddba52f0910a1c555cf7d8c1c602/story/lessons/debugging-regression.k4.yml#L106"
+    },
+    {
+     "item": "j17.SE.software-evolution.outcome5",
+     "status": "partial",
+     "level": 2,
+     "reason": "修正時に既存動作を再確認する。公開と切戻しを含む判断を記録する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-debugging/blob/72fa85ce6f92ddba52f0910a1c555cf7d8c1c602/story/lessons/debugging-regression.k4.yml#L106"
+    },
     {
      "item": "j17.SDF",
      "status": "partial",
@@ -936,6 +1382,34 @@
      "level": 1,
      "reason": "評価対象：想定する受け手の機器・入力方法・利用環境を明記して、最初の入口を一つ選ぶ。",
      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e/story/lessons/distribution-audience.k4.yml#L108"
+    },
+    {
+     "item": "mext-jhs-d-1-i",
+     "status": "partial",
+     "level": 1,
+     "reason": "受け手と端末の制約を調べて入口を決める。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e/story/lessons/distribution-audience.k4.yml#L108"
+    },
+    {
+     "item": "mext-i-1-i-1",
+     "status": "partial",
+     "level": 1,
+     "reason": "端末と入力方法を把握して、目的に応じた配布方法を検討する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e/story/lessons/distribution-audience.k4.yml#L108"
+    },
+    {
+     "item": "mext-ii-2-a-1",
+     "status": "partial",
+     "level": 1,
+     "reason": "受け手の機器と操作に合わせて入口を選ぶ。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e/story/lessons/distribution-audience.k4.yml#L108"
+    },
+    {
+     "item": "mext-ii-2-i-1",
+     "status": "partial",
+     "level": 1,
+     "reason": "対象と利用条件によって提供形式を選ぶ。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e/story/lessons/distribution-audience.k4.yml#L108"
     }
    ]
   },
@@ -947,6 +1421,20 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：編集用SB3と実行用の形式を使い分け、出力物を開いて星5個の表示を確認する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e/story/lessons/distribution-format.k4.yml#L107"
+    },
+    {
+     "item": "mext-i-2-i-1",
+     "status": "partial",
+     "level": 2,
+     "reason": "再編集と再生の用途に応じて配布形式を選び出力を試す。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e/story/lessons/distribution-format.k4.yml#L107"
+    },
+    {
+     "item": "mext-ii-2-a-3",
+     "status": "partial",
+     "level": 2,
+     "reason": "編集版と実行用の違いを確かめる。",
      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e/story/lessons/distribution-format.k4.yml#L107"
     }
    ]
@@ -972,6 +1460,13 @@
      "level": 1,
      "reason": "評価対象：初めて使う人が最初の成功まで進める手順と終了方法を短く書く。",
      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e/story/lessons/distribution-instructions.k4.yml#L111"
+    },
+    {
+     "item": "mext-i-2-i-2",
+     "status": "partial",
+     "level": 2,
+     "reason": "初めて使う相手のために初回の成功までの案内を設計する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e/story/lessons/distribution-instructions.k4.yml#L111"
     }
    ]
   },
@@ -995,6 +1490,20 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：発表時の質問・観察・次の改善案を分け、次に変える一つを選ぶ。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e/story/lessons/distribution-showcase.k4.yml#L108"
+    },
+    {
+     "item": "mext-jhs-d-4-i",
+     "status": "partial",
+     "level": 2,
+     "reason": "配布した作品への質問と観察を区別して改良を提案する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e/story/lessons/distribution-showcase.k4.yml#L108"
+    },
+    {
+     "item": "mext-ii-2-i-3",
+     "status": "partial",
+     "level": 2,
+     "reason": "発表時の反応を受けて配布版と説明の変更を決める。",
      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e/story/lessons/distribution-showcase.k4.yml#L108"
     }
    ]
@@ -1262,6 +1771,13 @@
    "title": "Git：意味のある記録を残そう",
    "links": [
     {
+     "item": "j17.SE.tools-and-environments.outcome3",
+     "status": "partial",
+     "level": 2,
+     "reason": "背景案を除きコードだけをコミットする。二人で対象を決め統合版から復元する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-stage.k4.yml#L194"
+    },
+    {
      "item": "j17.SE",
      "status": "partial",
      "level": 2,
@@ -1310,6 +1826,13 @@
    "title": "Git：作品の未来を枝分かれさせよう",
    "links": [
     {
+     "item": "j17.SE.tools-and-environments.outcome2",
+     "status": "partial",
+     "level": 2,
+     "reason": "分岐を作り履歴を区別する。共同開発での役割を説明する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-branch.k4.yml#L189"
+    },
+    {
      "item": "j17.SE",
      "status": "partial",
      "level": 2,
@@ -1321,6 +1844,13 @@
   "git/git-merge": {
    "title": "Git：二つの未来を一つにしよう",
    "links": [
+    {
+     "item": "j17.SE.tools-and-environments.outcome6",
+     "status": "partial",
+     "level": 2,
+     "reason": "Gitで履歴を統合する。異なる開発支援ツールを組み合わせる。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-merge.k4.yml#L200"
+    },
     {
      "item": "j17.SE",
      "status": "partial",
@@ -1369,6 +1899,13 @@
   "git/git-pr-review": {
    "title": "Git：変更を提案して相談しよう",
    "links": [
+    {
+     "item": "j17.SE.software-verification-and-validation.outcome17",
+     "status": "partial",
+     "level": 2,
+     "reason": "変更をレビューし修正と再確認を記録する。ソースの具体的な行と指摘の根拠を結ぶ。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-pr-review.k4.yml#L191"
+    },
     {
      "item": "j17.SE",
      "status": "partial",
@@ -1468,6 +2005,13 @@
    "title": "Git：誰が何を作る？",
    "links": [
     {
+     "item": "j17.SE.software-project-management.outcome17",
+     "status": "partial",
+     "level": 2,
+     "reason": "Issueに作業と確認の担当を決める。期限と完了までの管理記録を残す。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-story-issues.k4.yml#L180"
+    },
+    {
      "item": "j17.SE",
      "status": "partial",
      "level": 2,
@@ -1515,6 +2059,20 @@
   "git/git-story-checks": {
    "title": "Git：公開前に自動で点検しよう",
    "links": [
+    {
+     "item": "j17.SE.tools-and-environments.outcome4",
+     "status": "partial",
+     "level": 2,
+     "reason": "素材欠落で自動検査の失敗と復旧を確認する。静的検査と動的検査の範囲を比較する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-story-checks.k4.yml#L180"
+    },
+    {
+     "item": "j17.SE.software-verification-and-validation.outcome2",
+     "status": "partial",
+     "level": 2,
+     "reason": "自動検査のログを修正前後で読む。他の検証ツールとの役割分担を説明する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-story-checks.k4.yml#L180"
+    },
     {
      "item": "j17.SE",
      "status": "partial",
@@ -2373,6 +2931,20 @@
      "level": 1,
      "reason": "評価対象：場面の待ち時間を変更し、昼のセリフが読み切れる時間か再生して比べる。",
      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/011cd2d5fbd697ec80c3ef13521adfe871352f7c/story/lessons/kamishibai-authoring-scene.k4.yml#L110"
+    },
+    {
+     "item": "mext-i-2-a-3",
+     "status": "partial",
+     "level": 2,
+     "reason": "読む時間を考慮してセリフの表示を調整する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/011cd2d5fbd697ec80c3ef13521adfe871352f7c/story/lessons/kamishibai-authoring-scene.k4.yml#L110"
+    },
+    {
+     "item": "mext-ii-2-a-2",
+     "status": "partial",
+     "level": 2,
+     "reason": "文字と絵の時間的な組合せを作品上で変更する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/011cd2d5fbd697ec80c3ef13521adfe871352f7c/story/lessons/kamishibai-authoring-scene.k4.yml#L110"
     }
    ]
   },
@@ -2697,12 +3269,26 @@
      "level": 1,
      "reason": "評価対象：交代前の未記録変更と交代後の担当・ブランチ・再開する作業を確認する。模擬と実接続を区別する。",
      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-pair-programming/blob/e216b7e64e299777eed02d6601e278e73dda3003/story/lessons/pair-programming-switch.k4.yml#L139"
+    },
+    {
+     "item": "mext-ii-1-a-2",
+     "status": "partial",
+     "level": 1,
+     "reason": "履歴と作業の引継ぎを用いて遠隔での交代を考える。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-pair-programming/blob/e216b7e64e299777eed02d6601e278e73dda3003/story/lessons/pair-programming-switch.k4.yml#L139"
     }
    ]
   },
   "pair-programming/pair-programming-disagree": {
    "title": "ペアプログラミング：意見が違ったら試す",
    "links": [
+    {
+     "item": "j17.SE.software-project-management.outcome5",
+     "status": "partial",
+     "level": 2,
+     "reason": "同じ条件で二案を試し合意の理由を書く。異なる利害の調整過程を示す。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-pair-programming/blob/e216b7e64e299777eed02d6601e278e73dda3003/story/lessons/pair-programming-disagree.k4.yml#L137"
+    },
     {
      "item": "j17.SE",
      "status": "partial",
@@ -2962,21 +3548,21 @@
      "status": "partial",
      "level": 2,
      "reason": "アムダールの法則で理想上限2倍を説明する。 資源数を変える。問題サイズを変えた測定は追加課題。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-12.k4.yml#L255"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-12.k4.yml#L265"
     },
     {
      "item": "j17.SF.evaluation.outcome2",
      "status": "partial",
      "level": 1,
      "reason": "アムダールの法則で理想上限2倍を説明する。 固定した逐次部分を仮定。規模が変わる場合は要補足。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-12.k4.yml#L255"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-12.k4.yml#L275"
     },
     {
      "item": "j17.PD.parallel-performance.outcome2",
      "status": "partial",
      "level": 2,
      "reason": "アムダールの法則で理想上限2倍を説明する。 逐次部分が半分の例に限定。実測からの推定は別課題。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-12.k4.yml#L255"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-12.k4.yml#L265"
     }
    ]
   },
@@ -3046,6 +3632,13 @@
      "level": 1,
      "reason": "評価対象：初めての遊び手の観察で答えられる問いを一つ決め、自己操作確認との違いを説明する。",
      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-playtesting/blob/9252df65b4750f72ef45bc8f9fd115868d83eea9/story/lessons/playtesting-question.k4.yml#L108"
+    },
+    {
+     "item": "mext-i-1-a-1",
+     "status": "partial",
+     "level": 2,
+     "reason": "操作上の困り事を観察で答えられる問いに変える。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-playtesting/blob/9252df65b4750f72ef45bc8f9fd115868d83eea9/story/lessons/playtesting-question.k4.yml#L108"
     }
    ]
   },
@@ -3057,6 +3650,13 @@
      "status": "partial",
      "level": 2,
      "reason": "評価対象：観察した事実と推測した理由を別欄に記録する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-playtesting/blob/9252df65b4750f72ef45bc8f9fd115868d83eea9/story/lessons/playtesting-observe.k4.yml#L111"
+    },
+    {
+     "item": "mext-i-2-a-2",
+     "status": "partial",
+     "level": 1,
+     "reason": "画面上の操作が止まる場面を観察し推測と区別する。",
      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-playtesting/blob/9252df65b4750f72ef45bc8f9fd115868d83eea9/story/lessons/playtesting-observe.k4.yml#L111"
     }
    ]
@@ -3088,6 +3688,13 @@
      "status": "partial",
      "level": 2,
      "reason": "評価対象：案内文だけを変え、星の数・間隔・時間が変わらないことを確認する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-playtesting/blob/9252df65b4750f72ef45bc8f9fd115868d83eea9/story/lessons/playtesting-change.k4.yml#L108"
+    },
+    {
+     "item": "mext-ii-2-i-2",
+     "status": "partial",
+     "level": 2,
+     "reason": "観察した困り事を一つ選び、操作説明を改訂する。",
      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-playtesting/blob/9252df65b4750f72ef45bc8f9fd115868d83eea9/story/lessons/playtesting-change.k4.yml#L108"
     }
    ]
@@ -3160,6 +3767,13 @@
    "title": "リファクタリング：名前で意図を伝える",
    "links": [
     {
+     "item": "j17.SE.software-evolution.outcome3",
+     "status": "partial",
+     "level": 2,
+     "reason": "既存の変数名を用途に沿って改める。保守変更と整理を別の版で検証する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-refactoring/blob/704f2af96289b2a228ad781a5238bbba56c3ace4/story/lessons/refactoring-rename.k4.yml#L96"
+    },
+    {
      "item": "j17.SE",
      "status": "partial",
      "level": 2,
@@ -3171,6 +3785,13 @@
   "refactoring/refactoring-extract": {
    "title": "リファクタリング：かたまりを取り出す",
    "links": [
+    {
+     "item": "j17.SDF.algorithms-and-design.outcome8",
+     "status": "partial",
+     "level": 2,
+     "reason": "重複箇所を一つの処理にまとめる。問題全体の分割を自分で決める。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-refactoring/blob/704f2af96289b2a228ad781a5238bbba56c3ace4/story/lessons/refactoring-extract.k4.yml#L97"
+    },
     {
      "item": "j17.SE",
      "status": "partial",
@@ -3209,6 +3830,13 @@
   "refactoring/refactoring-move": {
    "title": "リファクタリング：持ち主へ移す",
    "links": [
+    {
+     "item": "j17.SE.software-design.outcome22",
+     "status": "partial",
+     "level": 2,
+     "reason": "既存処理を移して振る舞いを調べる。設計品質の変化を分析する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-refactoring/blob/704f2af96289b2a228ad781a5238bbba56c3ace4/story/lessons/refactoring-move.k4.yml#L97"
+    },
     {
      "item": "j17.SE",
      "status": "partial",
@@ -3313,6 +3941,13 @@
      "level": 2,
      "reason": "評価対象：受け手が再現できる形で出典・条件・変更・環境・最初の操作をまとめる。",
      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-remix/blob/cc67b50997aa23c2b8dd9ea919f6c58f65f7677e/story/lessons/remix-credit.k4.yml#L105"
+    },
+    {
+     "item": "mext-i-1-i-2",
+     "status": "partial",
+     "level": 1,
+     "reason": "再配布時に出典、条件、変更点を受け手へ伝える。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-remix/blob/cc67b50997aa23c2b8dd9ea919f6c58f65f7677e/story/lessons/remix-credit.k4.yml#L105"
     }
    ]
   },
@@ -3397,6 +4032,13 @@
      "level": 1,
      "reason": "評価対象：AI案と手作業の違い、採用の前に動作を確かめる理由を説明する。",
      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/blob/855bf0560c8a50f177473dd1b12d31506c7df4e6/story/lessons/vibe-intro.k4.yml#L101"
+    },
+    {
+     "item": "mext-ii-1-a-3",
+     "status": "partial",
+     "level": 1,
+     "reason": "手作業とAI案を比較し、作者が結果を確認する意義を述べる。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/blob/855bf0560c8a50f177473dd1b12d31506c7df4e6/story/lessons/vibe-intro.k4.yml#L101"
     }
    ]
   },
@@ -3452,6 +4094,13 @@
    "title": "作りたいものを設計しよう",
    "links": [
     {
+     "item": "j17.SE.requirements-engineering.outcome3",
+     "status": "partial",
+     "level": 2,
+     "reason": "仕様から状態と境界を読み検査を定義する。別の要求モデルの解釈を示す。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/blob/855bf0560c8a50f177473dd1b12d31506c7df4e6/story/lessons/vibe-spec.k4.yml#L99"
+    },
+    {
      "item": "j17.SE",
      "status": "partial",
      "level": 2,
@@ -3476,6 +4125,13 @@
      "level": 1,
      "reason": "評価対象：大きな要求を小さなIssueへ分け、依存と一つずつの合格条件を書く。",
      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/blob/855bf0560c8a50f177473dd1b12d31506c7df4e6/story/lessons/vibe-decompose.k4.yml#L100"
+    },
+    {
+     "item": "mext-ii-4-i-2",
+     "status": "partial",
+     "level": 2,
+     "reason": "開発要求を小さな変更へ分け依存と合格条件を設定する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/blob/855bf0560c8a50f177473dd1b12d31506c7df4e6/story/lessons/vibe-decompose.k4.yml#L100"
     }
    ]
   },
@@ -3495,6 +4151,13 @@
    "title": "AIが書いたコードを読もう",
    "links": [
     {
+     "item": "j17.SE.software-construction.outcome7",
+     "status": "partial",
+     "level": 2,
+     "reason": "変更の事実と採否を分けてレビューする。個別開発全体で変更の影響を追う。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/blob/855bf0560c8a50f177473dd1b12d31506c7df4e6/story/lessons/vibe-review-diff.k4.yml#L176"
+    },
+    {
      "item": "j17.SE",
      "status": "partial",
      "level": 1,
@@ -3506,6 +4169,20 @@
   "vibe-coding/vibe-testing": {
    "title": "動いているから大丈夫？",
    "links": [
+    {
+     "item": "j17.SE.software-verification-and-validation.outcome4",
+     "status": "partial",
+     "level": 2,
+     "reason": "正常系・境界・回帰と構造検査を区別する。結合・システム・受入の違いを補う。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/blob/855bf0560c8a50f177473dd1b12d31506c7df4e6/story/lessons/vibe-testing.k4.yml#L180"
+    },
+    {
+     "item": "j17.SE.software-verification-and-validation.outcome11",
+     "status": "partial",
+     "level": 2,
+     "reason": "構造検査と実測の違いを示す。同じ欠陥に対する検出範囲を比較する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/blob/855bf0560c8a50f177473dd1b12d31506c7df4e6/story/lessons/vibe-testing.k4.yml#L180"
+    },
     {
      "item": "j17.SE",
      "status": "partial",
