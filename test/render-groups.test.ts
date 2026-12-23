@@ -39,7 +39,16 @@ test('dashboard separates runnable extensions, support and forks without losing 
       cwd: fileURLToPath(new URL('..', import.meta.url)), encoding: 'utf8', timeout: 10000,
     });
     assert.equal(result.status, 0, result.stderr);
-    const html = await readFile(join(root, 'site/index.html'), 'utf8');
+    const html = await readFile(join(root, 'site/dashboard.html'), 'utf8');
+    // The entry page links to sections of the dashboard and forwards its former bookmarks.
+    const portal = await readFile(new URL('../site/index.html', import.meta.url), 'utf8');
+    const sections = [...portal.matchAll(/href="dashboard\.html#([^"]+)"/g)].map(([, id]) => id!);
+    assert.equal(sections.length, 7);
+    for (const id of sections) assert.ok(html.includes(` id="${id}"`), `Missing dashboard section ${id}`);
+    const bookmarks = new RegExp(portal.match(/if \(\/(.+)\/\.test\(location\.hash\)\)/)![1]!);
+    for (const id of ['category-courses', 'package-turbowarp-kvs', 'package-list', 'work-turbowarp', 'group-heading-forks', 'relationships-camera'])
+      assert.match(`#${id}`, bookmarks);
+    for (const id of ['extensions', 'develop', 'main']) assert.doesNotMatch(`#${id}`, bookmarks);
     for (const repo of ['stick-figure-draw', 'teachable-machine-training']) {
       const row = html.split(`data-repo="${repo}"`)[1]?.split('</tr>')[0];
       assert.ok(row?.includes(`>${repo}</a>`), `Missing package name for ${repo}`);
@@ -56,10 +65,10 @@ test('dashboard separates runnable extensions, support and forks without losing 
     const courses = await readFile(join(root, 'site/courses.html'), 'utf8');
     assert.match(stories, /<h1[^>]*><span lang="en">Kamishibai Works<\/span><span lang="ja">紙芝居作品/);
     assert.match(courses, /<h1[^>]*><span lang="en">Tutorial Works<\/span><span lang="ja">講座作品/);
-    for (const [file, page] of [['index', html], ['kamishibai-works', stories], ['courses', courses]]) {
+    for (const [file, page] of [['dashboard', html], ['kamishibai-works', stories], ['courses', courses]]) {
       const nav = page.match(/<nav class="page-nav"[\s\S]*?<\/nav>/)![0];
       assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(([, href]) => href),
-        ['index.html', 'kamishibai-works.html', 'courses.html', 'curriculum/index.html', 'glossary.html']);
+        ['dashboard.html', 'kamishibai-works.html', 'courses.html', 'curriculum/index.html', 'glossary.html']);
       assert.ok(nav.includes(`href="${file}.html" aria-current="page"`));
       assert.equal(nav.match(/aria-current="page"/g)?.length, 1);
       assert.match(page, /<input id="q" type="search"/);

@@ -2,7 +2,7 @@ node_modules
 .pnpm-store/
 release-config.json
 data/
-site/index.html
+site/dashboard.html
 site/kamishibai-works.html
 site/courses.html
 site/extensions-v1.json

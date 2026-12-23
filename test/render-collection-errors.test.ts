@@ -30,7 +30,7 @@ async function renderWarning(packages: DashboardPackage[]) {
       cwd: fileURLToPath(new URL('..', import.meta.url)), encoding: 'utf8', timeout: 10000,
     });
     assert.equal(result.status, 0, result.stderr);
-    const html = await readFile(join(root, 'site/index.html'), 'utf8');
+    const html = await readFile(join(root, 'site/dashboard.html'), 'utf8');
     return html.match(/<p class="data-warning" role="status">([\s\S]*?)<\/p>/)?.[1] ?? null;
   } finally {
     await rm(root, { recursive: true, force: true });

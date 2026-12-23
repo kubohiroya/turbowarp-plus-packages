@@ -10,7 +10,7 @@ Data & Documents: [projecting internal structure for iteration and document tree
 
 Editor architecture: [structure, responsibilities and license split of TurboWarp-Plus-Editor (Japanese)](docs/editor-architecture.ja.md).
 
-[**Dashboard → kubohiroya.github.io/turbowarp-plus-packages**](https://kubohiroya.github.io/turbowarp-plus-packages/)
+[**Entry page → kubohiroya.github.io/turbowarp-plus-packages**](https://kubohiroya.github.io/turbowarp-plus-packages/) · [Package dashboard](https://kubohiroya.github.io/turbowarp-plus-packages/dashboard.html)
 
 An index of the TurboWarp Plus family: extensions, toolchains, applications and
 documentation sites that add capabilities on top of
@@ -32,7 +32,11 @@ development links when needed. Open the package graph from the center box, or
 expand **All category pairs** for a matrix of counts, with users in rows and
 dependencies in columns.
 
-Use the top navigation to switch between the dashboard, Kamishibai Works (`kamishibai-works.html`)
+`site/index.html` is the hand-written entry page (Japanese and English) for creators, learners and
+kamishibai performers. The dashboard is at `dashboard.html`; the entry page forwards bookmarks to the
+dashboard's former address, such as `#category-…` and `#package-…`.
+
+Use the top navigation to switch between the dashboard (`dashboard.html`), Kamishibai Works (`kamishibai-works.html`)
 and Tutorial Works (`courses.html`). Search and filters apply to the current list. Dashboard totals
 and dependency diagrams include both collections. Graph links and bookmarks to works in the old
 combined list open the corresponding page.
@@ -447,7 +451,7 @@ See the [dashboard steps](docs/release-executor.md#6-ダッシュボードを更
 [`.github/workflows/pages.yml`](.github/workflows/pages.yml) runs the whole
 pipeline on every push to `main`, once a day on a schedule, and on demand, then
 deploys `site/` to GitHub Pages. Nothing generated is committed: `data/`,
-`site/index.html`, `site/kamishibai-works.html`, `site/courses.html` and `site/thumbs/` are rebuilt each run.
+`site/dashboard.html`, `site/kamishibai-works.html`, `site/courses.html` and `site/thumbs/` are rebuilt each run.
 
 ## Brand assets
 

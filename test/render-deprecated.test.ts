@@ -33,7 +33,7 @@ test('render omits deprecated rows, empty categories and their summary counts', 
       cwd: fileURLToPath(new URL('..', import.meta.url)), encoding: 'utf8', timeout: 10000,
     });
     assert.equal(result.status, 0, result.stderr);
-    const html = await readFile(join(root, 'site/index.html'), 'utf8');
+    const html = await readFile(join(root, 'site/dashboard.html'), 'utf8');
     assert.equal([...html.matchAll(/<tr data-search=/g)].length, 2);
     assert.doesNotMatch(html, /retired|data-category="obsolete"/);
     const counts = [...html.matchAll(/class="stat"><b>(\d+)<\/b>/g)].map((match) => Number(match[1]));

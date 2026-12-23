@@ -604,7 +604,7 @@ const PLACEHOLDER = {
 function setLang(lang) {
   document.documentElement.lang = lang;
   search.placeholder = PLACEHOLDER[lang];
-  const pageTitle = document.querySelector('.work-page h1 [lang="' + lang + '"]');
+  const pageTitle = document.querySelector('h1[data-site-title] [lang="' + lang + '"]');
   if (pageTitle) document.title = pageTitle.textContent + ' · ' + pageTitle.parentElement.dataset.siteTitle;
   for (const button of document.querySelectorAll('.demo-play')) {
     button.title = button.hasAttribute('data-course-story')
@@ -1912,7 +1912,7 @@ ${packages.map((pkg) => row(pkg, thumbs.get(pkg.repo), editorUrl)).join('\n')}
 
   const navigation = (current: string) => {
     const link = (id: string, icon: string, label: string, packages?: DashboardPackage[]) => {
-      const anchors = packages && current === 'index' ? [`category-${id}`, ...packages.flatMap(pkg => [
+      const anchors = packages && current === 'dashboard' ? [`category-${id}`, ...packages.flatMap(pkg => [
         `package-${pkg.repo}`, ...(pkg.workspacePackages ?? []).map(edition => `work-${edition.name}`),
       ])] : null;
       const active = id === current ? ' aria-current="page"' : '';
@@ -1921,7 +1921,7 @@ ${packages.map((pkg) => row(pkg, thumbs.get(pkg.repo), editorUrl)).join('\n')}
       return `<a href="${id}.html"${active}${targets}>${categoryIcon(icon)}${label}${count}</a>`;
     };
     return `<nav class="page-nav" aria-label="Dashboard / ダッシュボード">
-  ${link('index', 'package', t('Dashboard', 'ダッシュボード'))}
+  ${link('dashboard', 'package', t('Dashboard', 'ダッシュボード'))}
   ${workPages.map(page => link(page.id, page.icon, t(esc(page.title), esc(page.titleJa)), page.packages)).join('\n')}
   ${courses ? link('curriculum/index', 'courses', t('Learning paths (JA)', '学習経路・教育課程')) : ''}
   ${courses ? link('glossary', 'courses', t('Course glossary (JA)', '統合用語索引')) : ''}
@@ -1929,7 +1929,8 @@ ${packages.map((pkg) => row(pkg, thumbs.get(pkg.repo), editorUrl)).join('\n')}
   };
   const pageHtml = (content: string, page?: typeof workPages[number]) => {
     const siteTitle = esc(site.title ?? 'Packages');
-    const title = page ? `${esc(page.title)} · ${siteTitle}` : siteTitle;
+    const heading = page ?? { title: 'Package Dashboard', titleJa: 'パッケージのダッシュボード' };
+    const title = `${esc(heading.title)} · ${siteTitle}`;
     const description = esc(page?.description ?? site.tagline ?? '');
     return `<!doctype html>
 <html lang="en">
@@ -1957,7 +1958,7 @@ ${packages.map((pkg) => row(pkg, thumbs.get(pkg.repo), editorUrl)).join('\n')}
 <header class="hero">
   <img class="mark" src="assets/icon.svg" alt="">
   <div>
-    <h1${page ? ` data-site-title="${siteTitle}"` : ''}>${page ? t(esc(page.title), esc(page.titleJa)) : siteTitle}</h1>
+    <h1 data-site-title="${siteTitle}">${t(esc(heading.title), esc(heading.titleJa))}</h1>
     <p>${t(description, esc(page?.descriptionJa ?? site.taglineJa ?? site.tagline ?? ''))}</p>
     ${
       !page && site.disclaimer
@@ -1967,7 +1968,7 @@ ${packages.map((pkg) => row(pkg, thumbs.get(pkg.repo), editorUrl)).join('\n')}
   </div>
 </header>
 
-${navigation(page?.id ?? 'index')}
+${navigation(page?.id ?? 'dashboard')}
 ${content}
 
 <footer>
@@ -2017,7 +2018,8 @@ ${report.categories.filter((category) => byCategory.get(category.id)?.length).ma
     ${relationshipDiagram(report, category.id, cycles.some((cycle) => cycle.includes(category.id)) ? freshness + cycleWarning : freshness, provenance)}
   </div>
 </dialog>`).join('\n')}`;
-  await writeFile(join(SITE, 'index.html'), pageHtml(dashboard));
+  // site/index.html is the hand-written entry page; it forwards the dashboard's old bookmarks here.
+  await writeFile(join(SITE, 'dashboard.html'), pageHtml(dashboard));
   for (const page of workPages) {
     const list = `<main id="package-list">
 ${freshness}

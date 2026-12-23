@@ -50,7 +50,7 @@ test('the dashboard labels upstream deltas separately and escapes distribution e
       cwd: fileURLToPath(new URL('..', import.meta.url)), encoding: 'utf8', timeout: 10000,
     });
     assert.equal(result.status, 0, result.stderr);
-    const html = await readFile(join(root, 'site/index.html'), 'utf8');
+    const html = await readFile(join(root, 'site/dashboard.html'), 'utf8');
     assert.match(html, /上流比 8 先行 \/ 0 遅れ/); assert.doesNotMatch(html, /7033 コミット先行/);
     assert.match(html, /上流との比較は未取得/); assert.match(html, /配布方式の理由が未記録/);
     assert.match(html, /Git source &lt;img src=x&gt;/); assert.doesNotMatch(html, /<img src=x>/);

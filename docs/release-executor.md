@@ -199,7 +199,7 @@ main への push と毎日の定期実行でも動きます。
 - [ ] `state.json` で公開・公開しない merge（`withoutRelease`）・取りやめ・失敗を確認した。
 - [ ] 公開版・タグの照合が済んだ。
 - [ ] Pages の build と deploy が成功した。
-- [ ] [公開ダッシュボード](https://kubohiroya.github.io/turbowarp-plus-packages/)で版・依存の鮮度を確認した。
+- [ ] [公開ダッシュボード](https://kubohiroya.github.io/turbowarp-plus-packages/dashboard.html)で版・依存の鮮度を確認した。
 - [ ] 結果を Issue に記録した。
 
 切戻しは未公開なら revert、公開済みなら別番号で修正します。公開済みの版やタグは上書きしません。

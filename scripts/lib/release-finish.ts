@@ -9,7 +9,7 @@ import type { ExecutionConfig, ExecutionState } from './release-execution.ts';
 import { executionDigest } from './release-execution.ts';
 import { pagesRun, repository, requiresDistribution } from './release-pages.ts';
 import { readDeployment, verifyRelease } from './extension-releases.ts';
-const page = 'https://kubohiroya.github.io/turbowarp-plus-packages/';
+const page = 'https://kubohiroya.github.io/turbowarp-plus-packages/dashboard.html';
 export async function finish(plan: ReleasePlan, config: ExecutionConfig, workspace: string, confirmation: string,
   run: Runner = runCommand, get: typeof fetch = fetch) {
   const digest = executionDigest(plan, config);
