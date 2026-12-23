@@ -59,7 +59,7 @@ test('dashboard separates runnable extensions, support and forks without losing 
     for (const [file, page] of [['index', html], ['kamishibai-works', stories], ['courses', courses]]) {
       const nav = page.match(/<nav class="page-nav"[\s\S]*?<\/nav>/)![0];
       assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(([, href]) => href),
-        ['index.html', 'kamishibai-works.html', 'courses.html']);
+        ['index.html', 'kamishibai-works.html', 'courses.html', 'glossary.html']);
       assert.ok(nav.includes(`href="${file}.html" aria-current="page"`));
       assert.equal(nav.match(/aria-current="page"/g)?.length, 1);
       assert.match(page, /<input id="q" type="search"/);
