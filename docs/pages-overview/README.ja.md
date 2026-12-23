@@ -51,3 +51,12 @@
 | [ZXing](https://kubohiroya.github.io/turbowarp-zxing/ja/) | カメラでQRコードを読む | カメラに映った同じQRコード → `HELLO` |
 
 この2件では、同じ文字列と実際にその文字列を格納したQRコードを使う。英語版でも日本語版でも、矢印をたどると何を与えて何が得られるかが分かる。
+
+## 表示結果を見比べる例
+
+| 拡張 | 用途の見出し | 冒頭の図 |
+| --- | --- | --- |
+| [SVG Text](https://kubohiroya.github.io/turbowarp-svg-text/ja/) | 文字の色と大きさを変える | 「やあ！」が大きな青い文字になる |
+| [Bubble](https://kubohiroya.github.io/turbowarp-bubble/ja/) | せりふを吹き出しにする | 「やあ！」がしっぽ付きの吹き出しに入る |
+
+同じせりふを使い、各拡張がステージ上で変える部分を示す。英語版では両方とも “Hi!” を使う。
