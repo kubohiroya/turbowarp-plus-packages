@@ -37,11 +37,11 @@ kamishibai performers. The dashboard is at `dashboard.html`; the entry page forw
 dashboard's former address, such as `#category-…` and `#package-…`.
 
 Use the top navigation to switch between the dashboard (`dashboard.html`), Kamishibai Works (`kamishibai-works.html`)
-and Tutorial Works (`courses.html`). Search and filters apply to the current list. Dashboard totals
+and Courses (`courses.html`). Search and filters apply to the current list. Dashboard totals
 and dependency diagrams include both collections. Graph links and bookmarks to works in the old
 combined list open the corresponding page.
 
-Tutorial Works also shows a linked overview of recommended learning paths for the published courses. The versioned course-level recommendations are maintained in
+Courses also shows a linked directed graph of recommended learning paths for the published courses. The versioned course-level recommendations are maintained in
 [turbowarp-plus-curriculum](https://github.com/kubohiroya/turbowarp-plus-curriculum)'s `overview/course-paths.json`, exported to
 `site/curriculum/v1/course-paths.json` from the reviewed pinned snapshot. This dashboard checks them against the course catalogue and provides live course links, labels, responsive presentation and filters. Unit-level teaching paths, curriculum alignment and assessment remain in curriculum; the course map is a recommendation, not a prerequisite or coverage claim. Register both course inventories when a new course is published; do not include drafts.
 
@@ -181,10 +181,10 @@ opens it pinned to the collected default-branch commit; that URL keeps pointing
 at the old version until the next collection, so do not use it for works that
 should open their latest version.
 
-Tutorial Works and Kamishibai Works use the same Work, Source, and Release table
+Courses and Kamishibai Works use the same Work, Source, and Release table
 and the same GitHub Pages thumbnails as the package list. Open Development info
 to see repository issues, PRs, revision, Pages, npm status, and dependencies.
-Each work repository appears in one row. Urashima Taro's DSL 3.2 and DSL 4.0
+Each work repository appears in one row; independent short activities can have their own course directory entries. Urashima Taro's DSL 3.2 and DSL 4.0
 editions each have an editor link in that row.
 
 Each Kamishibai work shows the App version recorded for its published SB3 and Web build after verifying their hashes. Versions are shown per format if they differ, and unverified versions are labelled accordingly.
