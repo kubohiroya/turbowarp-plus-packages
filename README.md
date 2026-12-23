@@ -65,7 +65,7 @@ Support (templates, manifest contracts, data editing APIs and document source co
 Support (shells, loaders and runtime adapters), and Support Libraries (scene graphs and linked QR codes).
 Upstream Forks contains the GUI, VM, renderer, audio and font source forks.
 The list includes summary cards, search,
-status filters and the third-party dependency toggle. There is no tab-style view
+status filters and the toggle for dependencies outside the family. There is no tab-style view
 switch. A graph icon immediately to the right of each category heading opens that
 category's package relationships in a modal dialog. List filters and scroll
 position remain unchanged; the graph includes the entire category regardless of
@@ -150,9 +150,10 @@ the choice is remembered. Both languages are in the same HTML: switching sets
 second page to keep in step and no reload. The Japanese strings for the
 categories and the banner live in `catalog.yaml` beside the English ones.
 
-Dependencies on packages in this family are always shown. Third-party
-dependencies are hidden unless they are stale or local — turn on **show external
-deps** to see the rest. Dev dependencies appear only when they are one of ours,
+Dependencies whose npm names appear in the catalog are within the family and always visible.
+Each outdated count is the number of packages whose declared ranges exclude the latest release of at least one dependency in that group.
+Dependencies outside the family are hidden unless outdated or local. Turn on **show all dependencies outside the family**
+to see the rest. Only dev dependencies within the family are collected,
 which is how the build tooling shows up as an upstream of every extension.
 
 The compact demo button shows a play icon and **Demo**, with **Open demo in TurboWarp-Plus-Editor**
@@ -223,7 +224,8 @@ differ, or `npm: false` for a repository that is deliberately not an npm package
 repository left at the default shows as `unpublished` until it appears on npm,
 which is intentional — that is a status worth seeing.
 
-Kamishibai Works lists each work repository in its own row, linking its title to the work page,
+Set `practiceFor` to the parent repository to list practice files such as `my-urashima` under Urashima Taro while retaining their own source and release links.
+Kamishibai Works lists each work in its own row, linking its title to the work page,
 with the same **Open story** button as the courses. The button loads that work's
 verified public SB3 in Plus Editor in a new tab. Declare SB3 paths for works with multiple editions in one repository
 relative to their Pages site in `workspacePackages.works.<name>.projectPath`, and

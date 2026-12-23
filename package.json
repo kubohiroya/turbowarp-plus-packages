@@ -42,14 +42,14 @@
   "dependencies": {
     "semver": "7.8.6",
     "yaml": "2.9.1",
-    "@kubohiroya/turbowarp-extension-manifest": "0.6.0"
+    "@kubohiroya/turbowarp-extension-manifest": "0.10.2"
   },
   "devDependencies": {
     "@types/node": "22.20.7",
     "@types/semver": "7.8.0",
-    "playwright": "1.65.1",
-    "tsx": "4.23.15",
-    "typescript": "5.9.3"
+    "playwright": "1.66.1",
+    "tsx": "4.23.16",
+    "typescript": "6.0.3"
   },
   "engines": {
     "node": ">=22"

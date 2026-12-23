@@ -60,6 +60,7 @@ export interface RawCatalog {
     testOnlyDependencies?: string[];
     workspacePackages?: WorkspacePackageCatalog;
     workPageUrl?: string;
+    practiceFor?: string;
     workTitle?: { en: string; ja: string };
   }>;
 }
@@ -93,6 +94,7 @@ export interface CatalogEntry {
   testOnlyDependencies?: string[];
   workspacePackages?: WorkspacePackageCatalog;
   workPageUrl?: string;
+  practiceFor?: string;
   workTitle?: { en: string; ja: string };
 }
 
@@ -300,6 +302,7 @@ export interface DashboardPackage {
   buildSourceError?: string;
   workspacePackages?: DashboardWorkspacePackage[];
   workPageUrl?: string;
+  practiceFor?: string;
   workTitle?: { en: string; ja: string };
   npm?: NpmStatus;
 }

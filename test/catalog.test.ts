@@ -203,3 +203,20 @@ overrides:
     );
   }
 });
+
+test('practice files require a top-level work in the same Kamishibai category', async () => {
+  const source = (parent: string) => `${BASE.replace('foundation', 'kamishibai')}
+overrides:
+  shown-site:
+    workPageUrl: https://example.org/story/
+  hidden-site:
+    workPageUrl: https://example.org/practice/
+    workTitle: { en: practice, ja: 実習 }
+    practiceFor: ${parent}
+`;
+  const valid = await loadCatalog(await catalog(source('shown-site')));
+  assert.equal(valid.entries[1]?.practiceFor, 'shown-site');
+  for (const invalid of ['missing', 'hidden-site']) {
+    await assert.rejects(loadCatalog(await catalog(source(invalid))), /practiceFor/);
+  }
+});
