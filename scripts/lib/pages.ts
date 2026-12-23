@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import type { PagesStatus } from './types.ts';
 
 const TIMEOUT_MS = 15_000;
@@ -14,7 +15,7 @@ function decodeAttribute(value: string) {
 }
 
 /** Read declared icons, respecting the deployed URL and the first base URL. */
-export function faviconUrls(html: string, pageUrl: string): string[] {
+function pageLinks(html: string, pageUrl: string) {
   const links: Record<string, string>[] = [];
   let baseUrl = pageUrl;
   let hasBase = false;
@@ -38,6 +39,11 @@ export function faviconUrls(html: string, pageUrl: string): string[] {
     }
   }
 
+  return {links, baseUrl};
+}
+
+export function faviconUrls(html: string, pageUrl: string): string[] {
+  const {links, baseUrl} = pageLinks(html, pageUrl);
   const urls: string[] = [];
   for (const attrs of links) {
     if (!attrs.rel?.toLowerCase().split(/\s+/).includes('icon') || !attrs.href) continue;
@@ -97,9 +103,27 @@ async function findFavicon(html: string, pageUrl: string): Promise<Pick<PagesSta
   return { svgFaviconUrl: null, faviconUrl: pngUrl };
 }
 
+/** Opt-in guides use their declared Japanese alternate for the Japanese dashboard. */
+function overviewMetadata(html: string, url: string): Partial<PagesStatus> {
+  if (!/<section\s[^>]*\bdata-package-overview(?:=[^ >]+)?[\s>]/i.test(html)) return {};
+  const overviewDigest = createHash('sha256').update(html).digest('hex');
+  const {links, baseUrl} = pageLinks(html, url);
+  const alternate = links.find(link => link.hreflang === 'ja' &&
+    link.rel?.toLowerCase().split(/\s+/).includes('alternate'));
+  if (alternate?.href) {
+    try {
+      const target = new URL(alternate.href, baseUrl);
+      if (target.origin === new URL(url).origin && target.href !== url) {
+        return {overviewDigest, overviewJaUrl: target.href};
+      }
+    } catch { /* The primary page still supplies its thumbnail. */ }
+  }
+  return {overviewDigest};
+}
+
 /** Probe Pages once; apps prefer SVG favicons, with declared PNGs as a fallback. */
 export async function checkLive(url: string, discoverFavicon = false): Promise<
-  Pick<PagesStatus, 'live' | 'httpStatus' | 'svgFaviconUrl' | 'faviconUrl'>
+  Pick<PagesStatus, 'live' | 'httpStatus' | 'svgFaviconUrl' | 'faviconUrl' | 'overviewDigest' | 'overviewJaUrl'>
 > {
   try {
     const response = await fetch(url, {
@@ -108,9 +132,11 @@ export async function checkLive(url: string, discoverFavicon = false): Promise<
       headers: { 'user-agent': 'turbowarp-plus-packages' },
     });
     const result = { live: response.ok, httpStatus: response.status };
-    if (response.ok && discoverFavicon) {
+    if (response.ok) {
       const html = await response.text().catch(() => '');
-      return { ...result, ...await findFavicon(html, response.url || url) };
+      const pageUrl = response.url || url;
+      return { ...result, ...overviewMetadata(html, pageUrl),
+        ...(discoverFavicon ? await findFavicon(html, pageUrl) : {}) };
     }
     // Drain the body so the socket can be reused.
     await response.arrayBuffer().catch(() => {});

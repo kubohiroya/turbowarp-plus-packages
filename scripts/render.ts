@@ -22,6 +22,7 @@ import { categoryCycles, categoryNetwork, categoryRelationships } from './lib/re
 interface Thumbnail {
   light: string | null;
   dark: string | null;
+  japanese?: {url: string; light: string; dark: string | null};
 }
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -1002,10 +1003,13 @@ const PAGES_LABEL: Record<string, [string, string]> = {
 
 function pageThumbnail(url: string, thumb: Thumbnail | undefined, label: string): string {
   if (!thumb?.light) return '';
-  const darkSource = thumb.dark
-    ? `<source media="(prefers-color-scheme: dark)" srcset="${esc(thumb.dark)}">`
-    : '';
-  return `<a class="page-thumbnail" href="${esc(url)}"><picture>${darkSource}<img class="thumb" loading="lazy" src="${esc(thumb.light)}" alt="${esc(label)}"></picture></a>`;
+  const link = (href: string, light: string, dark: string | null, lang?: string) => {
+    const source = dark ? `<source media="(prefers-color-scheme: dark)" srcset="${esc(dark)}">` : '';
+    return `<a class="page-thumbnail"${lang ? ` lang="${lang}"` : ''} href="${esc(href)}"><picture>${source}<img class="thumb" loading="lazy" src="${esc(light)}" alt="${esc(label)}"></picture></a>`;
+  };
+  if (!thumb.japanese) return link(url, thumb.light, thumb.dark);
+  const ja = thumb.japanese;
+  return link(url, thumb.light, thumb.dark, 'en') + link(ja.url, ja.light, ja.dark, 'ja');
 }
 
 function pagesCell(pkg: DashboardPackage, thumb: Thumbnail | undefined) {
@@ -1956,10 +1960,16 @@ async function main() {
       report.packages.map(async (pkg): Promise<[string, Thumbnail]> => {
         const light = `thumbs/${pkg.repo}.light.png`;
         const dark = `thumbs/${pkg.repo}.dark.png`;
+        const jaLight = `thumbs/${pkg.repo}.ja.light.png`;
+        const jaDark = `thumbs/${pkg.repo}.ja.dark.png`;
+        const japanese = pkg.pages?.overviewJaUrl && await exists(join(SITE, jaLight))
+          ? {url: pkg.pages.overviewJaUrl, light: jaLight, dark: await exists(join(SITE, jaDark)) ? jaDark : null}
+          : undefined;
         return [
           pkg.repo,
           {
             light: (await exists(join(SITE, light))) ? light : null,
+            japanese,
             dark: (await exists(join(SITE, dark))) ? dark : null,
           },
         ];
