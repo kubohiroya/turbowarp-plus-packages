@@ -1,12 +1,10 @@
 # data-editor の契約と実装の分離（設計案）
 
-状態: 案（2026-11-24 改訂）。「決めること」1 は (a) に決めた（2026-11-24）。残りの未決定の事項は末尾にまとめる。
+**契約・検証・実装の分離は設計案である。** テスト専用の依存の扱いと、成果物が同じ場合に公開を省く仕組みは導入済みである。以下では、2026-11-24 の調査・試算と、現在の[リリース手順](release-executor.md)を区別する。
 
 ## 背景
 
-`@kubohiroya/turbowarp-extension-data-editor`（以下 data-editor）の版が上がるたびに、family の依存元 41 件が更新の対象になる。2026-11-23〜24 は、0.11.4 と 0.11.5 の 2 回とも 40 件前後の連鎖になった。
-
-ところが、0.11.4 と 0.11.5 の変更は主にエディタの実装だった。今の構成では、拡張機能が使う契約とエディタの実装が、1 つのパッケージ・1 つの版に入っている。そのため、実装を改良するたびに、契約しか使わない側まで更新の対象になる。
+2026-11-23〜24 に `@kubohiroya/turbowarp-extension-data-editor`（以下 data-editor）の 0.11.4 と 0.11.5 を公開した際、いずれも約 40 件の依存元が更新対象になった。主な変更はエディタの実装だったが、拡張機能が使う契約と実装が同じパッケージに入っていたため、契約だけを使う側にも更新が波及した。
 
 ## 依存元の使い方（2026-11-24 の main で調査）
 
@@ -22,21 +20,21 @@
 | エディタの実装 | `EditorRegistry`、`createFixedInputEditor`、`sameFixedSnapshot`、`BlockEditorConflictError`、`createBlockEditorService` ほか | 28（**0**） |
 | ホスト統合 | `/turbowarp`、`/plus`、`/react` の記号 | plus-editor、document-editor（src は `bindBlockEditorIcon` のみ）、bubble・svg-text（テストのみ） |
 
-分かったこと:
+調査から次のことが分かった。
 
 1. 拡張機能が公開物の中で使うのは、型、依存のない関数 2 つ、ajv を使う検証エンジンだけである。
 2. エディタの実装は、拡張機能ではテストでしか使われていない。実装を src で使うのは plus-editor と document-editor だけである。
 3. 拡張機能は、プレビュー、セッション、レジストリ、ホストの型（`BlockPreviewDefinition`、`EditorViewContext`、`EditorDefinition`、`BlockEditorHost` ほか）を src で使っていない。
-4. 公開された型定義（d.ts）が、data-editor の型を参照している。確認したのは asset-cache 0.10.1、time-space-sync 0.8.1、web-speech 0.6.1 である。一方で、data-editor は devDependencies にしか入っていない。そのため、型を使う側は data-editor を自分で入れないと型を解決できない（今の不具合）。
+4. 公開された型定義（d.ts）が、data-editor の型を参照している。確認したのは asset-cache 0.10.1、time-space-sync 0.8.1、web-speech 0.6.1 である。一方で、data-editor は devDependencies にしか入っていない。そのため、型を使う側は data-editor を自分で入れないと型を解決できない（調査時点）。
 
 ## 過去の版に当てはめると
 
 0.10.0〜0.11.5 の各版で src の何が変わったかを調べた。そのうえで、下の案のとおりに分かれていたら、どこまで更新の対象になったかを当てはめた。
 
-| 版 | 変わったもの | 今の構成 | 分けた後 |
+| 版 | 変わったもの | 調査時の構成 | 分離後の想定 |
 | --- | --- | --- | --- |
 | 0.10.0 | 固定入力の型と関数（`fixed-input-types.ts`、`types.ts`、`schema.ts` ほか 15 ファイル） | 依存元全体 | **依存元全体（契約の変更なので必要）** |
-| 0.10.1 | Playwright（devDependencies）だけ | 依存元全体 | 実装だけ。テスト専用の規則があれば公開も不要 |
+| 0.10.1 | Playwright（devDependencies）だけ | 依存元全体 | 実装だけ。テスト用の依存更新だけなら公開を省ける場合がある |
 | 0.11.0 | test-runtime 0.2.0 → 0.3.0（devDependencies）だけ | 依存元全体 | 同上 |
 | 0.11.1 | ajv-formats 2 → 3、fast-uri 3 → 4、test-runtime | 依存元全体 | **検証を bundle する 8 件とその下流**。型だけを使う約 20 件は対象外 |
 | 0.11.2 | test-runtime（devDependencies）だけ | 依存元全体 | 0.10.1 と同じ |
@@ -75,7 +73,7 @@ data-editor（実装）   registry、session、rjsf、react、plus、turbowarp  
 - スキーマの型: `schema-types.ts`、`source-types.ts` のうち、拡張機能が使うもの
 - 関数: `parseFixedNumberInput`（24 行）、`jsonValueSchemaBundle`（14 行）。どちらも依存がない。
 
-公開した d.ts が参照するので、利用側の `dependencies` に入れる。今の devDependencies の不具合も、これで解消する。
+公開した d.ts が参照するので、利用側の `dependencies` に入れる。調査で見つかった型解決の問題も、これで解消する。
 
 契約に入れないもの: `EditorDefinition`、`EditorViewContext`、`BlockPreviewDefinition`、`BlockEditorHost`、`FixedInputEditorDefinition`、セッションと子孫ブロック（`descendant-types.ts`）の型。拡張機能がテストで使う `BlockEditorHost` などは、テストが data-editor から読む。
 
@@ -90,7 +88,7 @@ contract とは別のパッケージにする。0.11.1 のように ajv まわ�
 残りのすべて。contract と validation に依存する。
 
 - 互換のため、今の root、`/schema`、`/rjsf` から contract と validation の記号を再 export する。分離した版で、既存の利用側が壊れないようにするためである。
-- 再 export をやめるのは、利用側の移行が終わった後の 0.12 系以降にする。
+- 再 export の終了は、利用側の移行が終わった後の 0.12 系以降を想定する。
 
 ## 依存元の側の変更
 
@@ -102,20 +100,20 @@ contract とは別のパッケージにする。0.11.1 のように ajv まわ�
 | document-editor | `/turbowarp` の `bindBlockEditorIcon` を使うので、data-editor に依存し続ける。 |
 | plus-editor | ホストなので、data-editor（実装）に依存し続ける。 |
 
-## 計画の規則も変える必要がある
+## 現行のリリース計画での扱い
 
-分けただけでは連鎖は減らない。拡張機能のテストが data-editor（実装）を devDependencies に持ち続けるからである。今の計画（`scripts/lib/release-plan.ts`）は、devDependencies の caret の下限も上げる（`^0.11.4` → `^0.11.5`）。その結果、その拡張機能の公開と、さらにその下流の更新につながる。
+[リリース計画](../scripts/lib/release-plan.ts)は、依存の指定を書き換える必要があるかを先に判定する。例えば `^0.11.4` は 0.11.5 を含むため、通常は下限を上げない。0.12.0 はこの範囲に入らないので更新候補になる（[#179](https://github.com/kubohiroya/turbowarp-plus-packages/pull/179)）。紙芝居 App は組み込む拡張機能の版と下限を照合するため、範囲内でも下限をそろえる。
 
-そこで、次のどちらかを足す。**(a) に決めた**（2026-11-24、#154 で実装）。
+[実行時の判定](../scripts/lib/release-driver.ts)では、依存の更新だけを理由に公開候補になったパッケージを次のように扱う。
 
-- (a) テスト専用の依存を宣言できるようにする。例: package.json の `turbowarpPlus.testOnlyDependencies`、または catalog.yaml。計画は、その依存の更新を公開の理由にしない。下限の引き上げは、別の理由で公開するときに一緒に行う。
-- (b) devDependencies の範囲がすでに新しい版を含むとき、計画は下限を上げない。
+| 条件 | 依存の更新 | 版と公開 |
+| --- | --- | --- |
+| 上流の公開済み版に向け直すと更新が残らない | 作業を取りやめる（`cancelled`）。PR は作らない | 据え置き |
+| 更新がテスト専用の依存だけ | 成果物の比較を省き、PR と CI を経て main にマージする | 据え置き（`withoutRelease`） |
+| それ以外で、成果物が公開済みの版と同じ | 現行版で準備・検証し直し、PR と CI を経て main にマージする | 据え置き（`withoutRelease`） |
+| 成果物に差がある | 通常の公開手順に進む | 版を上げて公開する |
 
-(b) は、ビルドに使い bundle に入る依存まで止めてしまうので採らない。
-
-宣言は package.json の `turbowarpPlus.testOnlyDependencies`（devDependencies の名前の配列）に置く。devDependencies にない名前や、通常依存・peer と重なる名前は、collect がエラーとして報告する。
-
-(a) は data-editor 自身にも効く。0.10.1、0.11.0、0.11.2 は、data-editor 自身のテスト用の依存（Playwright、test-runtime）が変わっただけで、版を上げて公開していた。
+公開しないマージではタグ、GitHub Release、npm の新しい版を作らない。下流の計画では公開済みの版（`keptVersion`）を使う。対象自身に未公開の変更があるなど、ほかにも公開理由がある場合は、上の比較による公開の省略は行わない。
 
 ## 避けられない波及
 
@@ -124,7 +122,7 @@ contract とは別のパッケージにする。0.11.1 のように ajv まわ�
 - **契約の意味が変わる**（0.10.0 の固定入力のような機能追加）。拡張機能が新しい型・関数を使うには、更新が必要である。
 - **拡張機能に bundle されるコードが変わる**。たとえば `parseFixedNumberInput` の不具合を直すと、bundle している 15 件は作り直しが必要である。検証エンジンや ajv を更新すると、8 件は作り直しが必要である。
 
-契約が後方互換な追加（新しい型を足すだけ）の場合でも、今の計画は依存元の範囲の下限を上げ、全件を更新の対象にする。これを避けるかどうかは、深さ優先の方針（依存先が上がれば依存元も上げる）をどこまで適用するかという、別の判断である（「決めること」4）。
+型を追加しただけで、既存の利用側がその型を使わず、指定範囲も新しい版を含むなら、通常は依存の書き換えは発生しない。新しい型を使い始める側では、その型が提供される版を下限にする。
 
 ## family 全体で連鎖をさらに狭める
 
@@ -141,13 +139,13 @@ data-editor の分離だけでは、連鎖の大部分は残る。family 全体�
   - dist に埋め込んだ依存の範囲（teachable-machine の `"@kubohiroya/turbowarp-camera-source": "^0.25.1"`）、rmc-app の `embedded-extensions.json` の版
   - http-server の許可リストへの 0.12.2 の追加。連鎖を通すために、例外設定のフックで足したもの。
 
-つまり、35 件の公開はどれも、利用者にとって中身が同じ版を出し直していた。
+この調査では実行時のファイルに注目し、利用者がインストールする依存の範囲を比較から外していた。[リリース手順に記載した再判定](release-executor.md)では、上流からの波及も含め、35 件中 **22 件** が公開不要だった。残り 13 件のうち 8 件は `dependencies` の範囲が変わっていた。
 
-### 連鎖の大きな上流
+### 連鎖の大きな上流（2026-11-24 の試算）
 
-下流の件数（推移的に依存する数）が多い上流は次のとおり。今の構成で、起点に 1 つ変更があったときに更新の対象になる件数を、計画で試算した（依存の範囲がすべて最新にそろっている状態を仮定）。
+当時の依存関係で、各起点だけを変更した場合の更新対象数を試算した。依存の範囲はすべて最新にそろっていると仮定した。現在の公開判断については上の「現行のリリース計画での扱い」を参照。
 
-| 起点 | 依存元の使い方 | 今 | test-runtime をテスト専用に | 開発用の依存もすべて除く |
+| 起点 | 依存元の使い方 | 当時 | test-runtime をテスト専用に | 開発用の依存もすべて除く |
 | --- | --- | --- | --- | --- |
 | plus-editor-host | → test-runtime-blocks → test-runtime → 7 件の devDependencies | 50 | **3** | 3 |
 | plus-editor-test-runtime | 7 件すべてテストだけ（`test/runtime/*.browser.ts` など） | 49 | **1** | 1 |
@@ -161,78 +159,50 @@ data-editor の分離だけでは、連鎖の大部分は残る。family 全体�
 
 「開発用の依存もすべて除く」は、test-runtime、data-editor、extension-manifest、vite-plugin、sb3-toolchain の devDependencies を、すべて公開の理由にしないと仮定した場合である。
 
-### 方策 1: テスト専用の依存を宣言する（すぐできる）
+### 方策 1　テスト専用の依存を宣言する（導入済み）
 
-plus-editor-test-runtime は、依存元 7 件のすべてでテストだけに使われている。7 件の package.json に `turbowarpPlus.testOnlyDependencies` を書けば、plus-editor-host の変更による連鎖は 50 件から 3 件になる（#154 の規則）。
+テストだけで使うファミリー内の `devDependencies` は、各リポジトリの `package.json` の `turbowarpPlus.testOnlyDependencies`（[#154](https://github.com/kubohiroya/turbowarp-plus-packages/pull/154)）か、[catalog.yaml](../catalog.yaml) の `overrides` にある各リポジトリの `testOnlyDependencies`（[#156](https://github.com/kubohiroya/turbowarp-plus-packages/pull/156)）に npm パッケージ名の配列で宣言する。両方の宣言が有効になる。
 
-data-editor も、契約を分けた後は、拡張機能の側ではテスト専用になる。
+plus-editor-test-runtime をテストだけに使う 7 件は、すでに catalog.yaml に宣言してある。ここにまとめると、宣言のためだけに各リポジトリに未公開のコミットを作らずに済む。
 
-### 方策 2: ビルド専用の依存は、成果物が変わったときだけ公開する
+`devDependencies` にない名前や、`dependencies`、`peerDependencies`、`optionalDependencies` にもある名前は[収集時の検査](../scripts/lib/dependencies.ts)でエラーになる。ビルドや公開する型定義に必要な依存はテスト専用にしない。
 
-vite-plugin、extension-manifest、sb3-toolchain は、ビルドに使う依存である。テスト専用と違い、更新すると成果物が変わることがある。そのため、宣言だけでは公開をやめられない。
+### 方策 2　依存更新後の成果物を比較する（導入済み）
 
-ただ、上の実測のとおり、ビルドし直しても成果物はほとんど変わらない。そこで、executor に次を足す。
+vite-plugin、extension-manifest、sb3-toolchain などの更新は、ビルド結果を変えることがある。[#155](https://github.com/kubohiroya/turbowarp-plus-packages/pull/155) で準備・検証後に `npm pack` した内容を公開済みの版と比較するようにした。[#210](https://github.com/kubohiroya/turbowarp-plus-packages/pull/210) 以降は、同じ場合も依存の更新を main に残す。
 
-1. 依存の更新だけで計画に入った対象は、prepare でビルドしたあと、`npm pack` の結果を公開済みの版の tarball と比べる。
-2. 比べるときは、パッケージ自身の版の文字列と、package.json の devDependencies の範囲を除く。
-3. 同じなら、その対象を取りやめる（push、PR、タグ、公開をしない）。今の「不要な対象の取りやめ」と同じ扱いにするので、その依存元も、ほかに理由がなければ取りやめになる。
+[比較処理](../scripts/lib/release-equivalence.ts)は、`package.json` の `version`・`devDependencies`・`gitHead`、Markdown、`docs/` 以下を除外する。テキストでは自身の版と pnpm の格納先パスをそろえ、バイナリはバイト単位で比較する。通常の依存や peer・optional の範囲の変更、正規化後も残る `.d.ts` の差、成果物に埋め込まれた依存先の版の差は公開判断に影響する。
 
-この比較が実際に効くには、成果物に依存先の版が入らないようにする必要がある。
+### 方策 3　data-editor を契約と実装に分ける
 
-- bundler の `//#region node_modules/.pnpm/…@版…` という注釈を出さない設定にする。または、比べる前にその注釈を取り除く。
-- dist に依存の範囲や版を埋め込まない（teachable-machine、rmc-app の `embedded-extensions.json`）。埋め込む必要があるなら、比べる対象から外す。
+調査時の直接の依存元 34 件のうち、25 件は data-editor をテスト専用にでき、9 件は公開物で使う依存を contract と validation に移せると見込んだ。成果物の比較だけでは、利用者が公開された型を解決できない問題は残る。契約を独立させ、型定義が参照するパッケージを `dependencies` に明示する。
 
-試算では、vite-plugin の変更による連鎖は 50 件から 1 件、extension-manifest は 48 件から 5 件、sb3-toolchain は 14 件から 4 件になる。
-
-この比較は、ビルド専用の依存に限らず効く。依存の更新だけで公開しようとしている対象なら、どれでも成果物が同じかどうかで判定できる。2026-11-24 の 35 件は、すべて取りやめになっていたはずである。
-
-### 方策 3: data-editor を契約と実装に分ける
-
-この文書の前半の案である。依存元の 25 件が data-editor をテスト専用にでき、9 件は dependencies を contract と validation に替えられる。試算の 38 件（方策 1・2 の後は 13 件）が、document-editor → plus-editor（→ plus-desktop）の 3 件前後になる。
-
-方策 2 があれば、分けなくても成果物は同じになるので連鎖は止まる。ただし、テストが古い実装に対して通ったままになることと、d.ts の参照の不具合は残る。分ける意味は、境界をはっきりさせ、その 2 つを解消することにある。
-
-### 方策 4: テストを分ける
+### 方策 4　テストを分ける
 
 拡張機能のテストは、拡張機能の固定入力の定義（`FixedInputEditorOptions`）を data-editor の実装に通して動かしている（`createFixedInputEditor`、`EditorRegistry`、`createBlockEditorService`）。読み書き、検証、競合の扱い、ホストへの登録を確かめる、実装との結合テストである。
 
-テスト専用の宣言をすると、このテストは依存元が次に公開されるまで、古い実装に対して通ったままになる。実装が拡張機能を壊しても、拡張機能の側では気付かない。そこで、テストを 2 つに分ける。
+指定範囲が新しい版を含む場合、拡張機能のロックファイルが古い実装を指したままでもテストは通り得る。実装の変更による互換性の問題を公開前に見つけるため、テストを次の 2 つに分ける。
 
 - **拡張機能の側の単体テスト。** contract と validation だけで書ける部分（`read`、`encode`、`validateCandidate` を直接呼ぶ）に寄せる。ホストへの登録は、契約の型に沿った小さな偽のホストで確かめる。偽のホストは contract のパッケージで用意する（テスト用の subpath）。
 - **data-editor の側の結合テスト。** 拡張機能が公開した定義（`editor-schema` などの export）を data-editor の CI で読み込み、今の実装に通す。実装の変更が拡張機能を壊すことを、data-editor を公開する前に見つけられる。壊したときに直すのは data-editor の側であり、拡張機能を出し直す必要はない。
 
-### 方策 5: 実行時の依存（app-shell、camera-source、named-data、yaml-json）
+### 方策 5　実行時の依存（app-shell、camera-source、named-data、yaml-json）
 
-これらは実行時の依存なので、宣言では外せない。ただし、bundle される依存なら、方策 2 の比較で、コードが変わらない更新は止まる。bundle されない依存（`editor-schema` が実行時に import する data-editor の `/schema` など）は、依存元の範囲がすでに新しい版を含むので、本来は出し直す必要がない。今の計画は下限を上げるので出し直すことになる。これを止めるかどうかは「決めること」4 で判断する。
+実行時にも使う依存はテスト専用にできない。例えば `editor-schema` が data-editor の `/schema` を実行時に import する場合、指定範囲内の更新には通常、下限の変更は要らない。範囲を書き換えると、bundle のコードが同じでも公開する `package.json` に差が生じる。
 
-### 効果の見込み
+## 分離案の進め方
 
-方策 1・2 だけで、今日の 2 回の連鎖（35 件と 41 件）は、ほぼすべて取りやめになる。方策 3・4 は、契約の境界とテストの正しさを保つためのもので、連鎖の件数を減らすことはその結果である。
-
-## 進め方
-
-family 全体の方策（上の 1〜5）は、効果が大きく手間の少ない順に進める。
-
-1. **方策 1：** test-runtime の依存元 7 件に、テスト専用の宣言を書く。
-2. **方策 2：** executor に、成果物が同じなら取りやめる判定を足す。あわせて、成果物に依存先の版が入らないようにする。
-3. **方策 3・4：** data-editor を分ける（下の手順）。
-
-data-editor の分離の手順は次のとおり。
+方策 1・2 は導入済みである。以下は契約の分離とテストの移行に向けた提案である。
 
 1. **境界を作る。** data-editor のリポジトリの中で、拡張機能の型をホストの型から切り出し、contract と validation にあたるファイルへ分ける。公開物には変化がない。
 2. **contract と validation を作る。** 新しいパッケージとして公開し、data-editor はそれに依存して再 export する。data-editor の利用側には変化がない。
-3. **計画の規則を足す。** (a) を `release-plan.ts` に足した（#154）。依存元は、data-editor をテスト専用にした時点で package.json に宣言する。
-4. **依存元を移す。** 拡張機能の src の import を contract と validation に替える。依存元すべてに触れることになるので、次に全体を更新する連鎖と同じ機会に行う。連鎖の例外設定に、import を書き換えるフックを足す。
-5. **再 export をやめる。** 0.12 系以降で、data-editor の root と `/schema` から contract と validation の記号を外す。
+3. **依存元を移す。** 拡張機能の src と公開する型定義の参照を contract と validation に替える。利用側で型を解決できることを確認する。
+4. **テストを移す。** 方策 4 に沿って結合テストを整える。data-editor の実装をテストだけで使うようになった依存元から、方策 1 の宣言を追加する。
+5. **再 export をやめる。** 利用側の移行が完了した後、互換性を確認して再 export を終了する。
 
-手順 1〜3 の間も連鎖は今のままである。data-editor の改良が続く間は、依存元の更新を改良の頻度に合わせないのが現実的である。たとえば、まとまった時点で 1 回だけ更新する。
+## 分離に向けて決めること
 
-## 決めること
-
-1. ~~計画の規則を (a) テスト専用の宣言にするか、(b) devDependencies の下限を上げないことにするか。~~ (a) に決めた。
-2. contract と validation のパッケージ名と置き場所。
+1. contract と validation のパッケージ名と置き場所。
    - 名前の案: `@kubohiroya/turbowarp-extension-data-editor-contract`、`@kubohiroya/turbowarp-extension-data-editor-validation`。
    - 置き場所: 新しいリポジトリにするか、data-editor のリポジトリから複数のパッケージを出すか。executor は 1 リポジトリ = 1 パッケージを前提にしているので、新しいリポジトリのほうが手間が少ない。
-3. 最初の版。0.1.0 から始めるか、data-editor の 0.11 にそろえるか。
-4. 契約が後方互換な追加だけのとき、依存元の下限を上げるか。bundle されない実行時の依存（方策 5）も同じ判断になる。
-5. 方策 2 の比較で、何を除いて「同じ」とみなすか。パッケージ自身の版の文字列、devDependencies の範囲、bundler の注釈のほかに、d.ts の変化をどう扱うか（型が変われば利用者に影響する）。
+2. contract と validation の初版を 0.1.0 から始めるか、data-editor の版にそろえるか（当初案は 0.11 系）。
