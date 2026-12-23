@@ -202,6 +202,7 @@ export interface PagesStatus {
   httpStatus?: number | null;
   overviewDigest?: string;
   overviewJaUrl?: string;
+  overviewEnUrl?: string;
   svgFaviconUrl?: string | null;
   faviconUrl?: string | null;
   error?: string;

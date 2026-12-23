@@ -108,22 +108,25 @@ function overviewMetadata(html: string, url: string): Partial<PagesStatus> {
   if (!/<section\s[^>]*\bdata-package-overview(?:=[^ >]+)?[\s>]/i.test(html)) return {};
   const overviewDigest = createHash('sha256').update(html).digest('hex');
   const {links, baseUrl} = pageLinks(html, url);
-  const alternate = links.find(link => link.hreflang === 'ja' &&
-    link.rel?.toLowerCase().split(/\s+/).includes('alternate'));
-  if (alternate?.href) {
+  function alternateUrl(language: string): string | undefined {
+    const link = links.find(item => item.hreflang === language &&
+      item.rel?.toLowerCase().split(/\s+/).includes('alternate'));
+    if (!link?.href) return undefined;
     try {
-      const target = new URL(alternate.href, baseUrl);
-      if (target.origin === new URL(url).origin && target.href !== url) {
-        return {overviewDigest, overviewJaUrl: target.href};
-      }
-    } catch { /* The primary page still supplies its thumbnail. */ }
+      const target = new URL(link.href, baseUrl);
+      if (target.origin === new URL(url).origin) return target.href;
+    } catch { /* Ignore invalid alternate URLs. */ }
+    return undefined;
   }
-  return {overviewDigest};
+  const ja = alternateUrl('ja');
+  const en = alternateUrl('en') ?? url;
+  if (!ja || en === ja) return {overviewDigest};
+  return {overviewDigest, overviewJaUrl: ja, ...(en === url ? {} : {overviewEnUrl: en})};
 }
 
 /** Probe Pages once; apps prefer SVG favicons, with declared PNGs as a fallback. */
 export async function checkLive(url: string, discoverFavicon = false): Promise<
-  Pick<PagesStatus, 'live' | 'httpStatus' | 'svgFaviconUrl' | 'faviconUrl' | 'overviewDigest' | 'overviewJaUrl'>
+  Pick<PagesStatus, 'live' | 'httpStatus' | 'svgFaviconUrl' | 'faviconUrl' | 'overviewDigest' | 'overviewJaUrl' | 'overviewEnUrl'>
 > {
   try {
     const response = await fetch(url, {

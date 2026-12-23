@@ -22,6 +22,7 @@ import { categoryCycles, categoryNetwork, categoryRelationships } from './lib/re
 interface Thumbnail {
   light: string | null;
   dark: string | null;
+  englishUrl?: string;
   japanese?: {url: string; light: string; dark: string | null};
 }
 
@@ -1076,7 +1077,7 @@ function pageThumbnail(url: string, thumb: Thumbnail | undefined, label: string)
   };
   if (!thumb.japanese) return link(url, thumb.light, thumb.dark);
   const ja = thumb.japanese;
-  return link(url, thumb.light, thumb.dark, 'en') + link(ja.url, ja.light, ja.dark, 'ja');
+  return link(thumb.englishUrl ?? url, thumb.light, thumb.dark, 'en') + link(ja.url, ja.light, ja.dark, 'ja');
 }
 
 function pagesCell(pkg: DashboardPackage, thumb: Thumbnail | undefined) {
@@ -2160,6 +2161,7 @@ async function main() {
           pkg.repo,
           {
             light: (await exists(join(SITE, light))) ? light : null,
+            englishUrl: pkg.pages?.overviewEnUrl,
             japanese,
             dark: (await exists(join(SITE, dark))) ? dark : null,
           },

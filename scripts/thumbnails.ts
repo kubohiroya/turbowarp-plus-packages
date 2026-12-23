@@ -71,7 +71,7 @@ async function shoot(context: BrowserContext, url: string, scheme: ColorScheme):
 
 /** Both schemes for one site, keeping the dark copy only when it differs. */
 async function capture(context: BrowserContext, pkg: Target, directory: string): Promise<CaptureResult> {
-  const targets = [{ name: pkg.repo, url: pkg.pages.url }];
+  const targets = [{ name: pkg.repo, url: pkg.pages.overviewEnUrl ?? pkg.pages.url }];
   if (pkg.pages.overviewJaUrl) targets.push({name: pkg.repo + '.ja', url: pkg.pages.overviewJaUrl});
   const images = new Map<string, Buffer>();
   for (const {name, url} of targets) {
@@ -124,6 +124,7 @@ export function thumbnailKey(pkg: Target): string {
     url: pkg.pages.url,
     overview: pkg.pages.overviewDigest,
     japanese: pkg.pages.overviewJaUrl,
+    english: pkg.pages.overviewEnUrl,
     ...versions,
     head: trackHead ? pkg.revision?.head?.oid ?? null : null,
   });
