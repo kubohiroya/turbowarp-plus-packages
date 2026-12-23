@@ -128,3 +128,26 @@ test('legacy index without version snapshots refreshes once', async () => {
     await rm(directory, {recursive: true, force: true});
   }
 });
+
+test('a deployed guide change refreshes a versioned thumbnail and a missing Japanese image is retried', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'thumbnail-overview-'));
+  try {
+    const guide = pkg();
+    guide.pages.overviewJaUrl = 'https://example.com/ja/';
+    guide.pages.overviewDigest = 'first';
+    const initial = thumbnailKey(guide);
+    guide.pages.overviewDigest = 'second';
+    assert.notEqual(initial, thumbnailKey(guide));
+    const capture = async () => {
+      await writeFile(join(directory, 'example.light.png'), 'primary');
+      await writeFile(join(directory, 'example.ja.light.png'), 'localized');
+      return [{repo: guide.repo, ok: true as const, dark: false, japaneseDark: false}];
+    };
+    await generateThumbnails([guide], directory, capture);
+    assert.equal((await generateThumbnails([guide], directory, capture)).reused, 1);
+    await rm(join(directory, 'example.ja.light.png'));
+    assert.equal((await generateThumbnails([guide], directory, capture)).captured, 1);
+  } finally {
+    await rm(directory, {recursive: true, force: true});
+  }
+});
