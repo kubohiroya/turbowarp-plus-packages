@@ -43,7 +43,15 @@ test('dashboard separates runnable extensions, support and forks without losing 
     // The entry page links to sections of the dashboard and forwards its former bookmarks.
     const portal = await readFile(new URL('../site/index.html', import.meta.url), 'utf8');
     const sections = [...portal.matchAll(/href="dashboard\.html#([^"]+)"/g)].map(([, id]) => id!);
-    assert.equal(sections.length, 7);
+    assert.equal(new Set(sections).size, 7);
+    const menu = portal.match(/<nav aria-label="TurboWarp Plus">([\s\S]*?)<\/nav>/)?.[1] ?? '';
+    assert.deepEqual([...menu.matchAll(/href="([^"]+)"/g)].map((match) => match[1]), [
+      'https://kubohiroya.github.io/turbowarp-plus-editor/',
+      'courses.html',
+      'https://kubohiroya.github.io/turbowarp-kamishibai-app/',
+      'dashboard.html#group-heading-extensions',
+      'dashboard.html',
+    ]);
     for (const id of sections) assert.ok(html.includes(` id="${id}"`), `Missing dashboard section ${id}`);
     const bookmarks = new RegExp(portal.match(/if \(\/(.+)\/\.test\(location\.hash\)\)/)![1]!);
     for (const id of ['category-courses', 'package-turbowarp-kvs', 'package-list', 'work-turbowarp', 'group-heading-forks', 'relationships-camera'])
