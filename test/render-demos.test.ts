@@ -61,6 +61,11 @@ test('Demo precedes Issues and opens only available SB3s in TurboWarp-Plus-Edito
       assert.match(row, /<td class="demo"><span class="muted">—<\/span><\/td>/);
     }
 
+    // The family header offers the same demos, and nothing for the rows without one.
+    const feed = JSON.parse(await readFile(join(root, 'site/demos-v1.json'), 'utf8'));
+    assert.equal(feed.schemaVersion, 1);
+    assert.deepEqual(feed.demos, { ready: { projectUrl, title } });
+
     report.site.demoEditorUrl = 'https://plus.example/editor.html?lang=ja';
     const custom = await render();
     assert.match(custom, /href="https:\/\/plus.example\/editor.html\?lang=ja&amp;project_url=/);
