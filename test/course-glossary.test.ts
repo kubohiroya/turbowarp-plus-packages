@@ -40,20 +40,34 @@ test('updates cannot silently change a reviewed definition or lose a course',()=
 });
 
 // @ts-expect-error Standalone generator.
-import {joinLessons,renderMap} from '../scripts/glossary-curriculum.mjs';
+import {joinLessons,renderMap,supplement} from '../scripts/glossary-curriculum.mjs';
 test('join by course and unit ID, keeping unassessed lessons separate',()=>{
   const units=joinLessons(entries);
   assert.equal(units.length,186);
   assert.equal(new Set(units.map((u:{course:string})=>u.course)).size,15);
   const html:string=renderMap();
-  for(const [status,count] of Object.entries({'対応あり':127,'未確認':14,'未収録':19,'対応未設定':26})){
+  for(const [status,count] of Object.entries({'対応あり':127,'対応候補':33,'対応未設定':26})){
     assert.equal(html.split('data-status="'+status+'"').length-1,count);
   }
-  assert.equal(html.split('data-match="').length-1,149);
+  assert.equal(html.split('data-match="').length-1,182);
   const glossary=render(entries);
   const keys=new Set([...html.matchAll(/data-key="([^"]+)"/g)].map(m=>m[1]));
   assert.equal(keys.size,385);
   assert.deepEqual(keys,new Set([...glossary.matchAll(/glossary-lessons.html\?term=([^"]+)"/g)].map(m=>m[1])));
   for(const key of keys)assert.ok(glossary.includes('id="term-'+key+'"'));
   assert.throws(()=>joinLessons(entries,{}));
+});
+
+test('proposals never replace upstream assessments or count extra prompts as mappings',()=>{
+  const data=JSON.parse(readFileSync(new URL('../glossary/curriculum.json',import.meta.url),'utf8'));
+  const extra=JSON.parse(readFileSync(new URL('../glossary/supplement.json',import.meta.url),'utf8'));
+  const units=joinLessons(entries);
+  const result=supplement(units,data.items,extra);
+  assert.equal(result.filter((u:{exercise?:object})=>u.exercise).length,26);
+  assert.equal(renderMap().split('追加の問い（提案）').length-1,26);
+  extra['parallel/parallel-01']=extra['parallel/parallel-02'];
+  assert.throws(()=>supplement(units,data.items,extra),/再確認/);
+  delete extra['parallel/parallel-01'];
+  extra['parallel/parallel-02'].title='changed';
+  assert.throws(()=>supplement(units,data.items,extra));
 });

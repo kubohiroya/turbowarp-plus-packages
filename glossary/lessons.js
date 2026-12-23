@@ -27,7 +27,7 @@ function apply(){
     count++;
     for(const t of terms)t.pair.classList.toggle('hit',key?t.pair.dataset.key===key:words.some(w=>t.text.includes(w)));
     if(details){
-      details.open=!!criterion;
+      details.open=!!criterion || ['対応候補','対応未設定'].includes(item.value);
       for(const li of details.querySelectorAll('li'))li.hidden=!!criterion && !li.dataset.match.split(' ').includes(item.value);
     }
   }

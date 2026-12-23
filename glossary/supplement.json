@@ -1,0 +1,422 @@
+{
+  "parallel/parallel-02": {
+    "title": "プラが計算するとモコが止まる！",
+    "assessment": "計算時間と画面の更新を分けて説明する。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/39a4ffc50461a034e9044fe5f0d8a053e21b4d9f/story/course.tsv#L3",
+    "item": "j17.PD",
+    "level": 1,
+    "reason": "所要時間と応答性を分ける"
+  },
+  "parallel/parallel-03": {
+    "title": "少しずつ計算すればいい？",
+    "assessment": "総時間と更新間隔を両方比較する。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/39a4ffc50461a034e9044fe5f0d8a053e21b4d9f/story/course.tsv#L4",
+    "item": "j17.PD",
+    "level": 2,
+    "reason": "制御を返す効果を調べる"
+  },
+  "parallel/parallel-04": {
+    "title": "計算を別の人にお願いしよう",
+    "assessment": "準備・通信も含む時間に言及する。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/39a4ffc50461a034e9044fe5f0d8a053e21b4d9f/story/course.tsv#L5",
+    "item": "j17.PD",
+    "level": 1,
+    "reason": "画面と計算の役割を分ける"
+  },
+  "parallel/parallel-05": {
+    "title": "返事を待つ？ 先に進む？",
+    "assessment": "結果と依頼のIDを照合する。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/39a4ffc50461a034e9044fe5f0d8a053e21b4d9f/story/course.tsv#L6",
+    "item": "j17.PD",
+    "level": 2,
+    "reason": "非同期の結果を識別する"
+  },
+  "parallel/parallel-06": {
+    "title": "4人で絵を描こう",
+    "assessment": "終了行を含めず端数を割り当てる。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/39a4ffc50461a034e9044fe5f0d8a053e21b4d9f/story/course.tsv#L7",
+    "item": "j17.PD",
+    "level": 2,
+    "reason": "範囲を漏れなく分ける"
+  },
+  "parallel/parallel-07": {
+    "title": "同じ大きさに分けたのに！",
+    "assessment": "行数と反復回数の違いを指摘する。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/39a4ffc50461a034e9044fe5f0d8a053e21b4d9f/story/course.tsv#L8",
+    "item": "j17.PD",
+    "level": 1,
+    "reason": "負荷の偏りを読む"
+  },
+  "parallel/parallel-08": {
+    "title": "終わった人から次の仕事へ",
+    "assessment": "待ち時間と受け渡し回数の両方を使う。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/39a4ffc50461a034e9044fe5f0d8a053e21b4d9f/story/course.tsv#L9",
+    "item": "j17.PD",
+    "level": 2,
+    "reason": "分割幅を選ぶ"
+  },
+  "parallel/parallel-09": {
+    "title": "荷物を渡すのにも時間がかかる",
+    "assessment": "移転で元のバッファが切り離されると説明する。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/39a4ffc50461a034e9044fe5f0d8a053e21b4d9f/story/course.tsv#L10",
+    "item": "j17.PD",
+    "level": 1,
+    "reason": "所有権の移転を理解する"
+  },
+  "parallel/parallel-10": {
+    "title": "みんなの答えをひとつにしよう",
+    "assessment": "整数の和とIDの重複・欠落を検査する。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/39a4ffc50461a034e9044fe5f0d8a053e21b4d9f/story/course.tsv#L11",
+    "item": "j17.PD",
+    "level": 2,
+    "reason": "部分和を集約する"
+  },
+  "parallel/parallel-11": {
+    "title": "同じ計算でも速さが違う",
+    "assessment": "初期化を分けて記録する。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/39a4ffc50461a034e9044fe5f0d8a053e21b4d9f/story/course.tsv#L12",
+    "item": "j17.PD",
+    "level": 2,
+    "reason": "処理系の影響を比べる"
+  },
+  "parallel/parallel-12": {
+    "title": "CPUを増やせばどこまで速くなる？",
+    "assessment": "アムダールの法則で理想上限2倍を説明する。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/39a4ffc50461a034e9044fe5f0d8a053e21b4d9f/story/course.tsv#L13",
+    "item": "j17.PD",
+    "level": 1,
+    "reason": "高速化率と効率を求める"
+  },
+  "parallel/parallel-13": {
+    "title": "GPUに計算をお願いしよう",
+    "assessment": "画像外を参照しない条件を書く。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/39a4ffc50461a034e9044fe5f0d8a053e21b4d9f/story/course.tsv#L14",
+    "item": "j17.PD",
+    "level": 2,
+    "reason": "画素と実行単位を対応させる"
+  },
+  "parallel/parallel-14": {
+    "title": "GPUが負けることもある？",
+    "assessment": "差分画素と読戻しを含めて説明する。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/39a4ffc50461a034e9044fe5f0d8a053e21b4d9f/story/course.tsv#L15",
+    "item": "j17.PD",
+    "level": 1,
+    "reason": "転送費用の影響を調べる"
+  },
+  "parallel/parallel-15": {
+    "title": "最速の作戦を考えよう",
+    "assessment": "正しさ・応答性・時間・端末差で判断する。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/39a4ffc50461a034e9044fe5f0d8a053e21b4d9f/story/course.tsv#L16",
+    "item": "j17.PD",
+    "level": 2,
+    "reason": "目的に合う方式を提案する"
+  },
+  "kamishibai-authoring/block-include": {
+    "title": "第7単元　設定と台本を分ける",
+    "assessment": "シーン bye を end.k4.yml の台本に分け、昼の台本に取り込む。分ける前と同じ順に、昼、夜、「また明日ね！」まで続くことを確認する。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/f71885a15f752009bf682738117bd27076922252/story/blocks/assessment-checks.json#L2",
+    "item": "j17.SDF",
+    "level": 2,
+    "reason": "始めに決めることは「紙芝居の設定」に、長いお話は名前を付けた別の台本に分けます。ブロックを出して、自分でも台本を一つ分けてみます。"
+  },
+  "kamishibai-authoring/block-macro": {
+    "title": "第8単元　命令のまとまりを作る",
+    "assessment": "昼と夜で異なる言葉を渡し、同じ「命令のまとまり」が使われることを確かめる。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/f71885a15f752009bf682738117bd27076922252/story/blocks/assessment-checks.json#L3",
+    "item": "j17.SDF",
+    "level": 2,
+    "reason": "プラの登場とセリフを一つのまとまりにして、昼と夜で違う言葉を渡します。"
+  },
+  "kamishibai-authoring/block-variable": {
+    "title": "第9単元　台本の変数で点を覚える",
+    "assessment": "発見前と後の点数を、セリフに表示される値で比較する。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/f71885a15f752009bf682738117bd27076922252/story/blocks/assessment-checks.json#L4",
+    "item": "j17.SDF",
+    "level": 1,
+    "reason": "星を見つける前と後の点数を覚え、プラのセリフに現在の値を入れます。"
+  },
+  "kamishibai-authoring/block-repeat": {
+    "title": "第10単元　回数を決めて繰り返す",
+    "assessment": "繰り返す回数と最後の合計が一致し、合計表示が一回か確かめる。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/f71885a15f752009bf682738117bd27076922252/story/blocks/assessment-checks.json#L5",
+    "item": "j17.SDF",
+    "level": 1,
+    "reason": "星が光るたびに1点ずつ増やし、最後に一度だけ合計を表示します。"
+  },
+  "kamishibai-authoring/block-click": {
+    "title": "第11単元　クリックで道を選ぶ",
+    "assessment": "プラとモコの両方の道を選び、違う途中経過から同じ結末へ進むことを確認する。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/f71885a15f752009bf682738117bd27076922252/story/blocks/assessment-checks.json#L6",
+    "item": "j17.HCI",
+    "level": 1,
+    "reason": "プラならすぐ夜へ、モコならヒントを聞いてから夜へ。二つの道を同じ結末につなぎます。"
+  },
+  "kamishibai-authoring/block-pose": {
+    "title": "第12単元　ポーズで物語を進める",
+    "assessment": "手動練習で進行順を確認する。カメラを使う場合は許可を得てカメラ版を試し、未実施なら区別する。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/f71885a15f752009bf682738117bd27076922252/story/blocks/assessment-checks.json#L7",
+    "item": "j17.HCI",
+    "level": 1,
+    "reason": "ひじを曲げる、腕を広げる。カメラが二つのポーズを順に見分けると、昼から星の夜に進みます。"
+  },
+  "kamishibai-authoring/block-condition": {
+    "title": "第13単元　星の数でセリフを変える",
+    "assessment": "星の数2と3で異なるセリフになることを確かめる。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/f71885a15f752009bf682738117bd27076922252/story/blocks/assessment-checks.json#L8",
+    "item": "j17.SDF",
+    "level": 1,
+    "reason": "星が3つ以上なら「やった！」、足りなければ「もう少し」。数を変えて、どちらのセリフを読むか試します。"
+  },
+  "kamishibai-authoring/block-choice": {
+    "title": "第14単元　ボタンで行き先を選ぶ",
+    "assessment": "二つのボタンを別々に選び、表示名と行き先が対応するか確認する。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/f71885a15f752009bf682738117bd27076922252/story/blocks/assessment-checks.json#L9",
+    "item": "j17.HCI",
+    "level": 1,
+    "reason": "「空を探す」「丘を探す」の二つのボタンを出し、読む人が選んだ場面へ進めます。"
+  },
+  "kamishibai-authoring/block-memory": {
+    "title": "第15単元　選んだ道を覚えておく",
+    "assessment": "選んだ道・変数route・結末を対応表にし、共通の夜で記録が残るか確かめる。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/f71885a15f752009bf682738117bd27076922252/story/blocks/assessment-checks.json#L10",
+    "item": "j17.SDF",
+    "level": 2,
+    "reason": "昼の選択を変数に記録します。二つの道がいったん同じ夜の場面に集まり、そこから結末が分かれます。"
+  },
+  "kamishibai-authoring/block-list": {
+    "title": "第16単元　ヒントを順番に読む",
+    "assessment": "星の一覧に一組追加し、追加分も名前・ヒントの順に読まれるか確認する。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/f71885a15f752009bf682738117bd27076922252/story/blocks/assessment-checks.json#L11",
+    "item": "j17.SDF",
+    "level": 2,
+    "reason": "星の名前とヒントを一組ずつ一覧に入れます。組を一つ足すだけで、同じ二つのセリフをもう一度使えます。"
+  },
+  "kamishibai-authoring/block-reader": {
+    "title": "第17単元　読み終わるまで待つ",
+    "assessment": "クリック待ちのセリフと時間で進むセリフを比較する。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/f71885a15f752009bf682738117bd27076922252/story/blocks/assessment-checks.json#L12",
+    "item": "j17.HCI",
+    "level": 1,
+    "reason": "読む人がクリックして送るセリフと、秒数で自動的に進むセリフを使い分けます。"
+  },
+  "kamishibai-authoring/block-move": {
+    "title": "第18単元　丘を登って夜にする",
+    "assessment": "丘への移動、暗転、背景切替の順を再生して観察する。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/f71885a15f752009bf682738117bd27076922252/story/blocks/assessment-checks.json#L13",
+    "item": "j17.MR",
+    "level": 1,
+    "reason": "プラを丘の上へ動かし、背景を暗くしてから昼と夜を入れ替えます。"
+  },
+  "kamishibai-authoring/block-sound": {
+    "title": "第19単元　音で星の発見を知らせる",
+    "assessment": "曲と効果音の役割を区別し、効果音が選んだ時点で一度鳴るか確認する。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/f71885a15f752009bf682738117bd27076922252/story/blocks/assessment-checks.json#L14",
+    "item": "j17.MR",
+    "level": 1,
+    "reason": "背景で流れる曲と、一度だけ鳴る効果音を聞き分けます。効果音を鳴らすタイミングを自分で決めます。"
+  },
+  "kamishibai-authoring/block-sparkle": {
+    "title": "第20単元　星をゆっくり点滅させる",
+    "assessment": "点滅の回数または時間を調整し、変化前後を比較する。苦手なら図で予測する。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/f71885a15f752009bf682738117bd27076922252/story/blocks/assessment-checks.json#L15",
+    "item": "j17.MR",
+    "level": 2,
+    "reason": "透明度を少しずつ変えて星を光らせます。繰り返す回数と、変化にかかる時間を調整します。"
+  },
+  "kamishibai-authoring/block-signal": {
+    "title": "第21単元　合図でモコを動かす",
+    "assessment": "合図を切り替えてジャンプと横移動を比べ、次の場面へ進む時点を確認する。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/f71885a15f752009bf682738117bd27076922252/story/blocks/assessment-checks.json#L16",
+    "item": "j17.SDF",
+    "level": 2,
+    "reason": "台本からメッセージを送り、モコの動きが終わるまで待ちます。合図を変えて、ジャンプと横移動を切り替えます。"
+  },
+  "kamishibai-authoring/block-faces": {
+    "title": "第22単元　表情と重なりを変える",
+    "assessment": "表情と重なり順を変更し、どちらが手前に見えるか確認する。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/f71885a15f752009bf682738117bd27076922252/story/blocks/assessment-checks.json#L17",
+    "item": "j17.MR",
+    "level": 2,
+    "reason": "モコの驚いた顔を笑顔に替えます。二人が重なったとき、どちらが手前に見えるかを決めます。"
+  },
+  "kamishibai-authoring/block-ending": {
+    "title": "第23単元　表紙とおしまいを作る",
+    "assessment": "「紙芝居の設定」で決めた題名と最後の一言が表示され、表紙に戻って再開できるか確認する。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/f71885a15f752009bf682738117bd27076922252/story/blocks/assessment-checks.json#L18",
+    "item": "j17.HCI",
+    "level": 1,
+    "reason": "作品名と最後の一言を自分の言葉に替えて、読み終わったらもう一度始められるようにします。"
+  },
+  "kamishibai-authoring/block-language": {
+    "title": "第24単元　日本語と英語で届ける",
+    "assessment": "日本語・英語をそれぞれ選んで、同じ場面のセリフが切り替わるか確認する。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/f71885a15f752009bf682738117bd27076922252/story/blocks/assessment-checks.json#L19",
+    "item": "j17.HCI",
+    "level": 1,
+    "reason": "最初に読む言葉を選べる作品を作ります。同じ場面のセリフを日本語と英語で書いて、両方を読み比べます。"
+  },
+  "kamishibai-authoring/block-finale": {
+    "title": "第25単元　総合演習　自分だけの紙芝居",
+    "assessment": "別名保存したファイルを開き直し、両方の道で異なる結末とカード、表紙への復帰を確認する。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/f71885a15f752009bf682738117bd27076922252/story/blocks/assessment-checks.json#L20",
+    "item": "j17.MR",
+    "level": 2,
+    "reason": "表紙を開き、読む人が選んだ道で結末が変わる紙芝居を作ります。自分で題名とセリフを考え、保存した作品を両方の道で読みましょう。"
+  },
+  "intro/chapter_01": {
+    "title": "プラとモコと講座の進め方",
+    "assessment": "クリック・Space・左右キーを試し、次の会話と一時停止・読み返しの違いを説明する。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/507ee76251f350e86868c80039cc636d100f7467/story/assessment-checks.json#L2",
+    "prompt": "初めて読む人に、途中で止めて一つ前の会話を読み直す手順を実演してください。"
+  },
+  "intro/chapter_02": {
+    "title": "Scratchの作品を開く",
+    "assessment": "保存した別のSB3を選び、開いた作品名を確認する。現在の作品を先に保存する理由も説明する。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/507ee76251f350e86868c80039cc636d100f7467/story/assessment-checks.json#L3",
+    "prompt": "編集中の作品を残して別の作品を開き、元の変更が残ったことをどう確認しましたか。"
+  },
+  "intro/chapter_03": {
+    "title": "エディターの画面構成を知る",
+    "assessment": "メニュー、検索欄、スプライト一覧、編集パネル、実行画面ボタンの場所と役割を説明し、現在選んだ対象を確認する。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/507ee76251f350e86868c80039cc636d100f7467/story/assessment-checks.json#L4",
+    "prompt": "別の作品で、動きを変えたいキャラクターとそのコードと実行結果を順に示してください。"
+  },
+  "intro/chapter_04": {
+    "title": "スプライト一覧から編集対象を選ぶ",
+    "assessment": "関数練習を一覧から探し、開いたタブ名と対象が一致するか調べる。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/507ee76251f350e86868c80039cc636d100f7467/story/assessment-checks.json#L5",
+    "prompt": "似た名前の二つのスプライトの片方だけを変更し、もう片方が変わらないことを確かめてください。"
+  },
+  "intro/chapter_05": {
+    "title": "実行画面の表示方法を切り替える",
+    "assessment": "ステージを開き、境界を動かしてコードと実行画面の見える広さを比較する。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/507ee76251f350e86868c80039cc636d100f7467/story/assessment-checks.json#L6",
+    "prompt": "コードを直すときと友達に作品を見せるときで、画面の配分をどう変えますか。理由も説明してください。"
+  },
+  "intro/chapter_07": {
+    "title": "パレットでブロックを検索する",
+    "assessment": "「もし」を検索し、別カテゴリの候補を一つずつ見つける。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/507ee76251f350e86868c80039cc636d100f7467/story/assessment-checks.json#L8",
+    "prompt": "探した二つのブロックのうち、点数でセリフを分けるにはどれを使いますか。動かして確かめてください。"
+  },
+  "intro/chapter_09": {
+    "title": "表示するブロックグループを選ぶ",
+    "assessment": "対象を選び直し、どのグループが表示されるか確認する。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/507ee76251f350e86868c80039cc636d100f7467/story/assessment-checks.json#L10",
+    "prompt": "別の対象で同じ処理を作るとき、使えるブロックが変わる例を示してください。"
+  },
+  "intro/chapter_10": {
+    "title": "長いセリフと数値を入力",
+    "assessment": "長い文章を入力して省略表示と保存値を確かめ、数値入力を一つ変えて実行結果を比べる。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/507ee76251f350e86868c80039cc636d100f7467/story/assessment-checks.json#L11",
+    "prompt": "数値を変える前に結果を予想し、実行結果と違ったときはどこを調べますか。"
+  },
+  "intro/chapter_11": {
+    "title": "スクリプトを複数選択して移動する",
+    "assessment": "二つのスクリプトの位置関係を保って移動し、元の位置に戻す。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/507ee76251f350e86868c80039cc636d100f7467/story/assessment-checks.json#L12",
+    "prompt": "複数のスクリプトを移動した後も動きが同じか、同じ入力で比べてください。"
+  },
+  "intro/chapter_14": {
+    "title": "間違えた編集を取り消す",
+    "assessment": "コード操作の取消と削除スプライトの復元を区別する。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/507ee76251f350e86868c80039cc636d100f7467/story/assessment-checks.json#L15",
+    "prompt": "削除したものがブロックかスプライトかで、どの復元方法を選びますか。練習作品で確かめてください。"
+  },
+  "intro/chapter_15": {
+    "title": "ミニマップとズームでコードを見渡す",
+    "assessment": "倍率を変えた後、ミニマップで目的のスクリプトを見つける。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/507ee76251f350e86868c80039cc636d100f7467/story/assessment-checks.json#L16",
+    "prompt": "長い作品から指定した動きを決める処理を探し、見つけた根拠を説明してください。"
+  },
+  "intro/chapter_16": {
+    "title": "コードとコメントを整える",
+    "assessment": "再配置前の位置とプレビューを比べ、確定または取消を選ぶ。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/507ee76251f350e86868c80039cc636d100f7467/story/assessment-checks.json#L17",
+    "prompt": "友達が処理を追いやすいように配置とコメントを直し、読みやすさを確かめてもらいましょう。"
+  },
+  "intro/chapter_17": {
+    "title": "ハットと関数の一覧からコードを開く",
+    "assessment": "Gの入口と星を並べる定義に一覧から移動できることを確認する。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/507ee76251f350e86868c80039cc636d100f7467/story/assessment-checks.json#L18",
+    "prompt": "関数を呼ぶ場所と定義を示し、入力を変えると結果がどう変わるか確かめてください。"
+  },
+  "intro/chapter_18": {
+    "title": "スクリプトを個別の画面で編集する",
+    "assessment": "個別に開いたスクリプトと元の編集対象の関係を説明する。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/507ee76251f350e86868c80039cc636d100f7467/story/assessment-checks.json#L19",
+    "prompt": "個別画面での修正が元の作品のどこに反映されるか、変更前後を比べてください。"
+  },
+  "intro/keyword-search": {
+    "title": "作品全体からのキーワード検索",
+    "assessment": "指定した語が使われているスプライトと処理を二か所探す。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/507ee76251f350e86868c80039cc636d100f7467/story/assessment-checks.json#L25",
+    "prompt": "メッセージ名を変えるとき、送信側と受信側に修正漏れがないかどう調べますか。"
+  },
+  "intro/chapter_26": {
+    "title": "コスチュームと音を並べて編集する",
+    "assessment": "コスチュームと音を並べ、どちらを編集しているか確認する。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/507ee76251f350e86868c80039cc636d100f7467/story/assessment-checks.json#L27",
+    "prompt": "一つの場面の絵と音を変更し、二つが意図したタイミングで合うか確かめてください。"
+  },
+  "intro/chapter_28": {
+    "title": "同梱素材を作品に取り込む",
+    "assessment": "取り込んだ素材がどの対象の背景・絵・音になったか確認する。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/507ee76251f350e86868c80039cc636d100f7467/story/assessment-checks.json#L29",
+    "prompt": "同じ素材を背景とスプライトに使った場合、どちらなら作品の目的に合いますか。理由を説明してください。"
+  },
+  "intro/chapter_29": {
+    "title": "機能拡張ライブラリから機能拡張を追加する",
+    "assessment": "必要な機能拡張を選び、追加後のブロックを見つける。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/507ee76251f350e86868c80039cc636d100f7467/story/assessment-checks.json#L30",
+    "prompt": "作品に必要な機能を一つ挙げ、追加したブロックで実現できたことを示してください。"
+  },
+  "intro/chapter_32": {
+    "title": "作品内文書とコードを並べて編集する",
+    "assessment": "コードと文書を並べ、変更した文書の保存先を確認する。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/507ee76251f350e86868c80039cc636d100f7467/story/assessment-checks.json#L33",
+    "prompt": "操作を一つ変え、説明文も更新して、友達が説明どおりに操作できるか確かめてください。"
+  },
+  "intro/chapter_33": {
+    "title": "素材と場面をプレビューする",
+    "assessment": "プレビューで素材や場面が意図どおりか確認する。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/507ee76251f350e86868c80039cc636d100f7467/story/assessment-checks.json#L34",
+    "prompt": "予想した場面とプレビューの違いを一つ見つけ、直した結果を示してください。"
+  },
+  "intro/chapter_37": {
+    "title": "保存とコピーを使い分ける",
+    "assessment": "上書き保存と別名コピーを使う場面を説明する。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/507ee76251f350e86868c80039cc636d100f7467/story/assessment-checks.json#L38",
+    "prompt": "元の作品を残して結末を二通り作り、どちらも開き直せることを確認してください。"
+  },
+  "intro/chapter_39": {
+    "title": "作品のタイトル・作者・作品概要を設定する",
+    "assessment": "題名・作者・説明と保存名の対応を確認する。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/507ee76251f350e86868c80039cc636d100f7467/story/assessment-checks.json#L40",
+    "prompt": "別の人が作品を選べるように概要を書き、題名と保存名が違っても見つけられるか試してください。"
+  },
+  "intro/chapter_42": {
+    "title": "作品一覧を整理する",
+    "assessment": "作品一覧の表示名と保存先が同じ意味ではないことを説明する。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/507ee76251f350e86868c80039cc636d100f7467/story/assessment-checks.json#L43",
+    "prompt": "同じ表示名の練習作品を別々に保存し、どの情報で目的の作品を判別しましたか。"
+  },
+  "intro/chapter_43": {
+    "title": "作品をプロジェクトフォルダで管理する",
+    "assessment": "練習作品をフォルダとして開き、SB3との関係と保存先を確認する。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/507ee76251f350e86868c80039cc636d100f7467/story/assessment-checks.json#L44",
+    "prompt": "フォルダとSB3のどちらを相手に渡すか、相手の編集環境を踏まえて理由を説明してください。"
+  },
+  "intro/chapter_53": {
+    "title": "とびだすガイドで操作場所を確認する",
+    "assessment": "案内役がどの操作場所を示しているか実際に確認する。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/507ee76251f350e86868c80039cc636d100f7467/story/assessment-checks.json#L54",
+    "prompt": "案内を閉じて同じ操作を別の作品で試し、迷った場所の説明をどう直すとよいか提案してください。"
+  },
+  "intro/chapter_56": {
+    "title": "機能索引とアドオン設定から機能を探す",
+    "assessment": "目的に合うアドオンを機能索引から探し、利用条件を確認する。",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/507ee76251f350e86868c80039cc636d100f7467/story/assessment-checks.json#L57",
+    "prompt": "困っている操作を一つ選び、アドオンを使う前後で手順を比較してください。"
+  }
+}
