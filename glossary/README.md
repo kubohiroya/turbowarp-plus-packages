@@ -31,14 +31,14 @@
 [単元・学習基準から探す](https://kubohiroya.github.io/turbowarp-plus-packages/glossary-lessons.html) はリファクタリングを加えた15講座を対象とします。597項目を432見出しにまとめ、うち102見出しが複数講座に登場します。388見出しが196単元に登場し、残りは機能ガイドから参照できます。パレット、ハットは既存の見出しに別名としてまとめました。
 
 - glossary:refresh は occurrences.json に用語ごとの各単元最初の登場箇所、lesson-titles.json に講座と単元IDに対応する番号・題名も保存します。統合した別名が同じ単元にある場合は講座索引の先の項目を優先します。
-- [対応表の参照版](https://github.com/kubohiroya/turbowarp-plus-curriculum/tree/3bd994795f7b3761fe44506168fb14eed31c5370) と公開する教育課程の版を揃えています。196単元に32の基準項目への部分対応237件があります。単元の課題に関する対応であり、用語単位の認定や学習者の達成を示しません。
+- [対応表の参照版](https://github.com/kubohiroya/turbowarp-plus-curriculum/tree/6e49f25c123d978a92f2e9f2443123ec1604a83a) と公開する教育課程の版を揃えています。通常の196単元と観察実習2単元に34の基準項目への部分対応243件があります。単元の課題に関する対応であり、用語単位の認定や学習者の達成を示しません。
 - 更新時は curriculum の対象コミットをクリーンな状態でチェックアウトし、テスト後にここで `node scripts/glossary-curriculum.mjs --import ../turbowarp-plus-curriculum` を実行します。curriculum.json の差分・根拠・参照版と上記件数を確認し、`npm run glossary:check` で結合とリンクを検査します。通常は `npm run render` で両ページを生成します。
 
 - 更新時は .github/workflows/pages.yml のカリキュラムの ref も同じ版に合わせてください。学習経路の絞り込みは対応表の単元順を保持します。
 
 ## 学習経路と単元の補足
 
-[Git応用編](https://kubohiroya.github.io/turbowarp-plus-packages/glossary-lessons.html?path=git-applied) を含む9経路を選べます。GitHub Actions、GitHub Pages、YAML は入門講座の固定リンクを維持し、テンプレートを新しい見出しとして追加しました。[入門の応用課題26単元](https://kubohiroya.github.io/turbowarp-plus-packages/glossary-lessons.html?item=transfer) は教材と同じ課題文を表示します。
+[Git応用編](https://kubohiroya.github.io/turbowarp-plus-packages/glossary-lessons.html?path=git-applied) と[配列の観察実習](https://kubohiroya.github.io/turbowarp-plus-packages/glossary-lessons.html?path=array-inspection)を含む10経路を選べます。GitHub Actions、GitHub Pages、YAML は入門講座の固定リンクを維持し、テンプレートを新しい見出しとして追加しました。[入門の応用課題26単元](https://kubohiroya.github.io/turbowarp-plus-packages/glossary-lessons.html?item=transfer) は教材と同じ課題文を表示します。
 
 - 並列の第2〜15単元は台本の題名と course.tsv の各行を照合し、教育課程の対応表に移しました。
 - 紙芝居の第7〜25単元はブロック台本と blocks/assessment-checks.json を照合し、処理の構成、読み手の操作、映像・音の表現のうち課題の中心となる分野を選びました。

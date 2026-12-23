@@ -43,13 +43,13 @@ test('updates cannot silently change a reviewed definition or lose a course',()=
 import {joinLessons,renderMap,supplement} from '../scripts/glossary-curriculum.mjs';
 test('join by course and unit ID, keeping unassessed lessons separate',()=>{
   const units=joinLessons(entries);
-  assert.equal(units.length,196);
-  assert.equal(new Set(units.map((u:{course:string})=>u.course)).size,15);
+  assert.equal(units.length,198);
+  assert.equal(new Set(units.map((u:{course:string})=>u.course)).size,16);
   const html:string=renderMap();
-  for(const [status,count] of Object.entries({'対応あり':196})){
+  for(const [status,count] of Object.entries({'対応あり':198})){
     assert.equal(html.split('data-status="'+status+'"').length-1,count);
   }
-  assert.equal(html.split('data-match="').length-1,237);
+  assert.equal(html.split('data-match="').length-1,243);
   const glossary=render(entries);
   const keys=new Set([...html.matchAll(/data-key="([^"]+)"/g)].map(m=>m[1]));
   assert.equal(keys.size,388);
@@ -75,7 +75,7 @@ test('learning paths use the same revision as the published curriculum',()=>{
   const catalog=JSON.parse(readFileSync(new URL('../glossary/curriculum.json',import.meta.url),'utf8'));
   const workflow=readFileSync(new URL('../.github/workflows/pages.yml',import.meta.url),'utf8');
   assert.ok(workflow.includes('ref: '+catalog.revision));
-  assert.equal(catalog.paths.length,9);
+  assert.equal(catalog.paths.length,10);
   const html=renderMap();
   for(const path of catalog.paths){
     assert.equal(html.split('href="curriculum/#path-'+path.id+'"').length-1,path.lessons.length);

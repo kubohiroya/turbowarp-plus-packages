@@ -1,6 +1,29 @@
 {
- "revision": "a4454aae93c5d2bbe72dd1cb19f0fe93a988f107",
+ "revision": "6e49f25c123d978a92f2e9f2443123ec1604a83a",
  "items": {
+  "mext-i-3-a-2": {
+   "standard": "mext-i",
+   "title": "アルゴリズムの実装",
+   "summary": "手順を表す方法を理解し、コンピュータやネットワークを利用するプログラムを作る。",
+   "url": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=193",
+   "kind": "knowledge-skills",
+   "locator": "第2章 第10節 第2款 第1 2(3)ア(イ) p.191"
+  },
+  "j17.AL.fundamental-data-structures-and-algorithms.outcome2": {
+   "standard": "j17",
+   "title": "Fundamental Data Structures and Algorithms / 到達目標 2",
+   "summary": "複数の探索法を実装し、計算時間の増え方が異なる理由を示す。",
+   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=4",
+   "kind": "outcome",
+   "locator": "BOK p.4 AL/Fundamental Data Structures and Algorithms outcome 2"
+  },
+  "j17.SDF.algorithms-and-design": {
+   "standard": "j17",
+   "title": "Algorithms and Design",
+   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=109",
+   "kind": "unit",
+   "locator": "BOK p.109 SDF/Algorithms and Design"
+  },
   "j17.SDF": {
    "standard": "j17",
    "title": "ソフトウェア開発基礎",
@@ -104,14 +127,6 @@
    "url": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=193",
    "kind": "thinking-judgement-expression",
    "locator": "第2章 第10節 第2款 第1 2(2)イ(ウ) p.191"
-  },
-  "mext-i-3-a-2": {
-   "standard": "mext-i",
-   "title": "アルゴリズムの実装",
-   "summary": "手順を表す方法を理解し、コンピュータやネットワークを利用するプログラムを作る。",
-   "url": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=193",
-   "kind": "knowledge-skills",
-   "locator": "第2章 第10節 第2款 第1 2(3)ア(イ) p.191"
   },
   "mext-i-1-a-2": {
    "standard": "mext-i",
@@ -251,6 +266,58 @@
   }
  },
  "units": {
+  "template/binary-search": {
+   "title": "二分探索で候補を絞る",
+   "links": [
+    {
+     "item": "mext-i-3-a-2",
+     "status": "partial",
+     "level": 1,
+     "reason": "実行手順を追い、条件を変更して出力を検証する。全体の独力実装は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-template/blob/76984c37925bb721dd13ad882f45a8d4f465dedd/story/inspector/binary-search.presentation.json#L10"
+    },
+    {
+     "item": "j17.AL.fundamental-data-structures-and-algorithms.outcome2",
+     "status": "partial",
+     "level": 1,
+     "reason": "整列が必要な理由と、次に除外する範囲を説明できる。 入力規模と計算量の一般的な関係は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-template/blob/76984c37925bb721dd13ad882f45a8d4f465dedd/story/inspector/binary-search.presentation.json#L10"
+    },
+    {
+     "item": "j17.SDF.algorithms-and-design",
+     "status": "partial",
+     "level": 1,
+     "reason": "実行前の予想を履歴と照合する。アルゴリズムの独力設計は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-template/blob/76984c37925bb721dd13ad882f45a8d4f465dedd/story/inspector/binary-search.presentation.json#L10"
+    }
+   ]
+  },
+  "template/bubble-sort": {
+   "title": "バブルソートで交換と確定区間を追う",
+   "links": [
+    {
+     "item": "mext-i-3-a-2",
+     "status": "partial",
+     "level": 1,
+     "reason": "実行手順を追い、条件を変更して出力を検証する。全体の独力実装は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-template/blob/76984c37925bb721dd13ad882f45a8d4f465dedd/story/inspector/bubble-sort.presentation.json#L10"
+    },
+    {
+     "item": "j17.AL.fundamental-data-structures-and-algorithms.outcome2",
+     "status": "partial",
+     "level": 1,
+     "reason": "比較6回と交換3回を区別し、同じ値を交換しない理由と各周で確定する位置を説明できる。 入力規模と計算量の一般的な関係は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-template/blob/76984c37925bb721dd13ad882f45a8d4f465dedd/story/inspector/bubble-sort.presentation.json#L10"
+    },
+    {
+     "item": "j17.SDF.algorithms-and-design",
+     "status": "partial",
+     "level": 1,
+     "reason": "実行前の予想を履歴と照合する。アルゴリズムの独力設計は別課題。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-template/blob/76984c37925bb721dd13ad882f45a8d4f465dedd/story/inspector/bubble-sort.presentation.json#L10"
+    }
+   ]
+  },
   "debugging/debugging-reproduce": {
    "title": "デバッグ・テスト：同じ手順で再現する",
    "links": [
@@ -3022,6 +3089,14 @@
   }
  },
  "paths": [
+  {
+   "id": "array-inspection",
+   "title": "配列を観察して探索と整列を説明する",
+   "lessons": [
+    "template/binary-search",
+    "template/bubble-sort"
+   ]
+  },
   {
    "id": "debug-to-refactor",
    "title": "二重加点を直し、動きを保ったまま整理する",
