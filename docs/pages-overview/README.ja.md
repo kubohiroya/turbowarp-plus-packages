@@ -21,7 +21,13 @@
 | 各パッケージの本文 | 共通ヘッダーに続けて用途と具体例を見せ、その下で操作手順やサンプル固有の実行結果を説明する。 |
 | ダッシュボード | 本文の機能紹介を撮影し、表示言語に対応する画像とリンクを使う。 |
 
-拡張のトップには通常の共通ヘッダーを1つ置く。図のマークアップやCSSは本文に閉じ、言語の移動先は `rel="alternate"` で共通ヘッダーと撮影処理に伝える。紙芝居のナビゲーションを変更する場合は、統合版の契約を参照する。[共通ヘッダーの統合 PR #9](https://github.com/kubohiroya/turbowarp-plus-site-header/pull/9)
+拡張のトップには通常の共通ヘッダーを1つ置く。英日ともに次のモジュールを読み込む。
+
+```html
+<script type="module" src="https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-plus-site-header@0.2.1/dist/auto.js"></script>
+```
+
+図のマークアップやCSSは本文に閉じ、言語の移動先は `rel="alternate"` で共通ヘッダーと撮影処理に伝える。紙芝居のナビゲーションを変更する場合は、統合版の契約を参照する。[共通ヘッダーの統合 PR #9](https://github.com/kubohiroya/turbowarp-plus-site-header/pull/9)
 
 ## 実装
 

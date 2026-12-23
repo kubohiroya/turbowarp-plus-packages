@@ -44,7 +44,7 @@ try {
  * included, without editing any of them.
  */
 const DEFAULT_HEADER_SCRIPT =
-  'https://kubohiroya.github.io/turbowarp-plus-site-header/dist/auto.js';
+  'https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-plus-site-header@0.2.1/dist/auto.js';
 const DEFAULT_DEMO_EDITOR = 'https://kubohiroya.github.io/turbowarp-plus-editor/editor.html';
 
 const esc = (value: unknown) =>
