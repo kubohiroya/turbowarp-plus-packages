@@ -647,7 +647,7 @@
 ["component-design","instructions","使用例","しようれい","具体的な入力、期待結果、呼出し順、前提などを示し、他の人が部品を試すための短い例。","talk-lessons/index.html#instructions--instructions-feature-2"],
 ["component-design","transfer","部品の移植","ぶひんのいしょく","契約と必要な素材を保って、部品を別の作品に組み込み、利用側で動作を確認すること。","talk-lessons/index.html#transfer--transfer-feature-2"],
 ["component-design","capstone","再利用可能な部品","さいりようかのうなぶひん","同じ契約で複数の利用側に組み込め、必要な依存・使用例・テストとともに渡せる部品。","talk-lessons/index.html#capstone--capstone-feature-2"],
-["programming-basics","01","実行順序","じっこうじゅんじょ","つないだ命令は上から順に実行される。","talk-lessons/index.html#chapter-01"],
+["programming-basics","01","実行順序","じっこうじゅんじょ","一つのスクリプトにつないだ命令は、開始の合図から順に実行される。","talk-lessons/index.html#chapter-01"],
 ["programming-basics","02","座標","ざひょう","ステージの中心を(0,0)とし、横の位置をx、縦をyで表す。","talk-lessons/index.html#chapter-02"],
 ["programming-basics","03","イベント","いべんと","キーを押す、スプライトをクリックするなど、処理を開始する合図。","talk-lessons/index.html#chapter-03"],
 ["programming-basics","04","繰り返し","くりかえし","同じ命令のまとまりを指定した回数だけ実行する。","talk-lessons/index.html#chapter-04"],

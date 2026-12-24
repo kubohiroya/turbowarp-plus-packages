@@ -1277,7 +1277,7 @@ function workRuntime(demo?: DemoProject | null): string {
 type CoursePathText = {en: string; ja: string};
 type CourseLevel = 'beginner' | 'foundation' | 'intermediate' | 'advanced';
 type CoursePathLink = {title: CoursePathText; path: string; units?: number};
-type CourseUnit = {id:string; number:number; title:string; path:string; source:string; stage:CourseLevel; priorSkills:string[]; environments:string[]; recommendedUnits:string[]};
+type CourseUnit = {id:string; number:number; title:string; path:string; source:string; stage:CourseLevel; priorSkills:string[]; environments:string[]; recommendedUnits:string[]; outcomeSkills?:string[]; learningNote?:{ja:string;en:string}};
 type ActivityLearning = Pick<CourseUnit,'stage'|'priorSkills'|'environments'>;
 type CourseRelation = {from:string; kind:'recommended'|'optional'; fromUnits:string[]; toUnits:string[]; reason:CoursePathText};
 type CourseVocabulary = Record<string, CoursePathText>;
@@ -1340,7 +1340,7 @@ function courseDirectory(data: CoursePathData, packages: DashboardPackage[], sou
       if(node.kind==='course'){
         if(!/^[a-f0-9]{40}$/.test(node.sourceSha??'')||!Array.isArray(node.unitLearning)||node.unitLearning.length!==node.units)throw new Error('Invalid unit learning inventory: '+node.id);
         for(const [i,u] of node.unitLearning.entries()){
-          if(!learningValid(u)||!u.title?.trim()||!u.id||earlier.has(u.id)||u.number!==i+1||!u.path||/(^\/|[:\\\s]|(?:^|\/)\.\.(?:\/|$))/.test(u.path)||!publicHttps(u.source)||!refs(u.recommendedUnits,earlier))throw new Error('Invalid unit learning: '+node.id+'/'+u.id);
+          if(!learningValid(u)||(u.outcomeSkills!==undefined&&(!u.outcomeSkills.length||!refs(u.outcomeSkills,skillKeys)))||(u.learningNote!==undefined&&!validText(u.learningNote))||!u.title?.trim()||!u.id||earlier.has(u.id)||u.number!==i+1||!u.path||/(^\/|[:\\\s]|(?:^|\/)\.\.(?:\/|$))/.test(u.path)||!publicHttps(u.source)||!refs(u.recommendedUnits,earlier))throw new Error('Invalid unit learning: '+node.id+'/'+u.id);
           earlier.add(u.id);
         }
       }else if(!node.learning||!learningValid(node.learning))throw new Error('Invalid activity learning: '+node.id);
@@ -1485,6 +1485,8 @@ function courseMetadata(entry:DirectoryEntry) {
   ${n.kind==='activity'?`<p class="work-description">${t('Practice conditions: ','実習環境・条件：')}${vocabulary(n.learning!.environments,entry.environments)}</p>`:`<details class="course-unit-details"><summary>${t('Unit stages, prior skills and practice conditions','単元別の学習段階・前提知識・実習条件')} <span data-course-match-count></span></summary><ol>
     ${n.unitLearning!.map(u=>`<li data-learning-unit="${esc(u.id)}" value="${u.number}">${unitLink(entry,u)} <span class="unit-stage">(${localText(courseLevels[u.stage])})</span>
       <small>${t('Suggested prior skills: ','推奨する前提知識：')}${vocabulary(u.priorSkills,entry.skills)}</small>
+      ${u.outcomeSkills?.length?`<small>${t('Skills developed in this unit: ','この単元で学ぶ技能：')}${vocabulary(u.outcomeSkills,entry.skills)}</small>`:''}
+      ${u.learningNote?`<small>${localText(u.learningNote)}</small>`:''}
       <small>${t('Practice conditions: ','実習環境・条件：')}${vocabulary(u.environments,entry.environments)}</small>
       ${u.recommendedUnits.length?`<small>${t('Earlier units in this course: ','講座内の推奨先行単元：')}${unitLinks(entry,u.recommendedUnits)}</small>`:''}
       <a class="unit-evidence" href="${esc(publicHttps(u.source)!)}">${t('Reviewed source','確認した教材の根拠')}</a></li>`).join('')}
@@ -1500,7 +1502,7 @@ function directorySearch(e:DirectoryEntry) {
   return [e.title.en,e.title.ja,e.group.title.en,e.group.title.ja,
     ...e.node.levels.flatMap(l=>[courseLevels[l].ja,courseLevels[l].en]),
     ...e.node.tags.flatMap(tag=>[tag.en,tag.ja]),...e.node.links?.flatMap(link=>[link.title.en,link.title.ja])??[],
-    ...units.map(u=>u.title),
+    ...units.flatMap(u=>[u.title,...(u.outcomeSkills??[]).flatMap(id=>Object.values(e.skills[id]!)),...Object.values(u.learningNote??{})]),
     ...(e.node.unitLearning??[e.node.learning!]).flatMap(u=>[...u.priorSkills.flatMap(id=>Object.values(e.skills[id]!)),...u.environments.flatMap(id=>Object.values(e.environments[id]!))]),
     e.node.description?.en,e.node.description?.ja,e.node.note?.en,e.node.note?.ja].filter(Boolean).join(' ').toLowerCase();
 }
