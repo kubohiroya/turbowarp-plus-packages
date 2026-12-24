@@ -23,7 +23,7 @@ const route = () => ({schema: 3, skills:{edit:{en:'Edit',ja:'編集'}},environme
 
 test('course-level flow uses the published snapshot, shows each course exactly once, and stays separate from filters', async () => {
   const root = await mkdtemp(join(tmpdir(), 'dashboard-course-paths-'));
-  const repo = (id: string) => 'turbowarp-plus-guides-' + id;
+  const repo = (id: string) => 'turbowarp-plus-guides-' + (id === 'intro' ? 'editor' : id);
   const report: DashboardReport = {
     generatedAt: new Date().toISOString(), owner: 'test', scope: '@test', site: {},
     categories: [{id: 'courses', title: 'Courses', titleJa: '講座一覧'}],

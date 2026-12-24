@@ -92,7 +92,7 @@ test('dashboard separates runnable extensions, support and forks without losing 
     assert.match(urashima, /id="package-turbowarp-kamishibai-samples-my-urashima"/);
     assert.doesNotMatch(stories, /data-work="turbowarp-kamishibai-samples-my-urashima"/);
     assert.deepEqual(workRepos(courses), packages.filter(pkg => pkg.category === 'courses').map(pkg => pkg.repo));
-    assert.match(html, /data-anchors="category-courses package-turbowarp-plus-guides-intro/);
+    assert.match(html, /data-anchors="category-courses package-turbowarp-plus-guides-editor/);
     const repos = (group: string) => [...groups.get(group)!.matchAll(/<tr [^>]*data-repo="([^"]+)"/g)].map(([, repo]) => repo!);
     assert.ok(repos('infrastructure').includes('stick-figure-draw'));
     assert.ok(repos('infrastructure').includes('teachable-machine-training'));

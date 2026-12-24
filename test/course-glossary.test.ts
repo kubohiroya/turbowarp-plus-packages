@@ -14,7 +14,7 @@ test('all source terms are reachable once, including the feature guide',()=>{
   const html=render(entries);
   assert.equal(html.match(/<article id=/g).length,entries.length);
   for(const [c,id,,,,path] of data){
-    const base='https://kubohiroya.github.io/turbowarp-plus-guides-'+c+'/';
+    const base='https://kubohiroya.github.io/turbowarp-plus-guides-'+(c==='intro'?'editor':c)+'/';
     assert.ok(html.includes('href="'+base+'glossary.html#term-'+id+'"'));
     assert.ok(html.includes('href="'+base+path+'"'));
   }
@@ -84,7 +84,7 @@ test('intro practice links require a matching lesson and evidence',()=>{
   const html=renderMap();
   assert.equal(extra.length,26);
   assert.equal(html.split('data-transfer="yes"').length-1,26);
-  for(const key of extra)assert.ok(html.includes('guides-intro/talk-lessons/#transfer-'+key.split('/')[1]+'"'));
+  for(const key of extra)assert.ok(html.includes('guides-editor/talk-lessons/#transfer-'+key.split('/')[1]+'"'));
   assert.throws(()=>supplement(units,extra.slice(1)),/再確認/);
   const first=units.find((u:{key:string})=>u.key===extra[0]);
   first.record.transfer.evidence='https://example.org/';

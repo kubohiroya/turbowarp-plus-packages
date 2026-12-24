@@ -57,8 +57,8 @@ try {
     assert.equal(await target.locator('[data-learning-unit="parallel-01"] [data-unit-link="parallel/parallel-01"]').getAttribute('href'),'https://kubohiroya.github.io/turbowarp-plus-guides-parallel/talk-lessons/01.html');
     assert.ok(await target.locator('[data-learning-unit="parallel-01"]').isVisible());
     await target.locator('summary').click();
-    assert.equal(await page.locator('[data-path-course="programming"]').getAttribute('href'),'https://kubohiroya.github.io/turbowarp-plus-guides-intro/programming/');
-    assert.equal(await page.locator('[data-course-id="programming"] .work-page-link').getAttribute('href'),'https://kubohiroya.github.io/turbowarp-plus-guides-intro/programming/');
+    assert.equal(await page.locator('[data-path-course="programming"]').getAttribute('href'),'https://kubohiroya.github.io/turbowarp-plus-guides-editor/programming/');
+    assert.equal(await page.locator('[data-course-id="programming"] .work-page-link').getAttribute('href'),'https://kubohiroya.github.io/turbowarp-plus-guides-editor/programming/');
     const basics=page.locator('[data-course-id="programming-basics"]');
     assert.equal(await basics.getAttribute('data-course-units'),'19');
     assert.equal(await basics.getAttribute('data-course-entry'),'beginner');

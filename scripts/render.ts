@@ -1352,11 +1352,15 @@ function courseLink(pkg: DashboardPackage, path: string): string | undefined {
   if (!base || !path || /(^\/|[:\\\s]|(?:^|\/)\.\.(?:\/|$))/.test(path)) return undefined;
   return new URL(path, base.replace(/\/?$/, '/')).href;
 }
+// Curriculum and progress records retain their original keys.
+function courseId(repo: string) {
+  return repo === 'turbowarp-plus-guides-editor' ? 'intro' : repo.replace(/^turbowarp-plus-guides-/, '');
+}
 function courseDirectory(data: CoursePathData, packages: DashboardPackage[], sources: DashboardPackage[] = packages) {
   const order = ['entry', 'foundation', 'science', 'development', 'creative', 'evaluate', 'publish'];
   if (data.schema !== 3 || !Array.isArray(data.groups) || data.groups.map(g => g.id).join('/') !== order.join('/'))
     throw new Error('Unsupported curriculum course-paths schema or group order');
-  const catalog = new Map(packages.map(pkg => [pkg.repo.replace(/^turbowarp-plus-guides-/, ''), pkg]));
+  const catalog = new Map(packages.map(pkg => [courseId(pkg.repo), pkg]));
   const entries = new Map<string, DirectoryEntry>();
   const validText = (v: CoursePathText | undefined) => Boolean(v && typeof v.en === 'string' && v.en.trim() && typeof v.ja === 'string' && v.ja.trim());
   const validVocab=(v:CourseVocabulary)=>v&&Object.keys(v).length>0&&Object.entries(v).every(([k,label])=>/^[a-z0-9-]+$/.test(k)&&validText(label));
@@ -1678,7 +1682,7 @@ function workTable(packages: DashboardPackage[], editorUrl: string, thumbs: Read
   const rows = packages.filter(pkg => !pkg.practiceFor).map((pkg) => {
     const practice = packages.filter(file => file.practiceFor === pkg.repo).map(file => practiceFile(file, editorUrl)).join('');
     const course = pkg.category === 'courses';
-    const entry = directory?.entries.get(pkg.repo.replace(/^turbowarp-plus-guides-/, ''));
+    const entry = directory?.entries.get(courseId(pkg.repo));
     const editions = (pkg.workspacePackages ?? []).filter(({name}) => !repositories.has(name));
     const title = entry?.title.en ?? pkg.workTitle?.en ?? pkg.label;
     const titleJa = entry?.title.ja ?? pkg.workTitle?.ja ?? pkg.label;
