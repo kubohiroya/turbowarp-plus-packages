@@ -30,6 +30,18 @@ test('missing or ambiguous declarations never imply sandbox compatibility', () =
   assert.equal(extensionUnsandboxed(null, 'turboWarpExtension({name: "Extension"})'), 'unknown');
 });
 
+test('reads the requirement the extension template keeps in extension-config.json', () => {
+  const config = "import settings from './extension-config.json' with {type: 'json'};\nexport const extensionConfig = Object.freeze(settings);";
+  const vite = 'turboWarpExtension({name: extensionConfig.name})';
+  assert.equal(extensionUnsandboxed(config, vite, '{"unsandboxed": true}'), 'required');
+  assert.equal(extensionUnsandboxed(config, vite, '{"unsandboxed": false}'), 'not-needed');
+  for (const json of [undefined, '{}', '{"unsandboxed": "false"}', '[]', '{not json']) {
+    assert.equal(extensionUnsandboxed(config, vite, json), 'unknown', json);
+  }
+  assert.equal(extensionUnsandboxed(config.replace('Object.freeze(settings)', 'adjust(settings)'), vite,
+    '{"unsandboxed": false}'), 'unknown');
+});
+
 test('ignores other packages and does not execute repository code', () => {
   assert.equal(extensionUnsandboxed(undefined, undefined), undefined);
   assert.equal(extensionUnsandboxed('const appConfig = {unsandboxed: true};', 'defineConfig({})'), undefined);

@@ -171,6 +171,7 @@ export interface RepositoryNode {
   blockIcon?: { text?: string } | null;
   samplesManifest?: { text?: string } | null;
   extensionConfig?: { text?: string } | null;
+  extensionConfigJson?: { text?: string } | null;
   viteConfig?: { text?: string } | null;
   fixedEditorSource?: { text?: string } | null;
   fixedEditorContract?: { text?: string } | null;
