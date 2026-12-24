@@ -89,6 +89,7 @@ const REPO_FIELDS = `
   blockIcon: object(expression: "HEAD:assets/block-icon.svg") { ... on Blob { text } }
   samplesManifest: object(expression: "HEAD:samples/manifest.json") { ... on Blob { text } }
   extensionConfig: object(expression: "HEAD:src/config.ts") { ... on Blob { text } }
+  extensionConfigJson: object(expression: "HEAD:src/extension-config.json") { ... on Blob { text } }
   viteConfig: object(expression: "HEAD:vite.config.ts") { ... on Blob { text } }
   fixedEditorSource: object(expression: "HEAD:site/source.json") { ... on Blob { text } }
   fixedEditorContract: object(expression: "HEAD:scripts/site/source.ts") { ... on Blob { text } }
@@ -340,7 +341,8 @@ async function main() {
 
     record.descriptions = describe(node, entry);
     record.icon = blockIcon(node);
-    record.unsandboxed = extensionUnsandboxed(node.extensionConfig?.text, node.viteConfig?.text);
+    record.unsandboxed = extensionUnsandboxed(
+      node.extensionConfig?.text, node.viteConfig?.text, node.extensionConfigJson?.text);
     if (declaresExtensionCatalog(node.packageJson?.text)) {
       record.extensionCatalog = true;
       const known = await officialExtensions;

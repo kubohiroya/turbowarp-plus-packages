@@ -30,10 +30,20 @@ function requirement(expression?: ts.Expression): UnsandboxedRequirement {
   return 'unknown';
 }
 
+/** The extension template keeps its values in extension-config.json and only freezes them in config.ts. */
+function isImportedConfig(value: ts.Expression, configText: string): boolean {
+  const name = /^import (\w+) from '\.\/extension-config\.json'/m.exec(configText)?.[1];
+  if (ts.isCallExpression(value) && value.expression.getText() === 'Object.freeze' && value.arguments[0]) {
+    value = value.arguments[0];
+  }
+  return name !== undefined && ts.isIdentifier(value) && value.text === name;
+}
+
 /** Read declarations without executing repository code; absence never means permission is unnecessary. */
 export function extensionUnsandboxed(
   configText: string | null | undefined,
   viteText: string | null | undefined,
+  configJsonText?: string | null,
 ): UnsandboxedRequirement | undefined {
   let config: ts.ObjectLiteralExpression | undefined;
   let options: ts.ObjectLiteralExpression | undefined;
@@ -43,6 +53,10 @@ export function extensionUnsandboxed(
       if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.name.text === 'extensionConfig' && node.initializer) {
         const value = unwrap(node.initializer);
         if (ts.isObjectLiteralExpression(value)) config = value;
+        else if (configJsonText && isImportedConfig(value, configText)) {
+          const json = ts.parseJsonText('extension-config.json', configJsonText).statements[0]?.expression;
+          if (json && ts.isObjectLiteralExpression(json)) config = json;
+        }
       }
       ts.forEachChild(node, visit);
     };
