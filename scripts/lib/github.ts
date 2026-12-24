@@ -65,21 +65,34 @@ async function request(url: string, init: RequestInit = {}, { retries = 3 } = {}
 export async function graphql<T extends Record<string, unknown>>(
   query: string,
   variables: Record<string, unknown> = {},
+  { retries = 3 } = {},
 ): Promise<{
   data: Partial<T>;
   errors: { message: string }[];
 }> {
-  const response = await request(`${API}/graphql`, {
-    method: 'POST',
-    body: JSON.stringify({ query, variables }),
-  });
+  for (let attempt = 0; ; attempt++) {
+    const response = await request(`${API}/graphql`, {
+      method: 'POST',
+      body: JSON.stringify({ query, variables }),
+    });
+    const text = await response.text();
 
-  if (!response.ok) {
-    throw new Error(`GitHub GraphQL ${response.status}: ${await response.text()}`);
+    if (!response.ok) throw new Error(`GitHub GraphQL ${response.status}: ${text}`);
+
+    let body: { data?: Partial<T>; errors?: { message: string }[] };
+    try {
+      body = JSON.parse(text);
+    } catch {
+      // GitHub occasionally answers 200 with an empty or cut-off body.
+      if (attempt >= retries) {
+        throw new Error(`GitHub GraphQL returned invalid JSON ${attempt + 1} times (${text.length} characters)`);
+      }
+      console.warn(`graphql: invalid JSON (${text.length} characters); retrying`);
+      await new Promise((r) => setTimeout(r, 500 * 2 ** attempt));
+      continue;
+    }
+    return { data: body.data ?? {}, errors: body.errors ?? [] };
   }
-
-  const body = await response.json() as { data?: Partial<T>; errors?: { message: string }[] };
-  return { data: body.data ?? {}, errors: body.errors ?? [] };
 }
 
 /** REST GET. Returns null for 404 so "not configured" is not an error. */
