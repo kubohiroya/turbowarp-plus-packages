@@ -4,7 +4,7 @@ import {readFileSync,writeFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {join} from 'node:path';
-import {compile,courses,base} from './course-glossary.mjs';
+import {compile,courses,base,repository} from './course-glossary.mjs';
 
 const root=fileURLToPath(new URL('../glossary/',import.meta.url));
 const read=file=>readFileSync(join(root,file),'utf8');
@@ -29,7 +29,7 @@ export function project(data,revision){
     assert.ok(['unknown','partial','reviewed'].includes(status),status);
     if(status==='unknown'){units[lesson].pending=true;continue}
     assert.ok(level>0 && levels[level] && reason && evidence.includes('/blob/'+sha+'/'),lesson);
-    assert.ok(evidence.startsWith('https://github.com/kubohiroya/turbowarp-plus-guides-'+lesson.split('/')[0]+'/'),lesson);
+    assert.ok(evidence.startsWith('https://github.com/kubohiroya/'+repository(lesson.split('/')[0])+'/'),lesson);
     const {standard,title,summary,url,kind,locator}=it;
     items[item]={standard,title,summary,url,kind,locator};
     units[lesson].links.push({item,status,level,reason,evidence});
@@ -81,7 +81,7 @@ export function supplement(units,expected=json('supplement.json')){
     if(!task)continue;
     assert.ok(u.course==='intro' && task.task.trim() && task.record.trim(),u.key);
     assert.ok(u.record.links.some(m=>m.evidence===task.evidence),u.key);
-    assert.match(task.evidence,/^https:\/\/github\.com\/kubohiroya\/turbowarp-plus-guides-intro\/blob\/[a-f0-9]{40}\/story\/transfer-checks\.json#L[1-9]\d*$/);
+    assert.match(task.evidence,/^https:\/\/github\.com\/kubohiroya\/turbowarp-plus-guides-editor\/blob\/[a-f0-9]{40}\/story\/transfer-checks\.json#L[1-9]\d*$/);
   }
   return units;
 }
