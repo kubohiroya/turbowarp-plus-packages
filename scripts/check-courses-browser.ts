@@ -36,10 +36,22 @@ try {
     assert.deepEqual(edges,expectedEdges);
     const unitCount=nodes.reduce((count:number,n:any)=>count+(n.units||0),0);
     assert.equal(await page.locator('[data-learning-unit]').count(),unitCount);
+    // Without a selection only the recommended order is drawn; a selection adds that course's other links.
+    const shownEdges=()=>page.locator('.course-edge').evaluateAll(els=>els.filter(e=>getComputedStyle(e).display!=='none').map(e=>(e as SVGElement).dataset.courseFrom+'>'+(e as SVGElement).dataset.courseTo));
     assert.equal(await page.locator('.course-edge[data-relation="optional"]').evaluateAll(els=>els.filter(e=>getComputedStyle(e).display!=='none').length),0);
-    await page.locator('#course-optional').check();
-    assert.equal(await page.locator('.course-edge[data-relation="optional"]').evaluateAll(els=>els.filter(e=>getComputedStyle(e).display!=='none').length),expectedEdges.filter((e:string)=>e.endsWith(':optional')).length);
-    await page.locator('#course-optional').uncheck();
+    const overview=await shownEdges();
+    const phone=viewport.width<700;
+    assert.equal(await page.locator('.course-graph-scroll').isVisible(),!phone);
+    assert.equal(await page.locator('.course-steps').isVisible(),phone);
+    const pick=page.locator((phone?'.course-steps':'.course-graph')+' [data-course-select="component-design"]');
+    await pick.click();
+    assert.equal(await pick.getAttribute('aria-pressed'),'true');
+    const linked=expectedEdges.map((e:string)=>e.split(':')[0]!).filter((e:string)=>e.split('>').includes('component-design'));
+    assert.deepEqual((await shownEdges()).sort(),[...new Set([...overview,...linked])].sort());
+    assert.match(await page.locator('#course-selection').innerText(),/関数/);
+    assert.ok(await page.locator('#course-selection .course-next').isVisible());
+    await pick.click();
+    assert.deepEqual(await shownEdges(),overview);
     const target=page.locator('[data-course-id="parallel"] .course-unit-details');
     await target.locator('summary').click();
     assert.equal(await target.locator('[data-learning-unit="parallel-01"] [data-unit-link="parallel/parallel-01"]').getAttribute('href'),'https://kubohiroya.github.io/turbowarp-plus-guides-parallel/talk-lessons/01.html');
@@ -60,12 +72,14 @@ try {
     assert.equal(await basicsLinks.last().getAttribute('href'),'https://kubohiroya.github.io/turbowarp-plus-guides-programming-basics/talk-lessons/#chapter-16');
     await basicsDetails.locator('summary').click();
     assert.equal(await page.locator('h1 [lang="ja"]').innerText(),'講座一覧');
-    assert.ok(await page.locator('[data-course-node="programming"]').isVisible());
+    assert.ok(await page.locator(phone?'[data-course-step="programming"]':'[data-course-node="programming"]').isVisible());
+    assert.equal(await page.locator('[data-course-step]').count(),nodes.length);
     assert.ok(await page.locator('.course-node').evaluateAll(els=>els.every(el=>{
       const label=el.querySelector('.course-node-label')!;
       return label.scrollHeight<=label.clientHeight+2 && label.scrollWidth<=label.clientWidth+2;
     })), 'graph cards fit Japanese labels');
     const visible=()=>page.locator('tr[data-course-id]:visible');
+    await page.locator('.course-more > summary').click();
     await page.locator('#course-kind').selectOption('activity');
     const activities=nodes.filter((n:any)=>n.kind==='activity').map((n:any)=>n.id).sort();
     assert.deepEqual(await visible().evaluateAll(els=>els.map(el=>(el as HTMLElement).dataset.courseId).sort()),activities);
@@ -120,10 +134,7 @@ try {
       const label=el.querySelector('.course-node-label')!;
       return label.scrollHeight<=label.clientHeight+2 && label.scrollWidth<=label.clientWidth+2;
     })), 'graph cards fit English labels');
-    await page.locator('#course-fit').click();
-    assert.equal(await page.locator('#course-fit').getAttribute('aria-pressed'),'true');
-    assert.ok(await page.locator('.course-graph-scroll').evaluate(el=>el.scrollWidth<=el.clientWidth+2));
-    await page.locator('#course-fit').click();
+    if(!phone)assert.ok(await page.locator('.course-graph-scroll').evaluate(el=>el.scrollWidth<=el.clientWidth+2),'whole graph fits without scrolling');
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'page does not overflow horizontally');
     assert.deepEqual(errors,[]);
     if(process.env.COURSES_SCREENSHOT)await page.screenshot({path:process.env.COURSES_SCREENSHOT+'-'+viewport.width+'.png',fullPage:false});

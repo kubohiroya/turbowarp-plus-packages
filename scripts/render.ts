@@ -270,20 +270,37 @@ td.name .pkg .icon svg { width: 100%; height: 100%; display: block; }
 .course-paths details > summary { cursor: pointer; font-size: 14px; font-weight: 600; margin-top: 10px; }
 .course-paths details > p { color: var(--muted); margin: 8px 0 16px; font-size: 14px; }
  .course-graph-scroll { overflow: auto; max-width: 100%; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); margin-top: 12px; }
-.course-graph { display: block; max-width: none; }
-.course-graph-scroll.is-fit .course-graph { width:100%; height:auto; }
+.course-graph { display:block; width:100%; min-width:700px; height:auto; margin:0 auto; }
 .course-graph-tools { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-top:8px; }
 .course-graph-tools button { font:inherit; color:var(--text); background:var(--panel); border:1px solid var(--border); border-radius:6px; padding:6px 10px; cursor:pointer; }
-.course-node rect { fill: var(--panel); stroke: var(--accent); stroke-width: 1.6; }
-.course-node[data-kind="activity"] rect { stroke-dasharray: 5 3; }
-.course-node[data-group="science"] rect { stroke: var(--runtime-edge); }
-.course-node[data-group="creative"] rect { stroke: var(--ok-fg); }
-.course-node-label { height: 100%; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; font: 600 13px/1.3 system-ui,sans-serif; overflow-wrap:anywhere; }
-.course-node-label small { color: var(--muted); font-weight:400; margin-top:5px; }
-.course-node:has(a:hover) rect,.course-node:has(a:focus-visible) rect,.course-node.is-related rect { stroke-width:3; }
+.course-node rect { fill:var(--panel); stroke:var(--border); stroke-width:1.5; }
+.course-node[data-kind="activity"] rect { stroke-dasharray:5 3; }
+.course-node[data-tone] rect { stroke:var(--tone); stroke-width:2; }
+.course-node-label { height:100%; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; font:600 13px/1.3 system-ui,sans-serif; overflow-wrap:anywhere; }
+.course-node-label small { display:flex; align-items:center; justify-content:center; gap:7px; color:var(--muted); font-size:11px; font-weight:400; margin-top:3px; white-space:nowrap; letter-spacing:-.01em; }
+[data-course-select] { font:inherit; font-size:11px; color:var(--accent); background:none; border:1px solid var(--border); border-radius:5px; padding:1px 6px; cursor:pointer; white-space:nowrap; }
+[data-course-select][aria-pressed="true"] { color:var(--panel); background:var(--accent); border-color:var(--accent); }
+.course-node.is-related rect { stroke-width:3; }
+.has-selection .course-node:not(.is-related) { opacity:.45; }
+.course-graph-step { fill:var(--muted); font:600 13px system-ui,sans-serif; }
+.course-graph-rule { stroke:var(--border); }
+.course-steps { display:none; }
+.course-steps h3 { font-size:14px; margin:16px 0 6px; }
+.course-steps ul { list-style:none; margin:0; padding:0; border:1px solid var(--border); border-radius:8px; }
+.course-steps li { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:4px 10px; padding:10px 12px; font-size:15px; }
+.course-steps li + li { border-top:1px solid var(--border); }
+.course-steps li > div:first-child { flex:1 1 0; min-width:0; overflow-wrap:anywhere; }
+.course-steps small { display:block; color:var(--muted); font-size:12.5px; line-height:1.5; }
+.course-steps [data-course-select] { font-size:13px; padding:7px 10px; }
+.course-selection { margin-top:12px; padding:10px 14px; border-left:3px solid var(--accent); background:var(--bg); font-size:14px; }
+.course-selection > a { font-weight:600; }
+.course-selection small { display:block; color:var(--muted); }
+.course-selection p { margin:0; }
+.course-selection .course-next { margin-top:8px; }
+.course-steps .course-selection { flex:1 0 100%; box-sizing:border-box; }
 .course-node.is-unmatched { opacity:.4; }
-.course-edge[data-relation="optional"] { stroke-dasharray:5 4; opacity:.5; }
-.course-graph:not(.show-optional) .course-edge[data-relation="optional"] { display:none; }
+.course-edge[data-relation="optional"] .course-edge-line { stroke-dasharray:5 4; stroke-width:1.4; }
+.course-edge:is([data-relation="optional"],[data-implied]):not(.is-related) { display:none; }
 .course-graph-legend { display:flex; align-items:center; flex-wrap:wrap; gap:8px 16px; font-size:12px; }
 .course-graph-legend .line { display:inline-block; width:22px; border-top:2px solid var(--muted); margin-right:5px; vertical-align:middle; }
 .course-graph-legend .line.optional { border-top-style:dashed; }
@@ -299,16 +316,25 @@ td.name .pkg .icon svg { width: 100%; height: 100%; display: block; }
 .course-relation { margin:8px 0; padding-left:9px; border-left:2px solid var(--muted); }
 .course-relation[data-relation="optional"] { border-left-style:dashed; }
 .course-relation small { margin-top:3px; }
-.course-edge { fill:none; stroke:var(--muted); stroke-width:1.3; opacity:.72; }
-.course-edge.is-related { stroke:var(--accent); stroke-width:3; opacity:1; }
-#course-arrow path { fill:var(--muted); }
+[data-tone="0"] { --tone:#5468d4; } [data-tone="1"] { --tone:#c2571a; } [data-tone="2"] { --tone:#1f8a5b; }
+[data-tone="3"] { --tone:#a8479c; } [data-tone="4"] { --tone:#1b86a8; } [data-tone="5"] { --tone:#8a6d1c; }
+.course-edge-line { fill:none; stroke:var(--tone,var(--muted)); stroke-width:2; }
+.course-edge-head { fill:var(--tone,var(--muted)); }
+.course-graph:has([data-course-select][aria-pressed="true"]) .course-node:has([aria-pressed="true"]) rect { fill:var(--idle-bg); }
+.course-edge.is-related .course-edge-line { stroke-width:3; }
+.has-selection .course-edge:not(.is-related) { opacity:.18; }
 .course-graph-caption { color:var(--muted); font-size:13px; }
 .course-relationships { font-size:14px; padding-left:1.5rem; }
 .course-relationships small { display:block; color:var(--muted); }
 .path-footer { border-top: 1px solid var(--border); margin-top: 18px; padding-top: 12px; }
+.toolbar:has(.course-controls) { position:static; }
 .course-controls { display:flex; flex:1 1 100%; min-width:0; max-width:100%; flex-wrap:wrap; gap:8px 12px; align-items:end; }
 .course-controls label { display:flex; flex-direction:column; align-items:stretch; min-width:0; max-width:100%; gap:3px; font-size:12px; }
 .course-controls select,.course-controls button { font:inherit; color:var(--text); background:var(--panel); border:1px solid var(--border); border-radius:6px; padding:7px 8px; min-width:0; max-width:100%; }
+.course-more { flex:1 1 100%; }
+.course-more summary { cursor:pointer; font-size:13px; color:var(--muted); }
+.course-more > div { display:flex; flex-wrap:wrap; align-items:end; gap:8px 12px; margin-top:8px; }
+.course-more .course-graph-caption { flex-basis:100%; }
 .course-metadata { display:flex; flex-wrap:wrap; gap:4px; margin:8px 0; font-size:12px; font-weight:400; }
 .course-metadata span { border:1px solid var(--border); padding:2px 6px; border-radius:5px; }
 .course-metadata span[lang] { border:0; padding:0; }
@@ -317,7 +343,8 @@ td.name .pkg .icon svg { width: 100%; height: 100%; display: block; }
 @media (max-width:700px) {
   .course-paths { padding:14px; }
   .course-paths h2 { font-size:20px; }
-  .toolbar:has(.course-controls) { position:static; }
+  .course-graph-scroll, .course-graph-tools { display:none; }
+  .course-steps { display:block; }
   .course-controls label { flex:1 1 140px; }
   .course-controls label:has(#course-skill), .course-controls label:has(#course-environment) { flex:1 1 100%; }
   .course-controls select { width:100%; }
@@ -958,29 +985,45 @@ document.getElementById('course-reset')?.addEventListener('click',()=>{
 });
 const courseGraph=document.querySelector('.course-graph');
 if(courseGraph){
-  const optional=document.getElementById('course-optional');
-  const updateOptional=()=>courseGraph.classList.toggle('show-optional',optional.checked);
-  optional?.addEventListener('change',updateOptional);
-  if(optional)updateOptional();
-  const fit=document.getElementById('course-fit');
-  fit?.addEventListener('click',()=>{
-    const fitted=courseGraph.parentElement.classList.toggle('is-fit');
-    fit.setAttribute('aria-pressed',String(fitted));
-    fit.innerHTML=fitted?'<span lang="en">Full-size graph</span><span lang="ja">原寸で表示</span>':'<span lang="en">Fit entire graph</span><span lang="ja">全体を表示</span>';
-  });
+  const panel=document.getElementById('course-selection'), hint=panel.innerHTML;
+  let selected;
   const highlight=(id)=>{
     const related=new Set(id?[id]:[]);
     for(const edge of courseGraph.querySelectorAll('.course-edge')){
-      const active=Boolean(id && (edge.dataset.relation!=='optional'||optional?.checked) && [edge.dataset.courseFrom,edge.dataset.courseTo].includes(id));
+      const active=Boolean(id && [edge.dataset.courseFrom,edge.dataset.courseTo].includes(id));
       edge.classList.toggle('is-related',active);
       if(active){related.add(edge.dataset.courseFrom);related.add(edge.dataset.courseTo);}
     }
+    courseGraph.classList.toggle('has-selection',Boolean(id));
     for(const node of courseGraph.querySelectorAll('[data-course-node]')) node.classList.toggle('is-related',related.has(node.dataset.courseNode));
   };
-  courseGraph.addEventListener('mouseover',e=>highlight(e.target.closest('[data-course-node]')?.dataset.courseNode));
-  courseGraph.addEventListener('mouseleave',()=>highlight());
-  courseGraph.addEventListener('focusin',e=>highlight(e.target.closest('[data-course-node]')?.dataset.courseNode));
-  courseGraph.addEventListener('focusout',()=>highlight());
+  const relations=(id)=>document.querySelector('[data-course-relations="'+id+'"]');
+  const select=(id)=>{
+    selected=selected===id?undefined:id;
+    for(const button of document.querySelectorAll('[data-course-select]')) button.setAttribute('aria-pressed',String(button.dataset.courseSelect===selected));
+    highlight(selected);
+    if(!selected){panel.innerHTML=hint;return;}
+    const source=relations(selected), next=source.dataset.courseNext.split(' ').filter(Boolean);
+    panel.innerHTML=source.innerHTML;
+    if(next.length){
+      const row=document.createElement('p'); row.className='course-next';
+      row.innerHTML='<strong><span lang="en">Leads to: </span><span lang="ja">次に進める講座：</span></strong>'+next.map(n=>relations(n).querySelector('a').outerHTML).join(' · ');
+      panel.append(row);
+    }
+  };
+  document.querySelector('.course-paths').addEventListener('click',e=>{
+    const button=e.target.closest('[data-course-select]'); if(!button)return;
+    select(button.dataset.courseSelect);
+    // On phones the list is longer than the screen, so show the answer under the chosen course.
+    const item=button.closest('[data-course-step]');
+    if(item&&selected)item.append(panel); else courseGraph.closest('details').append(panel);
+  });
+  const at=e=>e.target.closest?.('[data-course-node]')?.dataset.courseNode;
+  // A chosen course stays highlighted, so the graph and the explanation always describe the same one.
+  courseGraph.addEventListener('mouseover',e=>highlight(selected??at(e)));
+  courseGraph.addEventListener('mouseleave',()=>highlight(selected));
+  courseGraph.addEventListener('focusin',e=>highlight(selected??at(e)));
+  courseGraph.addEventListener('focusout',()=>highlight(selected));
 }
 for (const f of filters) f.addEventListener('change', apply);
 document.addEventListener('turbowarp-plus:language', (event) => {
@@ -1373,74 +1416,151 @@ function courseDirectory(data: CoursePathData, packages: DashboardPackage[], sou
   const sorted = [...entries.values()].sort((a,b)=>a.rank-b.rank || a.order-b.order);
   const graphOrder=[...entries.values()].sort((a,b)=>a.layoutRank-b.layoutRank||a.order-b.order);
   const href = (entry:DirectoryEntry) => entry.url ?? '#package-' + (entry.node.kind === 'activity' ? 'activity-' + entry.node.id : entry.pkg.repo);
-  // Subdivide long edges into routing slots on intermediate layers. Stable
-  // barycentre sweeps reduce crossings, and routing slots keep edges clear of cards.
-  type Slot = {id:string; entry?:DirectoryEntry; x:number;y:number;h:number; linksIn:Slot[];linksOut:Slot[]};
-  const layers: Slot[][] = [];
-  const slots = new Map<string,Slot>();
-  const slot = (id:string, layer:number, entry?:DirectoryEntry) => {
-    const s:Slot={id,entry,x:0,y:0,h:entry?88:14,linksIn:[],linksOut:[]};
-    (layers[layer] ??= []).push(s); return s;
-  };
-  for (const e of graphOrder) slots.set(e.node.id,slot(e.node.id,e.layoutRank,e));
-  const edges:{from:string;to:string;route:Slot[];relation:CourseRelation}[]=[];
-  for (const e of graphOrder) for (const relation of e.node.recommendations) {
-    const prior=relation.from;
-    const start=slots.get(prior)!; const target=slots.get(e.node.id)!;
+  // Draw only what decides the order. Courses joined by a recommended path form columns; the rest
+  // can be started any time and sit on a shelf below, so they add no lines. An arrow that a longer
+  // recommended path already implies stays hidden until its course is selected.
+  type Point = [number, number];
+  type Slot = {entry?:DirectoryEntry; col:number; x:number; y:number; h:number};
+  type Edge = {from:string; to:string; relation:CourseRelation; implied:boolean};
+  const allEdges:Edge[]=graphOrder.flatMap(e=>e.node.recommendations.map(relation=>({from:relation.from,to:e.node.id,relation,implied:false})));
+  const main=allEdges.filter(e=>e.relation.kind==='recommended');
+  const leadsTo=(from:string,to:string,skip?:Edge):boolean=>main.some(e=>e!==skip&&e.from===from&&(e.to===to||leadsTo(e.to,to,skip)));
+  for(const e of main)e.implied=leadsTo(e.from,e.to,e);
+  const drawn=main.filter(e=>!e.implied);
+  const core=graphOrder.filter(e=>main.some(r=>r.from===e.node.id||r.to===e.node.id));
+  const shelf=graphOrder.filter(e=>!core.includes(e)).sort((a,b)=>Number(a.node.kind==='course')-Number(b.node.kind==='course')||a.order-b.order);
+  const column=new Map(core.map(e=>[e.node.id,e.rank]));
+  // A starting course belongs next to the course it leads to, not at the far left.
+  for(const e of core)if(!main.some(r=>r.to===e.node.id))column.set(e.node.id,Math.max(0,Math.min(...drawn.filter(r=>r.from===e.node.id).map(r=>column.get(r.to)!))-1));
+  const cardW=234,cardH=68,vgap=18,gapW=134,pad=20,head=34;
+  const layers:Slot[][]=Array.from({length:Math.max(0,...column.values())+(core.length?1:0)},()=>[]);
+  const slots=new Map<string,Slot>();
+  const addSlot=(col:number,h:number,entry?:DirectoryEntry)=>{const s:Slot={entry,col,x:pad+col*(cardW+gapW),y:0,h};layers[col]!.push(s);return s;};
+  for(const e of core)slots.set(e.node.id,addSlot(column.get(e.node.id)!,cardH,e));
+  const routes=drawn.map(edge=>{
+    const start=slots.get(edge.from)!,end=slots.get(edge.to)!;
     const route=[start];
-    for(let r=entries.get(prior)!.layoutRank+1;r<e.layoutRank;r++) route.push(slot(prior+'--'+e.node.id+'--'+r,r));
-    route.push(target);
-    for(let i=1;i<route.length;i++){route[i-1]!.linksOut.push(route[i]!); route[i]!.linksIn.push(route[i-1]!);}
-    edges.push({from:prior,to:e.node.id,route,relation});
-  }
-  const positions=()=>new Map(layers.flatMap(layer=>layer.map((s,i)=>[s,i/Math.max(1,layer.length-1)] as const)));
-  for(let pass=0;pass<6;pass++){
-    const forwards=pass%2===0; const sequence=forwards?layers:[...layers].reverse();
-    for(const layer of sequence){
-      const pos=positions();
-      const weight=(s:Slot)=>{const adj=forwards?s.linksIn:s.linksOut;return adj.length?adj.reduce((n,a)=>n+pos.get(a)!,0)/adj.length:pos.get(s)!;};
-      layer.sort((a,b)=>weight(a)-weight(b));
+    for(let c=start.col+1;c<end.col;c++)route.push(addSlot(c,12));
+    return {edge,route:[...route,end]};
+  });
+  const hops=routes.flatMap(({edge,route})=>route.slice(1).map((to,i)=>({edge,from:route[i]!,to})));
+  const place=()=>{
+    const heights=layers.map(l=>l.reduce((h,s)=>h+s.h+vgap,-vgap)); const tallest=Math.max(0,...heights);
+    layers.forEach((l,i)=>{let y=head+(tallest-heights[i]!)/2;for(const s of l){s.y=y+s.h/2;y+=s.h+vgap;}});
+    return tallest;
+  };
+  const tangle=()=>{
+    place(); let cost=hops.reduce((n,h)=>n+Math.abs(h.from.y-h.to.y),0);
+    hops.forEach((a,i)=>{for(const b of hops.slice(i+1))if(a.from.col===b.from.col&&(a.from.y-b.from.y)*(a.to.y-b.to.y)<0)cost+=1000;});
+    return cost;
+  };
+  for(let best=tangle(),improved=true;improved;){
+    improved=false;
+    for(const l of layers)for(let i=0;i<l.length;i++)for(let j=i+1;j<l.length;j++){
+      [l[i],l[j]]=[l[j]!,l[i]!]; const next=tangle();
+      if(next<best-.01){best=next;improved=true;}else [l[i],l[j]]=[l[j]!,l[i]!];
     }
   }
-  const w=224,gap=80,pad=20,vgap=12;
-  const heights=layers.map(layer=>layer.reduce((h,s)=>h+s.h+vgap,0)-vgap);
-  const height=Math.max(...heights)+pad*2; const width=(layers.length-1)*(w+gap)+w+2*pad;
-  layers.forEach((layer,i)=>{let y=(height-heights[i]!)/2; for(const s of layer){s.x=pad+i*(w+gap);s.y=y+s.h/2;y+=s.h+vgap;}});
-  const centerX=(s:Slot)=>s.x+w/2;
-  const portY=(s:Slot, other:Slot, out:boolean)=>{
-    const adjacent=[...(out?s.linksOut:s.linksIn)].sort((a,b)=>a.y-b.y);
-    return s.y+(adjacent.indexOf(other)-(adjacent.length-1)/2)*Math.min(9,54/Math.max(1,adjacent.length));
+  const coreH=place();
+  const width=Math.max(3,layers.length)*(cardW+gapW)-gapW+2*pad+50; // room for links between courses in the last column
+  const perRow=Math.floor((width-2*pad+vgap)/(cardW+vgap)),shelfTop=head+coreH+66;
+  shelf.forEach((e,i)=>slots.set(e.node.id,{entry:e,col:-1,x:pad+i%perRow*(cardW+vgap),y:shelfTop+Math.floor(i/perRow)*(cardH+14)+cardH/2,h:cardH}));
+  const height=shelf.length?shelfTop+Math.ceil(shelf.length/perRow)*(cardH+14)+4:head+coreH+pad;
+  // Each course has one vertical trunk per gap. Try trunk orders and keep the one with the fewest crossings.
+  const inY=(h:typeof hops[number])=>{
+    if(!h.to.entry)return h.to.y;
+    const arriving=hops.filter(o=>o.to===h.to).sort((a,b)=>a.from.y-b.from.y);
+    return h.to.y+(arriving.indexOf(h)-(arriving.length-1)/2)*Math.min(14,44/arriving.length);
   };
-  const paths=edges.map(edge=>{
-    let d='';
-    edge.route.forEach((s,i)=>{
-      if(i===edge.route.length-1)return;
-      const next=edge.route[i+1]!;
-      const x1=s.entry?s.x+w:centerX(s), y1=s.entry?portY(s,next,true):s.y;
-      const x2=next.entry?next.x:centerX(next), y2=next.entry?portY(next,s,false):next.y;
-      const mid=(x1+x2)/2;
-      d+=(i?' ':'M'+x1+' '+y1+' ')+'C'+mid+' '+y1+' '+mid+' '+y2+' '+x2+' '+y2;
+  const trunk=new Map<Slot,number>(), tone=new Map<string,number>();
+  layers.forEach((_,col)=>{
+    const here=hops.filter(h=>h.from.col===col),sources=[...new Set(here.map(h=>h.from))].sort((a,b)=>a.y-b.y);
+    const x1=pad+col*(cardW+gapW)+cardW;
+    const at=(order:Slot[],s:Slot)=>x1+18+(order.indexOf(s)+.5)*(gapW-44)/order.length;
+    const clashes=(order:Slot[])=>{
+      let n=0;
+      for(const a of here)for(const b of here)if(a.from!==b.from){
+        const xa=at(order,a.from),xb=at(order,b.from),lo=Math.min(a.from.y,inY(a)),hi=Math.max(a.from.y,inY(a));
+        if(xa<xb&&b.from.y>=lo-3&&b.from.y<=hi+3)n++;
+        if(xa>xb&&inY(b)>=lo-3&&inY(b)<=hi+3)n++;
+      }
+      return n;
+    };
+    let order=sources;
+    for(let changed=true;changed;){
+      changed=false;
+      for(let i=0;i<order.length;i++)for(let j=i+1;j<order.length;j++){
+        const next=[...order];[next[i],next[j]]=[next[j]!,next[i]!];
+        if(clashes(next)<clashes(order)){order=next;changed=true;}
+      }
+    }
+    for(const s of order)trunk.set(s,at(order,s));
+    sources.forEach((s,i)=>{if(s.entry)tone.set(s.entry.node.id,(i+(col?1:0))%6);});
+  });
+  const elbow=(points:Point[])=>points.map(([x,y],i)=>{
+    if(!i)return `M${x} ${y}`;
+    const next=points[i+1]; if(!next)return `L${x} ${y}`;
+    const [px,py]=points[i-1]!; const before=Math.hypot(x-px,y-py),after=Math.hypot(next[0]-x,next[1]-y),r=Math.min(9,before/2,after/2);
+    if(r<.5)return '';
+    return `L${x-(x-px)/before*r} ${y-(y-py)/before*r}Q${x} ${y} ${x+(next[0]-x)/after*r} ${y+(next[1]-y)/after*r}`;
+  }).join('');
+  const tip=(x:number,y:number,dx:number,dy:number)=>`<path class="course-edge-head" d="M${x} ${y}L${x-dx*9+dy*5} ${y-dy*9+dx*5}L${x-dx*9-dy*5} ${y-dy*9-dx*5}Z"/>`;
+  const edgeSvg=(edge:Edge,line:string,arrow:string)=>`<g class="course-edge" data-course-from="${esc(edge.from)}" data-course-to="${esc(edge.to)}" data-relation="${edge.relation.kind}"${edge.implied?' data-implied':''}${tone.has(edge.from)?` data-tone="${tone.get(edge.from)}"`:''}><title>${esc(entries.get(edge.from)!.title.ja)} → ${esc(entries.get(edge.to)!.title.ja)} · ${esc(edge.relation.reason.ja)} / ${esc(edge.relation.reason.en)}</title><path class="course-edge-line" d="${line}"/>${arrow}</g>`;
+  const drawnPaths=routes.map(({edge,route})=>{
+    const points:Point[]=[];
+    route.slice(1).forEach((to,i)=>{
+      const from=route[i]!,hop=hops.find(h=>h.edge===edge&&h.from===from)!,y=inY(hop),x=trunk.get(from)!;
+      points.push([from.entry?from.x+cardW:from.x,from.y],[x,from.y],[x,y],[to.entry?to.x-(i===route.length-2?3:0):to.x+cardW,y]);
     });
-    return `<path class="course-edge" data-course-from="${esc(edge.from)}" data-course-to="${esc(edge.to)}" data-relation="${edge.relation.kind}" d="${d}" marker-end="url(#course-arrow)"><title>${esc(entries.get(edge.from)!.title.ja)} → ${esc(entries.get(edge.to)!.title.ja)} · ${esc(edge.relation.reason.ja)} / ${esc(edge.relation.reason.en)}</title></path>`;
-  }).join('');
-  const cards=graphOrder.map(e=>{
+    const [x,y]=points.at(-1)!; points[points.length-1]=[x-6,y];
+    return edgeSvg(edge,elbow(points),tip(x,y,1,0));
+  });
+  const otherPaths=allEdges.filter(e=>e.relation.kind==='optional'||e.implied).map(edge=>{
+    const a=slots.get(edge.from)!,b=slots.get(edge.to)!;
+    if(a.col>=0&&b.col===a.col+1){
+      const x1=a.x+cardW,x2=b.x-3,mid=(x1+x2)/2;
+      return edgeSvg(edge,`M${x1} ${a.y+9}C${mid} ${a.y+9} ${mid} ${b.y+9} ${x2-6} ${b.y+9}`,tip(x2,b.y+9,1,0));
+    }
+    if(a.col>=0&&a.col===b.col){
+      const x=a.x+cardW,bend=x+34+Math.abs(a.y-b.y)/12;
+      return edgeSvg(edge,`M${x} ${a.y+16}C${bend} ${a.y+16} ${bend} ${b.y-16} ${x+9} ${b.y-16}`,tip(x+3,b.y-16,-1,0));
+    }
+    // Anything farther apart would run behind other cards. Highlighting both cards says enough.
+    return edgeSvg(edge,'','');
+  });
+  // Keep the DOM order of the snapshot so generated pages stay easy to compare.
+  const pathOf=new Map([...drawnPaths.map((svg,i)=>[routes[i]!.edge,svg] as const),...allEdges.filter(e=>e.relation.kind==='optional'||e.implied).map((e,i)=>[e,otherPaths[i]!] as const)]);
+  const paths=allEdges.map(e=>pathOf.get(e)!).join('');
+  const shortTitle=(e:DirectoryEntry):CoursePathText=>({en:e.title.en,ja:e.title.ja.replace(/^プラとモコの/,'').replace(/(.)講座$/,'$1')});
+  const courseSize=(e:DirectoryEntry)=>`${localText(e.node.kind==='activity'?{en:e.node.minutes+' min · activity',ja:e.node.minutes+'分・体験'}:courseStageRange(e.node))}${e.node.kind==='course'?' · '+t(e.node.units+' units',e.node.units+'単元'):''}`;
+  const connections=(e:DirectoryEntry)=>`<button type="button" data-course-select="${esc(e.node.id)}" aria-pressed="false">${t('Links','つながり')}</button>`;
+  const cards=[...core,...shelf].sort((a,b)=>graphOrder.indexOf(a)-graphOrder.indexOf(b)).map(e=>{
     const s=slots.get(e.node.id)!;
-    return `<g class="course-node" data-course-node="${esc(e.node.id)}" data-group="${esc(e.group.id)}" data-kind="${e.node.kind}" id="learning-course-${esc(e.node.id)}">
-      <rect x="${s.x}" y="${s.y-s.h/2}" width="${w}" height="${s.h}" rx="9"/>
-      <foreignObject x="${s.x+8}" y="${s.y-s.h/2+4}" width="${w-16}" height="${s.h-8}"><div xmlns="http://www.w3.org/1999/xhtml" class="course-node-label">
-      <a data-path-course="${esc(e.node.id)}" href="${esc(href(e))}">${localText(e.title)}</a>
-      <small>${localText(e.node.kind==='activity'?{en:e.node.minutes+' min · activity',ja:e.node.minutes+'分・体験'}:courseStageRange(e.node))}${e.node.kind==='course'?' · '+t(e.node.units+' units',e.node.units+'単元'):''}</small></div></foreignObject></g>`;
+    return `<g class="course-node" data-course-node="${esc(e.node.id)}" data-group="${esc(e.group.id)}" data-kind="${e.node.kind}"${tone.has(e.node.id)?` data-tone="${tone.get(e.node.id)}"`:''} id="learning-course-${esc(e.node.id)}">
+      <rect x="${s.x}" y="${s.y-s.h/2}" width="${cardW}" height="${s.h}" rx="9"/>
+      <foreignObject x="${s.x+6}" y="${s.y-s.h/2+3}" width="${cardW-12}" height="${s.h-6}"><div xmlns="http://www.w3.org/1999/xhtml" class="course-node-label">
+      <a data-path-course="${esc(e.node.id)}" href="${esc(href(e))}">${localText(shortTitle(e))}</a>
+      <small><span>${courseSize(e)}</span>${connections(e)}</small></div></foreignObject></g>`;
   }).join('');
+  const steps=layers.map((_,i)=>`<text class="course-graph-step" x="${pad+i*(cardW+gapW)}" y="20"><tspan lang="en">Step ${i+1}</tspan><tspan lang="ja">ステップ ${i+1}</tspan></text>`).join('')
+    +(shelf.length?`<line class="course-graph-rule" x1="${pad}" x2="${width-pad}" y1="${shelfTop-46}" y2="${shelfTop-46}"/><text class="course-graph-step" x="${pad}" y="${shelfTop-18}"><tspan lang="en">Start any time (no recommended course beforehand)</tspan><tspan lang="ja">いつでも始められる（先に学ぶ講座の推奨なし）</tspan></text>`:'');
+  // Phones show the same order as a list. Names replace the lines, so nothing has to be scrolled sideways.
+  const stepItem=(e:DirectoryEntry)=>{
+    const prior=e.node.recommendations.filter(r=>r.kind==='recommended').map(r=>entries.get(r.from)!);
+    return `<li data-course-step="${esc(e.node.id)}"><div><a href="${esc(href(e))}">${localText(shortTitle(e))}</a><small>${courseSize(e)}</small>${prior.length?`<small>${t('First: ','先に：')}${prior.map(p=>localText(shortTitle(p))).join(t(', ','、'))}</small>`:''}</div>${connections(e)}</li>`;
+  };
+  const stepList=`<div class="course-steps">${layers.map((l,i)=>`<h3>${t('Step '+(i+1),'ステップ '+(i+1))}</h3><ul>${l.filter(s=>s.entry).map(s=>stepItem(s.entry!)).join('')}</ul>`).join('')}${shelf.length?`<h3>${t('Start any time','いつでも始められる')}</h3><ul>${shelf.map(stepItem).join('')}</ul>`:''}</div>`;
   const count=sorted.filter(e=>e.node.kind==='course').length, activities=sorted.length-count;
   const graph=`<section class="course-paths" id="recommended-learning-paths" aria-labelledby="course-path-heading">
   <header class="path-header"><h2 id="course-path-heading">${t('Recommended learning paths', '推奨学習経路')}</h2><a href="#category-courses">${t('Go to course list', '講座一覧へ')}</a></header>
-  <p class="course-graph-caption">${t(count+' courses and '+activities+' short activities. Arrows recommend selected units, not entire-course completion. Start with the editor operations or creative activity you need. Select a node to open the material. See the unit links and reasons below.','全'+count+'講座・'+activities+'体験教材。矢印は該当単元の先行学習を推奨するもので、講座全体の修了は必要ありません。必要なエディター操作や制作から開始できます。講座名を選ぶと教材へ進めます。根拠と単元リンクは下の一覧にあります。')}</p>
+  <p class="course-graph-caption">${t(count+' courses and '+activities+' short activities. Arrows recommend selected units, not entire-course completion. Start with the editor operations or creative activity you need. Select a title to open the material.','全'+count+'講座・'+activities+'体験教材。矢印は該当単元の先行学習を推奨するもので、講座全体の修了は必要ありません。必要なエディター操作や制作から開始できます。講座名を選ぶと教材へ進めます。')}</p>
   <details class="path-details" open><summary>${t('Learning order graph','学習順序の有向グラフ')}</summary>
-  <div class="course-graph-tools"><button type="button" id="course-fit" aria-pressed="false">${t('Fit entire graph','全体を表示')}</button><label><input type="checkbox" id="course-optional"> ${t('Show complementary paths','補完的な経路も表示')}</label><div class="course-graph-legend"><span><i class="line"></i>${t('Recommended units','先行学習を推奨')}</span><span><i class="line optional"></i>${t('Optional / contextual','任意・補完')}</span></div></div><div class="course-graph-scroll" tabindex="0" role="region" aria-label="Learning paths / 推奨学習経路"><svg class="course-graph" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">
-    <defs><marker id="course-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z"/></marker></defs>${paths}${cards}</svg></div>
-  <p class="course-graph-caption">${t('Scroll horizontally to explore all paths. Filters highlight matching entries without removing their learning connections.','横にスクロールして全体を確認できます。絞り込みでは該当教材を強調し、学びのつながりは残します。')}</p>
+  <div class="course-graph-tools"><div class="course-graph-legend"><span><i class="line"></i>${t('Recommended first','先に学ぶとよい')}</span><span><i class="line optional"></i>${t('Optional (shown for the chosen course)','任意・補完（選んだ講座だけ表示）')}</span></div></div>
+  <div class="course-graph-scroll" tabindex="0" role="region" aria-label="Learning paths / 推奨学習経路"><svg class="course-graph" viewBox="0 0 ${width} ${height}" style="max-width:${width}px" xmlns="http://www.w3.org/2000/svg">${steps}${paths}${cards}</svg></div>
+  ${stepList}
+  <div class="course-selection" id="course-selection" aria-live="polite"><p>${t('Choose "Links" on a course to see which units to study first and where it leads.','講座の「つながり」を選ぶと、先に学ぶ単元と次に進める講座を表示します。')}</p></div>
   </details>
-  <details><summary>${t('Unit-level learning relationships and reasons','推奨関係の根拠と該当単元')}</summary><ul class="course-relationships">${sorted.map(e=>`<li><a href="${esc(href(e))}">${localText(e.title)}</a>${e.node.note?`<small>${localText(e.node.note)}</small>`:''}
+  <details><summary>${t('Unit-level learning relationships and reasons','推奨関係の根拠と該当単元')}</summary><ul class="course-relationships">${sorted.map(e=>`<li data-course-relations="${esc(e.node.id)}" data-course-next="${esc(allEdges.filter(r=>r.from===e.node.id).map(r=>r.to).join(' '))}"><a href="${esc(href(e))}">${localText(e.title)}</a>${e.node.note?`<small>${localText(e.node.note)}</small>`:''}
       ${e.node.recommendations.length?e.node.recommendations.map(rel=>{const prior=entries.get(rel.from)!;return `<div class="course-relation" data-relation="${rel.kind}">${rel.kind==='recommended'?t('Recommended','推奨'):t('Optional / contextual','任意・補完')}：<a href="${esc(href(prior))}">${localText(prior.title)}</a>
       <small>${localText(rel.reason)}</small><small>${t('Earlier: ','先行単元：')}${unitLinks(prior,rel.fromUnits)} → ${t('Target: ','対象単元：')}${unitLinks(e,rel.toUnits)}</small></div>`}).join(''):`<small>${t('Independent entry; check the skills for the unit you choose.','独立して開始可能。選択した単元の前提知識を確認してください。')}</small>`}</li>`).join('')}</ul></details>
   <footer class="path-footer"><a href="curriculum/index.html#paths">${t('Unit-level paths, teaching plans and curriculum alignment (JA)','単元別の学習経路・授業設計・教育課程との対応')}</a></footer></section>`;
@@ -1451,15 +1571,17 @@ function courseDirectory(data: CoursePathData, packages: DashboardPackage[], sou
   const controls=`<div class="course-controls">
   ${select('course-group',{en:'Topic',ja:'分野'},all+data.groups.map(g=>option(g.id,g.title)).join(''))}
   ${select('course-entry',{en:'Starting stage',ja:'開始段階'},all+Object.entries(courseLevels).map(([k,v])=>option(k,v)).join(''))}
+  ${select('course-sort',{en:'Sort by',ja:'並べ替え'},option('recommended',{en:'Main recommended order',ja:'主要な推奨順'})+option('entry',{en:'Starting stage',ja:'開始段階順'})+option('exit',{en:'Highest stage',ja:'最高到達段階順'})+option('title',{en:'Title',ja:'講座名'})+option('units-asc',{en:'Fewest units first',ja:'単元数が少ない順'})+option('units-desc',{en:'Most units first',ja:'単元数が多い順'}))}
+  <button type="button" id="course-reset">${t('Reset','リセット')}</button>
+  <details class="course-more"><summary>${t('More filters','詳しい条件で絞り込む')}</summary><div>
   ${select('course-exit',{en:'Highest stage',ja:'最高到達段階'},all+Object.entries(courseLevels).map(([k,v])=>option(k,v)).join(''))}
   ${select('course-level',{en:'Unit stage',ja:'単元の学習段階'},all+Object.entries(courseLevels).map(([k,v])=>option(k,v)).join(''))}
   ${select('course-skill',{en:'Prior skill (suggested)',ja:'前提知識（推奨）'},all+Object.entries(data.skills).map(([k,v])=>option(k,v)).join(''))}
   ${select('course-environment',{en:'Practice condition (if used)',ja:'実習環境・条件'},all+Object.entries(data.environments).map(([k,v])=>option(k,v)).join(''))}
   ${select('course-tag',{en:'Keyword',ja:'キーワード'},all+[...tags].sort(([a],[b])=>a.localeCompare(b)).map(([key,tag])=>option(key,tag)).join(''))}
   ${select('course-kind',{en:'Format',ja:'教材の種類'},all+Object.entries(courseKinds).map(([k,v])=>option(k,v)).join(''))}
-  ${select('course-sort',{en:'Sort by',ja:'並べ替え'},option('recommended',{en:'Main recommended order',ja:'主要な推奨順'})+option('entry',{en:'Starting stage',ja:'開始段階順'})+option('exit',{en:'Highest stage',ja:'最高到達段階順'})+option('title',{en:'Title',ja:'講座名'})+option('units-asc',{en:'Fewest units first',ja:'単元数が少ない順'})+option('units-desc',{en:'Most units first',ja:'単元数が多い順'}))}
-  <button type="button" id="course-reset">${t('Reset','リセット')}</button>
   <small class="course-graph-caption">${t('Unit stage, skill and practice condition must match the same unit. Conditions may apply only to live practice; check unit guidance.','単元段階・前提知識・実習条件は同じ単元で一致するものを表示します。実操作時のみ必要な条件もあります。')}</small>
+  </div></details>
   </div>`;
   return {entries,sorted,graph,controls};
 }
@@ -1467,9 +1589,17 @@ function courseStageRange(n:CoursePathNode):CoursePathText {
   const a=courseLevels[n.entryLevel], b=courseLevels[n.exitLevel];
   return {en:a.en+(a===b?'':' – '+b.en),ja:a.ja+(a===b?'':'〜'+b.ja)};
 }
+/** Drop what the page already shows beside the title: the course name or the unit number. */
+function unitTitle(entry:DirectoryEntry,u:CourseUnit){
+  const numbered=u.title.match(/^第(\d+)単元[\s　]+(.+)$/);
+  if(numbered&&Number(numbered[1])===u.number)return numbered[2]!;
+  const prefix=u.title.match(/^[^：]+：/)?.[0];
+  const shared=prefix?entry.node.unitLearning!.filter(o=>o.title.startsWith(prefix)&&o.title.length>prefix.length).length:0;
+  return prefix&&shared>=3?u.title.slice(prefix.length):u.title;
+}
 function unitLink(entry:DirectoryEntry,u:CourseUnit, short=false){
   const url=courseLink(entry.pkg,u.path);
-  const title=short?t('Unit '+u.number,'第'+u.number+'単元'):esc(u.title);
+  const title=short?t('Unit '+u.number,'第'+u.number+'単元'):esc(unitTitle(entry,u));
   return url?`<a data-unit-link="${esc(entry.node.id+'/'+u.id)}" href="${esc(url)}">${title}</a>`:title;
 }
 function unitLinks(entry:DirectoryEntry,ids:string[]){
