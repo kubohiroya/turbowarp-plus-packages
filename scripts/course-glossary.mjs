@@ -11,7 +11,8 @@ export const courses={
   distribution:'配布','pair-programming':'ペアプログラミング','extension-authoring':'機能拡張制作',
   'kamishibai-authoring':'紙芝居制作','vibe-coding':'バイブコーディング',parallel:'並列プログラミング',refactoring:'リファクタリング',algorithms:'アルゴリズムとデータ構造','component-design':'再利用のための部品づくり','programming-basics':'プログラミング入門'
 };
-export const base=c=>'https://kubohiroya.github.io/turbowarp-plus-guides-'+c+'/';
+export const repository=c=>'turbowarp-plus-guides-'+(c==='intro'?'editor':c);
+export const base=c=>'https://kubohiroya.github.io/'+repository(c)+'/';
 const decode=s=>s.replaceAll('&quot;','"').replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&');
 const digest=s=>createHash('sha256').update(s).digest('hex');
 // The common-template course publishes a numbered glossary rather than article-level speech anchors.

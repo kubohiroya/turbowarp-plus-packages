@@ -424,7 +424,7 @@ categories:
     description: Learn programming, computer science and software development through interactive courses and short activities.
     descriptionJa: プログラミングの入門から情報科学・ソフトウェア開発・作品制作まで、講座と体験教材で学べます。
     packages:
-      - turbowarp-plus-guides-intro
+      - turbowarp-plus-guides-editor
       - turbowarp-plus-guides-programming-basics
       - turbowarp-plus-guides-functions
       - turbowarp-plus-guides-git
@@ -560,7 +560,7 @@ overrides:
     npmReason:
       en: This guide is a static site.
       ja: 教員・学習者向けの静的サイトです。
-  turbowarp-plus-guides-intro:
+  turbowarp-plus-guides-editor:
     label: プラとモコのPlusエディター案内
     description: Explore the Plus Editor in 56 short interactive chapters.
     descriptionJa: Plus Editorの機能を、56の短い章から選んで体験します。
@@ -568,7 +568,7 @@ overrides:
     npmReason: &courseDistribution
       en: The course is distributed as an SB3 in its GitHub repository.
       ja: 講座のSB3は各講座のGitHubリポジトリで配布しています。
-    demoUrl: https://kubohiroya.github.io/turbowarp-plus-guides-intro/work/plus-library-4.0.sb3
+    demoUrl: https://kubohiroya.github.io/turbowarp-plus-guides-editor/work/plus-library-4.0.sb3
   turbowarp-plus-guides-programming-basics:
     label: プラとモコのScratch／TurboWarp Plusプログラミング入門
     description: Build, test and improve a small project with standard Scratch blocks in sixteen units.

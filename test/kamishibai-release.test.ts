@@ -67,7 +67,7 @@ test('legacy works stay untouched even as roots or via a second dependency, and 
 });
 
 test('App releases leave work runtimes fixed in both directions, including multi-root plans', () => {
-  const course = pkg('turbowarp-plus-guides-intro', '1.0.0', dep('4.0.1'));
+  const course = pkg('turbowarp-plus-guides-editor', '1.0.0', dep('4.0.1'));
   const story = pkg('turbowarp-kamishibai-samples-tekona', '1.0.0', dep('4.0.2'));
   const data = report(pkg(APP_REPO, '4.0.2'), course, story);
   const before = structuredClone(data);
@@ -90,7 +90,7 @@ test('App releases leave work runtimes fixed in both directions, including multi
 
 test('other course dependencies can move, but an old App update is refused before execution or apply', async () => {
   const tool = pkg('tool', '1.0.0');
-  const course = pkg('turbowarp-plus-guides-intro', '1.0.0', dep('4.0.2'), dep('1.0.0', '@kubohiroya/tool'));
+  const course = pkg('turbowarp-plus-guides-editor', '1.0.0', dep('4.0.2'), dep('1.0.0', '@kubohiroya/tool'));
   course.manifest = { name: course.repo, private: true, version: null, license: null };
   course.npm = { name: null, published: false, notAPackage: true };
   const data = report(pkg(APP_REPO, '4.0.2'), tool, course);
