@@ -97,7 +97,8 @@ test('dashboard separates runnable extensions, support and forks without losing 
     assert.ok(repos('infrastructure').includes('stick-figure-draw'));
     assert.ok(repos('infrastructure').includes('teachable-machine-training'));
     assert.ok(repos('extensions').includes('turbowarp-teachable-machine'));
-    assert.equal(repos('extensions').length, 43);
+    assert.ok(repos('extensions').includes('turbowarp-browser-storage'));
+    assert.equal(repos('extensions').length, 44);
     assert.equal(repos('infrastructure').length, 17);
     assert.ok(repos('infrastructure').includes('turbowarp-plus-site-header'));
     assert.ok(!repos('use').includes('turbowarp-plus-site-header'));

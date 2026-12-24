@@ -298,6 +298,7 @@ categories:
       - turbowarp-text-lines
       - turbowarp-binary-data
       - turbowarp-kvs
+      - turbowarp-browser-storage
 
   # Includes: what the player sees or hears in 2D: text rendering, bubbles,
   #   notifications shown by the project, and the loading, caching and
