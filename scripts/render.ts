@@ -276,8 +276,8 @@ td.name .pkg .icon svg { width: 100%; height: 100%; display: block; }
 .course-node rect { fill:var(--panel); stroke:var(--border); stroke-width:1.5; }
 .course-node[data-kind="activity"] rect { stroke-dasharray:5 3; }
 .course-node[data-tone] rect { stroke:var(--tone); stroke-width:2; }
-.course-node-label { height:100%; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; font:600 13px/1.3 system-ui,sans-serif; overflow-wrap:anywhere; }
-.course-node-label small { display:flex; align-items:center; justify-content:center; gap:7px; color:var(--muted); font-size:11px; font-weight:400; margin-top:3px; white-space:nowrap; letter-spacing:-.01em; }
+.course-node-label { height:100%; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; font:600 13px/1.25 system-ui,sans-serif; overflow-wrap:anywhere; }
+.course-node-label small { display:flex; align-items:center; justify-content:center; gap:5px; color:var(--muted); font-size:10.5px; font-weight:400; margin-top:2px; white-space:nowrap; letter-spacing:-.01em; }
 [data-course-select] { font:inherit; font-size:11px; color:var(--accent); background:none; border:1px solid var(--border); border-radius:5px; padding:1px 6px; cursor:pointer; white-space:nowrap; }
 [data-course-select][aria-pressed="true"] { color:var(--panel); background:var(--accent); border-color:var(--accent); }
 .course-node.is-related rect { stroke-width:3; }
@@ -1436,7 +1436,7 @@ function courseDirectory(data: CoursePathData, packages: DashboardPackage[], sou
   const column=new Map(core.map(e=>[e.node.id,e.rank]));
   // A starting course belongs next to the course it leads to, not at the far left.
   for(const e of core)if(!main.some(r=>r.to===e.node.id))column.set(e.node.id,Math.max(0,Math.min(...drawn.filter(r=>r.from===e.node.id).map(r=>column.get(r.to)!))-1));
-  const cardW=234,cardH=68,vgap=18,gapW=134,pad=20,head=34;
+  const cardW=238,cardH=72,vgap=18,gapW=134,pad=20,head=34;
   const layers:Slot[][]=Array.from({length:Math.max(0,...column.values())+(core.length?1:0)},()=>[]);
   const slots=new Map<string,Slot>();
   const addSlot=(col:number,h:number,entry?:DirectoryEntry)=>{const s:Slot={entry,col,x:pad+col*(cardW+gapW),y:0,h};layers[col]!.push(s);return s;};
@@ -1542,7 +1542,7 @@ function courseDirectory(data: CoursePathData, packages: DashboardPackage[], sou
     const s=slots.get(e.node.id)!;
     return `<g class="course-node" data-course-node="${esc(e.node.id)}" data-group="${esc(e.group.id)}" data-kind="${e.node.kind}"${tone.has(e.node.id)?` data-tone="${tone.get(e.node.id)}"`:''} id="learning-course-${esc(e.node.id)}">
       <rect x="${s.x}" y="${s.y-s.h/2}" width="${cardW}" height="${s.h}" rx="9"/>
-      <foreignObject x="${s.x+6}" y="${s.y-s.h/2+3}" width="${cardW-12}" height="${s.h-6}"><div xmlns="http://www.w3.org/1999/xhtml" class="course-node-label">
+      <foreignObject x="${s.x+4}" y="${s.y-s.h/2+3}" width="${cardW-8}" height="${s.h-6}"><div xmlns="http://www.w3.org/1999/xhtml" class="course-node-label">
       <a data-path-course="${esc(e.node.id)}" href="${esc(href(e))}">${localText(shortTitle(e))}</a>
       <small><span>${courseSize(e)}</span>${connections(e)}</small></div></foreignObject></g>`;
   }).join('');
