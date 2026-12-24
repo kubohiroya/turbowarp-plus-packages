@@ -26,7 +26,7 @@ type ColorScheme = 'light' | 'dark';
 export type Target = DashboardPackage & { pages: PagesStatus & { url: string } };
 type Shot = { ok: true; bytes: Buffer } | { ok: false; reason: string };
 export type CaptureResult =
-  | { repo: string; ok: true; dark: boolean }
+  | { repo: string; ok: true; dark: boolean; japaneseDark?: boolean }
   | { repo: string; ok: false; scheme: ColorScheme; reason: string };
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -44,11 +44,11 @@ const digest = (bytes: Buffer) => createHash('sha256').update(bytes).digest('hex
  * One shot of one site under one colour scheme. The scheme is emulated before
  * navigation so that a page reading it at load time sees the right value.
  */
-async function shoot(context: BrowserContext, pkg: Target, scheme: ColorScheme): Promise<Shot> {
+async function shoot(context: BrowserContext, url: string, scheme: ColorScheme): Promise<Shot> {
   const page = await context.newPage();
   try {
     await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
-    const response = await page.goto(pkg.pages.url, {
+    const response = await page.goto(url, {
       waitUntil: 'networkidle',
       timeout: TIMEOUT_MS,
     });
@@ -57,7 +57,10 @@ async function shoot(context: BrowserContext, pkg: Target, scheme: ColorScheme):
     }
     // Give webfonts and late-loading hero images a moment to settle.
     await page.waitForTimeout(600);
-    const bytes = await page.screenshot({ fullPage: false });
+    const overview = page.locator('section[data-package-overview]');
+    const bytes = await overview.count() === 1 && await overview.isVisible()
+      ? await overview.screenshot()
+      : await page.screenshot({ fullPage: false });
     return { ok: true, bytes };
   } catch (error) {
     return { ok: false, reason: errorMessage(error).split('\n')[0] };
@@ -68,31 +71,40 @@ async function shoot(context: BrowserContext, pkg: Target, scheme: ColorScheme):
 
 /** Both schemes for one site, keeping the dark copy only when it differs. */
 async function capture(context: BrowserContext, pkg: Target, directory: string): Promise<CaptureResult> {
-  const shots = {} as Record<ColorScheme, Buffer>;
-  for (const scheme of SCHEMES) {
-    const shot = await shoot(context, pkg, scheme);
-    if (!shot.ok) return { repo: pkg.repo, ok: false, scheme, reason: shot.reason };
-    shots[scheme] = shot.bytes;
+  const targets = [{ name: pkg.repo, url: pkg.pages.overviewEnUrl ?? pkg.pages.url }];
+  if (pkg.pages.overviewJaUrl) targets.push({name: pkg.repo + '.ja', url: pkg.pages.overviewJaUrl});
+  const images = new Map<string, Buffer>();
+  for (const {name, url} of targets) {
+    for (const scheme of SCHEMES) {
+      const shot = await shoot(context, url, scheme);
+      if (!shot.ok) return {repo: pkg.repo, ok: false, scheme, reason: shot.reason};
+      images.set(name + '.' + scheme, shot.bytes);
+    }
   }
 
-  await writeFile(join(directory, `${pkg.repo}.light.png`), shots.light);
-
-  const darkDiffers = digest(shots.light) !== digest(shots.dark);
-  const darkPath = join(directory, `${pkg.repo}.dark.png`);
-  if (darkDiffers) {
-    await writeFile(darkPath, shots.dark);
-  } else {
-    // A stale file from a previous run would otherwise claim a dark variant
-    // that this run decided not to keep.
-    await rm(darkPath, { force: true });
+  // Finish all requested captures before replacing the previous images.
+  const darkVariants = new Set<string>();
+  for (const {name} of targets) {
+    const light = images.get(name + '.light')!;
+    const dark = images.get(name + '.dark')!;
+    await writeFile(join(directory, name + '.light.png'), light);
+    const darkPath = join(directory, name + '.dark.png');
+    if (digest(light) !== digest(dark)) {
+      await writeFile(darkPath, dark);
+      darkVariants.add(name);
+    } else {
+      await rm(darkPath, {force: true});
+    }
   }
 
-  return { repo: pkg.repo, ok: true, dark: darkDiffers };
+  return {repo: pkg.repo, ok: true, dark: darkVariants.has(pkg.repo),
+    ...(pkg.pages.overviewJaUrl ? {japaneseDark: darkVariants.has(pkg.repo + '.ja')} : {})};
 }
 
 interface Snapshot {
   key: string;
   dark: boolean;
+  japaneseDark?: boolean;
 }
 
 /** Unpublished sites track source changes even when their manifest version is fixed. */
@@ -106,10 +118,13 @@ export function thumbnailKey(pkg: Target): string {
   };
   const hasVersion = versions.manifest || versions.tag ||
     Object.values(versions.npm).some(Boolean);
-  const trackHead = !hasVersion || pkg.manifest?.private || pkg.npm?.notAPackage;
+  const trackHead = pkg.pages.overviewDigest || !hasVersion || pkg.manifest?.private || pkg.npm?.notAPackage;
   return JSON.stringify({
     schema: 1,
     url: pkg.pages.url,
+    overview: pkg.pages.overviewDigest,
+    japanese: pkg.pages.overviewJaUrl,
+    english: pkg.pages.overviewEnUrl,
     ...versions,
     head: trackHead ? pkg.revision?.head?.oid ?? null : null,
   });
@@ -144,7 +159,10 @@ export async function generateThumbnails(
   for (const pkg of targets) {
     const old = previous[pkg.repo];
     const complete = old && await imageExists(join(directory, `${pkg.repo}.light.png`)) &&
-      (!old.dark || await imageExists(join(directory, `${pkg.repo}.dark.png`)));
+      (!old.dark || await imageExists(join(directory, `${pkg.repo}.dark.png`))) &&
+      (!pkg.pages.overviewJaUrl || (old.japaneseDark !== undefined &&
+        await imageExists(join(directory, `${pkg.repo}.ja.light.png`)) &&
+        (!old.japaneseDark || await imageExists(join(directory, `${pkg.repo}.ja.dark.png`)))));
     if (complete) snapshots[pkg.repo] = old;
     if (complete && old.key === thumbnailKey(pkg)) reused.push(pkg.repo);
     else pending.push(pkg);
@@ -153,7 +171,7 @@ export async function generateThumbnails(
   for (const result of results) {
     if (result.ok) {
       const pkg = pending.find((pkg) => pkg.repo === result.repo)!;
-      snapshots[result.repo] = {key: thumbnailKey(pkg), dark: result.dark};
+      snapshots[result.repo] = {key: thumbnailKey(pkg), dark: result.dark, japaneseDark: result.japaneseDark};
     }
   }
   const captured = results.filter((result) => result.ok);

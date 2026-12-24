@@ -1,5 +1,5 @@
 {
- "revision": "474981e60736450fe8749bbae1342c3e7e7a716a",
+ "revision": "8605c6a9e5d74675b59dc53852bb5df93642e37f",
  "items": {
   "j17.SDF.algorithms-and-design.outcome4": {
    "standard": "j17",
@@ -403,6 +403,27 @@
    "url": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=193",
    "kind": "thinking-judgement-expression",
    "locator": "第2章 第10節 第2款 第1 2(2)イ(ウ) p.191"
+  },
+  "j17.SDF.fundamental-programming-concepts": {
+   "standard": "j17",
+   "title": "Fundamental Programming Concepts",
+   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=110",
+   "kind": "unit",
+   "locator": "BOK p.110 SDF/Fundamental Programming Concepts"
+  },
+  "j17.SDF.fundamental-data-structures": {
+   "standard": "j17",
+   "title": "Fundamental Data Structures",
+   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=110",
+   "kind": "unit",
+   "locator": "BOK p.110 SDF/Fundamental Data Structures"
+  },
+  "j17.SDF.development-methods": {
+   "standard": "j17",
+   "title": "Development Methods",
+   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=111",
+   "kind": "unit",
+   "locator": "BOK p.111 SDF/Development Methods"
   },
   "mext-i-1-a-2": {
    "standard": "mext-i",
@@ -4384,6 +4405,429 @@
      "level": 1,
      "reason": "評価対象：試した版、改善できた点、次に残った問い、次の一変更を記録する。",
      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-playtesting/blob/9252df65b4750f72ef45bc8f9fd115868d83eea9/story/lessons/playtesting-iterate.k4.yml#L106"
+    }
+   ]
+  },
+  "programming-basics/first-project": {
+   "title": "はじめてのプログラム",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 1,
+     "reason": "予想・自分で作成・実行確認：発話と移動の順序が変わる理由を説明し、保存したSB3を開き直せる。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/b62b47e7ed054f122d1cccd1242a5deac403aff2/story/units.json#L2"
+    },
+    {
+     "item": "j17.SDF.fundamental-programming-concepts",
+     "status": "partial",
+     "level": 1,
+     "reason": "予想・自分で作成・実行確認：発話と移動の順序が変わる理由を説明し、保存したSB3を開き直せる。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/b62b47e7ed054f122d1cccd1242a5deac403aff2/story/units.json#L2"
+    },
+    {
+     "item": "mext-i-3-a-2",
+     "status": "partial",
+     "level": 1,
+     "reason": "予想・自分で作成・実行確認：発話と移動の順序が変わる理由を説明し、保存したSB3を開き直せる。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/b62b47e7ed054f122d1cccd1242a5deac403aff2/story/units.json#L2"
+    }
+   ]
+  },
+  "programming-basics/coordinates": {
+   "title": "ステージ上の位置と向き",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 1,
+     "reason": "予想・自分で作成・実行確認：異なる位置・向きから再開しても、設定した位置と向きから同じ動きをする。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/b62b47e7ed054f122d1cccd1242a5deac403aff2/story/units.json#L3"
+    },
+    {
+     "item": "j17.SDF.fundamental-programming-concepts",
+     "status": "partial",
+     "level": 1,
+     "reason": "予想・自分で作成・実行確認：異なる位置・向きから再開しても、設定した位置と向きから同じ動きをする。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/b62b47e7ed054f122d1cccd1242a5deac403aff2/story/units.json#L3"
+    },
+    {
+     "item": "mext-i-3-a-2",
+     "status": "partial",
+     "level": 1,
+     "reason": "予想・自分で作成・実行確認：異なる位置・向きから再開しても、設定した位置と向きから同じ動きをする。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/b62b47e7ed054f122d1cccd1242a5deac403aff2/story/units.json#L3"
+    }
+   ]
+  },
+  "programming-basics/input-events": {
+   "title": "操作に応えて動く",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 1,
+     "reason": "予想・自分で作成・実行確認：左右のキーとクリックの各入力が対応する動作を起こす。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/b62b47e7ed054f122d1cccd1242a5deac403aff2/story/units.json#L4"
+    },
+    {
+     "item": "j17.SDF.fundamental-programming-concepts",
+     "status": "partial",
+     "level": 1,
+     "reason": "予想・自分で作成・実行確認：左右のキーとクリックの各入力が対応する動作を起こす。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/b62b47e7ed054f122d1cccd1242a5deac403aff2/story/units.json#L4"
+    },
+    {
+     "item": "mext-i-3-a-2",
+     "status": "partial",
+     "level": 1,
+     "reason": "予想・自分で作成・実行確認：左右のキーとクリックの各入力が対応する動作を起こす。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/b62b47e7ed054f122d1cccd1242a5deac403aff2/story/units.json#L4"
+    }
+   ]
+  },
+  "programming-basics/repeat": {
+   "title": "同じ動きを繰り返す",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 1,
+     "reason": "予想・自分で作成・実行確認：繰り返し回数×1回の移動量と実際の到着位置を説明できる。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/b62b47e7ed054f122d1cccd1242a5deac403aff2/story/units.json#L5"
+    },
+    {
+     "item": "j17.SDF.algorithms-and-design",
+     "status": "partial",
+     "level": 1,
+     "reason": "予想・自分で作成・実行確認：繰り返し回数×1回の移動量と実際の到着位置を説明できる。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/b62b47e7ed054f122d1cccd1242a5deac403aff2/story/units.json#L5"
+    },
+    {
+     "item": "mext-i-3-a-2",
+     "status": "partial",
+     "level": 1,
+     "reason": "予想・自分で作成・実行確認：繰り返し回数×1回の移動量と実際の到着位置を説明できる。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/b62b47e7ed054f122d1cccd1242a5deac403aff2/story/units.json#L5"
+    }
+   ]
+  },
+  "programming-basics/forever": {
+   "title": "動き続ける処理と停止",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 1,
+     "reason": "予想・自分で作成・実行確認：指定回数の繰り返しとずっとの違いを説明し、停止と再開始を確認。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/b62b47e7ed054f122d1cccd1242a5deac403aff2/story/units.json#L6"
+    },
+    {
+     "item": "j17.SDF.fundamental-programming-concepts",
+     "status": "partial",
+     "level": 1,
+     "reason": "予想・自分で作成・実行確認：指定回数の繰り返しとずっとの違いを説明し、停止と再開始を確認。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/b62b47e7ed054f122d1cccd1242a5deac403aff2/story/units.json#L6"
+    },
+    {
+     "item": "mext-i-3-a-2",
+     "status": "partial",
+     "level": 1,
+     "reason": "予想・自分で作成・実行確認：指定回数の繰り返しとずっとの違いを説明し、停止と再開始を確認。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/b62b47e7ed054f122d1cccd1242a5deac403aff2/story/units.json#L6"
+    }
+   ]
+  },
+  "programming-basics/conditions": {
+   "title": "条件によって動きを変える",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 1,
+     "reason": "予想・自分で作成・実行確認：真・偽の両方と境界0で、予想した案内が出る。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/b62b47e7ed054f122d1cccd1242a5deac403aff2/story/units.json#L7"
+    },
+    {
+     "item": "j17.SDF.algorithms-and-design",
+     "status": "partial",
+     "level": 1,
+     "reason": "予想・自分で作成・実行確認：真・偽の両方と境界0で、予想した案内が出る。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/b62b47e7ed054f122d1cccd1242a5deac403aff2/story/units.json#L7"
+    },
+    {
+     "item": "mext-i-3-a-2",
+     "status": "partial",
+     "level": 1,
+     "reason": "予想・自分で作成・実行確認：真・偽の両方と境界0で、予想した案内が出る。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/b62b47e7ed054f122d1cccd1242a5deac403aff2/story/units.json#L7"
+    }
+   ]
+  },
+  "programming-basics/variables": {
+   "title": "値を覚えて更新する",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 1,
+     "reason": "予想・自分で作成・実行確認：0・1・複数回・再開始で期待した値になる。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/b62b47e7ed054f122d1cccd1242a5deac403aff2/story/units.json#L8"
+    },
+    {
+     "item": "j17.SDF.fundamental-data-structures",
+     "status": "partial",
+     "level": 1,
+     "reason": "予想・自分で作成・実行確認：0・1・複数回・再開始で期待した値になる。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/b62b47e7ed054f122d1cccd1242a5deac403aff2/story/units.json#L8"
+    },
+    {
+     "item": "mext-i-3-a-2",
+     "status": "partial",
+     "level": 1,
+     "reason": "予想・自分で作成・実行確認：0・1・複数回・再開始で期待した値になる。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/b62b47e7ed054f122d1cccd1242a5deac403aff2/story/units.json#L8"
+    }
+   ]
+  },
+  "programming-basics/logic-stop": {
+   "title": "条件を組み合わせて終了する",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 1,
+     "reason": "予想・自分で作成・実行確認：達成と中止の両方で終了し、終了後は回数が増えない。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/b62b47e7ed054f122d1cccd1242a5deac403aff2/story/units.json#L9"
+    },
+    {
+     "item": "j17.SDF.algorithms-and-design",
+     "status": "partial",
+     "level": 1,
+     "reason": "予想・自分で作成・実行確認：達成と中止の両方で終了し、終了後は回数が増えない。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/b62b47e7ed054f122d1cccd1242a5deac403aff2/story/units.json#L9"
+    },
+    {
+     "item": "mext-i-3-a-2",
+     "status": "partial",
+     "level": 1,
+     "reason": "予想・自分で作成・実行確認：達成と中止の両方で終了し、終了後は回数が増えない。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/b62b47e7ed054f122d1cccd1242a5deac403aff2/story/units.json#L9"
+    }
+   ]
+  },
+  "programming-basics/messages": {
+   "title": "スプライト同士で知らせ合う",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 1,
+     "reason": "予想・自分で作成・実行確認：2つのスプライトの役割と、名前が一致する必要を説明できる。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/b62b47e7ed054f122d1cccd1242a5deac403aff2/story/units.json#L10"
+    },
+    {
+     "item": "j17.SDF.fundamental-programming-concepts",
+     "status": "partial",
+     "level": 1,
+     "reason": "予想・自分で作成・実行確認：2つのスプライトの役割と、名前が一致する必要を説明できる。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/b62b47e7ed054f122d1cccd1242a5deac403aff2/story/units.json#L10"
+    },
+    {
+     "item": "mext-i-3-a-2",
+     "status": "partial",
+     "level": 1,
+     "reason": "予想・自分で作成・実行確認：2つのスプライトの役割と、名前が一致する必要を説明できる。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/b62b47e7ed054f122d1cccd1242a5deac403aff2/story/units.json#L10"
+    }
+   ]
+  },
+  "programming-basics/lists": {
+   "title": "複数の値を順に記録する",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 1,
+     "reason": "予想・自分で作成・実行確認：同じ値も別々の項目として記録され、項目の順番と件数を説明できる。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/b62b47e7ed054f122d1cccd1242a5deac403aff2/story/units.json#L11"
+    },
+    {
+     "item": "j17.SDF.fundamental-data-structures",
+     "status": "partial",
+     "level": 1,
+     "reason": "予想・自分で作成・実行確認：同じ値も別々の項目として記録され、項目の順番と件数を説明できる。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/b62b47e7ed054f122d1cccd1242a5deac403aff2/story/units.json#L11"
+    },
+    {
+     "item": "mext-i-3-a-2",
+     "status": "partial",
+     "level": 1,
+     "reason": "予想・自分で作成・実行確認：同じ値も別々の項目として記録され、項目の順番と件数を説明できる。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/b62b47e7ed054f122d1cccd1242a5deac403aff2/story/units.json#L11"
+    }
+   ]
+  },
+  "programming-basics/custom-blocks": {
+   "title": "まとまった処理に名前をつける",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 1,
+     "reason": "予想・自分で作成・実行確認：元の処理と同じ結果になり、変更する場所が1箇所になったと説明できる。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/b62b47e7ed054f122d1cccd1242a5deac403aff2/story/units.json#L12"
+    },
+    {
+     "item": "j17.SDF.fundamental-programming-concepts",
+     "status": "partial",
+     "level": 1,
+     "reason": "予想・自分で作成・実行確認：元の処理と同じ結果になり、変更する場所が1箇所になったと説明できる。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/b62b47e7ed054f122d1cccd1242a5deac403aff2/story/units.json#L12"
+    },
+    {
+     "item": "mext-i-3-a-2",
+     "status": "partial",
+     "level": 1,
+     "reason": "予想・自分で作成・実行確認：元の処理と同じ結果になり、変更する場所が1箇所になったと説明できる。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/b62b47e7ed054f122d1cccd1242a5deac403aff2/story/units.json#L12"
+    }
+   ]
+  },
+  "programming-basics/arguments": {
+   "title": "異なる入力で同じ部品を使う",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 1,
+     "reason": "予想・自分で作成・実行確認：2種類以上の引数で動きが変わり、0や負の値の結果を説明できる。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/b62b47e7ed054f122d1cccd1242a5deac403aff2/story/units.json#L13"
+    },
+    {
+     "item": "j17.SDF.fundamental-programming-concepts",
+     "status": "partial",
+     "level": 1,
+     "reason": "予想・自分で作成・実行確認：2種類以上の引数で動きが変わり、0や負の値の結果を説明できる。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/b62b47e7ed054f122d1cccd1242a5deac403aff2/story/units.json#L13"
+    },
+    {
+     "item": "mext-i-3-a-2",
+     "status": "partial",
+     "level": 1,
+     "reason": "予想・自分で作成・実行確認：2種類以上の引数で動きが変わり、0や負の値の結果を説明できる。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/b62b47e7ed054f122d1cccd1242a5deac403aff2/story/units.json#L13"
+    }
+   ]
+  },
+  "programming-basics/debug-test": {
+   "title": "予想と違う動きを調べる",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 1,
+     "reason": "予想・自分で作成・実行確認：再現、原因、最小修正、再テストを記録して説明できる。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/b62b47e7ed054f122d1cccd1242a5deac403aff2/story/units.json#L14"
+    },
+    {
+     "item": "j17.SDF.development-methods",
+     "status": "partial",
+     "level": 1,
+     "reason": "予想・自分で作成・実行確認：再現、原因、最小修正、再テストを記録して説明できる。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/b62b47e7ed054f122d1cccd1242a5deac403aff2/story/units.json#L14"
+    },
+    {
+     "item": "mext-i-3-i-2",
+     "status": "partial",
+     "level": 1,
+     "reason": "予想・自分で作成・実行確認：再現、原因、最小修正、再テストを記録して説明できる。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/b62b47e7ed054f122d1cccd1242a5deac403aff2/story/units.json#L14"
+    }
+   ]
+  },
+  "programming-basics/plan": {
+   "title": "自分の作品を計画する",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 1,
+     "reason": "予想・自分で作成・実行確認：実装できる大きさの計画とテスト例が決まっている。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/b62b47e7ed054f122d1cccd1242a5deac403aff2/story/units.json#L15"
+    },
+    {
+     "item": "j17.SDF.algorithms-and-design",
+     "status": "partial",
+     "level": 1,
+     "reason": "予想・自分で作成・実行確認：実装できる大きさの計画とテスト例が決まっている。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/b62b47e7ed054f122d1cccd1242a5deac403aff2/story/units.json#L15"
+    },
+    {
+     "item": "mext-i-3-i-2",
+     "status": "partial",
+     "level": 1,
+     "reason": "予想・自分で作成・実行確認：実装できる大きさの計画とテスト例が決まっている。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/b62b47e7ed054f122d1cccd1242a5deac403aff2/story/units.json#L15"
+    }
+   ]
+  },
+  "programming-basics/build": {
+   "title": "自分の作品を作る",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 2,
+     "reason": "予想・自分で作成・実行確認：自分の作品で入力、制御、変数、部品化または分担が動く。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/b62b47e7ed054f122d1cccd1242a5deac403aff2/story/units.json#L16"
+    },
+    {
+     "item": "j17.SDF.development-methods",
+     "status": "partial",
+     "level": 2,
+     "reason": "予想・自分で作成・実行確認：自分の作品で入力、制御、変数、部品化または分担が動く。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/b62b47e7ed054f122d1cccd1242a5deac403aff2/story/units.json#L16"
+    },
+    {
+     "item": "mext-i-3-a-2",
+     "status": "partial",
+     "level": 2,
+     "reason": "予想・自分で作成・実行確認：自分の作品で入力、制御、変数、部品化または分担が動く。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/b62b47e7ed054f122d1cccd1242a5deac403aff2/story/units.json#L16"
+    },
+    {
+     "item": "mext-i-3-i-2",
+     "status": "partial",
+     "level": 2,
+     "reason": "予想・自分で作成・実行確認：自分の作品で入力、制御、変数、部品化または分担が動く。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/b62b47e7ed054f122d1cccd1242a5deac403aff2/story/units.json#L16"
+    }
+   ]
+  },
+  "programming-basics/present": {
+   "title": "試して改善し、作品を残す",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 2,
+     "reason": "予想・自分で作成・実行確認：改善前後の根拠と操作を説明でき、保存版が動く。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/b62b47e7ed054f122d1cccd1242a5deac403aff2/story/units.json#L17"
+    },
+    {
+     "item": "j17.SDF.development-methods",
+     "status": "partial",
+     "level": 2,
+     "reason": "予想・自分で作成・実行確認：改善前後の根拠と操作を説明でき、保存版が動く。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/b62b47e7ed054f122d1cccd1242a5deac403aff2/story/units.json#L17"
+    },
+    {
+     "item": "mext-i-3-i-2",
+     "status": "partial",
+     "level": 2,
+     "reason": "予想・自分で作成・実行確認：改善前後の根拠と操作を説明でき、保存版が動く。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/b62b47e7ed054f122d1cccd1242a5deac403aff2/story/units.json#L17"
     }
    ]
   },

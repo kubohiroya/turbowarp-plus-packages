@@ -200,6 +200,9 @@ export interface PagesStatus {
   cname?: string | null;
   live?: boolean;
   httpStatus?: number | null;
+  overviewDigest?: string;
+  overviewJaUrl?: string;
+  overviewEnUrl?: string;
   svgFaviconUrl?: string | null;
   faviconUrl?: string | null;
   error?: string;

@@ -47,8 +47,10 @@ export function joinLessons(entries,occurrences=json('occurrences.json'),catalog
     assert.ok(Array.isArray(paths) && (paths.length||path.startsWith('features/')),ref);
     for(const href of paths){
       const match=/^(?:talk-lessons|blocks)\/[\w/-]+\.html#([\w-]+?)--[\w-]+$/.exec(href);
-      assert.ok(match && new URL(href,base(course)).href.startsWith(base(course)),href);
-      const key=course+'/'+match[1];
+      const chapter=course==='programming-basics' && /^talk-lessons\/index\.html#chapter-([0-9]{2})$/.exec(href);
+      assert.ok((match||chapter) && new URL(href,base(course)).href.startsWith(base(course)),href);
+      const key=chapter?Object.keys(titles).find(k=>k.startsWith(course+'/')&&titles[k].number===Number(chapter[1])):course+'/'+match[1];
+      assert.ok(key,href);
       const record=catalog.units[key];
       const meta=titles[key];
       assert.ok(meta && (!record || record.title===meta.title),key+' 単元名を再確認してください');

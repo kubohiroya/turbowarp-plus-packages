@@ -37,16 +37,14 @@ kamishibai performers. The dashboard is at `dashboard.html`; the entry page forw
 dashboard's former address, such as `#category-…` and `#package-…`.
 
 Use the top navigation to switch between the dashboard (`dashboard.html`), Kamishibai Works (`kamishibai-works.html`)
-and Tutorial Works (`courses.html`). Search and filters apply to the current list. Dashboard totals
+and Courses (`courses.html`). Search and filters apply to the current list. Dashboard totals
 and dependency diagrams include both collections. Graph links and bookmarks to works in the old
 combined list open the corresponding page.
 
-Tutorial Works also shows a linked overview of recommended learning paths for the published courses. The versioned course-level recommendations are maintained in
-[turbowarp-plus-curriculum](https://github.com/kubohiroya/turbowarp-plus-curriculum)'s `overview/course-paths.json`, exported to
-`site/curriculum/v1/course-paths.json` from the reviewed pinned snapshot. This dashboard checks them against the course catalogue and provides live course links, labels, responsive presentation and filters. Unit-level teaching paths, curriculum alignment and assessment remain in curriculum; the course map is a recommendation, not a prerequisite or coverage claim. Register both course inventories when a new course is published; do not include drafts.
+Courses provides a directed graph of unit-scoped learning recommendations. [turbowarp-plus-curriculum](https://github.com/kubohiroya/turbowarp-plus-curriculum) is the reviewed source of stages, suggested prior skills, practice conditions and explicit unit-to-unit recommendations (`overview/unit-learning.json` and `overview/course-paths.json`). The course repositories own the lessons, practice and assessment themselves. The dashboard consumes the pinned schema-3 `site/curriculum/v1/course-paths.json`, validates it against the course catalogue and displays live course/unit links. It does not independently assign difficulty or prerequisites. Solid arrows recommend selected units, dashed optional paths can be enabled, and independent activities have no compulsory predecessors. Filters combine unit stage, prior skill and practice condition on the **same unit**; starting and highest stage are separate course filters and sort keys. Unit-level teaching paths, curriculum alignment and assessment remain in curriculum; the course map is not a prerequisite, mastery or coverage claim. Register both inventories when a course is published; review the pinned unit metadata when the source revision changes.
 
 The **Package list** and its table of contents separate
-**Apps & Documentation** (Kamishibai and Other),
+**Apps & Documentation** (Kamishibai, Measurement & Spatial Apps, Communication & Pairing Apps, and Project Library),
 **Editor** (Editor, Editor Extensions and Editor Test Support),
 **Toolchain** (Standalone Tools and Build Plugins & Tool Libraries), **TurboWarp-Plus Extensions**,
 **Development & Runtime Support**, and **Upstream Forks**. On wide screens, the table
@@ -54,7 +52,7 @@ of contents stays on the left while scrolling; category links jump to their
 headings. On narrow screens it appears above the list. Categories with no
 search or status-filter matches are also hidden from the table of contents.
 Kamishibai brings together the app, guides, work library and dedicated site navigation.
-Other contains the remaining apps and shared site infrastructure.
+Purpose-specific apps and the project library are separate; shared documentation-site UI belongs to Development & Runtime Support.
 Editor contains only the web and desktop distributions; editor-only libraries appear under Editor Extensions.
 Standalone Tools contains the SB3 command-line tool and project starter. Build Plugins & Tool Libraries
 contains the Vite plugin, SB3 source builder and local preview library.
@@ -62,8 +60,8 @@ TurboWarp-Plus Extensions contains only extensions loaded into projects, organiz
 Shared data, expressions and UI integration appear under Shared Features & UI; title and menu
 controls appear under App Controls. Development & Runtime Support separates Extension Development
 Support (templates, manifest contracts, data editing APIs and document source contracts), App Runtime
-Support (shells, loaders and runtime adapters), and Support Libraries (scene graphs and linked QR codes).
-Upstream Forks contains the GUI, VM, renderer, audio and font source forks.
+Support (shells, loaders and runtime adapters), Support Libraries (scene graphs and linked QR codes), Auxiliary Tools, and Shared Site Infrastructure.
+Upstream Forks contains the GUI, VM, renderer, audio, font and rubygana source forks.
 The list includes summary cards, search,
 status filters and the toggle for dependencies outside the family. There is no tab-style view
 switch. A graph icon immediately to the right of each category heading opens that
@@ -181,10 +179,10 @@ opens it pinned to the collected default-branch commit; that URL keeps pointing
 at the old version until the next collection, so do not use it for works that
 should open their latest version.
 
-Tutorial Works and Kamishibai Works use the same Work, Source, and Release table
+Courses and Kamishibai Works use the same Work, Source, and Release table
 and the same GitHub Pages thumbnails as the package list. Open Development info
 to see repository issues, PRs, revision, Pages, npm status, and dependencies.
-Each work repository appears in one row. Urashima Taro's DSL 3.2 and DSL 4.0
+Each work repository appears in one row; independent short activities can have their own course directory entries. Urashima Taro's DSL 3.2 and DSL 4.0
 editions each have an editor link in that row.
 
 Each Kamishibai work shows the App version recorded for its published SB3 and Web build after verifying their hashes. Versions are shown per format if they differ, and unverified versions are labelled accordingly.
@@ -286,6 +284,9 @@ see the [JSON contract and generation rules](docs/editor-extension-catalog.md).
 `npm run build:no-thumbnails` skips the slow part.
 
 Thumbnails reuse snapshots in `site/thumbs/` until package versions, Git tags, or npm dist-tags change.
+Pages that adopt the [illustrated overview](docs/pages-overview/README.ja.md) supply the thumbnail
+from their opening section. Changes to the deployed HTML or repository revision refresh it.
+A declared Japanese overview supplies the Japanese dashboard image and link.
 Private packages, sites excluded from npm publication, and sites without version metadata also track HEAD,
 so Docs changes are captured even without a version bump. New sites, changed URLs, or missing images are captured;
 failed refreshes keep the previous image and retry next time. GitHub Actions caches the snapshots between runs.

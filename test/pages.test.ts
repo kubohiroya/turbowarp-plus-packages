@@ -158,3 +158,28 @@ test('keeps a valid PNG fallback when a later SVG cannot be fetched', async (t) 
   });
   assert.equal((await checkLive(PAGE, true)).faviconUrl, `${PAGE}favicon.png`);
 });
+
+test('published overview content and its same-origin Japanese alternate identify a guide', async t => {
+  const guide = '<section class="package-overview" data-package-overview>Two lines</section>';
+  const alternate = '<link rel="alternate" hreflang="ja" href="ja/">';
+  const url = PAGE + 'guide/';
+  mockFetch(t, {
+    [PAGE]: new Response(alternate + guide),
+    [url]: new Response(guide.replace('Two', 'Three') + alternate.replace('ja/', 'https://elsewhere.test/')),
+  });
+  const first = await checkLive(PAGE);
+  const second = await checkLive(url);
+  assert.equal(first.overviewJaUrl, PAGE + 'ja/');
+  assert.equal(second.overviewJaUrl, undefined);
+  assert.match(first.overviewDigest!, /^[a-f0-9]{64}$/);
+  assert.notEqual(first.overviewDigest, second.overviewDigest);
+});
+
+test('keeps a Japanese root and selects its declared English guide', async t => {
+  mockFetch(t, { [PAGE]: new Response(
+    '<link rel="alternate" hreflang="ja" href="./">' +
+    '<link rel="alternate" hreflang="en" href="en/"><section data-package-overview></section>') });
+  const pages = await checkLive(PAGE);
+  assert.equal(pages.overviewJaUrl, PAGE);
+  assert.equal(pages.overviewEnUrl, PAGE + 'en/');
+});
