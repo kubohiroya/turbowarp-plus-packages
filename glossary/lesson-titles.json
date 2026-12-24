@@ -955,16 +955,28 @@
   "number": 13,
   "title": "予想と違う動きを調べる"
  },
- "programming-basics/plan": {
+ "programming-basics/touching": {
   "number": 14,
+  "title": "触れたかを調べる"
+ },
+ "programming-basics/ask-answer": {
+  "number": 15,
+  "title": "質問して答えを使う"
+ },
+ "programming-basics/random-costume": {
+  "number": 16,
+  "title": "乱数とコスチュームで変化をつける"
+ },
+ "programming-basics/plan": {
+  "number": 17,
   "title": "自分の作品を計画する"
  },
  "programming-basics/build": {
-  "number": 15,
+  "number": 18,
   "title": "自分の作品を作る"
  },
  "programming-basics/present": {
-  "number": 16,
+  "number": 19,
   "title": "試して改善し、作品を残す"
  }
 }

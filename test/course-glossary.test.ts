@@ -60,16 +60,16 @@ test('updates cannot silently change a reviewed definition or lose a course',()=
 import {joinLessons,renderMap,supplement} from '../scripts/glossary-curriculum.mjs';
 test('join by course and unit ID, keeping unassessed lessons separate',()=>{
   const units=joinLessons(entries);
-  assert.equal(units.length,244);
+  assert.equal(units.length,247);
   const algorithms=units.filter((u:{course:string})=>u.course==='algorithms');
   assert.equal(algorithms.length,15);
   assert.ok(algorithms.every((u:{terms:Map<string,unknown>})=>u.terms.size>0));
   assert.equal(new Set(units.map((u:{course:string})=>u.course)).size,19);
   const html:string=renderMap();
-  for(const [status,count] of Object.entries({'対応あり':244})){
+  for(const [status,count] of Object.entries({'対応あり':247})){
     assert.equal(html.split('data-status="'+status+'"').length-1,count);
   }
-  assert.equal(html.split('data-match="').length-1,454);
+  assert.equal(html.split('data-match="').length-1,463);
   const glossary=render(entries);
   const keys=new Set([...html.matchAll(/data-key="([^"]+)"/g)].map(m=>m[1]));
   assert.equal(keys.size,442);

@@ -660,7 +660,10 @@
 ["programming-basics","11","定義ブロック","ていぎぶろっく","命令のまとまりに名前をつけて呼び出せるScratchのブロック。","talk-lessons/index.html#chapter-11"],
 ["programming-basics","12","引数","ひきすう","呼び出すときに処理へ渡す値。","talk-lessons/index.html#chapter-12"],
 ["programming-basics","13","デバッグ","でばっぐ","不具合を再現し、原因を調べ、修正して再確認すること。","talk-lessons/index.html#chapter-13"],
-["programming-basics","14","設計","せっけい","作りたいものを小さく分け、入力・処理・結果や完成条件を決めること。","talk-lessons/index.html#chapter-14"],
-["programming-basics","15","実装","じっそう","設計した動きを実際のプログラムとして組み立てること。","talk-lessons/index.html#chapter-15"],
-["programming-basics","16","改善","かいぜん","試した結果から問題や使いにくさを見つけ、変更すること。","talk-lessons/index.html#chapter-16"]
+["programming-basics","14","当たり判定","あたりはんてい","スプライトが別のスプライトや端などに触れているかを調べること。","talk-lessons/index.html#chapter-14"],
+["programming-basics","15","答え","こたえ","「聞いて待つ」で入力された文字を持つブロック。次に入力すると新しい値に変わる。","talk-lessons/index.html#chapter-15"],
+["programming-basics","16","乱数","らんすう","決めた範囲の中から、そのつど選ばれる予測できない値。","talk-lessons/index.html#chapter-16"],
+["programming-basics","17","設計","せっけい","作りたいものを小さく分け、入力・処理・結果や完成条件を決めること。","talk-lessons/index.html#chapter-17"],
+["programming-basics","18","実装","じっそう","設計した動きを実際のプログラムとして組み立てること。","talk-lessons/index.html#chapter-18"],
+["programming-basics","19","改善","かいぜん","試した結果から問題や使いにくさを見つけ、変更すること。","talk-lessons/index.html#chapter-19"]
 ]

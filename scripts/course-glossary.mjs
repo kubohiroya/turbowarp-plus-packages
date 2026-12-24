@@ -19,7 +19,8 @@ const programmingUnits = [
  ['first-project','じっこうじゅんじょ'],['coordinates','ざひょう'],['input-events','いべんと'],['repeat','くりかえし'],
  ['forever','ずっと'],['conditions','じょうけんぶんき'],['variables','へんすう'],['logic-stop','ろんりえんざん'],
  ['messages','めっせーじ'],['lists','りすと'],['custom-blocks','ていぎぶろっく'],['arguments','ひきすう'],
- ['debug-test','でばっぐ'],['plan','せっけい'],['build','じっそう'],['present','かいぜん']
+ ['debug-test','でばっぐ'],['touching','あたりはんてい'],['ask-answer','こたえ'],
+ ['random-costume','らんすう'],['plan','せっけい'],['build','じっそう'],['present','かいぜん']
 ];
 function numberedProgrammingGlossary(html){
   const matches=[...html.matchAll(/<dt id="term-([0-9]{2})">([^<]+)<\/dt><dd>([^<]+)　<a href="(talk-lessons\/index\.html#chapter-\1)">\1　([^<]+)<\/a><\/dd>/g)];

@@ -904,7 +904,13 @@
    "key": "functions-implementation",
    "kana": "じっそう",
    "definition": "設計した動きを実際のプログラムとして組み立てること。",
-   "reviewed": "d8fbcd383307048092c912d510a74736675e10fbce3b5562ddaf0553ee7f58b1"
+   "reviewed": "33fb0acc048681af558e2841c4b93e8c5a97e06c00d0dcec71efb04c6933336f"
+  },
+  "乱数": {
+   "key": "functions-random",
+   "kana": "らんすう",
+   "definition": "決めた範囲の中から、そのつど選ばれる、前もって予測できない数。",
+   "reviewed": "dc6bd65f338372e046f9e4b1d451e739534253fb97df4c206c00a3fa7db30057"
   }
  }
 }
