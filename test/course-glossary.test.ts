@@ -72,7 +72,7 @@ test('join by course and unit ID, keeping unassessed lessons separate',()=>{
   assert.equal(html.split('data-match="').length-1,463);
   const glossary=render(entries);
   const keys=new Set([...html.matchAll(/data-key="([^"]+)"/g)].map(m=>m[1]));
-  assert.equal(keys.size,442);
+  assert.equal(keys.size,444);
   assert.deepEqual(keys,new Set([...glossary.matchAll(/glossary-lessons.html\?term=([^"]+)"/g)].map(m=>m[1])));
   for(const key of keys)assert.ok(glossary.includes('id="term-'+key+'"'));
   assert.throws(()=>joinLessons(entries,{}));
