@@ -41,11 +41,22 @@ test('course-level flow uses the published snapshot, shows each course exactly o
     await copyFile(new URL('../scripts/render.ts', import.meta.url), join(root, 'scripts/render.ts'));
     await copyFile(new URL('../scripts/lib/relationships.ts', import.meta.url), join(root, 'scripts/lib/relationships.ts'));
     await writeFile(join(root, 'data/dashboard.json'), JSON.stringify(report));
-    await setData(route());
+    const reviewed = route();
+    Object.assign(reviewed.groups[0]!.courses[0]!.unitLearning[0]!, {
+      priorSkills: [], outcomeSkills: ['edit'], learningNote: {ja:'編集は本単元で学ぶ',en:'Learn editing in this unit'}
+    });
+    await setData(reviewed);
     const run = render();
     assert.equal(run.status, 0, run.stderr);
     const page = await readFile(join(root, 'site/courses.html'), 'utf8');
     assert.match(page, /id="recommended-learning-paths"/);
+    assert.match(page, /この単元で学ぶ技能/);
+    assert.match(page, /編集は本単元で学ぶ/);
+    assert.match(page, /Skills developed in this unit/);
+    const invalidOutcome=route();
+    Object.assign(invalidOutcome.groups[0]!.courses[0]!.unitLearning[0]!, {outcomeSkills:['not-a-skill']});
+    await setData(invalidOutcome);
+    assert.notEqual(render().status,0);
     assert.match(page, /推奨学習経路/);
     assert.match(page, /Recommended learning paths/);
     assert.match(page, /全7講座・0体験教材/);
