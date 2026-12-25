@@ -219,6 +219,10 @@ List and TOC display groups are independent of dependency categories. Set
 Set `overrides.<repo>.availability` for an extension that is of no use just by loading it: `setup` (no blocks until a
 startup flag is set) is marked **setup needed** on `extensions.html`; `unimplemented` (only the template's sample block)
 is listed on the dashboard alone. Remove it when that changes.
+
+`startupLink` on a `setup` extension adds a link that opens the Plus Editor with its published `*.startup-flags.js`
+build. `with` lists the extensions to load first and `note` says what the link leaves off. URLs follow the versions
+in `extensions-v1.json`; if any file is missing, the page points to the documentation instead.
 App Shell and Extension Contracts default to infrastructure; the data, presentation,
 spatial, camera, sensing, network and wrapper domains default to extensions.
 Roles are explicit for mixed categories, independent of publication or Editor catalog holds.

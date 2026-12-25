@@ -536,6 +536,10 @@ categories:
 # by loading it: `setup` registers no blocks until a startup flag is set, and
 # `unimplemented` has only the template's sample block, so extensions.html
 # leaves it out. Remove the key when that changes.
+# `startupLink: { with: [<repo>, ...], note: { en, ja } }` goes with `setup` and
+# adds a link that opens the Plus Editor with the published `*.startup-flags.js`
+# build, after the extensions named in `with`. Add it only when the blocks it
+# turns on are of use; `note` says what stays off.
 # `editorCatalogHold: <reason>` keeps an extension (and whatever depends on it)
 # out of the Editor extension catalog even when its dependency ranges are met.
 # Remove the key to let it back in.
@@ -893,9 +897,11 @@ overrides:
   turbowarp-structured-data:
     descriptionJa: JSONやYAMLのデータに名前を付けて読み込み、中の値を取り出したり書き換えたりします。
     availability: setup
+    startupLink: {}
   turbowarp-document-data:
     descriptionJa: HTMLやMarkdownの文書を読み込み、中の文章を取り出したり書き換えたりします。
     availability: setup
+    startupLink: {}
   turbowarp-yaml-json:
     descriptionJa: JSONやYAMLを読み込んだり、ブロックで組み立てて書き出したりします。
   turbowarp-markdown:
@@ -907,6 +913,7 @@ overrides:
   turbowarp-binary-data:
     descriptionJa: 文字から作ったバイナリデータに名前を付けて保管し、大きさや種類を調べます。ほかの拡張との受け渡しに使います。
     availability: setup
+    startupLink: {}
   turbowarp-kvs:
     descriptionJa: 文字や数に名前を付けてブラウザに保存し、あとで読み出します。
   turbowarp-browser-storage:
@@ -931,6 +938,11 @@ overrides:
   turbowarp-time-space-sync:
     descriptionJa: 画面に映した模様をカメラで読み取り、カメラと画面の時刻のずれや、カメラの位置を調べます。
     availability: setup
+    startupLink:
+      with: [turbowarp-camera-source]
+      note:
+        en: The link turns on time matching only, not camera placement.
+        ja: リンクから使えるのは、時刻のずれを調べる機能だけです。
   turbowarp-camera-source:
     descriptionJa: 1台のカメラを、複数の拡張で同時に使えるようにします。用途ごとに別のカメラも使えます。
   turbowarp-camera-calibration:
@@ -950,6 +962,8 @@ overrides:
   turbowarp-webrtc-qrcode-pairing:
     descriptionJa: 端末どうしをつなぐための情報を、QRコードで交換します。WebRTC拡張と一緒に使います。
     availability: setup
+    startupLink:
+      with: [turbowarp-webrtc, turbowarp-camera-source, turbowarp-zxing]
   turbowarp-http-server:
     descriptionJa: 作品をWebサーバーのように動かし、届いたアクセスにブロックで返事をします。パソコンで中継プログラムを動かす必要があります。
   turbowarp-cloudflare-worker:

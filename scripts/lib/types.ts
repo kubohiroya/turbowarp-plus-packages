@@ -6,6 +6,12 @@ export type DashboardGroup = 'extensions' | 'infrastructure';
  * a startup flag is set, `unimplemented` has only the template's sample block.
  */
 export type ExtensionAvailability = 'setup' | 'unimplemented';
+/** How to open the build that turns a `setup` extension on; `with` names the repositories to load first. */
+export interface StartupLink {
+  with?: string[];
+  /** What the build leaves off. */
+  note?: { en: string; ja: string };
+}
 
 export interface SiteConfig {
   title?: string;
@@ -56,6 +62,7 @@ export interface RawCatalog {
     application?: true;
     dashboardGroup?: DashboardGroup;
     availability?: ExtensionAvailability;
+    startupLink?: StartupLink;
     note?: string;
     label?: string;
     description?: string;
@@ -77,6 +84,7 @@ export interface CatalogEntry {
   category: string;
   dashboardGroup?: DashboardGroup;
   availability?: ExtensionAvailability;
+  startupLink?: StartupLink;
   /** A deployed app, regardless of its display category. */
   application?: true;
   npm: string | null;
@@ -277,6 +285,7 @@ export interface DashboardPackage {
   category: string;
   dashboardGroup?: DashboardGroup;
   availability?: ExtensionAvailability;
+  startupLink?: StartupLink;
   /** A deployed app; legacy snapshots use the apps category instead. */
   application?: true;
   note: string | null;

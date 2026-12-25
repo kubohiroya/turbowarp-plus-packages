@@ -309,6 +309,7 @@ async function main() {
       category: entry.category,
       ...(entry.dashboardGroup ? { dashboardGroup: entry.dashboardGroup } : {}),
       ...(entry.availability ? { availability: entry.availability } : {}),
+      ...(entry.startupLink ? { startupLink: entry.startupLink } : {}),
       ...(entry.application ? { application: true as const } : {}),
       note: entry.note,
       ...(entry.workPageUrl ? { workPageUrl: entry.workPageUrl } : {}),

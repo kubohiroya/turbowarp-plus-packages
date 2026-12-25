@@ -17,6 +17,7 @@ import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { DashboardPackage, DashboardReport, DemoProject, GitHubSummary, NpmStatus } from './lib/types.ts';
+import type { EditorExtension } from './lib/extension-catalog.ts';
 import { categoryCycles, categoryNetwork, categoryRelationships } from './lib/relationships.ts';
 
 interface Thumbnail {
@@ -31,10 +32,13 @@ const DATA = join(ROOT, 'data', 'dashboard.json');
 const SITE = join(ROOT, 'site');
 // Read the generated public catalog, whose declarations describe its exact npm artifacts.
 let resourceDisplays = new Map<string, {version: string; html: string}>();
+let publishedBuilds = new Map<string, {url: string; startup?: string}>();
 try {
   const catalog = JSON.parse(await readFile(join(SITE, 'extensions-v1.json'), 'utf8'));
   const {catalogResourceDisplays} = await import('./lib/resource-display.ts');
   resourceDisplays = catalogResourceDisplays(catalog);
+  publishedBuilds = new Map((catalog.extensions as EditorExtension[]).map(({package: name, url, variants}) =>
+    [name, {url, startup: variants?.find((variant) => variant.url.endsWith('.startup-flags.js'))?.url}]));
 } catch (error) {
   if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
 }
@@ -1784,8 +1788,24 @@ function row(pkg: DashboardPackage, thumb: Thumbnail | undefined, editorUrl: str
 </tr>`;
 }
 
+/** The Plus Editor with the build that has the blocks turned on, or nothing if any part is not published. */
+function startupUrl(pkg: DashboardPackage, editorUrl: string, npmNames: ReadonlyMap<string, string>): string | undefined {
+  if (!pkg.startupLink || !pkg.npm?.name) return undefined;
+  const builds = [
+    ...(pkg.startupLink.with ?? []).map((repo) => publishedBuilds.get(npmNames.get(repo) ?? '')?.url),
+    publishedBuilds.get(pkg.npm.name)?.startup,
+  ];
+  const editor = URL.parse(editorUrl);
+  if (editor?.protocol !== 'https:') return undefined;
+  for (const build of builds) {
+    if (!publicHttps(build)) return undefined;
+    editor.searchParams.append('extension', build!);
+  }
+  return editor.href;
+}
+
 /** An extension as someone choosing blocks sees it; its development state stays on the dashboard. */
-function extensionRow(pkg: DashboardPackage, thumb: Thumbnail | undefined, editorUrl: string) {
+function extensionRow(pkg: DashboardPackage, thumb: Thumbnail | undefined, editorUrl: string, npmNames: ReadonlyMap<string, string>) {
   const {en = '', ja = ''} = pkg.descriptions ?? {};
   const search = [pkg.repo, pkg.label, pkg.npm?.name, en, ja, pkg.category].filter(Boolean).join(' ').toLowerCase();
   const pagesUrl = pkg.pages?.enabled && pkg.pages.live !== false
@@ -1798,9 +1818,16 @@ function extensionRow(pkg: DashboardPackage, thumb: Thumbnail | undefined, edito
   const unpublished = pkg.npm && !pkg.npm.notAPackage && !pkg.npm.published
     ? ` <span class="tag idle">${t('unpublished', '未公開')}</span>` : '';
   const setup = pkg.availability === 'setup' ? ` <span class="tag warn">${t('setup needed', '設定が必要')}</span>` : '';
-  const setupNote = setup ? `<div class="work-description">${t(
+  const startup = setup ? startupUrl(pkg, editorUrl, npmNames) : undefined;
+  const limit = pkg.startupLink?.note;
+  const setupNote = !setup ? '' : startup ? `<div class="work-description">${t(
+    'Loading it the usual way shows no blocks.', '普通に読み込むとブロックが出ません。')}
+      <a class="startup-link" href="${esc(startup)}" target="_blank" rel="noopener noreferrer">${t(
+    'Open the Plus Editor with the blocks ready', 'ブロックが出る状態でPlus Editorを開く')}<span class="sr-only">${t(
+    `: ${name} (new tab)`, `：${name}（新しいタブ）`)}</span></a>${limit ? ` ${t(esc(limit.en), esc(limit.ja))}` : ''}</div>`
+    : `<div class="work-description">${t(
     'No blocks appear until you turn it on. See its documentation for the setting.',
-    '読み込んだだけではブロックが出ません。使い方の説明を見て、機能を有効にしてください。')}</div>` : '';
+    '読み込んだだけではブロックが出ません。使い方の説明を見て、機能を有効にしてください。')}</div>`;
   const links = [
     pagesUrl ? `<a href="${esc(pagesUrl)}">${t('How to use', '使い方')}${of}</a>` : '',
     source ? `<a href="${esc(source)}">${t('Source', 'ソース')}${of}</a>` : '',
@@ -2634,6 +2661,7 @@ ${report.categories.filter((category) => byCategory.get(category.id)?.length).ma
   // site/index.html is the hand-written entry page; it forwards the dashboard's old bookmarks here.
   await writeFile(join(SITE, 'dashboard.html'), pageHtml(dashboard));
   if (extensions && extensionsPage) {
+    const npmNames = new Map(report.packages.flatMap((pkg) => pkg.npm?.name ? [[pkg.repo, pkg.npm.name] as const] : []));
     const editorUrl = report.site?.demoEditorUrl ?? DEFAULT_DEMO_EDITOR;
     await writeFile(join(SITE, 'extensions.html'), pageHtml(`<main class="catalog-layout">
 ${tableOfContents([extensions])}
@@ -2645,7 +2673,7 @@ ${extensions.categories.map((category) => `<section data-category="${esc(categor
   <div class="panel"><table class="work-table extension-list">
     <thead><tr><th class="work-name">${t('Extension', '拡張')}</th><th>${t('Demo', 'デモ')}</th><th>${t('Links', 'リンク')}</th></tr></thead>
     <tbody>
-${category.packages.map((pkg) => extensionRow(pkg, thumbs.get(pkg.repo), editorUrl)).join('\n')}
+${category.packages.map((pkg) => extensionRow(pkg, thumbs.get(pkg.repo), editorUrl, npmNames)).join('\n')}
     </tbody>
   </table></div>
 </section>`).join('\n')}
