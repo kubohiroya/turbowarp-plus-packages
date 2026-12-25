@@ -262,6 +262,13 @@ td.name .pkg .icon svg { width: 100%; height: 100%; display: block; }
 .work-editions { display: flex; flex-wrap: wrap; gap: 8px 20px; list-style: none; margin: 8px 0 0; padding: 0; }
 .work-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; font-weight: 400; }
 .work-table .demo-play { white-space: normal; }
+.extension-name { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.extension-name .icon { flex: 0 0 auto; width: 20px; height: 20px; }
+.extension-name .icon svg { width: 100%; height: 100%; display: block; }
+.extension-needs { font-weight: 400; }
+.extension-needs .sandbox-status { margin-left: 0; }
+.extension-links { list-style: none; margin: 0; padding: 0; }
+.extension-links li + li { margin-top: 6px; }
 .work-editions li { min-width: 0; }
 /* Course-level recommendations are independent of the catalogue filter. */
 .course-paths { margin: 0 0 24px; padding: 22px; border: 1px solid var(--border); border-radius: 14px; background: var(--panel); box-shadow: var(--shadow); scroll-margin-top: 16px; }
@@ -367,6 +374,7 @@ td.name .pkg .icon svg { width: 100%; height: 100%; display: block; }
   .work-table .work-name { width: 52%; }
   .work-table th:last-child { width: 27%; }
   .work-table td:not(.work-name) { font-size: 13px; }
+  .extension-list .demo-play { flex-direction: column; gap: 0; padding: 4px 8px; white-space: nowrap; }
 }
 td.name .desc {
   color: var(--muted); font-size: 12.5px; margin-top: 2px; max-width: 42ch;
@@ -973,7 +981,7 @@ for (const dialog of document.querySelectorAll('.relationship-dialog')) {
 for (const chip of document.querySelectorAll('.chip.external')) {
   chip.hidden = true;
 }
-showExternal.addEventListener('change', () => {
+showExternal?.addEventListener('change', () => {
   for (const chip of document.querySelectorAll('.chip.external')) {
     chip.hidden = !showExternal.checked;
   }
@@ -1776,6 +1784,35 @@ function row(pkg: DashboardPackage, thumb: Thumbnail | undefined, editorUrl: str
 </tr>`;
 }
 
+/** An extension as someone choosing blocks sees it; its development state stays on the dashboard. */
+function extensionRow(pkg: DashboardPackage, thumb: Thumbnail | undefined, editorUrl: string) {
+  const {en = '', ja = ''} = pkg.descriptions ?? {};
+  const search = [pkg.repo, pkg.label, pkg.npm?.name, en, ja, pkg.category].filter(Boolean).join(' ').toLowerCase();
+  const pagesUrl = pkg.pages?.enabled && pkg.pages.live !== false
+    ? publicHttps(pkg.pages.url ?? pkg.github?.homepageUrl) : undefined;
+  const source = publicHttps(pkg.github?.url);
+  const href = pagesUrl ?? source;
+  const name = esc(pkg.label);
+  const of = `<span class="sr-only">${t(`: ${name}`, `：${name}`)}</span>`;
+  const description = en || ja ? `<div class="work-description">${ja && ja !== en ? t(esc(en), esc(ja)) : esc(en || ja)}</div>` : '';
+  const unpublished = pkg.npm && !pkg.npm.notAPackage && !pkg.npm.published
+    ? ` <span class="tag idle">${t('unpublished', '未公開')}</span>` : '';
+  const links = [
+    pagesUrl ? `<a href="${esc(pagesUrl)}">${t('How to use', '使い方')}${of}</a>` : '',
+    source ? `<a href="${esc(source)}">${t('Source', 'ソース')}${of}</a>` : '',
+    `<a href="dashboard.html#package-${esc(pkg.repo)}">${t('Development info', '開発情報')}${of}</a>`,
+  ].filter(Boolean).map(link => `<li>${link}</li>`).join('');
+  return `<tr data-search="${esc(search)}" data-repo="${esc(pkg.repo)}" data-flags="" id="package-${esc(pkg.repo)}" tabindex="-1">
+  <td class="work-name">${pagesUrl ? pageThumbnail(pagesUrl, thumb, `${pkg.label} home page`) : ''}
+    <div class="extension-name">${packageIcon(pkg)}${href ? `<a href="${esc(href)}">${name}</a>` : name}${unpublished}</div>
+    ${description}
+    <div class="extension-needs">${pkg.npm?.name ? resourceDisplays.get(pkg.npm.name)?.html ?? '' : ''}${sandboxBadge(pkg)}</div>
+  </td>
+  <td>${demoCell(pkg, editorUrl)}</td>
+  <td><ul class="extension-links">${links}</ul></td>
+</tr>`;
+}
+
 const HEADERS = [
   ['Package', 'パッケージ'],
   ['Demo', 'Demo'],
@@ -2393,9 +2430,18 @@ async function main() {
     }];
   })})).filter((group) => group.categories.length);
 
-  const toc = `<nav class="category-toc" aria-labelledby="toc-heading">
+  const extensions = groups.find((group) => group.id === 'extensions');
+  // The same packages stay in the dashboard's list, where the development filters need them.
+  const extensionsPage = extensions && {
+    id: 'extensions', icon: 'wraps', title: 'Extensions', titleJa: '拡張',
+    description: 'Blocks you load into a project. Choose by purpose, try a demo and see what each one needs.',
+    descriptionJa: '作品に読み込んで使うブロックです。用途から選び、デモで試し、必要な権限を確認できます。',
+    packages: extensions.categories.flatMap((category) => category.packages),
+  };
+
+  const tableOfContents = (listed: typeof groups) => `<nav class="category-toc" aria-labelledby="toc-heading">
   <h2 id="toc-heading">${t('Contents', '目次')}</h2>
-  ${groups.map((group) => `<div class="toc-group" data-toc-group="${group.id}">
+  ${listed.map((group) => `<div class="toc-group" data-toc-group="${group.id}">
     <h3>${group.title}</h3>
     <ul>${group.categories.map((category) => `<li><a href="#category-${esc(category.id)}" data-category-link="${esc(category.id)}">${categoryIcon(category.sourceCategory.id)}${t(esc(category.title), esc(category.titleJa ?? category.title))}</a></li>`).join('')}</ul>
   </div>`).join('\n')}
@@ -2464,6 +2510,8 @@ ${packages.map((pkg) => row(pkg, thumbs.get(pkg.repo), editorUrl)).join('\n')}
       const anchors = packages && current === 'dashboard' ? [`category-${id}`, ...packages.flatMap(pkg => [
         `package-${pkg.repo}`, ...(pkg.workspacePackages ?? []).map(edition => `work-${edition.name}`),
       ])] : null;
+      // The family header on every site links here through this anchor.
+      if (id === 'extensions' && current === 'dashboard') anchors?.splice(0, anchors.length, 'group-heading-extensions');
       const active = id === current ? ' aria-current="page"' : '';
       const targets = anchors ? ` data-anchors="${esc(anchors.join(' '))}"` : id==='curriculum/index' && current==='dashboard' ? ' data-anchors="category-education package-turbowarp-plus-curriculum"' : '';
       const count = packages ? `<small>${packages.filter(pkg => !pkg.practiceFor).length}</small>` : '';
@@ -2471,6 +2519,7 @@ ${packages.map((pkg) => row(pkg, thumbs.get(pkg.repo), editorUrl)).join('\n')}
     };
     return `<nav class="page-nav" aria-label="Dashboard / ダッシュボード">
   ${link('dashboard', 'package', t('Dashboard', 'ダッシュボード'))}
+  ${extensionsPage ? link('extensions', extensionsPage.icon, t(extensionsPage.title, extensionsPage.titleJa), extensionsPage.packages) : ''}
   ${workPages.map(page => link(page.id, page.icon, t(esc(page.title), esc(page.titleJa)), page.packages)).join('\n')}
   ${courses ? link('curriculum/index', 'courses', t('Unit-level paths & curriculum (JA)', '単元別学習経路・教育課程')) : ''}
   ${courses ? link('glossary', 'courses', t('Course glossary (JA)', '統合用語索引')) : ''}
@@ -2502,7 +2551,7 @@ ${packages.map((pkg) => row(pkg, thumbs.get(pkg.repo), editorUrl)).join('\n')}
      It is placed here rather than left to the script so that it does not
      become sticky: on this page the filter toolbar is what should stay in
      view. npm="none" because this repository is the index, not a package. -->
-<turbowarp-plus-header repo="turbowarp-plus-packages" npm="none" lang-switch="buttons"></turbowarp-plus-header>
+<turbowarp-plus-header repo="turbowarp-plus-packages" npm="none" lang-switch="buttons"${page?.id === 'extensions' ? ' section="extensions"' : ''}></turbowarp-plus-header>
 <div class="wrap${page ? ' work-page' : ''}">
 <header class="hero">
   <img class="mark" src="assets/icon.svg" alt="">
@@ -2545,7 +2594,7 @@ ${controls}
 <p id="view-status" class="view-status" role="status" aria-live="polite"></p>`;
   const dashboard = `<main class="catalog-layout">
 ${overview}
-${toc}
+${tableOfContents(groups)}
 <section id="package-list" class="main-content" aria-labelledby="list-heading">
 <h2 id="list-heading">${t('Package list', 'パッケージ一覧')}</h2>
 ${freshness}
@@ -2576,6 +2625,25 @@ ${report.categories.filter((category) => byCategory.get(category.id)?.length).ma
   await writeFile(join(SITE, 'demos-v1.json'), JSON.stringify({ schemaVersion: 1, demos }) + '\n');
   // site/index.html is the hand-written entry page; it forwards the dashboard's old bookmarks here.
   await writeFile(join(SITE, 'dashboard.html'), pageHtml(dashboard));
+  if (extensions && extensionsPage) {
+    const editorUrl = report.site?.demoEditorUrl ?? DEFAULT_DEMO_EDITOR;
+    await writeFile(join(SITE, 'extensions.html'), pageHtml(`<main class="catalog-layout">
+${tableOfContents([extensions])}
+<div id="package-list" class="main-content">
+${toolbar('')}
+${extensions.categories.map((category) => `<section data-category="${esc(category.id)}" id="category-${esc(category.id)}" aria-labelledby="category-heading-${esc(category.id)}" tabindex="-1">
+  <h2 id="category-heading-${esc(category.id)}">${categoryIcon(category.sourceCategory.id)} ${t(esc(category.title), esc(category.titleJa ?? category.title))}</h2>
+  ${category.description ? `<p class="lead">${t(esc(category.description), esc(category.descriptionJa ?? category.description))}</p>` : ''}
+  <div class="panel"><table class="work-table extension-list">
+    <thead><tr><th class="work-name">${t('Extension', '拡張')}</th><th>${t('Demo', 'デモ')}</th><th>${t('Links', 'リンク')}</th></tr></thead>
+    <tbody>
+${category.packages.map((pkg) => extensionRow(pkg, thumbs.get(pkg.repo), editorUrl)).join('\n')}
+    </tbody>
+  </table></div>
+</section>`).join('\n')}
+</div>
+</main>`, extensionsPage));
+  }
   for (const page of workPages) {
     // Source is the curriculum snapshot built by the Pages workflow. Standalone local
     // render/test fixtures may omit it; publication explicitly requires the export.
@@ -2592,7 +2660,7 @@ ${directory ? directory.graph : ''}
 </main>`;
     await writeFile(join(SITE, `${page.id}.html`), pageHtml(list, page));
   }
-  console.log(`wrote ${SITE} (${1 + workPages.length} pages, ${report.packages.length} packages, en/ja)`);
+  console.log(`wrote ${SITE} (${1 + (extensionsPage ? 1 : 0) + workPages.length} pages, ${report.packages.length} packages, en/ja)`);
 }
 
 await main();

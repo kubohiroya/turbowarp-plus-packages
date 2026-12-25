@@ -35,7 +35,11 @@ Editorの構成: [TurboWarp-Plus-Editorの構成・責務・ライセンスの�
 ダッシュボードは `dashboard.html` です。以前の住所に付いた `#category-…` や `#package-…` などの
 ブックマークは、入口ページがダッシュボードへ転送します。
 
-上部のナビゲーションで、ダッシュボード（`dashboard.html`）、紙芝居作品（`kamishibai-works.html`）、
+`extensions.html` は、作品に使う拡張を用途別に探すページです。説明・デモ・使い方・必要な権限を示します。
+開発状況はダッシュボードで確認します。同じ拡張はダッシュボードの一覧にも残し、`#category-…` と `#package-…` は
+どちらのページでも使えます。`dashboard.html#group-heading-extensions` だけは `extensions.html` へ移動します。
+
+上部のナビゲーションで、ダッシュボード（`dashboard.html`）、拡張（`extensions.html`）、紙芝居作品（`kamishibai-works.html`）、
 講座一覧（`courses.html`）を切り替えます。検索と絞り込みは表示中の一覧が対象です。
 
 講座一覧ページには、公開講座を横断する「推奨学習経路」を表示します。学習段階・前提技能・実習環境・単元別の推奨関係の正本は
@@ -404,7 +408,7 @@ jobs:
 [`.github/workflows/pages.yml`](.github/workflows/pages.yml) が `main` への push、
 1 日 1 回のスケジュール、および手動実行でパイプライン全体を回し、`site/` を
 GitHub Pages にデプロイします。生成物はコミットしません。`data/`、
-`site/dashboard.html`、`site/demos-v1.json`（共通ヘッダの「エディターで試す」が読むデモ一覧）、`site/kamishibai-works.html`、`site/courses.html`、`site/thumbs/` は毎回作り直されます。
+`site/dashboard.html`、`site/extensions.html`、`site/demos-v1.json`（共通ヘッダの「エディターで試す」が読むデモ一覧）、`site/kamishibai-works.html`、`site/courses.html`、`site/thumbs/` は毎回作り直されます。
 
 ## ブランド素材
 
