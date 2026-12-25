@@ -24,7 +24,7 @@
 拡張のトップには通常の共通ヘッダーを1つ置く。英日ともに次のモジュールを読み込む。
 
 ```html
-<script type="module" src="https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-plus-site-header@0.2.1/dist/auto.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-plus-site-header@0.4.0/dist/auto.js"></script>
 ```
 
 図のマークアップやCSSは本文に閉じ、言語の移動先は `rel="alternate"` で共通ヘッダーと撮影処理に伝える。紙芝居のナビゲーションを変更する場合は、統合版の契約を参照する。[共通ヘッダーの統合 PR #9](https://github.com/kubohiroya/turbowarp-plus-site-header/pull/9)

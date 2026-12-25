@@ -120,6 +120,9 @@ test('dashboard separates runnable extensions, support and forks without losing 
     assert.deepEqual([...extensions.matchAll(/<section data-category="([^"]+)"/g)].map(([, id]) => id), categoriesFor('extensions'));
     assert.match(extensions, /<h1[^>]*><span lang="en">Extensions<\/span><span lang="ja">拡張</);
     assert.match(extensions, /<turbowarp-plus-header [^>]*section="extensions"/);
+    assert.match(apps, /<turbowarp-plus-header [^>]*section="apps"/);
+    assert.match(develop, /<turbowarp-plus-header [^>]*section="develop"/);
+    assert.match(stories, /<turbowarp-plus-header [^>]*section="kamishibai"/);
     assert.match(extensions, /href="dashboard\.html#package-turbowarp-browser-storage"/);
     assert.doesNotMatch(extensions, /data-filter=|class="stats"|<dialog|id="external"/);
     // Only the family menu's anchor moves; package and category anchors stay on the dashboard.
