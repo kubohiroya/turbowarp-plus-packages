@@ -706,28 +706,36 @@ overrides:
     description: Pair programming roles, shared commit attribution and retrospective timeline for TurboWarp Plus Editor
     descriptionJa: ペアプログラミングの役割分担、共同コミット、振り返りのタイムラインを提供するエディター拡張。
   turbowarp-title-menu:
+    description: Add a title screen and a menu to your project. You choose the menu items with blocks.
     descriptionJa: 作品にタイトル画面とメニューを付けます。メニューの項目はブロックで決められます。
     dashboardGroup: extensions
   turbowarp-runtime-expression:
+    description: Check a condition such as "score is 80 or more" and send a message the moment it becomes true or false.
     descriptionJa: 「点数が80以上」のような条件を調べ、条件を満たした瞬間や外れた瞬間にメッセージを送ります。
     dashboardGroup: extensions
   turbowarp-named-data:
+    description: A foundation that lets extensions pass named data to each other. Use it together with other extensions.
     descriptionJa: 拡張どうしが、名前の付いたデータを受け渡すための土台です。ほかの拡張と組み合わせて使います。
     availability: setup
     dashboardGroup: extensions
   turbowarp-named-functions:
+    description: Make functions with blocks, giving each a name and inputs, then call them and use the results. An AI can call them too.
     descriptionJa: 名前と入力を決めた「関数」をブロックで作り、呼び出して結果を受け取ります。AIから呼び出せるようにもできます。
     dashboardGroup: extensions
   turbowarp-jotai-adapter:
+    description: An experimental extension for building settings data for Jotai, a state library for React, with blocks.
     descriptionJa: Reactの状態管理ライブラリ「Jotai」に渡す設定データを、ブロックで作る実験的な拡張です。
     dashboardGroup: extensions
   turbowarp-react-islands:
+    description: Place React components in part of a web page you build with blocks. Use it with the HTTP Server and HTML extensions.
     descriptionJa: ブロックで作るWebページの一部に、Reactの部品を埋め込みます。HTTP Server拡張、HTML拡張と一緒に使います。
     dashboardGroup: extensions
   turbowarp-diagnostic-overlay:
+    description: Show error details and other diagnostic messages on top of the stage.
     descriptionJa: エラーの内容などの診断情報を、ステージの上に重ねて表示します。
     dashboardGroup: extensions
   turbowarp-parallel:
+    description: Run the same calculation in several ways and compare the speed and how much the screen freezes. Made for learning about parallel processing.
     descriptionJa: 同じ計算をいくつもの方法で実行し、速さや画面の止まり方の違いを比べます。並列処理を学ぶための拡張です。
     dashboardGroup: extensions
   turbowarp-scene-graph:
@@ -895,47 +903,65 @@ overrides:
   # open with their architecture; drop an entry here once its README.ja.md
   # starts with a sentence that serves the list as well.
   turbowarp-structured-data:
+    description: Load JSON or YAML data under a name, then read or change the values inside.
     descriptionJa: JSONやYAMLのデータに名前を付けて読み込み、中の値を取り出したり書き換えたりします。
     availability: setup
     startupLink: {}
   turbowarp-document-data:
+    description: Load an HTML or Markdown document, then read or change the text inside.
     descriptionJa: HTMLやMarkdownの文書を読み込み、中の文章を取り出したり書き換えたりします。
     availability: setup
     startupLink: {}
   turbowarp-yaml-json:
+    description: Read JSON or YAML, or build it with blocks and write it out.
     descriptionJa: JSONやYAMLを読み込んだり、ブロックで組み立てて書き出したりします。
   turbowarp-markdown:
+    description: Build Markdown documents with headings, lists and links using blocks.
     descriptionJa: 見出しや箇条書き、リンクのあるMarkdownの文書を、ブロックで組み立てます。
   turbowarp-html:
+    description: Build the HTML for a web page with blocks. Unsafe tags and attributes are rejected.
     descriptionJa: WebページのHTMLを、ブロックで組み立てます。危険なタグや属性は受け付けません。
   turbowarp-text-lines:
+    description: Count the lines in a text, take out one line, or put every line into a list.
     descriptionJa: 複数行の文章の行数を数えたり、1行だけ取り出したり、行ごとにリストへ入れたりします。
   turbowarp-binary-data:
+    description: Store binary data made from text under a name and check its size and type. Use it to pass data to other extensions.
     descriptionJa: 文字から作ったバイナリデータに名前を付けて保管し、大きさや種類を調べます。ほかの拡張との受け渡しに使います。
     availability: setup
     startupLink: {}
   turbowarp-kvs:
+    description: Save text or numbers in the browser under a name and read them back later.
     descriptionJa: 文字や数に名前を付けてブラウザに保存し、あとで読み出します。
   turbowarp-browser-storage:
+    description: Save variables and lists in the browser so a project can pick up where it left off. You can choose where to save.
     descriptionJa: 変数やリストをブラウザに保存し、次に開いたときに続きから使えるようにします。保存先も選べます。
   turbowarp-svg-text:
+    description: Turn a sprite into text with the color, size and font you choose.
     descriptionJa: 文字の色・大きさ・書体を決めて、スプライトを文字に変えます。
   turbowarp-bubble:
+    description: Show speech and thought bubbles with a character portrait and a "press to continue" mark.
     descriptionJa: セリフや考えごとの吹き出しを、キャラクターの顔画像や入力待ちのマークと一緒に表示します。
   turbowarp-asset-cache:
+    description: Load images and sounds into the browser, then show or play them in your project.
     descriptionJa: 画像や音をブラウザに読み込んでおき、作品の中で表示・再生します。
   turbowarp-extended-notification:
+    description: Make a script wait for a signal or a key press, with a time limit if you want one.
     descriptionJa: 合図が届くか、キーが押されるまでスクリプトを待たせます。待つ時間の上限も決められます。
   turbowarp-3d-scene-runtime:
+    description: Build a 3D scene written in YAML or JSON with a single block. Use it with the A-Frame and AR extensions.
     descriptionJa: YAMLやJSONで書いた3Dの場面を、1つのブロックで組み立てます。A-Frame拡張やAR拡張と一緒に使います。
   turbowarp-aframe:
+    description: Place shapes, images, text, lights and cameras with blocks to make a 3D scene that can react to clicks.
     descriptionJa: 立体、画像、文字、光、カメラをブロックで置いて、3Dの場面を作ります。クリックにも反応させられます。
   turbowarp-ar:
+    description: Show the camera behind the stage and place 3D objects over it at positions you set. It cannot track markers automatically yet.
     descriptionJa: カメラの映像をステージの後ろに映し、決めた位置に3Dの物体を重ねます。マーカーなどの自動追跡はまだできません。
   turbowarp-photogrammetry:
+    description: "[In preparation] For building 3D shapes from multiple photos. Not usable yet."
     descriptionJa: 【準備中】複数の写真から立体の形を作る拡張です。まだ使えません。
     availability: unimplemented
   turbowarp-time-space-sync:
+    description: Read a pattern on a screen with a camera to find the time offset between them and the camera's position.
     descriptionJa: 画面に映した模様をカメラで読み取り、カメラと画面の時刻のずれや、カメラの位置を調べます。
     availability: setup
     startupLink:
@@ -944,43 +970,61 @@ overrides:
         en: The link turns on time matching only, not camera placement.
         ja: リンクから使えるのは、時刻のずれを調べる機能だけです。
   turbowarp-camera-source:
+    description: Let several extensions use one camera at the same time, or give each its own camera.
     descriptionJa: 1台のカメラを、複数の拡張で同時に使えるようにします。用途ごとに別のカメラも使えます。
   turbowarp-camera-calibration:
+    description: Photograph a special patterned board to measure a camera's lens distortion. A preparation step for AR and 3D measurement.
     descriptionJa: 専用の模様の板を撮影して、カメラのレンズのゆがみなどを調べます。ARや3D計測の前準備に使います。
   turbowarp-teachable-machine:
+    description: Use your Teachable Machine models to recognize poses, images and sounds, and run your project with the results.
     descriptionJa: Teachable Machineで作ったモデルで、ポーズ・画像・音を見分け、その結果で作品を動かします。
   turbowarp-realtime-motion-capture:
+    description: Read people's movements with several cameras and move 3D avatars.
     descriptionJa: 複数のカメラで人の動きを読み取り、3Dのアバターを動かします。
     availability: setup
   turbowarp-visual-tracking:
+    description: "[In preparation] For finding a camera's position and direction from its video. Not usable yet."
     descriptionJa: 【準備中】映像から、カメラの位置や向きを調べる拡張です。まだ使えません。
     availability: unimplemented
   turbowarp-async-input:
+    description: Receive key, mouse, touch and pose input without stopping your other scripts.
     descriptionJa: キー、マウスやタッチ、ポーズの入力を、ほかの処理を止めずに受け取ります。
   turbowarp-webrtc:
+    description: Connect devices directly and send messages between projects. Exchange the connection details by copying them or with QR codes.
     descriptionJa: 端末どうしを直接つなぎ、作品の間でメッセージを送り合います。接続情報はコピーかQRコードで交換します。
   turbowarp-webrtc-qrcode-pairing:
+    description: Exchange the details needed to connect devices by QR code. Use it with the WebRTC extension.
     descriptionJa: 端末どうしをつなぐための情報を、QRコードで交換します。WebRTC拡張と一緒に使います。
     availability: setup
     startupLink:
       with: [turbowarp-webrtc, turbowarp-camera-source, turbowarp-zxing]
   turbowarp-http-server:
+    description: Make a project work like a web server and answer requests with blocks. You need to run a helper program on your computer.
     descriptionJa: 作品をWebサーバーのように動かし、届いたアクセスにブロックで返事をします。パソコンで中継プログラムを動かす必要があります。
   turbowarp-cloudflare-worker:
+    description: Turn a web server made with blocks into a program for Cloudflare Workers. Still at an early stage.
     descriptionJa: ブロックで作ったWebサーバーの仕組みを、Cloudflare Workers用のプログラムに変換します。まだ初期段階です。
   turbowarp-openai-realtime-api:
+    description: Talk with OpenAI's AI by voice or text, and let it use functions you make with blocks. Needs an API key and a helper program.
     descriptionJa: OpenAIのAIと、声や文字で会話します。AIにブロックの関数を使わせることもできます。APIキーと中継プログラムが必要です。
   turbowarp-voice-chat:
+    description: Make projects where you talk with an AI. Choose between more natural conversation and lower cost. Needs an API key and a helper program.
     descriptionJa: AIと声で会話する作品を作れます。会話の自然さと料金のどちらを優先するか選べます。APIキーと中継プログラムが必要です。
   turbowarp-sesame:
+    description: Check the state and battery of a Sesame smart lock. Remote locking and unlocking is off at first for safety.
     descriptionJa: スマートロック「Sesame」の鍵の状態や電池の残りを調べます。遠隔での開け閉めは、安全のため最初は無効です。
   turbowarp-qr-display:
+    description: Turn text into a QR code and show it on a sprite.
     descriptionJa: 文字をQRコードにして、スプライトに表示します。
   turbowarp-zxing:
+    description: Read QR codes with the camera, including linked QR codes split into several parts.
     descriptionJa: カメラに映ったQRコードを読み取ります。複数枚に分けた連結QRコードにも対応しています。
   turbowarp-web-speech:
+    description: Turn spoken words into text, or read text aloud. No API key needed.
     descriptionJa: 話した言葉を文字にしたり、文字を声で読み上げたりします。APIキーは不要です。
   turbowarp-webusb-pasori:
+    description: Read the ID number (IDm) of an IC card with a Sony PaSoRi reader. It cannot read data such as travel history.
     descriptionJa: ソニーのPaSoRiで、ICカードの番号（IDm）を読み取ります。利用履歴などは読めません。
   turbowarp-uuid:
+    description: Make IDs that are very unlikely to repeat (UUIDs), and check whether a text is a valid UUID.
     descriptionJa: 重複しにくいID（UUID）を作ります。文字列がUUIDの形かどうかも調べられます。
