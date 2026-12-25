@@ -36,7 +36,12 @@ dependencies in columns.
 kamishibai performers. The dashboard is at `dashboard.html`; the entry page forwards bookmarks to the
 dashboard's former address, such as `#category-…` and `#package-…`.
 
-Use the top navigation to switch between the dashboard (`dashboard.html`), Kamishibai Works (`kamishibai-works.html`)
+`extensions.html` lists the extensions by purpose for people choosing blocks, with descriptions, demos,
+documentation and required permissions. Development status stays on the dashboard, which keeps listing the same
+extensions; `#category-…` and `#package-…` work on both pages. Only `dashboard.html#group-heading-extensions`
+moves to `extensions.html`.
+
+Use the top navigation to switch between the dashboard (`dashboard.html`), Extensions (`extensions.html`), Kamishibai Works (`kamishibai-works.html`)
 and Courses (`courses.html`). Search and filters apply to the current list. Dashboard totals
 and dependency diagrams include both collections. Graph links and bookmarks to works in the old
 combined list open the corresponding page.
@@ -462,7 +467,7 @@ See the [dashboard steps](docs/release-executor.md#6-ダッシュボードを更
 [`.github/workflows/pages.yml`](.github/workflows/pages.yml) runs the whole
 pipeline on every push to `main`, once a day on a schedule, and on demand, then
 deploys `site/` to GitHub Pages. Nothing generated is committed: `data/`,
-`site/dashboard.html`, `site/demos-v1.json` (the demos behind the family header's "Try it in the editor"), `site/kamishibai-works.html`, `site/courses.html` and `site/thumbs/` are rebuilt each run.
+`site/dashboard.html`, `site/extensions.html`, `site/demos-v1.json` (the demos behind the family header's "Try it in the editor"), `site/kamishibai-works.html`, `site/courses.html` and `site/thumbs/` are rebuilt each run.
 
 ## Brand assets
 

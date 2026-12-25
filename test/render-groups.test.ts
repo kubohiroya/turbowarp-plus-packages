@@ -40,19 +40,25 @@ test('dashboard separates runnable extensions, support and forks without losing 
     });
     assert.equal(result.status, 0, result.stderr);
     const html = await readFile(join(root, 'site/dashboard.html'), 'utf8');
-    // The entry page links to sections of the dashboard and forwards its former bookmarks.
+    // The entry page links to sections of the extensions page and forwards the dashboard's former bookmarks.
+    const extensions = await readFile(join(root, 'site/extensions.html'), 'utf8');
     const portal = await readFile(new URL('../site/index.html', import.meta.url), 'utf8');
-    const sections = [...portal.matchAll(/href="dashboard\.html#([^"]+)"/g)].map(([, id]) => id!);
-    assert.equal(new Set(sections).size, 7);
+    const sections = [...portal.matchAll(/href="extensions\.html#([^"]+)"/g)].map(([, id]) => id!);
+    assert.equal(new Set(sections).size, 6);
+    assert.doesNotMatch(portal, /href="dashboard\.html#/);
     const menu = portal.match(/<nav aria-label="TurboWarp Plus">([\s\S]*?)<\/nav>/)?.[1] ?? '';
     assert.deepEqual([...menu.matchAll(/href="([^"]+)"/g)].map((match) => match[1]), [
       'https://kubohiroya.github.io/turbowarp-plus-editor/editor.html',
       'courses.html',
       'https://kubohiroya.github.io/turbowarp-kamishibai-app/',
-      'dashboard.html#group-heading-extensions',
+      'extensions.html',
       'dashboard.html',
     ]);
-    for (const id of sections) assert.ok(html.includes(` id="${id}"`), `Missing dashboard section ${id}`);
+    for (const id of sections) {
+      assert.ok(extensions.includes(` id="${id}"`), `Missing extensions section ${id}`);
+      // Links made while the dashboard was the only list keep working.
+      assert.ok(html.includes(` id="${id}"`), `Missing dashboard section ${id}`);
+    };
     const bookmarks = new RegExp(portal.match(/if \(\/(.+)\/\.test\(location\.hash\)\)/)![1]!);
     for (const id of ['category-courses', 'package-turbowarp-kvs', 'package-list', 'work-turbowarp', 'group-heading-forks', 'relationships-camera'])
       assert.match(`#${id}`, bookmarks);
@@ -73,14 +79,16 @@ test('dashboard separates runnable extensions, support and forks without losing 
     const courses = await readFile(join(root, 'site/courses.html'), 'utf8');
     assert.match(stories, /<h1[^>]*><span lang="en">Kamishibai Works<\/span><span lang="ja">紙芝居作品/);
     assert.match(courses, /<h1[^>]*><span lang="en">Courses<\/span><span lang="ja">講座一覧/);
-    for (const [file, page] of [['dashboard', html], ['kamishibai-works', stories], ['courses', courses]]) {
+    for (const [file, page] of [['dashboard', html], ['extensions', extensions], ['kamishibai-works', stories], ['courses', courses]]) {
+      if (file !== 'extensions') {
       assert.match(page, /data-filter="stale-family".*更新あり（ファミリー内）/);
       assert.match(page, /data-filter="stale-external".*更新あり（ファミリー外）/);
       assert.match(page, /id="external".*ファミリー外の依存もすべて表示/);
+      }
       assert.doesNotMatch(page, /他社/);
       const nav = page.match(/<nav class="page-nav"[\s\S]*?<\/nav>/)![0];
       assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(([, href]) => href),
-        ['dashboard.html', 'kamishibai-works.html', 'courses.html', 'curriculum/index.html', 'glossary.html']);
+        ['dashboard.html', 'extensions.html', 'kamishibai-works.html', 'courses.html', 'curriculum/index.html', 'glossary.html']);
       assert.ok(nav.includes(`href="${file}.html" aria-current="page"`));
       assert.equal(nav.match(/aria-current="page"/g)?.length, 1);
       assert.match(page, /<input id="q" type="search"/);
@@ -94,6 +102,16 @@ test('dashboard separates runnable extensions, support and forks without losing 
     assert.deepEqual(workRepos(courses), packages.filter(pkg => pkg.category === 'courses').map(pkg => pkg.repo));
     assert.match(html, /data-anchors="category-courses package-turbowarp-plus-guides-editor/);
     const repos = (group: string) => [...groups.get(group)!.matchAll(/<tr [^>]*data-repo="([^"]+)"/g)].map(([, repo]) => repo!);
+    // The extensions page lists the dashboard's extensions, without development state.
+    const listed = [...extensions.matchAll(/<tr [^>]*data-repo="([^"]+)"/g)].map(([, repo]) => repo);
+    assert.deepEqual(listed, repos('extensions'));
+    assert.deepEqual([...extensions.matchAll(/<section data-category="([^"]+)"/g)].map(([, id]) => id), categoriesFor('extensions'));
+    assert.match(extensions, /<h1[^>]*><span lang="en">Extensions<\/span><span lang="ja">拡張</);
+    assert.match(extensions, /<turbowarp-plus-header [^>]*section="extensions"/);
+    assert.match(extensions, /href="dashboard\.html#package-turbowarp-browser-storage"/);
+    assert.doesNotMatch(extensions, /data-filter=|class="stats"|<dialog|id="external"/);
+    // Only the family menu's anchor moves; package and category anchors stay on the dashboard.
+    assert.match(html, /href="extensions\.html" data-anchors="group-heading-extensions"/);
     assert.ok(repos('infrastructure').includes('stick-figure-draw'));
     assert.ok(repos('infrastructure').includes('teachable-machine-training'));
     assert.ok(repos('extensions').includes('turbowarp-teachable-machine'));
