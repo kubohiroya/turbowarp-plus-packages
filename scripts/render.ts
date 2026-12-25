@@ -49,7 +49,7 @@ try {
  * included, without editing any of them.
  */
 const DEFAULT_HEADER_SCRIPT =
-  'https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-plus-site-header@0.2.1/dist/auto.js';
+  'https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-plus-site-header@0.4.0/dist/auto.js';
 const DEFAULT_DEMO_EDITOR = 'https://kubohiroya.github.io/turbowarp-plus-editor/editor.html';
 
 const esc = (value: unknown) =>
@@ -2645,8 +2645,8 @@ ${packages.map((pkg) => row(pkg, thumbs.get(pkg.repo), editorUrl)).join('\n')}
   };
   const pageHtml = (content: string, page?: typeof workPages[number]) => {
     const siteTitle = esc(site.title ?? 'Packages');
-    // The published header has no menu item for apps yet; without this it would mark another one.
-    const headerSection = page?.id === 'apps' ? 'none' : page && ['extensions', 'develop'].includes(page.id) ? page.id : '';
+    const headerSection = page?.id === 'kamishibai-works' ? 'kamishibai'
+      : page && ['apps', 'extensions', 'develop'].includes(page.id) ? page.id : '';
     const heading = page ?? { title: 'Package Dashboard', titleJa: 'パッケージのダッシュボード' };
     const title = `${esc(heading.title)} · ${siteTitle}`;
     const description = esc(page?.description ?? site.tagline ?? '');
