@@ -36,6 +36,14 @@ export async function loadCatalog(path = 'catalog.yaml'): Promise<Catalog> {
       if (override.availability !== undefined && !['setup', 'unimplemented'].includes(override.availability)) {
         throw new Error(`${path}: "availability" for "${repo}" must be setup or unimplemented`);
       }
+      if (override.startupLink !== undefined) {
+        const {with: before, note} = override.startupLink ?? {};
+        if (override.availability !== 'setup' || !override.startupLink ||
+          (before !== undefined && (!Array.isArray(before) || !before.length || before.some((name) => typeof name !== 'string'))) ||
+          (note !== undefined && (typeof note?.en !== 'string' || !note.en.trim() || typeof note.ja !== 'string' || !note.ja.trim()))) {
+          throw new Error(`${path}: "startupLink" for "${repo}" requires availability: setup, repository names and an English/Japanese note`);
+        }
+      }
       if (override.application !== undefined && override.application !== true) {
         throw new Error(`${path}: "application" for "${repo}" may only be true`);
       }
@@ -124,6 +132,7 @@ export async function loadCatalog(path = 'catalog.yaml'): Promise<Catalog> {
         category: category.id,
         ...(override.dashboardGroup ? { dashboardGroup: override.dashboardGroup } : {}),
         ...(override.availability ? { availability: override.availability } : {}),
+        ...(override.startupLink ? { startupLink: override.startupLink } : {}),
         ...(override.application ? { application: true as const } : {}),
         npm: override.npm === false ? null : (override.npm ?? `${scope}/${repo}`),
         pages: override.pages !== false,
@@ -148,6 +157,11 @@ export async function loadCatalog(path = 'catalog.yaml'): Promise<Catalog> {
         ...(override.testOnlyDependencies ? { testOnlyDependencies: [...override.testOnlyDependencies] } : {}),
       });
     }
+  }
+
+  for (const [repo, { startupLink }] of Object.entries(overrides)) {
+    const unknown = startupLink?.with?.find((name) => !seen.has(name));
+    if (unknown) throw new Error(`${path}: "startupLink" for "${repo}" names "${unknown}", which is not listed`);
   }
 
   for (const repo of Object.keys(overrides)) {
