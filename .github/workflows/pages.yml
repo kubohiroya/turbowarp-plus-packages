@@ -90,7 +90,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: kubohiroya/turbowarp-plus-curriculum
-          ref: 75f457ab329405536b06414d93c30a8660b88760
+          ref: 6379a3af2e67a9038f391f38b5c0427f314e1959
           path: _curriculum
           persist-credentials: false
       - uses: actions/setup-python@v5
