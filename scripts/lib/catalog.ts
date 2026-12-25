@@ -33,6 +33,9 @@ export async function loadCatalog(path = 'catalog.yaml'): Promise<Catalog> {
         !['extensions', 'infrastructure'].includes(override.dashboardGroup)) {
         throw new Error(`${path}: "dashboardGroup" for "${repo}" must be extensions or infrastructure`);
       }
+      if (override.availability !== undefined && !['setup', 'unimplemented'].includes(override.availability)) {
+        throw new Error(`${path}: "availability" for "${repo}" must be setup or unimplemented`);
+      }
       if (override.application !== undefined && override.application !== true) {
         throw new Error(`${path}: "application" for "${repo}" may only be true`);
       }
@@ -120,6 +123,7 @@ export async function loadCatalog(path = 'catalog.yaml'): Promise<Catalog> {
         repo,
         category: category.id,
         ...(override.dashboardGroup ? { dashboardGroup: override.dashboardGroup } : {}),
+        ...(override.availability ? { availability: override.availability } : {}),
         ...(override.application ? { application: true as const } : {}),
         npm: override.npm === false ? null : (override.npm ?? `${scope}/${repo}`),
         pages: override.pages !== false,

@@ -14,7 +14,7 @@ test('dashboard separates runnable extensions, support and forks without losing 
     const catalog = await loadCatalog(fileURLToPath(new URL('../catalog.yaml', import.meta.url)));
     const packages: DashboardPackage[] = catalog.entries.map((entry) => ({
       repo: entry.repo, label: entry.label, category: entry.category,
-      dashboardGroup: entry.dashboardGroup, note: null, errors: [],
+      dashboardGroup: entry.dashboardGroup, availability: entry.availability, note: null, errors: [],
       workPageUrl: entry.workPageUrl, practiceFor: entry.practiceFor, workTitle: entry.workTitle,
       manifest: {name: entry.npm, private: false, version: null, license: null},
     }));
@@ -102,9 +102,15 @@ test('dashboard separates runnable extensions, support and forks without losing 
     assert.deepEqual(workRepos(courses), packages.filter(pkg => pkg.category === 'courses').map(pkg => pkg.repo));
     assert.match(html, /data-anchors="category-courses package-turbowarp-plus-guides-editor/);
     const repos = (group: string) => [...groups.get(group)!.matchAll(/<tr [^>]*data-repo="([^"]+)"/g)].map(([, repo]) => repo!);
-    // The extensions page lists the dashboard's extensions, without development state.
+    // The extensions page lists the dashboard's working extensions, without development state.
     const listed = [...extensions.matchAll(/<tr [^>]*data-repo="([^"]+)"/g)].map(([, repo]) => repo);
-    assert.deepEqual(listed, repos('extensions'));
+    const unimplemented = ['turbowarp-photogrammetry', 'turbowarp-visual-tracking'];
+    for (const repo of unimplemented) assert.ok(repos('extensions').includes(repo), repo);
+    assert.deepEqual(listed, repos('extensions').filter((repo) => !unimplemented.includes(repo)));
+    const needSetup = [...extensions.matchAll(/<tr [^>]*data-repo="([^"]+)"[\s\S]*?<\/tr>/g)]
+      .filter(([row]) => row.includes('>設定が必要<')).map(([, repo]) => repo).sort();
+    assert.deepEqual(needSetup, packages.filter((pkg) => pkg.availability === 'setup').map((pkg) => pkg.repo).sort());
+    assert.equal(needSetup.length, 7);
     assert.deepEqual([...extensions.matchAll(/<section data-category="([^"]+)"/g)].map(([, id]) => id), categoriesFor('extensions'));
     assert.match(extensions, /<h1[^>]*><span lang="en">Extensions<\/span><span lang="ja">拡張</);
     assert.match(extensions, /<turbowarp-plus-header [^>]*section="extensions"/);

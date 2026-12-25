@@ -1797,6 +1797,10 @@ function extensionRow(pkg: DashboardPackage, thumb: Thumbnail | undefined, edito
   const description = en || ja ? `<div class="work-description">${ja && ja !== en ? t(esc(en), esc(ja)) : esc(en || ja)}</div>` : '';
   const unpublished = pkg.npm && !pkg.npm.notAPackage && !pkg.npm.published
     ? ` <span class="tag idle">${t('unpublished', '未公開')}</span>` : '';
+  const setup = pkg.availability === 'setup' ? ` <span class="tag warn">${t('setup needed', '設定が必要')}</span>` : '';
+  const setupNote = setup ? `<div class="work-description">${t(
+    'No blocks appear until you turn it on. See its documentation for the setting.',
+    '読み込んだだけではブロックが出ません。使い方の説明を見て、機能を有効にしてください。')}</div>` : '';
   const links = [
     pagesUrl ? `<a href="${esc(pagesUrl)}">${t('How to use', '使い方')}${of}</a>` : '',
     source ? `<a href="${esc(source)}">${t('Source', 'ソース')}${of}</a>` : '',
@@ -1804,8 +1808,8 @@ function extensionRow(pkg: DashboardPackage, thumb: Thumbnail | undefined, edito
   ].filter(Boolean).map(link => `<li>${link}</li>`).join('');
   return `<tr data-search="${esc(search)}" data-repo="${esc(pkg.repo)}" data-flags="" id="package-${esc(pkg.repo)}" tabindex="-1">
   <td class="work-name">${pagesUrl ? pageThumbnail(pagesUrl, thumb, `${pkg.label} home page`) : ''}
-    <div class="extension-name">${packageIcon(pkg)}${href ? `<a href="${esc(href)}">${name}</a>` : name}${unpublished}</div>
-    ${description}
+    <div class="extension-name">${packageIcon(pkg)}${href ? `<a href="${esc(href)}">${name}</a>` : name}${unpublished}${setup}</div>
+    ${description}${setupNote}
     <div class="extension-needs">${pkg.npm?.name ? resourceDisplays.get(pkg.npm.name)?.html ?? '' : ''}${sandboxBadge(pkg)}</div>
   </td>
   <td>${demoCell(pkg, editorUrl)}</td>
@@ -2430,7 +2434,11 @@ async function main() {
     }];
   })})).filter((group) => group.categories.length);
 
-  const extensions = groups.find((group) => group.id === 'extensions');
+  const extensionGroup = groups.find((group) => group.id === 'extensions');
+  // An extension with no working blocks yet is listed on the dashboard only.
+  const extensions = extensionGroup && {...extensionGroup, categories: extensionGroup.categories
+    .map((category) => ({...category, packages: category.packages.filter((pkg) => pkg.availability !== 'unimplemented')}))
+    .filter((category) => category.packages.length)};
   // The same packages stay in the dashboard's list, where the development filters need them.
   const extensionsPage = extensions && {
     id: 'extensions', icon: 'wraps', title: 'Extensions', titleJa: '拡張',

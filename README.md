@@ -215,6 +215,10 @@ cycle.
 
 List and TOC display groups are independent of dependency categories. Set
 `overrides.<repo>.dashboardGroup` to `extensions` or `infrastructure` for exceptions.
+
+Set `overrides.<repo>.availability` for an extension that is of no use just by loading it: `setup` (no blocks until a
+startup flag is set) is marked **setup needed** on `extensions.html`; `unimplemented` (only the template's sample block)
+is listed on the dashboard alone. Remove it when that changes.
 App Shell and Extension Contracts default to infrastructure; the data, presentation,
 spatial, camera, sensing, network and wrapper domains default to extensions.
 Roles are explicit for mixed categories, independent of publication or Editor catalog holds.

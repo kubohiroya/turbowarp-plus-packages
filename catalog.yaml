@@ -532,6 +532,10 @@ categories:
 # for favicon collection and bundled-extension sandbox requirements.
 # `dashboardGroup: extensions | infrastructure` changes only the list and TOC
 # group. It does not change dependency categories or Editor catalog membership.
+# `availability: setup | unimplemented` marks an extension that is of no use just
+# by loading it: `setup` registers no blocks until a startup flag is set, and
+# `unimplemented` has only the template's sample block, so extensions.html
+# leaves it out. Remove the key when that changes.
 # `editorCatalogHold: <reason>` keeps an extension (and whatever depends on it)
 # out of the Editor extension catalog even when its dependency ranges are met.
 # Remove the key to let it back in.
@@ -698,22 +702,30 @@ overrides:
     description: Pair programming roles, shared commit attribution and retrospective timeline for TurboWarp Plus Editor
     descriptionJa: ペアプログラミングの役割分担、共同コミット、振り返りのタイムラインを提供するエディター拡張。
   turbowarp-title-menu:
+    descriptionJa: 作品にタイトル画面とメニューを付けます。メニューの項目はブロックで決められます。
     dashboardGroup: extensions
   turbowarp-runtime-expression:
+    descriptionJa: 「点数が80以上」のような条件を調べ、条件を満たした瞬間や外れた瞬間にメッセージを送ります。
     dashboardGroup: extensions
   turbowarp-named-data:
+    descriptionJa: 拡張どうしが、名前の付いたデータを受け渡すための土台です。ほかの拡張と組み合わせて使います。
+    availability: setup
     dashboardGroup: extensions
   turbowarp-named-functions:
+    descriptionJa: 名前と入力を決めた「関数」をブロックで作り、呼び出して結果を受け取ります。AIから呼び出せるようにもできます。
     dashboardGroup: extensions
   turbowarp-jotai-adapter:
+    descriptionJa: Reactの状態管理ライブラリ「Jotai」に渡す設定データを、ブロックで作る実験的な拡張です。
     dashboardGroup: extensions
   turbowarp-react-islands:
+    descriptionJa: ブロックで作るWebページの一部に、Reactの部品を埋め込みます。HTTP Server拡張、HTML拡張と一緒に使います。
     dashboardGroup: extensions
   turbowarp-diagnostic-overlay:
+    descriptionJa: エラーの内容などの診断情報を、ステージの上に重ねて表示します。
     dashboardGroup: extensions
   turbowarp-parallel:
+    descriptionJa: 同じ計算をいくつもの方法で実行し、速さや画面の止まり方の違いを比べます。並列処理を学ぶための拡張です。
     dashboardGroup: extensions
-    descriptionJa: 計算の仕事をWeb Worker・Wasm・WebGPUに割り当て、待ち時間と実行の様子を観察します。
   turbowarp-scene-graph:
     dashboardGroup: infrastructure
   qrcode-structured-append:
@@ -875,3 +887,86 @@ overrides:
     testOnlyDependencies: ["@kubohiroya/turbowarp-plus-editor-test-runtime"]
   turbowarp-test:
     testOnlyDependencies: ["@kubohiroya/turbowarp-plus-editor-test-runtime"]
+  # What someone choosing blocks needs to know. The READMEs of these repositories
+  # open with their architecture; drop an entry here once its README.ja.md
+  # starts with a sentence that serves the list as well.
+  turbowarp-structured-data:
+    descriptionJa: JSONやYAMLのデータに名前を付けて読み込み、中の値を取り出したり書き換えたりします。
+    availability: setup
+  turbowarp-document-data:
+    descriptionJa: HTMLやMarkdownの文書を読み込み、中の文章を取り出したり書き換えたりします。
+    availability: setup
+  turbowarp-yaml-json:
+    descriptionJa: JSONやYAMLを読み込んだり、ブロックで組み立てて書き出したりします。
+  turbowarp-markdown:
+    descriptionJa: 見出しや箇条書き、リンクのあるMarkdownの文書を、ブロックで組み立てます。
+  turbowarp-html:
+    descriptionJa: WebページのHTMLを、ブロックで組み立てます。危険なタグや属性は受け付けません。
+  turbowarp-text-lines:
+    descriptionJa: 複数行の文章の行数を数えたり、1行だけ取り出したり、行ごとにリストへ入れたりします。
+  turbowarp-binary-data:
+    descriptionJa: 文字から作ったバイナリデータに名前を付けて保管し、大きさや種類を調べます。ほかの拡張との受け渡しに使います。
+    availability: setup
+  turbowarp-kvs:
+    descriptionJa: 文字や数に名前を付けてブラウザに保存し、あとで読み出します。
+  turbowarp-browser-storage:
+    descriptionJa: 変数やリストをブラウザに保存し、次に開いたときに続きから使えるようにします。保存先も選べます。
+  turbowarp-svg-text:
+    descriptionJa: 文字の色・大きさ・書体を決めて、スプライトを文字に変えます。
+  turbowarp-bubble:
+    descriptionJa: セリフや考えごとの吹き出しを、キャラクターの顔画像や入力待ちのマークと一緒に表示します。
+  turbowarp-asset-cache:
+    descriptionJa: 画像や音をブラウザに読み込んでおき、作品の中で表示・再生します。
+  turbowarp-extended-notification:
+    descriptionJa: 合図が届くか、キーが押されるまでスクリプトを待たせます。待つ時間の上限も決められます。
+  turbowarp-3d-scene-runtime:
+    descriptionJa: YAMLやJSONで書いた3Dの場面を、1つのブロックで組み立てます。A-Frame拡張やAR拡張と一緒に使います。
+  turbowarp-aframe:
+    descriptionJa: 立体、画像、文字、光、カメラをブロックで置いて、3Dの場面を作ります。クリックにも反応させられます。
+  turbowarp-ar:
+    descriptionJa: カメラの映像をステージの後ろに映し、決めた位置に3Dの物体を重ねます。マーカーなどの自動追跡はまだできません。
+  turbowarp-photogrammetry:
+    descriptionJa: 【準備中】複数の写真から立体の形を作る拡張です。まだ使えません。
+    availability: unimplemented
+  turbowarp-time-space-sync:
+    descriptionJa: 画面に映した模様をカメラで読み取り、カメラと画面の時刻のずれや、カメラの位置を調べます。
+    availability: setup
+  turbowarp-camera-source:
+    descriptionJa: 1台のカメラを、複数の拡張で同時に使えるようにします。用途ごとに別のカメラも使えます。
+  turbowarp-camera-calibration:
+    descriptionJa: 専用の模様の板を撮影して、カメラのレンズのゆがみなどを調べます。ARや3D計測の前準備に使います。
+  turbowarp-teachable-machine:
+    descriptionJa: Teachable Machineで作ったモデルで、ポーズ・画像・音を見分け、その結果で作品を動かします。
+  turbowarp-realtime-motion-capture:
+    descriptionJa: 複数のカメラで人の動きを読み取り、3Dのアバターを動かします。
+    availability: setup
+  turbowarp-visual-tracking:
+    descriptionJa: 【準備中】映像から、カメラの位置や向きを調べる拡張です。まだ使えません。
+    availability: unimplemented
+  turbowarp-async-input:
+    descriptionJa: キー、マウスやタッチ、ポーズの入力を、ほかの処理を止めずに受け取ります。
+  turbowarp-webrtc:
+    descriptionJa: 端末どうしを直接つなぎ、作品の間でメッセージを送り合います。接続情報はコピーかQRコードで交換します。
+  turbowarp-webrtc-qrcode-pairing:
+    descriptionJa: 端末どうしをつなぐための情報を、QRコードで交換します。WebRTC拡張と一緒に使います。
+    availability: setup
+  turbowarp-http-server:
+    descriptionJa: 作品をWebサーバーのように動かし、届いたアクセスにブロックで返事をします。パソコンで中継プログラムを動かす必要があります。
+  turbowarp-cloudflare-worker:
+    descriptionJa: ブロックで作ったWebサーバーの仕組みを、Cloudflare Workers用のプログラムに変換します。まだ初期段階です。
+  turbowarp-openai-realtime-api:
+    descriptionJa: OpenAIのAIと、声や文字で会話します。AIにブロックの関数を使わせることもできます。APIキーと中継プログラムが必要です。
+  turbowarp-voice-chat:
+    descriptionJa: AIと声で会話する作品を作れます。会話の自然さと料金のどちらを優先するか選べます。APIキーと中継プログラムが必要です。
+  turbowarp-sesame:
+    descriptionJa: スマートロック「Sesame」の鍵の状態や電池の残りを調べます。遠隔での開け閉めは、安全のため最初は無効です。
+  turbowarp-qr-display:
+    descriptionJa: 文字をQRコードにして、スプライトに表示します。
+  turbowarp-zxing:
+    descriptionJa: カメラに映ったQRコードを読み取ります。複数枚に分けた連結QRコードにも対応しています。
+  turbowarp-web-speech:
+    descriptionJa: 話した言葉を文字にしたり、文字を声で読み上げたりします。APIキーは不要です。
+  turbowarp-webusb-pasori:
+    descriptionJa: ソニーのPaSoRiで、ICカードの番号（IDm）を読み取ります。利用履歴などは読めません。
+  turbowarp-uuid:
+    descriptionJa: 重複しにくいID（UUID）を作ります。文字列がUUIDの形かどうかも調べられます。

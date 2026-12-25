@@ -1,6 +1,11 @@
 /** Shared catalog, API and dashboard data contracts. */
 /** Display roles are independent of dependency categories and publication state. */
 export type DashboardGroup = 'extensions' | 'infrastructure';
+/**
+ * Why a published extension is of no use just by loading it: `setup` registers no blocks until
+ * a startup flag is set, `unimplemented` has only the template's sample block.
+ */
+export type ExtensionAvailability = 'setup' | 'unimplemented';
 
 export interface SiteConfig {
   title?: string;
@@ -50,6 +55,7 @@ export interface RawCatalog {
     demoUrl?: string;
     application?: true;
     dashboardGroup?: DashboardGroup;
+    availability?: ExtensionAvailability;
     note?: string;
     label?: string;
     description?: string;
@@ -70,6 +76,7 @@ export interface CatalogEntry {
   repo: string;
   category: string;
   dashboardGroup?: DashboardGroup;
+  availability?: ExtensionAvailability;
   /** A deployed app, regardless of its display category. */
   application?: true;
   npm: string | null;
@@ -269,6 +276,7 @@ export interface DashboardPackage {
   label: string;
   category: string;
   dashboardGroup?: DashboardGroup;
+  availability?: ExtensionAvailability;
   /** A deployed app; legacy snapshots use the apps category instead. */
   application?: true;
   note: string | null;
