@@ -97,7 +97,7 @@ section > h2 { margin: 0; font-size: 24px; }
 .lower section { min-width: 0; scroll-margin-top: 16px; }
 .lower p { margin-top: 8px; }
 #extensions { flex: 3 1 420px; }
-#develop { flex: 2 1 300px; }
+#apps, #develop { flex: 2 1 260px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 12px; padding: 0; list-style: none; font-size: 15px; }
 .chips a { display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 6px; background: var(--chip); color: var(--text); text-decoration: none; }
 .chips a:hover { text-decoration: underline; }
@@ -117,7 +117,7 @@ footer p:first-child { flex: 1 1 420px; max-width: 44em; }
   .hero-shot { flex-basis: 100%; }
   .doors, .goals { padding-top: 44px; }
   .lower { gap: 44px; padding-block: 44px; }
-  #extensions, #develop { flex-basis: 100%; }
+  #apps, #extensions, #develop { flex-basis: 100%; }
 }
 </style>
 </head>
@@ -140,8 +140,9 @@ followDashboardBookmark();
 <a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html"><span lang="ja">つくる</span><span lang="en">Create</span></a>
 <a href="courses.html"><span lang="ja">まなぶ</span><span lang="en">Learn</span></a>
 <a href="https://kubohiroya.github.io/turbowarp-kamishibai-app/"><span lang="ja">紙芝居</span><span lang="en">Kamishibai</span></a>
+<a href="apps.html"><span lang="ja">アプリ</span><span lang="en">Apps</span></a>
 <a href="extensions.html"><span lang="ja">拡張</span><span lang="en">Extensions</span></a>
-<a href="dashboard.html"><span lang="ja">開発</span><span lang="en">Develop</span></a>
+<a href="develop.html"><span lang="ja">開発</span><span lang="en">Develop</span></a>
 </nav>
 <button type="button" data-language="en" lang="en">English</button>
 <button type="button" data-language="ja" lang="ja">日本語</button>
@@ -212,6 +213,15 @@ followDashboardBookmark();
 </section>
 
 <div class="wrap lower">
+<section id="apps">
+<h2><span lang="ja">アプリ</span><span lang="en">Apps</span></h2>
+<p><span lang="ja">開いてすぐ使えるアプリとツールです。</span><span lang="en">Apps and tools you can open right away.</span></p>
+<ul class="links">
+<li><a href="apps.html"><span lang="ja">アプリをすべて見る</span><span lang="en">See all apps</span></a></li>
+<li><a href="apps.html#category-measurement-apps"><span lang="ja">計測・空間・動作認識アプリ</span><span lang="en">Measurement &amp; spatial apps</span></a></li>
+<li><a href="apps.html#category-auxiliary-tools"><span lang="ja">素材やモデルを準備するツール</span><span lang="en">Tools for preparing assets</span></a></li>
+</ul>
+</section>
 <section id="extensions">
 <h2><span lang="ja">拡張</span><span lang="en">Extensions</span></h2>
 <p><span lang="ja">作品に読み込んで使うブロックです。用途から選べます。</span><span lang="en">Blocks you load into a project. Choose by purpose.</span></p>
@@ -227,9 +237,10 @@ followDashboardBookmark();
 </section>
 <section id="develop">
 <h2><span lang="ja">開発</span><span lang="en">Develop</span></h2>
-<p><span lang="ja">パッケージの公開状況や、開発用の道具です。</span><span lang="en">Package status and tools for developers.</span></p>
+<p><span lang="ja">拡張やアプリを作るための道具と部品です。</span><span lang="en">Tools and parts for building extensions and apps.</span></p>
 <ul class="links">
-<li><a href="dashboard.html"><span lang="ja">パッケージのダッシュボード</span><span lang="en">Package dashboard</span></a></li>
+<li><a href="develop.html"><span lang="ja">開発用のツールとライブラリ</span><span lang="en">Development tools and libraries</span></a></li>
+<li><a href="dashboard.html"><span lang="ja">全パッケージのダッシュボード</span><span lang="en">Dashboard of every package</span></a></li>
 <li><a href="https://kubohiroya.github.io/turbowarp-extension-template/"><span lang="ja">拡張のテンプレート</span><span lang="en">Extension template</span></a></li>
 <li><a href="https://github.com/kubohiroya/turbowarp-plus-packages">GitHub</a></li>
 </ul>

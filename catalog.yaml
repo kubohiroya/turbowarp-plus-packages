@@ -531,11 +531,11 @@ categories:
 # `application: true` identifies deployed apps independently of their category
 # for favicon collection and bundled-extension sandbox requirements.
 # `dashboardGroup: extensions | infrastructure` changes only the list and TOC
-# group. It does not change dependency categories or Editor catalog membership.
+# group, and with it the page (extensions.html or develop.html). It does not change dependency categories or Editor catalog membership.
 # `availability: setup | unimplemented` marks an extension that is of no use just
 # by loading it: `setup` registers no blocks until a startup flag is set, and
 # `unimplemented` has only the template's sample block, so extensions.html
-# leaves it out. Remove the key when that changes.
+# leaves it out and develop.html lists it. Remove the key when that changes.
 # `startupLink: { with: [<repo>, ...], note: { en, ja } }` goes with `setup` and
 # adds a link that opens the Plus Editor with the published `*.startup-flags.js`
 # build, after the extensions named in `with`. Add it only when the blocks it
@@ -738,6 +738,8 @@ overrides:
     description: Run the same calculation in several ways and compare the speed and how much the screen freezes. Made for learning about parallel processing.
     descriptionJa: 同じ計算をいくつもの方法で実行し、速さや画面の止まり方の違いを比べます。並列処理を学ぶための拡張です。
     dashboardGroup: extensions
+  turbowarp-kamishibai-site-navigation:
+    dashboardGroup: infrastructure
   turbowarp-scene-graph:
     dashboardGroup: infrastructure
   qrcode-structured-append:

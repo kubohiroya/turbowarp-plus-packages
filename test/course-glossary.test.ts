@@ -106,7 +106,7 @@ test('both glossary pages carry the family header and its tabs',()=>{
   for(const [html,here] of [[render(entries),'page'],[renderMap(),'true']] as [string,string][]){
     assert.equal(html.split('<turbowarp-plus-header ').length,2);
     assert.ok(html.includes('section="learn"'));
-    for(const tab of ['dashboard.html','extensions.html','kamishibai-works.html','courses.html','curriculum/index.html'])assert.ok(html.includes('<a href="'+tab+'">'),tab);
+    for(const tab of ['apps.html','develop.html','dashboard.html','extensions.html','kamishibai-works.html','courses.html','curriculum/index.html'])assert.ok(html.includes('<a href="'+tab+'">'),tab);
     assert.ok(html.includes('<a href="glossary.html" aria-current="'+here+'">'));
     assert.doesNotMatch(html,/@HERE@|<!--family-->/);
   }

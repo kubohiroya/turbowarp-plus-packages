@@ -4,6 +4,8 @@ release-config.json
 data/
 site/dashboard.html
 site/extensions.html
+site/apps.html
+site/develop.html
 site/kamishibai-works.html
 site/courses.html
 site/extensions-v1.json

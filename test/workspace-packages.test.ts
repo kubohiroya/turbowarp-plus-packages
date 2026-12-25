@@ -127,7 +127,7 @@ test('lists a work repository once with both DSL editions and the same thumbnail
     assert.match(works[1], /class="work-release-link" href="https:\/\/example.org\/releases\/v0.1.0"/);
     assert.doesNotMatch(works[1], /Repository releases|配布元のリリース一覧/);
     const dashboard = await readFile(join(root, 'site/dashboard.html'), 'utf8');
-    assert.match(dashboard, /href="kamishibai-works.html" data-anchors="category-kamishibai-works package-samples work-samples-urashima-4/);
+    assert.match(dashboard, /href="kamishibai-works.html" data-anchors="work-samples-urashima-4/);
     assert.doesNotMatch(dashboard, /href="courses.html"|<tr data-work=/);
     assert.match(dashboard, /class="stat"><b>2<\/b>/);
     const data = JSON.parse(await readFile(join(root, 'data/dashboard.json'), 'utf8'));
