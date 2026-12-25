@@ -1,6 +1,6 @@
 #!/usr/bin/env -S npx tsx
 /**
- * Renders the package dashboard and both work lists from data/dashboard.json.
+ * Renders the package dashboard and the pages split by purpose from data/dashboard.json.
  *
  * The page is plain HTML with one inline stylesheet and one small inline
  * script: no framework, no build step, nothing to go stale. Everything that
@@ -141,13 +141,14 @@ a:hover { text-decoration: underline; }
 .wrap { max-width: 1720px; margin: 0 auto; padding: 0 24px 80px; }
 .catalog-layout { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 32px; align-items: start; }
 .work-page { max-width: 1160px; }
-.page-nav { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.page-nav { display: flex; flex-wrap: wrap; gap: 2px; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
 .page-nav a {
-  display: inline-flex; align-items: center; gap: 8px; border-radius: 8px; padding: 9px 14px;
+  display: inline-flex; align-items: center; gap: 6px; border-radius: 8px; padding: 9px 8px; font-size: 14px;
   color: var(--text); font-weight: 600;
 }
 .page-nav a:hover, .page-nav a[aria-current="page"] { background: var(--idle-bg); color: var(--accent); }
 .page-nav a[aria-current="page"] { box-shadow: inset 0 -3px var(--accent); }
+.page-nav-all { display: inline-flex; margin-inline-start: auto; padding-inline-start: 6px; border-inline-start: 1px solid var(--border); }
 .page-nav small { font-size: 12px; font-variant-numeric: tabular-nums; color: var(--muted); }
 .main-content { min-width: 0; }
 .category-toc {
@@ -169,7 +170,7 @@ a:hover { text-decoration: underline; }
 .category-toc a[aria-current="location"] { background: var(--idle-bg); color: var(--accent); font-weight: 600; }
 .package-group { margin: 32px 0 40px; }
 .package-group > header { margin-bottom: 20px; padding: 18px 20px; border-left: 4px solid var(--accent); background: var(--idle-bg); border-radius: 0 10px 10px 0; }
-.package-group > header h3 { margin: 0 0 4px; font-size: 23px; }
+.package-group > header :is(h2, h3) { margin: 0 0 4px; font-size: 23px; }
 .package-group > header p { margin: 0; color: var(--muted); font-size: 13px; }
 .nowrap { white-space: nowrap; }
 #package-list section[data-category] { scroll-margin-top: calc(var(--toolbar-height, 160px) + 16px); }
@@ -215,6 +216,7 @@ section > h2 { margin: 0 0 2px; font-size: 19px; }
 section > p.lead { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
 
 .panel {
+  position: relative; /* keeps screen-reader text in wide tables from widening the page */
   background: var(--panel); border: 1px solid var(--border);
   border-radius: 14px; box-shadow: var(--shadow); overflow-x: auto;
 }
@@ -642,10 +644,11 @@ a:focus-visible, button:focus-visible, select:focus-visible, summary:focus-visib
   .page-nav { gap: 4px; font-size: 13px; }
   .page-nav a { padding: 8px; gap: 4px; }
   .page-nav .category-icon { display: none; }
+  .page-nav-all { margin-inline-start: 0; }
   .toolbar { position: static; }
   #package-list section[data-category], #package-list tr[id], #package-list .work-editions li[id], #package-list .practice-file[id] { scroll-margin-top: 16px; }
   .package-group > header { padding: 14px; }
-  .package-group > header h3 { font-size: 21px; }
+  .package-group > header :is(h2, h3) { font-size: 21px; }
   .dialog-body { padding: 12px; }
   .dialog-toolbar { padding: 10px 12px; }
   .toolbar input[type=search] { min-width: 0; width: 100%; }
@@ -1844,6 +1847,34 @@ function extensionRow(pkg: DashboardPackage, thumb: Thumbnail | undefined, edito
 </tr>`;
 }
 
+/** An app or a development package without its status, which stays on the dashboard. */
+function purposeRow(pkg: DashboardPackage, thumb: Thumbnail | undefined, development: boolean) {
+  const {en = '', ja = ''} = pkg.descriptions ?? {};
+  const search = [pkg.repo, pkg.label, pkg.npm?.name, en, ja, pkg.category].filter(Boolean).join(' ').toLowerCase();
+  const pagesUrl = pkg.pages?.enabled && pkg.pages.live !== false
+    ? publicHttps(pkg.pages.url ?? pkg.github?.homepageUrl) : undefined;
+  const source = publicHttps(pkg.github?.url);
+  const href = pagesUrl ?? source;
+  const name = esc(pkg.label);
+  const of = `<span class="sr-only">${t(`: ${name}`, `：${name}`)}</span>`;
+  const npm = pkg.npm?.published
+    ? `<a href="https://www.npmjs.com/package/${esc(pkg.npm.name)}">${esc(pkg.npm.latest ?? pkg.npm.name)}${of}</a>`
+    : `<span class="muted">${pkg.npm && !pkg.npm.notAPackage ? t('unpublished', '未公開') : '—'}</span>`;
+  const links = [
+    pagesUrl ? `<a href="${esc(pagesUrl)}">${development ? t('Site', 'サイト') : t('Open', '開く')}${of}</a>` : '',
+    source ? `<a href="${esc(source)}">${t('Source', 'ソース')}${of}</a>` : '',
+    `<a href="dashboard.html#package-${esc(pkg.repo)}">${t('Development info', '開発情報')}${of}</a>`,
+  ].filter(Boolean).map(link => `<li>${link}</li>`).join('');
+  return `<tr data-search="${esc(search)}" data-repo="${esc(pkg.repo)}" data-flags="" id="package-${esc(pkg.repo)}" tabindex="-1">
+  <td class="work-name">${pagesUrl && !development ? pageThumbnail(pagesUrl, thumb, `${pkg.label} home page`) : ''}
+    <div class="extension-name">${packageIcon(pkg)}${href ? `<a href="${esc(href)}">${name}</a>` : name}</div>
+    ${en || ja ? `<div class="work-description">${ja && ja !== en ? t(esc(en), esc(ja)) : esc(en || ja)}</div>` : ''}
+  </td>
+  ${development ? `<td>${npm}</td>` : ''}
+  <td><ul class="extension-links">${links}</ul></td>
+</tr>`;
+}
+
 const HEADERS = [
   ['Package', 'パッケージ'],
   ['Demo', 'Demo'],
@@ -2298,10 +2329,6 @@ function relationshipDiagram(report: DashboardReport, categoryId: string, freshn
 
 async function main() {
   const report = JSON.parse(await readFile(DATA, 'utf8')) as DashboardReport;
-  // Curriculum has its own dedicated page. Retain it in the collected catalog
-  // for maintenance, but do not present it as a development/runtime package.
-  report.packages = report.packages.filter(pkg=>pkg.category!=='education');
-  report.categories = report.categories.filter(category=>category.id!=='education');
   const catalogSource = await readFile(join(ROOT, 'catalog.yaml'), 'utf8').catch(() => null);
   const catalogHash = catalogSource === null ? null : createHash('sha256').update(catalogSource).digest('hex');
   const catalogMatches = Boolean(catalogHash && report.catalog?.sha256 === catalogHash);
@@ -2397,18 +2424,28 @@ async function main() {
     },
   ].filter(page => page.packages.length);
   const overview = categoryOverview(visibleCategories, categoryNetwork(report.packages));
+  // Every package gets exactly one group, and every group one page besides the
+  // dashboard, which lists them all. An unknown category falls to development.
   const defaultGroup = (category: string) => {
-    if (['kamishibai', 'measurement-apps', 'communication-apps', 'project-library', 'in-development', 'apps', 'docs'].includes(category)) return 'use';
-    if (['foundation', 'editor-extensions', 'editor-testing'].includes(category)) return 'editor';
+    if (['foundation', 'kamishibai', 'measurement-apps', 'communication-apps', 'auxiliary-tools', 'project-library', 'in-development', 'apps', 'docs'].includes(category)) return 'use';
+    if (['courses', 'education'].includes(category)) return 'learn';
+    if (['editor-extensions', 'editor-testing'].includes(category)) return 'editor';
     if (['toolchain', 'toolchain-components'].includes(category)) return 'toolchain';
     if (category === 'forks') return 'forks';
     if (['data', 'media', 'spatial', 'camera', 'sensing', 'network', 'wraps'].includes(category)) return 'extensions';
     return 'infrastructure';
   };
-  const packageGroup = (pkg: DashboardPackage) => pkg.dashboardGroup ?? defaultGroup(pkg.category);
+  const packageGroup = (pkg: DashboardPackage) => pkg.dashboardGroup
+    ?? (isKamishibaiWork(pkg) ? 'works' : defaultGroup(pkg.category));
   // A dependency domain can contain both extensions and libraries. Keep that
   // domain for graphs, with distinct anchors for its separate list sections.
   const sectionLabels: Record<string, [string, string, string, string]> = {
+    'use:kamishibai': ['Kamishibai', '紙芝居',
+      'The Kamishibai app, its guides and the story collection.', '紙芝居アプリ本体と、使い方のガイド・作品集。'],
+    'works:kamishibai': ['Kamishibai Works', '紙芝居作品',
+      'Picture stories to perform, read and remix.', '演じたり、読んだり、作り変えたりできる紙芝居の作品。'],
+    'infrastructure:kamishibai': ['Kamishibai Site Support', '紙芝居サイトの共通部品',
+      'Navigation shared by the Kamishibai app, guide and sample sites.', '紙芝居のアプリ・ガイド・作品集のサイトで共用するナビゲーション。'],
     'extensions:contracts': ['Shared Features & UI', '共通機能・UI',
       'Loadable extensions for shared data, expressions, framework integration and diagnostics.', '共通データ・式・フレームワーク連携・診断を作品で使うための機能拡張。'],
     'extensions:shell': ['App Controls', 'アプリ操作',
@@ -2424,45 +2461,53 @@ async function main() {
   };
   const groups = [
     {
-      id: 'use', title: t('Apps & Documentation', 'アプリ・ドキュメント'),
-      description: t('Apps, documentation and the work library.', 'アプリ、ドキュメント、作品ライブラリ。'),
+      id: 'use', title: t('Apps', 'アプリ'),
+      description: t('The editor, apps and browser tools you can open and use, with their guides and samples.', '開いてすぐ使えるエディター・アプリ・ブラウザ上のツールと、そのガイド・サンプル。'),
     },
     {
-      id: 'editor', title: t('Editor', 'エディター'),
-      description: t('Editor distributions, editor-only libraries and test support.', 'エディター本体と専用ライブラリ、テスト基盤。'),
+      id: 'works', title: t('Kamishibai Works', '紙芝居作品'),
+      description: t('Stories made with the Kamishibai app.', '紙芝居アプリで作った作品。'),
     },
     {
-      id: 'toolchain', title: t('Toolchain', 'ツールチェーン'),
-      description: t('Standalone development commands and reusable build and preview tools.', '単独で使う開発コマンドと、他のプロジェクトに組み込むビルド・プレビュー用ツール。'),
+      id: 'learn', title: t('Courses & Curriculum', '講座・教育課程'),
+      description: t('Pura and Moko courses, learning paths and curriculum alignment.', 'プラとモコの講座と、学習経路・教育課程との対応。'),
     },
     {
       id: 'extensions', title: t('TurboWarp-Plus Extensions', 'TurboWarp-Plus<wbr><span class="nowrap">機能拡張</span>'),
       description: t('Extensions loaded into projects, organized by what they do.', '作品に読み込んで使う機能拡張を、用途別に探せます。'),
     },
     {
+      id: 'editor', title: t('Editor Components', 'エディターの構成部品'),
+      description: t('Libraries used only by the editor, and its test support.', 'エディター専用のライブラリと、テスト基盤。'),
+    },
+    {
+      id: 'toolchain', title: t('Toolchain', 'ツールチェーン'),
+      description: t('Standalone development commands and reusable build and preview tools.', '単独で使う開発コマンドと、他のプロジェクトに組み込むビルド・プレビュー用ツール。'),
+    },
+    {
       id: 'infrastructure', title: t('Development & Runtime Support', '開発・実行基盤'),
-      description: t('Extension development APIs and templates, app runtime support, helper libraries and auxiliary tools.', '拡張開発用のAPI・テンプレート、アプリの実行基盤、補助ライブラリ・補助ツール。'),
+      description: t('Extension development APIs and templates, app runtime support and helper libraries.', '拡張開発用のAPI・テンプレート、アプリの実行基盤、補助ライブラリ。'),
     },
     {
       id: 'forks', title: t('Upstream Forks', '上流フォーク'),
       description: t('Upstream source forks used in the TurboWarp Plus family.', 'TurboWarp Plusで利用する上流プロジェクトのフォーク。'),
     },
   ].map((group) => ({...group, categories: visibleCategories.flatMap((category) => {
-    if (category.id === 'courses') return [];
-    const packages = byCategory.get(category.id)!.filter((pkg) => packageGroup(pkg) === group.id && !isKamishibaiWork(pkg));
+    const packages = byCategory.get(category.id)!.filter((pkg) => packageGroup(pkg) === group.id);
     if (!packages.length) return [];
     const labels = sectionLabels[`${group.id}:${category.id}`];
     return [{
       ...category,
       ...(labels ? {title: labels[0], titleJa: labels[1], description: labels[2], descriptionJa: labels[3]} : {}),
-      id: defaultGroup(category.id) === group.id ? category.id : `${group.id}-${category.id}`,
+      id: group.id === 'works' ? `${category.id}-works`
+        : defaultGroup(category.id) === group.id ? category.id : `${group.id}-${category.id}`,
       sourceCategory: category,
       packages,
     }];
   })})).filter((group) => group.categories.length);
 
   const extensionGroup = groups.find((group) => group.id === 'extensions');
-  // An extension with no working blocks yet is listed on the dashboard only.
+  // An extension with no working blocks yet is listed under development instead.
   const extensions = extensionGroup && {...extensionGroup, categories: extensionGroup.categories
     .map((category) => ({...category, packages: category.packages.filter((pkg) => pkg.availability !== 'unimplemented')}))
     .filter((category) => category.packages.length)};
@@ -2473,6 +2518,39 @@ async function main() {
     descriptionJa: '作品に読み込んで使うブロックです。用途から選び、デモで試し、必要な権限を確認できます。',
     packages: extensions.categories.flatMap((category) => category.packages),
   };
+
+  const appGroups = groups.filter((group) => group.id === 'use');
+  const upcoming = extensionGroup?.categories.flatMap((category) => category.packages)
+    .filter((pkg) => pkg.availability === 'unimplemented') ?? [];
+  const upcomingLabels = {
+    title: 'Extensions in Preparation', titleJa: '準備中の拡張',
+    description: 'Extensions with no working blocks yet.', descriptionJa: 'まだ使えるブロックがない機能拡張。',
+  };
+  // What people build with comes before the parts the family itself is made of.
+  const developOrder = ['toolchain', 'infrastructure', 'editor', 'upcoming', 'forks'];
+  const developGroups = groups.flatMap((group) => {
+    if (['editor', 'toolchain', 'infrastructure', 'forks'].includes(group.id)) return [group];
+    if (group.id !== 'extensions' || !upcoming.length) return [];
+    return [{...group, id: 'upcoming', title: t(upcomingLabels.title, upcomingLabels.titleJa),
+      description: t(upcomingLabels.description, upcomingLabels.descriptionJa),
+      categories: [{...upcomingLabels, id: 'upcoming-extensions', packages: upcoming,
+        sourceCategory: {id: 'in-development', title: upcomingLabels.title}}]}];
+  }).sort((a, b) => developOrder.indexOf(a.id) - developOrder.indexOf(b.id));
+  const groupPackages = (listed: typeof groups) => listed.flatMap((group) => group.categories.flatMap((category) => category.packages));
+  const purposePages = [
+    {
+      id: 'apps', icon: 'measurement-apps', title: 'Apps', titleJa: 'アプリ', groups: appGroups,
+      description: 'Open the editor, apps and browser tools, or read their guides.',
+      descriptionJa: 'エディター・アプリ・ブラウザ上のツールを開いたり、ガイドを読んだりできます。',
+      packages: groupPackages(appGroups),
+    },
+    {
+      id: 'develop', icon: 'toolchain', title: 'Development', titleJa: '開発', groups: developGroups,
+      description: 'Tools, templates and libraries for building extensions and apps, and the parts the family is made of.',
+      descriptionJa: '拡張やアプリを作るためのツール・テンプレート・ライブラリと、ファミリーを構成する部品です。',
+      packages: groupPackages(developGroups),
+    },
+  ].filter((page) => page.packages.length);
 
   const tableOfContents = (listed: typeof groups) => `<nav class="category-toc" aria-labelledby="toc-heading">
   <h2 id="toc-heading">${t('Contents', '目次')}</h2>
@@ -2541,27 +2619,34 @@ ${packages.map((pkg) => row(pkg, thumbs.get(pkg.repo), editorUrl)).join('\n')}
   const repoUrl = esc(site.repoUrl ?? '#');
 
   const navigation = (current: string) => {
-    const link = (id: string, icon: string, label: string, packages?: DashboardPackage[]) => {
-      const anchors = packages && current === 'dashboard' ? [`category-${id}`, ...packages.flatMap(pkg => [
-        `package-${pkg.repo}`, ...(pkg.workspacePackages ?? []).map(edition => `work-${edition.name}`),
-      ])] : null;
-      // The family header on every site links here through this anchor.
-      if (id === 'extensions' && current === 'dashboard') anchors?.splice(0, anchors.length, 'group-heading-extensions');
+    const link = (id: string, icon: string, label: string, packages?: DashboardPackage[], anchors: string[] = []) => {
       const active = id === current ? ' aria-current="page"' : '';
-      const targets = anchors ? ` data-anchors="${esc(anchors.join(' '))}"` : id==='curriculum/index' && current==='dashboard' ? ' data-anchors="category-education package-turbowarp-plus-curriculum"' : '';
+      const targets = current === 'dashboard' && anchors.length ? ` data-anchors="${esc(anchors.join(' '))}"` : '';
       const count = packages ? `<small>${packages.filter(pkg => !pkg.practiceFor).length}</small>` : '';
       return `<a href="${id}.html"${active}${targets}>${categoryIcon(icon)}${label}${count}</a>`;
     };
-    return `<nav class="page-nav" aria-label="Dashboard / ダッシュボード">
-  ${link('dashboard', 'package', t('Dashboard', 'ダッシュボード'))}
-  ${extensionsPage ? link('extensions', extensionsPage.icon, t(extensionsPage.title, extensionsPage.titleJa), extensionsPage.packages) : ''}
-  ${workPages.map(page => link(page.id, page.icon, t(esc(page.title), esc(page.titleJa)), page.packages)).join('\n')}
+    const purpose = (id: string) => {
+      const page = purposePages.find((entry) => entry.id === id);
+      return page ? link(id, page.icon, t(page.title, page.titleJa), page.packages) : '';
+    };
+    // The dashboard has every package and category, so only anchors it lacks move:
+    // DSL editions of a work, and the family header's former link to the extensions.
+    const editions = (packages: DashboardPackage[]) =>
+      packages.flatMap(pkg => (pkg.workspacePackages ?? []).map(edition => `work-${edition.name}`));
+    return `<nav class="page-nav" aria-label="TurboWarp Plus">
+  ${purpose('apps')}
+  ${extensionsPage ? link('extensions', extensionsPage.icon, t(extensionsPage.title, extensionsPage.titleJa), extensionsPage.packages, ['group-heading-extensions']) : ''}
+  ${workPages.map(page => link(page.id, page.icon, t(esc(page.title), esc(page.titleJa)), page.packages, editions(page.packages))).join('\n')}
   ${courses ? link('curriculum/index', 'courses', t('Unit-level paths & curriculum (JA)', '単元別学習経路・教育課程')) : ''}
   ${courses ? link('glossary', 'courses', t('Course glossary (JA)', '統合用語索引')) : ''}
+  ${purpose('develop')}
+  <span class="page-nav-all">${link('dashboard', 'package', t('Dashboard', 'ダッシュボード'))}</span>
 </nav>`;
   };
   const pageHtml = (content: string, page?: typeof workPages[number]) => {
     const siteTitle = esc(site.title ?? 'Packages');
+    // The published header has no menu item for apps yet; without this it would mark another one.
+    const headerSection = page?.id === 'apps' ? 'none' : page && ['extensions', 'develop'].includes(page.id) ? page.id : '';
     const heading = page ?? { title: 'Package Dashboard', titleJa: 'パッケージのダッシュボード' };
     const title = `${esc(heading.title)} · ${siteTitle}`;
     const description = esc(page?.description ?? site.tagline ?? '');
@@ -2586,7 +2671,7 @@ ${packages.map((pkg) => row(pkg, thumbs.get(pkg.repo), editorUrl)).join('\n')}
      It is placed here rather than left to the script so that it does not
      become sticky: on this page the filter toolbar is what should stay in
      view. npm="none" because this repository is the index, not a package. -->
-<turbowarp-plus-header repo="turbowarp-plus-packages" npm="none" lang-switch="buttons"${page?.id === 'extensions' ? ' section="extensions"' : ''}></turbowarp-plus-header>
+<turbowarp-plus-header repo="turbowarp-plus-packages" npm="none" lang-switch="buttons"${headerSection ? ` section="${headerSection}"` : ''}></turbowarp-plus-header>
 <div class="wrap${page ? ' work-page' : ''}">
 <header class="hero">
   <img class="mark" src="assets/icon.svg" alt="">
@@ -2635,7 +2720,7 @@ ${tableOfContents(groups)}
 ${freshness}
 ${cycleWarning}
 <details class="graph-help"><summary>${t('Data sources', 'データの取得元')}</summary>${provenance}</details>
-${workPages.length ? `<p class="lead">${t('Counts include all works. Filters apply to this page.', '集計には作品も含みます。絞り込みはこのページが対象です。')}</p>` : ''}
+<p class="lead">${t('Every package in the family, with its development status. To find something by purpose, use the pages above.', 'ファミリーの全パッケージと開発状況をまとめた一覧です。用途から探すときは、上の各ページを使ってください。')}</p>
 <div class="stats">
 ${stats}
 </div>
@@ -2680,6 +2765,30 @@ ${category.packages.map((pkg) => extensionRow(pkg, thumbs.get(pkg.repo), editorU
 </div>
 </main>`, extensionsPage));
   }
+  for (const page of purposePages) {
+    // One group needs no heading of its own: the page title already says it.
+    const grouped = page.groups.length > 1;
+    const heading = grouped ? 'h3' : 'h2';
+    await writeFile(join(SITE, `${page.id}.html`), pageHtml(`<main class="catalog-layout">
+${tableOfContents(page.groups)}
+<div id="package-list" class="main-content">
+${toolbar('')}
+${page.groups.map((group) => `<div class="package-group" data-package-group="${group.id}">
+${grouped ? `<header><h2 id="group-heading-${group.id}">${group.title}</h2><p>${group.description}</p></header>` : ''}
+${group.categories.map((category) => `<section data-category="${esc(category.id)}" id="category-${esc(category.id)}" aria-labelledby="category-heading-${esc(category.id)}" tabindex="-1">
+  <${heading} id="category-heading-${esc(category.id)}">${categoryIcon(category.sourceCategory.id)} ${t(esc(category.title), esc(category.titleJa ?? category.title))}</${heading}>
+  ${category.description ? `<p class="lead">${t(esc(category.description), esc(category.descriptionJa ?? category.description))}</p>` : ''}
+  <div class="panel"><table class="work-table purpose-list">
+    <thead><tr><th class="work-name">${t('Name', '名前')}</th>${page.id === 'develop' ? '<th>npm</th>' : ''}<th>${t('Links', 'リンク')}</th></tr></thead>
+    <tbody>
+${category.packages.map((pkg) => purposeRow(pkg, thumbs.get(pkg.repo), page.id === 'develop')).join('\n')}
+    </tbody>
+  </table></div>
+</section>`).join('\n')}
+</div>`).join('\n')}
+</div>
+</main>`, page));
+  }
   for (const page of workPages) {
     // Source is the curriculum snapshot built by the Pages workflow. Standalone local
     // render/test fixtures may omit it; publication explicitly requires the export.
@@ -2696,7 +2805,7 @@ ${directory ? directory.graph : ''}
 </main>`;
     await writeFile(join(SITE, `${page.id}.html`), pageHtml(list, page));
   }
-  console.log(`wrote ${SITE} (${1 + (extensionsPage ? 1 : 0) + workPages.length} pages, ${report.packages.length} packages, en/ja)`);
+  console.log(`wrote ${SITE} (${1 + (extensionsPage ? 1 : 0) + purposePages.length + workPages.length} pages, ${report.packages.length} packages, en/ja)`);
 }
 
 await main();

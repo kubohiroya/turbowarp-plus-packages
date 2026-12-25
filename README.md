@@ -41,23 +41,30 @@ documentation and required permissions. Development status stays on the dashboar
 extensions; `#category-…` and `#package-…` work on both pages. Only `dashboard.html#group-heading-extensions`
 moves to `extensions.html`.
 
-Use the top navigation to switch between the dashboard (`dashboard.html`), Extensions (`extensions.html`), Kamishibai Works (`kamishibai-works.html`)
-and Courses (`courses.html`). Search and filters apply to the current list. Dashboard totals
-and dependency diagrams include both collections. Graph links and bookmarks to works in the old
-combined list open the corresponding page.
+`apps.html` (Apps) opens the editor, apps and browser tools. `develop.html` (Development) lists editor components,
+the toolchain, development and runtime support, upstream forks, and extensions with no working blocks yet.
+Every package is on exactly one page by purpose: Apps, Extensions, Kamishibai Works, Courses or Development, with
+the curriculum at `curriculum/`. Each table of contents has only the sections of its own page. The dashboard is
+separate from these and lists the whole family with its development status.
+
+Use the top navigation to switch between Apps (`apps.html`), Extensions (`extensions.html`), Kamishibai Works (`kamishibai-works.html`),
+Courses (`courses.html`), Development (`develop.html`) and the dashboard (`dashboard.html`). Search and filters apply to the current list.
+Dashboard totals, lists and dependency diagrams include works, courses and the curriculum. Only bookmarks to a DSL edition of a work
+(`#work-…`) move from the dashboard to Kamishibai Works.
 
 Courses provides a directed graph of unit-scoped learning recommendations. [turbowarp-plus-curriculum](https://github.com/kubohiroya/turbowarp-plus-curriculum) is the reviewed source of stages, suggested prior skills, practice conditions and explicit unit-to-unit recommendations (`overview/unit-learning.json` and `overview/course-paths.json`). The course repositories own the lessons, practice and assessment themselves. The dashboard consumes the pinned schema-3 `site/curriculum/v1/course-paths.json`, validates it against the course catalogue and displays live course/unit links. It does not independently assign difficulty or prerequisites. Solid arrows recommend selected units, dashed optional paths can be enabled, and independent activities have no compulsory predecessors. Filters combine unit stage, prior skill and practice condition on the **same unit**; starting and highest stage are separate course filters and sort keys. Unit-level teaching paths, curriculum alignment and assessment remain in curriculum; the course map is not a prerequisite, mastery or coverage claim. Register both inventories when a course is published; review the pinned unit metadata when the source revision changes.
 
-The **Package list** and its table of contents separate
-**Apps & Documentation** (Kamishibai, Measurement & Spatial Apps, Communication & Pairing Apps, and Project Library),
-**Editor** (Editor, Editor Extensions and Editor Test Support),
-**Toolchain** (Standalone Tools and Build Plugins & Tool Libraries), **TurboWarp-Plus Extensions**,
+The dashboard's **Package list** and its table of contents separate
+**Apps** (Editor, Kamishibai, Auxiliary Tools, Measurement & Spatial Apps, Communication & Pairing Apps, and Project Library),
+**Kamishibai Works**, **Courses & Curriculum**, **TurboWarp-Plus Extensions**,
+**Editor Components** (Editor Extensions and Editor Test Support),
+**Toolchain** (Standalone Tools and Build Plugins & Tool Libraries),
 **Development & Runtime Support**, and **Upstream Forks**. On wide screens, the table
 of contents stays on the left while scrolling; category links jump to their
 headings. On narrow screens it appears above the list. Categories with no
 search or status-filter matches are also hidden from the table of contents.
-Kamishibai brings together the app, guides, work library and dedicated site navigation.
-Purpose-specific apps and the project library are separate; shared documentation-site UI belongs to Development & Runtime Support.
+Kamishibai holds the app, its guides and the story collection site; individual stories are under Kamishibai Works, and navigation shared by its sites
+belongs to Development & Runtime Support with the other shared site UI.
 Editor contains only the web and desktop distributions; editor-only libraries appear under Editor Extensions.
 Standalone Tools contains the SB3 command-line tool and project starter. Build Plugins & Tool Libraries
 contains the Vite plugin, SB3 source builder and local preview library.
@@ -65,7 +72,7 @@ TurboWarp-Plus Extensions contains only extensions loaded into projects, organiz
 Shared data, expressions and UI integration appear under Shared Features & UI; title and menu
 controls appear under App Controls. Development & Runtime Support separates Extension Development
 Support (templates, manifest contracts, data editing APIs and document source contracts), App Runtime
-Support (shells, loaders and runtime adapters), Support Libraries (scene graphs and linked QR codes), Auxiliary Tools, and Shared Site Infrastructure.
+Support (shells, loaders and runtime adapters), Support Libraries (scene graphs and linked QR codes), and Shared Site Infrastructure.
 Upstream Forks contains the GUI, VM, renderer, audio, font and rubygana source forks.
 The list includes summary cards, search,
 status filters and the toggle for dependencies outside the family. There is no tab-style view
@@ -218,7 +225,7 @@ List and TOC display groups are independent of dependency categories. Set
 
 Set `overrides.<repo>.availability` for an extension that is of no use just by loading it: `setup` (no blocks until a
 startup flag is set) is marked **setup needed** on `extensions.html`; `unimplemented` (only the template's sample block)
-is listed on the dashboard alone. Remove it when that changes.
+is listed on `develop.html` and the dashboard. Remove it when that changes.
 
 `startupLink` on a `setup` extension adds a link that opens the Plus Editor with its published `*.startup-flags.js`
 build. `with` lists the extensions to load first and `note` says what the link leaves off. URLs follow the versions
@@ -475,7 +482,7 @@ See the [dashboard steps](docs/release-executor.md#6-ダッシュボードを更
 [`.github/workflows/pages.yml`](.github/workflows/pages.yml) runs the whole
 pipeline on every push to `main`, once a day on a schedule, and on demand, then
 deploys `site/` to GitHub Pages. Nothing generated is committed: `data/`,
-`site/dashboard.html`, `site/extensions.html`, `site/demos-v1.json` (the demos behind the family header's "Try it in the editor"), `site/kamishibai-works.html`, `site/courses.html` and `site/thumbs/` are rebuilt each run.
+`site/dashboard.html`, `site/apps.html`, `site/develop.html`, `site/extensions.html`, `site/demos-v1.json` (the demos behind the family header's "Try it in the editor"), `site/kamishibai-works.html`, `site/courses.html` and `site/thumbs/` are rebuilt each run.
 
 ## Brand assets
 
