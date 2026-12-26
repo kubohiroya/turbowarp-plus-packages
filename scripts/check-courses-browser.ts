@@ -28,6 +28,13 @@ try {
     assert.ok(result.ok());
     const snapshot=await result.json();
     const nodes=snapshot.groups.flatMap((g:any)=>g.courses);
+    const gitBase='https://kubohiroya.github.io/turbowarp-plus-guides-git/talk-lessons/';
+    const gitChapters=await page.locator('a[href^="'+gitBase+'"][href*="#chapter-"]').evaluateAll(els=>els.map(el=>(el as HTMLAnchorElement).href));
+    const expectedGitChapters=Array.from({length:25},(_,i)=>{
+      const part=i<10?'local':i<15?'github':'applied';
+      return gitBase+part+'.html#chapter-'+String(i+1).padStart(2,'0');
+    });
+    assert.deepEqual(new Set(gitChapters),new Set(expectedGitChapters));
     const expectedEdges=nodes.flatMap((n:any)=>n.recommendations.map((r:any)=>r.from+'>'+n.id+':'+r.kind)).sort();
     const rows=page.locator('tr[data-course-id]');
     assert.equal(await rows.count(),nodes.length);

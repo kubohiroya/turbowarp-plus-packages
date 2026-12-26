@@ -58,6 +58,23 @@ test('updates cannot silently change a reviewed definition or lose a course',()=
 
 // @ts-expect-error Standalone generator.
 import {joinLessons,renderMap,supplement} from '../scripts/glossary-curriculum.mjs';
+test('Git glossary and lesson map open the conversation in the matching part',()=>{
+  const titles=JSON.parse(readFileSync(new URL('../glossary/lesson-titles.json',import.meta.url),'utf8'));
+  const seen=new Set<number>();
+  for(const html of [render(entries),renderMap()]){
+    const links=[...html.matchAll(/href="https:\/\/kubohiroya\.github\.io\/turbowarp-plus-guides-git\/talk-lessons\/([^"]+)"/g)];
+    assert.ok(links.length);
+    for(const [,link] of links){
+      const [,file,id]=/^([a-z]+\.html)#(git-[a-z-]+)--[\w-]+$/.exec(link) ?? [];
+      assert.ok(id,link);
+      const number=titles['git/'+id].number;
+      assert.equal(file,number<=10?'local.html':number<=15?'github.html':'applied.html',link);
+      seen.add(number);
+    }
+  }
+  assert.equal(seen.size,25);
+});
+
 test('join by course and unit ID, keeping unassessed lessons separate',()=>{
   const units=joinLessons(entries);
   assert.equal(units.length,247);
