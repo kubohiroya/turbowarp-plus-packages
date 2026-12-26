@@ -559,7 +559,7 @@
    "key": "intro-local-git",
    "kana": "ろーかるぎっと",
    "definition": "エディターの中で、手元のリポジトリの変更と履歴を確かめ、コミットなどを行うパネルです。",
-   "reviewed": "8560a619ab687058241aaa7913c3c1a9053b8b03d379158de257f068074199b8"
+   "reviewed": "04b11bba84004faaf1dfe2cdde5a28f3102bb816bff072fa8a429aa541d8bfab"
   },
   "共通祖先": {
    "key": "git-common-ancestor",

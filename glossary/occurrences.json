@@ -770,348 +770,350 @@
  "intro/logical-name": [],
  "intro/workflow": [],
  "git/issue": [
-  "talk-lessons/index.html#git-pr-review--feature-0",
-  "talk-lessons/index.html#git-story-issues--capability",
-  "talk-lessons/index.html#git-story-ending--ready",
-  "talk-lessons/index.html#git-story-review--practice-0",
-  "talk-lessons/index.html#git-story-publish--practice-2"
+  "talk-lessons/github.html#git-pr-review--feature-0",
+  "talk-lessons/applied.html#git-story-issues--capability",
+  "talk-lessons/applied.html#git-story-ending--ready",
+  "talk-lessons/applied.html#git-story-review--practice-0",
+  "talk-lessons/applied.html#git-story-publish--practice-2"
  ],
  "git/index": [
-  "talk-lessons/index.html#git-snapshot--index-definition",
-  "talk-lessons/index.html#git-stage--stage-definition"
+  "talk-lessons/local.html#git-snapshot--index-definition",
+  "talk-lessons/local.html#git-stage--stage-definition"
  ],
  "git/sb3": [
-  "talk-lessons/index.html#git-repository--sb3-definition",
-  "talk-lessons/index.html#git-clone--want",
-  "talk-lessons/index.html#git-story-tour--recovery"
+  "talk-lessons/local.html#git-repository--sb3-definition",
+  "talk-lessons/github.html#git-clone--want",
+  "talk-lessons/applied.html#git-story-tour--recovery"
  ],
  "git/parent": [
-  "talk-lessons/index.html#git-history--feature-2",
-  "talk-lessons/index.html#git-merge--merge-two-parents",
-  "talk-lessons/index.html#git-conflict--practice-4"
+  "talk-lessons/local.html#git-history--feature-2",
+  "talk-lessons/local.html#git-merge--merge-two-parents",
+  "talk-lessons/local.html#git-conflict--practice-4"
  ],
  "git/origin": [
-  "talk-lessons/index.html#git-clone--feature-2",
-  "talk-lessons/index.html#git-remote--practice-0"
+  "talk-lessons/github.html#git-clone--feature-2",
+  "talk-lessons/github.html#git-remote--local-target"
  ],
  "git/origin-main": [
-  "talk-lessons/index.html#git-remote--feature-0"
+  "talk-lessons/github.html#git-remote--feature-0"
  ],
  "git/external-git": [
-  "talk-lessons/index.html#git-repository--external-git-definition",
-  "talk-lessons/index.html#git-snapshot--index-definition",
-  "talk-lessons/index.html#git-stage--stage-definition",
-  "talk-lessons/index.html#git-history--caution-1",
-  "talk-lessons/index.html#git-recovery--revert-definition",
-  "talk-lessons/index.html#git-branch--practice-1",
-  "talk-lessons/index.html#git-merge--practice-0",
-  "talk-lessons/index.html#git-conflict--prepare",
-  "talk-lessons/index.html#git-clone--practice-0",
-  "talk-lessons/index.html#git-remote--remote-diverged-answer",
-  "talk-lessons/index.html#git-story-conflict--practice-1"
+  "talk-lessons/local.html#git-repository--external-git-definition",
+  "talk-lessons/local.html#git-snapshot--index-definition",
+  "talk-lessons/local.html#git-stage--stage-definition",
+  "talk-lessons/local.html#git-history--caution-1",
+  "talk-lessons/local.html#git-recovery--revert-definition",
+  "talk-lessons/local.html#git-branch--practice-1",
+  "talk-lessons/local.html#git-merge--terminal",
+  "talk-lessons/local.html#git-conflict--prepare",
+  "talk-lessons/github.html#git-clone--practice-0",
+  "talk-lessons/github.html#git-remote--remote-diverged-answer",
+  "talk-lessons/github.html#git-publish-safely--terminal-dummy",
+  "talk-lessons/applied.html#git-story-conflict--preview-result"
  ],
  "git/git": [
-  "talk-lessons/index.html#git-repository--git-definition",
-  "talk-lessons/index.html#git-snapshot--want",
-  "talk-lessons/index.html#git-diff--capability",
-  "talk-lessons/index.html#git-stage--what-stage",
-  "talk-lessons/index.html#git-history--clarify",
-  "talk-lessons/index.html#git-history-intro--practice-1",
-  "talk-lessons/index.html#git-branch--clarify",
-  "talk-lessons/index.html#git-merge--feature-0",
-  "talk-lessons/index.html#git-conflict--clarify",
-  "talk-lessons/index.html#git-clone--clarify",
-  "talk-lessons/index.html#git-publish-safely--capability"
+  "talk-lessons/local.html#git-repository--git-definition",
+  "talk-lessons/local.html#git-snapshot--want",
+  "talk-lessons/local.html#git-diff--capability",
+  "talk-lessons/local.html#git-stage--what-stage",
+  "talk-lessons/local.html#git-history--clarify",
+  "talk-lessons/local.html#git-history-intro--look-only",
+  "talk-lessons/local.html#git-recovery--choose-b",
+  "talk-lessons/local.html#git-branch--clarify",
+  "talk-lessons/local.html#git-merge--feature-0",
+  "talk-lessons/local.html#git-conflict--clarify",
+  "talk-lessons/github.html#git-clone--clarify",
+  "talk-lessons/github.html#git-publish-safely--capability"
  ],
  "git/gitignore": [
-  "talk-lessons/index.html#git-publish-safely--feature-2"
+  "talk-lessons/github.html#git-publish-safely--feature-2"
  ],
  "git/github": [
-  "talk-lessons/index.html#git-repository--git-local",
-  "talk-lessons/index.html#git-snapshot--practice-4",
-  "talk-lessons/index.html#git-merge--practice-4",
-  "talk-lessons/index.html#git-clone--feature-2",
-  "talk-lessons/index.html#git-remote--question",
-  "talk-lessons/index.html#git-pr-review--answer",
-  "talk-lessons/index.html#git-pr-merge--question",
-  "talk-lessons/index.html#git-story-home--ready"
+  "talk-lessons/local.html#git-repository--git-local",
+  "talk-lessons/local.html#git-snapshot--practice-4",
+  "talk-lessons/local.html#git-merge--practice-4",
+  "talk-lessons/github.html#git-clone--feature-2",
+  "talk-lessons/github.html#git-remote--question",
+  "talk-lessons/github.html#git-pr-review--answer",
+  "talk-lessons/github.html#git-pr-merge--question",
+  "talk-lessons/applied.html#git-story-home--ready"
  ],
  "git/github-actions": [
-  "talk-lessons/index.html#git-story-checks--capability"
+  "talk-lessons/applied.html#git-story-checks--capability"
  ],
  "git/github-pages": [
-  "talk-lessons/index.html#git-story-publish--capability"
+  "talk-lessons/applied.html#git-story-publish--capability"
  ],
  "git/conflict": [
-  "talk-lessons/index.html#git-conflict--clarify",
-  "talk-lessons/index.html#git-pr-merge--caution-0",
-  "talk-lessons/index.html#git-story-conflict--capability"
+  "talk-lessons/local.html#git-conflict--clarify",
+  "talk-lessons/github.html#git-pr-merge--caution-0",
+  "talk-lessons/applied.html#git-story-conflict--capability"
  ],
  "git/common-ancestor": [
-  "talk-lessons/index.html#git-merge--feature-0"
+  "talk-lessons/local.html#git-merge--feature-0"
  ],
  "git/shared-destination": [
-  "talk-lessons/index.html#git-repository--git-local",
-  "talk-lessons/index.html#git-history-intro--explanation",
-  "talk-lessons/index.html#git-recovery--revert-warning",
-  "talk-lessons/index.html#git-clone--feature-2",
-  "talk-lessons/index.html#git-remote--clarify",
-  "talk-lessons/index.html#git-pr-merge--explanation",
-  "talk-lessons/index.html#git-publish-safely--feature-0",
-  "talk-lessons/index.html#git-story-home--how",
-  "talk-lessons/index.html#git-story-assets--explanation"
+  "talk-lessons/local.html#git-repository--git-local",
+  "talk-lessons/local.html#git-history-intro--explanation",
+  "talk-lessons/local.html#git-recovery--revert-warning",
+  "talk-lessons/github.html#git-clone--feature-2",
+  "talk-lessons/github.html#git-remote--clarify",
+  "talk-lessons/github.html#git-pr-merge--explanation",
+  "talk-lessons/github.html#git-publish-safely--feature-0",
+  "talk-lessons/applied.html#git-story-home--look-closely",
+  "talk-lessons/applied.html#git-story-assets--explanation"
  ],
  "git/shared-repository": [
-  "talk-lessons/index.html#git-clone--feature-0"
+  "talk-lessons/github.html#git-clone--feature-0"
  ],
  "git/clone": [
-  "talk-lessons/index.html#git-clone--clarify"
+  "talk-lessons/github.html#git-clone--clarify"
  ],
  "git/published-editor": [
-  "talk-lessons/index.html#git-repository--caution-0",
-  "talk-lessons/index.html#git-remote--caution-0"
+  "talk-lessons/local.html#git-repository--caution-0",
+  "talk-lessons/github.html#git-remote--caution-0"
  ],
  "git/commit": [
-  "talk-lessons/index.html#git-repository--commit-definition",
-  "talk-lessons/index.html#git-snapshot--capability",
-  "talk-lessons/index.html#git-diff--clarify",
-  "talk-lessons/index.html#git-stage--want",
-  "talk-lessons/index.html#git-history--clarify",
-  "talk-lessons/index.html#git-history-intro--feature-0",
-  "talk-lessons/index.html#git-recovery--clarify",
-  "talk-lessons/index.html#git-branch--feature-0",
-  "talk-lessons/index.html#git-merge--feature-1",
-  "talk-lessons/index.html#git-remote--capability",
-  "talk-lessons/index.html#git-pr-review--practice-4",
-  "talk-lessons/index.html#git-pr-merge--feature-0",
-  "talk-lessons/index.html#git-publish-safely--question",
-  "talk-lessons/index.html#git-story-home--practice-2",
-  "talk-lessons/index.html#git-story-lines--how",
-  "talk-lessons/index.html#git-story-assets--feature-1",
-  "talk-lessons/index.html#git-story-ending--caution",
-  "talk-lessons/index.html#git-story-review--practice-2",
-  "talk-lessons/index.html#git-story-conflict--ready",
-  "talk-lessons/index.html#git-story-checks--feature-0",
-  "talk-lessons/index.html#git-story-publish--practice-1"
+  "talk-lessons/local.html#git-repository--commit-definition",
+  "talk-lessons/local.html#git-snapshot--capability",
+  "talk-lessons/local.html#git-diff--clarify",
+  "talk-lessons/local.html#git-stage--want",
+  "talk-lessons/local.html#git-history--clarify",
+  "talk-lessons/local.html#git-history-intro--feature-0",
+  "talk-lessons/local.html#git-recovery--clarify",
+  "talk-lessons/local.html#git-branch--feature-0",
+  "talk-lessons/local.html#git-merge--feature-1",
+  "talk-lessons/github.html#git-remote--capability",
+  "talk-lessons/github.html#git-pr-review--practice-4",
+  "talk-lessons/github.html#git-pr-merge--feature-0",
+  "talk-lessons/github.html#git-publish-safely--question",
+  "talk-lessons/applied.html#git-story-home--practice-2",
+  "talk-lessons/applied.html#git-story-lines--how",
+  "talk-lessons/applied.html#git-story-assets--feature-1",
+  "talk-lessons/applied.html#git-story-ending--caution",
+  "talk-lessons/applied.html#git-story-review--practice-2",
+  "talk-lessons/applied.html#git-story-conflict--ready",
+  "talk-lessons/applied.html#git-story-checks--feature-0",
+  "talk-lessons/applied.html#git-story-publish--practice-1"
  ],
  "git/commit-id": [
-  "talk-lessons/index.html#git-history--feature-0",
-  "talk-lessons/index.html#git-pr-merge--caution-1",
-  "talk-lessons/index.html#git-story-home--how",
-  "talk-lessons/index.html#git-story-ending--practice-0",
-  "talk-lessons/index.html#git-story-publish--explanation"
+  "talk-lessons/local.html#git-history--feature-0",
+  "talk-lessons/github.html#git-pr-merge--caution-1",
+  "talk-lessons/applied.html#git-story-home--how",
+  "talk-lessons/applied.html#git-story-ending--practice-0",
+  "talk-lessons/applied.html#git-story-publish--explanation"
  ],
  "git/commit-graph": [
-  "talk-lessons/index.html#git-merge--practice-0"
+  "talk-lessons/local.html#git-merge--practice-0"
  ],
  "git/commit-message": [
-  "talk-lessons/index.html#git-stage--commit-message",
-  "talk-lessons/index.html#git-history--feature-0"
+  "talk-lessons/local.html#git-stage--commit-message",
+  "talk-lessons/local.html#git-history--feature-0"
  ],
  "git/working-tree": [
-  "talk-lessons/index.html#git-snapshot--feature-0"
+  "talk-lessons/local.html#git-snapshot--feature-0"
  ],
  "git/author": [
-  "talk-lessons/index.html#git-repository--practice-3",
-  "talk-lessons/index.html#git-publish-safely--feature-0"
+  "talk-lessons/local.html#git-repository--practice-3",
+  "talk-lessons/github.html#git-publish-safely--feature-0"
  ],
  "git/project-folder": [
-  "talk-lessons/index.html#git-repository--feature-0"
+  "talk-lessons/local.html#git-repository--feature-0"
  ],
  "git/diff": [
-  "talk-lessons/index.html#git-snapshot--feature-2",
-  "talk-lessons/index.html#git-diff--clarify",
-  "talk-lessons/index.html#git-stage--feature-2",
-  "talk-lessons/index.html#git-history--clarify",
-  "talk-lessons/index.html#git-recovery--capability",
-  "talk-lessons/index.html#git-branch--practice-2",
-  "talk-lessons/index.html#git-pr-review--feature-2",
-  "talk-lessons/index.html#git-pr-merge--practice-0",
-  "talk-lessons/index.html#git-story-lines--how",
-  "talk-lessons/index.html#git-story-review--want"
+  "talk-lessons/local.html#git-snapshot--feature-2",
+  "talk-lessons/local.html#git-diff--clarify",
+  "talk-lessons/local.html#git-stage--feature-2",
+  "talk-lessons/local.html#git-history--clarify",
+  "talk-lessons/local.html#git-recovery--capability",
+  "talk-lessons/local.html#git-branch--practice-2",
+  "talk-lessons/github.html#git-pr-review--feature-2",
+  "talk-lessons/github.html#git-pr-merge--practice-0",
+  "talk-lessons/applied.html#git-story-lines--how",
+  "talk-lessons/applied.html#git-story-review--want"
  ],
  "git/ci": [
-  "talk-lessons/index.html#git-pr-merge--clarify"
+  "talk-lessons/github.html#git-pr-merge--clarify"
  ],
  "git/status-list": [
-  "talk-lessons/index.html#git-diff--feature-0"
+  "talk-lessons/local.html#git-diff--feature-0"
  ],
  "git/init": [
-  "talk-lessons/index.html#git-repository--init-definition"
+  "talk-lessons/local.html#git-repository--init-definition"
  ],
  "git/squash": [
-  "talk-lessons/index.html#git-merge--merge-squash-answer",
-  "talk-lessons/index.html#git-pr-merge--feature-2"
+  "talk-lessons/local.html#git-merge--merge-squash-answer",
+  "talk-lessons/github.html#git-pr-merge--feature-2"
  ],
  "git/stage": [
-  "talk-lessons/index.html#git-stage--stage-definition",
-  "talk-lessons/index.html#git-story-lines--practice-0"
+  "talk-lessons/local.html#git-stage--stage-definition",
+  "talk-lessons/applied.html#git-story-lines--practice-0"
  ],
  "git/tag": [
-  "talk-lessons/index.html#git-publish-safely--practice-3",
-  "talk-lessons/index.html#git-story-publish--answer"
+  "talk-lessons/github.html#git-publish-safely--practice-3",
+  "talk-lessons/applied.html#git-story-publish--answer"
  ],
  "git/tracking": [
-  "talk-lessons/index.html#git-publish-safely--feature-2"
+  "talk-lessons/github.html#git-publish-safely--feature-2"
  ],
  "git/story-template": [
-  "talk-lessons/index.html#git-story-home--capability"
+  "talk-lessons/applied.html#git-story-home--capability"
  ],
  "git/version-control": [
-  "talk-lessons/index.html#git-repository--git-definition"
+  "talk-lessons/local.html#git-repository--git-definition"
  ],
  "git/fast-forward": [
-  "talk-lessons/index.html#git-merge--feature-2",
-  "talk-lessons/index.html#git-remote--remote-diverged-answer"
+  "talk-lessons/local.html#git-merge--feature-2",
+  "talk-lessons/github.html#git-remote--remote-diverged-answer"
  ],
  "git/version": [
-  "talk-lessons/index.html#git-repository--history-definition",
-  "talk-lessons/index.html#git-snapshot--clarify",
-  "talk-lessons/index.html#git-diff--prepare",
-  "talk-lessons/index.html#git-history--feature-0",
-  "talk-lessons/index.html#git-history-intro--answer",
-  "talk-lessons/index.html#git-recovery--want",
-  "talk-lessons/index.html#git-branch--clarify",
-  "talk-lessons/index.html#git-merge--explanation",
-  "talk-lessons/index.html#git-remote--takeaway",
-  "talk-lessons/index.html#git-pr-merge--how",
-  "talk-lessons/index.html#git-publish-safely--answer",
-  "talk-lessons/index.html#git-story-tour--ready",
-  "talk-lessons/index.html#git-story-home--ready",
-  "talk-lessons/index.html#git-story-lines--ready",
-  "talk-lessons/index.html#git-story-assets--ready",
-  "talk-lessons/index.html#git-story-issues--ready",
-  "talk-lessons/index.html#git-story-ending--capability",
-  "talk-lessons/index.html#git-story-review--capability",
-  "talk-lessons/index.html#git-story-conflict--check",
-  "talk-lessons/index.html#git-story-checks--how",
-  "talk-lessons/index.html#git-story-publish--want"
+  "talk-lessons/local.html#git-repository--history-definition",
+  "talk-lessons/local.html#git-snapshot--clarify",
+  "talk-lessons/local.html#git-diff--prepare",
+  "talk-lessons/local.html#git-history--feature-0",
+  "talk-lessons/local.html#git-history-intro--answer",
+  "talk-lessons/local.html#git-recovery--want",
+  "talk-lessons/local.html#git-branch--clarify",
+  "talk-lessons/local.html#git-merge--practice-0",
+  "talk-lessons/github.html#git-remote--prepare",
+  "talk-lessons/github.html#git-pr-merge--how",
+  "talk-lessons/github.html#git-publish-safely--answer",
+  "talk-lessons/applied.html#git-story-tour--preview-result",
+  "talk-lessons/applied.html#git-story-home--ready",
+  "talk-lessons/applied.html#git-story-lines--ready",
+  "talk-lessons/applied.html#git-story-assets--ready",
+  "talk-lessons/applied.html#git-story-issues--ready",
+  "talk-lessons/applied.html#git-story-ending--capability",
+  "talk-lessons/applied.html#git-story-review--capability",
+  "talk-lessons/applied.html#git-story-conflict--check",
+  "talk-lessons/applied.html#git-story-checks--how",
+  "talk-lessons/applied.html#git-story-publish--want"
  ],
  "git/pull-request": [
-  "talk-lessons/index.html#git-pr-review--capability",
-  "talk-lessons/index.html#git-pr-merge--prepare",
-  "talk-lessons/index.html#git-story-review--capability",
-  "talk-lessons/index.html#git-story-checks--practice-1"
+  "talk-lessons/github.html#git-pr-review--capability",
+  "talk-lessons/github.html#git-pr-merge--prepare",
+  "talk-lessons/applied.html#git-story-review--capability",
+  "talk-lessons/applied.html#git-story-checks--practice-1"
  ],
  "git/fetch": [
-  "talk-lessons/index.html#git-remote--capability",
-  "talk-lessons/index.html#git-pr-merge--practice-3"
+  "talk-lessons/github.html#git-remote--capability",
+  "talk-lessons/github.html#git-pr-merge--practice-3"
  ],
  "git/restore": [
-  "talk-lessons/index.html#git-history--caution-0",
-  "talk-lessons/index.html#git-history-intro--clarify",
-  "talk-lessons/index.html#git-recovery--want",
-  "talk-lessons/index.html#git-branch--branch-head-answer",
-  "talk-lessons/index.html#git-publish-safely--safety-exposure-answer",
-  "talk-lessons/index.html#git-story-checks--practice-2"
+  "talk-lessons/local.html#git-history--caution-0",
+  "talk-lessons/local.html#git-history-intro--clarify",
+  "talk-lessons/local.html#git-recovery--want",
+  "talk-lessons/local.html#git-branch--branch-head-answer",
+  "talk-lessons/github.html#git-publish-safely--safety-exposure-answer",
+  "talk-lessons/applied.html#git-story-checks--practice-2"
  ],
  "git/push": [
-  "talk-lessons/index.html#git-snapshot--push-definition",
-  "talk-lessons/index.html#git-remote--capability",
-  "talk-lessons/index.html#git-pr-review--practice-4"
+  "talk-lessons/local.html#git-snapshot--push-definition",
+  "talk-lessons/github.html#git-remote--capability",
+  "talk-lessons/github.html#git-pr-review--practice-4"
  ],
  "git/branch": [
-  "talk-lessons/index.html#git-branch--clarify",
-  "talk-lessons/index.html#git-merge--question",
-  "talk-lessons/index.html#git-clone--explanation",
-  "talk-lessons/index.html#git-pr-merge--practice-4",
-  "talk-lessons/index.html#git-story-lines--practice-0",
-  "talk-lessons/index.html#git-story-assets--practice-0",
-  "talk-lessons/index.html#git-story-ending--capability",
-  "talk-lessons/index.html#git-story-review--practice-2",
-  "talk-lessons/index.html#git-story-checks--practice-0"
+  "talk-lessons/local.html#git-branch--clarify",
+  "talk-lessons/local.html#git-merge--question",
+  "talk-lessons/github.html#git-clone--explanation",
+  "talk-lessons/github.html#git-pr-merge--practice-4",
+  "talk-lessons/applied.html#git-story-lines--practice-0",
+  "talk-lessons/applied.html#git-story-assets--practice-0",
+  "talk-lessons/applied.html#git-story-ending--capability",
+  "talk-lessons/applied.html#git-story-review--practice-2",
+  "talk-lessons/applied.html#git-story-checks--practice-0"
  ],
  "git/pull": [
-  "talk-lessons/index.html#git-remote--feature-2",
-  "talk-lessons/index.html#git-pr-merge--practice-3"
+  "talk-lessons/github.html#git-remote--feature-2",
+  "talk-lessons/github.html#git-pr-merge--practice-3"
  ],
  "git/player": [
-  "talk-lessons/index.html#git-history--practice-3",
-  "talk-lessons/index.html#git-history-intro--feature-2"
+  "talk-lessons/local.html#git-history--practice-3",
+  "talk-lessons/local.html#git-history-intro--feature-2"
  ],
  "git/project-source": [
-  "talk-lessons/index.html#git-stage--practice-1",
-  "talk-lessons/index.html#git-conflict--practice-0",
-  "talk-lessons/index.html#git-story-home--practice-1"
+  "talk-lessons/local.html#git-stage--practice-1",
+  "talk-lessons/local.html#git-conflict--practice-0",
+  "talk-lessons/applied.html#git-story-home--practice-1"
  ],
  "git/base-head": [
-  "talk-lessons/index.html#git-pr-review--feature-0"
+  "talk-lessons/github.html#git-pr-review--feature-0"
  ],
  "git/head": [
-  "talk-lessons/index.html#git-diff--feature-2",
-  "talk-lessons/index.html#git-branch--feature-2",
-  "talk-lessons/index.html#git-conflict--practice-2",
-  "talk-lessons/index.html#git-publish-safely--practice-2"
+  "talk-lessons/local.html#git-diff--feature-2",
+  "talk-lessons/local.html#git-branch--feature-2",
+  "talk-lessons/local.html#git-conflict--practice-2",
+  "talk-lessons/github.html#git-publish-safely--practice-2"
  ],
  "git/merge": [
-  "talk-lessons/index.html#git-merge--clarify",
-  "talk-lessons/index.html#git-conflict--conflict-abort-answer",
-  "talk-lessons/index.html#git-pr-review--caution-0",
-  "talk-lessons/index.html#git-pr-merge--want",
-  "talk-lessons/index.html#git-story-conflict--recovery"
+  "talk-lessons/local.html#git-merge--clarify",
+  "talk-lessons/local.html#git-conflict--conflict-abort-answer",
+  "talk-lessons/github.html#git-pr-review--caution-0",
+  "talk-lessons/github.html#git-pr-merge--want",
+  "talk-lessons/applied.html#git-story-conflict--preview-result"
  ],
  "git/merge-commit": [
-  "talk-lessons/index.html#git-merge--merge-two-parents"
+  "talk-lessons/local.html#git-merge--merge-two-parents"
  ],
  "git/main": [
-  "talk-lessons/index.html#git-repository--main-explain",
-  "talk-lessons/index.html#git-branch--capability",
-  "talk-lessons/index.html#git-merge--capability",
-  "talk-lessons/index.html#git-conflict--feature-0",
-  "talk-lessons/index.html#git-remote--feature-0",
-  "talk-lessons/index.html#git-pr-review--want",
-  "talk-lessons/index.html#git-pr-merge--feature-2",
-  "talk-lessons/index.html#git-story-issues--ready",
-  "talk-lessons/index.html#git-story-ending--ready",
-  "talk-lessons/index.html#git-story-review--practice-0"
+  "talk-lessons/local.html#git-repository--main-explain",
+  "talk-lessons/local.html#git-branch--capability",
+  "talk-lessons/local.html#git-merge--capability",
+  "talk-lessons/local.html#git-conflict--feature-0",
+  "talk-lessons/github.html#git-remote--feature-0",
+  "talk-lessons/github.html#git-pr-review--want",
+  "talk-lessons/github.html#git-pr-merge--feature-2",
+  "talk-lessons/applied.html#git-story-issues--ready",
+  "talk-lessons/applied.html#git-story-ending--ready",
+  "talk-lessons/applied.html#git-story-review--practice-0"
  ],
  "git/yaml": [
-  "talk-lessons/index.html#git-story-lines--capability"
+  "talk-lessons/applied.html#git-story-lines--capability"
  ],
  "git/revert": [
-  "talk-lessons/index.html#git-recovery--revert-definition"
+  "talk-lessons/local.html#git-recovery--revert-definition"
  ],
  "git/repository": [
-  "talk-lessons/index.html#git-repository--capability",
-  "talk-lessons/index.html#git-clone--clarify",
-  "talk-lessons/index.html#git-story-home--feature-0",
-  "talk-lessons/index.html#git-story-checks--ready"
+  "talk-lessons/local.html#git-repository--capability",
+  "talk-lessons/github.html#git-clone--clarify",
+  "talk-lessons/applied.html#git-story-home--feature-0",
+  "talk-lessons/applied.html#git-story-checks--ready"
  ],
  "git/remote": [
-  "talk-lessons/index.html#git-clone--feature-2"
+  "talk-lessons/github.html#git-clone--feature-2"
  ],
  "git/history": [
-  "talk-lessons/index.html#git-repository--history-definition",
-  "talk-lessons/index.html#git-snapshot--want",
-  "talk-lessons/index.html#git-stage--commit-message",
-  "talk-lessons/index.html#git-history--clarify",
-  "talk-lessons/index.html#git-history-intro--want",
-  "talk-lessons/index.html#git-recovery--feature-2",
-  "talk-lessons/index.html#git-branch--practice-1",
-  "talk-lessons/index.html#git-merge--how",
-  "talk-lessons/index.html#git-clone--want",
-  "talk-lessons/index.html#git-remote--remote-diverged-answer",
-  "talk-lessons/index.html#git-pr-merge--feature-2",
-  "talk-lessons/index.html#git-publish-safely--clarify",
-  "talk-lessons/index.html#git-story-publish--practice-0"
+  "talk-lessons/local.html#git-repository--history-definition",
+  "talk-lessons/local.html#git-snapshot--want",
+  "talk-lessons/local.html#git-stage--commit-message",
+  "talk-lessons/local.html#git-history--clarify",
+  "talk-lessons/local.html#git-history-intro--want",
+  "talk-lessons/local.html#git-recovery--feature-2",
+  "talk-lessons/local.html#git-branch--practice-1",
+  "talk-lessons/local.html#git-merge--how",
+  "talk-lessons/github.html#git-clone--want",
+  "talk-lessons/github.html#git-remote--remote-diverged-answer",
+  "talk-lessons/github.html#git-pr-merge--feature-2",
+  "talk-lessons/github.html#git-publish-safely--clarify",
+  "talk-lessons/applied.html#git-story-publish--practice-0"
  ],
  "git/reviewer": [
-  "talk-lessons/index.html#git-pr-review--how"
+  "talk-lessons/github.html#git-pr-review--how"
  ],
  "git/review": [
-  "talk-lessons/index.html#git-pr-review--clarify",
-  "talk-lessons/index.html#git-pr-merge--want",
-  "talk-lessons/index.html#git-story-issues--caution",
-  "talk-lessons/index.html#git-story-review--capability"
+  "talk-lessons/github.html#git-pr-review--clarify",
+  "talk-lessons/github.html#git-pr-merge--want",
+  "talk-lessons/applied.html#git-story-issues--caution",
+  "talk-lessons/applied.html#git-story-review--capability"
  ],
  "git/local-git": [
-  "talk-lessons/index.html#git-repository--practice-2",
-  "talk-lessons/index.html#git-snapshot--selection-distinction",
-  "talk-lessons/index.html#git-diff--capability"
+  "talk-lessons/local.html#git-repository--practice-2",
+  "talk-lessons/local.html#git-snapshot--selection-distinction",
+  "talk-lessons/local.html#git-diff--capability"
  ],
  "git/local-repository": [
-  "talk-lessons/index.html#git-repository--feature-2",
-  "talk-lessons/index.html#git-clone--capability"
+  "talk-lessons/local.html#git-repository--feature-2",
+  "talk-lessons/github.html#git-clone--capability"
  ],
  "debugging/write": [
   "talk-lessons/index.html#debugging-reproduce--feature-2",
