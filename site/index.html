@@ -64,7 +64,39 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--link); outline-
 .hero h1 { margin: 0; font-size: clamp(30px, 4vw, 44px); }
 .hero p { margin-top: 20px; max-width: 32em; font-size: 17px; }
 .hero-shot { flex: 1 1 480px; min-width: 0; max-width: 640px; }
-.hero-shot img { width: 100%; border: 1px solid var(--line); border-radius: 10px; }
+.hero-shot noscript img { width: 100%; border: 1px solid var(--line); border-radius: 10px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.tour { position: relative; }
+.slides { display: grid; }
+/* Slides share one cell and stay laid out while hidden, so the tallest caption sets the height. */
+.slide { display: flex; flex-direction: column; grid-area: 1 / 1; min-width: 0; margin: 0; }
+.slide[hidden] { display: flex; visibility: hidden; }
+.slide video { display: block; width: 100%; aspect-ratio: 3 / 2; border: 1px solid var(--line); border-radius: 10px; background: #f8f9fc; object-fit: contain; }
+.slide figcaption { display: grid; flex: 1; grid-template: 1fr auto / 92px minmax(0, 1fr) 92px; align-items: center; column-gap: 14px; margin-top: 14px; }
+.talk { display: grid; gap: 8px; }
+.hero .talk p { position: relative; margin: 0; padding: 8px 14px; border-radius: 12px; background: var(--bg); font-size: 15px; line-height: 1.5; }
+.says-pura { justify-self: start; }
+.says-moko { justify-self: end; }
+.talk p::after { content: ""; position: absolute; top: 50%; border: 7px solid transparent; transform: translateY(-50%); }
+.says-pura::after { right: 100%; border-right-color: var(--bg); }
+.says-moko::after { left: 100%; border-left-color: var(--bg); }
+.slide-link { grid-column: 1 / -1; min-height: 44px; padding-right: 210px; font-size: 14px; }
+.slide-link a { display: inline-flex; align-items: center; min-height: 44px; }
+.tour-controls { position: absolute; right: 0; bottom: 0; display: flex; align-items: center; }
+.tour-controls button { width: 44px; height: 44px; padding: 10px; border: 0; border-radius: 8px; background: none; color: var(--link); cursor: pointer; }
+.tour-controls button:hover { background: var(--bg); }
+.tour-controls svg { display: block; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.count { min-width: 44px; color: var(--muted); font-size: 14px; text-align: right; }
+.tour.paused .when-playing, .tour:not(.paused) .when-paused { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .slide:not([hidden]) .pura { animation: speak .5s .3s 3; }
+  .slide:not([hidden]) .says-pura { animation: appear .3s .2s backwards; }
+  .slide:not([hidden]) .moko { animation: speak .5s 3s 3; }
+  .slide:not([hidden]) .says-moko { animation: appear .3s 2.9s backwards; }
+  .tour.paused .slide * { animation: none; }
+}
+@keyframes speak { 50% { transform: translateY(-6px) rotate(-2deg); } }
+@keyframes appear { from { opacity: 0; transform: translateY(6px); } }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .actions a {
   display: flex; align-items: center; min-height: 52px; padding: 0 24px; border: 2px solid var(--button);
@@ -115,6 +147,8 @@ footer p:first-child { flex: 1 1 420px; max-width: 44em; }
   html[lang="en"] .site nav { font-size: 14px; }
   .hero .wrap { gap: 28px; padding-block: 36px; }
   .hero-shot { flex-basis: 100%; }
+  .slide figcaption { grid-template-columns: 60px minmax(0, 1fr) 60px; column-gap: 12px; }
+  .slide-link { padding-right: 0; margin-bottom: 44px; }
   .doors, .goals { padding-top: 44px; }
   .lower { gap: 44px; padding-block: 44px; }
   #apps, #extensions, #develop { flex-basis: 100%; }
@@ -162,10 +196,116 @@ followDashboardBookmark();
 <a class="secondary" lang="en" href="https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/index.en.html">Read the feature guide</a>
 </div>
 </div>
-<div class="hero-shot">
-<img lang="ja" src="assets/portal/editor-ja.webp" width="2000" height="1100" loading="lazy" alt="TurboWarp Plus Editorで、ネコのスクリプトを編集している画面">
-<img lang="en" src="assets/portal/editor-en.webp" width="2000" height="1100" loading="lazy" alt="Editing the cat's scripts in TurboWarp Plus Editor">
+<section class="hero-shot" id="tour">
+<h2 class="sr"><span lang="ja">プラとモコの紹介アニメーション</span><span lang="en">Pura and Moko’s animated tour</span></h2>
+<noscript><img src="assets/portal/editor-ja.webp" width="2000" height="1100" alt="TurboWarp Plus Editor"></noscript>
+<div class="tour" hidden>
+<div class="slides">
+<figure class="slide" data-ja="editor-move-ja" data-en="editor-move-en">
+<video muted playsinline preload="none" aria-hidden="true"></video>
+<figcaption>
+<img class="pura" src="assets/portal/pura-explain.webp" width="220" height="202" loading="lazy" alt="">
+<div class="talk">
+<p class="says-pura"><b class="sr"><span lang="ja">プラ：</span><span lang="en">Pura: </span></b><span lang="ja">離れたスクリプトも、選んでまとめて動かせるよ。</span><span lang="en">Pick several scripts and move them all together.</span></p>
+<p class="says-moko"><b class="sr"><span lang="ja">モコ：</span><span lang="en">Moko: </span></b><span lang="ja">並べた間隔はそのままだね！</span><span lang="en">And they keep their spacing!</span></p>
 </div>
+<img class="moko" src="assets/portal/moko-celebrate.webp" width="220" height="202" loading="lazy" alt="">
+<div class="slide-link"><a lang="ja" href="https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/blocks/#demo-move">Plus Editorの操作を詳しく見る</a><a lang="en" href="https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/blocks/index.en.html#demo-move">More about this in Plus Editor</a></div>
+</figcaption>
+</figure>
+<figure class="slide" data-ja="editor-jump-ja" data-en="editor-jump-en" hidden>
+<video muted playsinline preload="none" aria-hidden="true"></video>
+<figcaption>
+<img class="pura" src="assets/portal/pura-explain.webp" width="220" height="202" loading="lazy" alt="">
+<div class="talk">
+<p class="says-pura"><b class="sr"><span lang="ja">プラ：</span><span lang="en">Pura: </span></b><span lang="ja">呼び出しから、関数の定義へひとっ飛び。</span><span lang="en">Jump from a call straight to its definition.</span></p>
+<p class="says-moko"><b class="sr"><span lang="ja">モコ：</span><span lang="en">Moko: </span></b><span lang="ja">Escを押すと、元の場所に戻れるんだ！</span><span lang="en">And Esc takes you back!</span></p>
+</div>
+<img class="moko" src="assets/portal/moko-surprise.webp" width="220" height="202" loading="lazy" alt="">
+<div class="slide-link"><a lang="ja" href="https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/blocks/#demo-jump">Plus Editorの操作を詳しく見る</a><a lang="en" href="https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/blocks/index.en.html#demo-jump">More about this in Plus Editor</a></div>
+</figcaption>
+</figure>
+<figure class="slide" data-ja="editor-related-ja" data-en="editor-related-en" hidden>
+<video muted playsinline preload="none" aria-hidden="true"></video>
+<figcaption>
+<img class="pura" src="assets/portal/pura-explain.webp" width="220" height="202" loading="lazy" alt="">
+<div class="talk">
+<p class="says-pura"><b class="sr"><span lang="ja">プラ：</span><span lang="en">Pura: </span></b><span lang="ja">矢印でつながるスクリプトを集めてみよう。</span><span lang="en">Gather the scripts that the arrows connect.</span></p>
+<p class="says-moko"><b class="sr"><span lang="ja">モコ：</span><span lang="en">Moko: </span></b><span lang="ja">どれが関係しているか、ひと目でわかるね。</span><span lang="en">Now I can see what belongs together.</span></p>
+</div>
+<img class="moko" src="assets/portal/moko-think.webp" width="220" height="202" loading="lazy" alt="">
+<div class="slide-link"><a lang="ja" href="https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/blocks/#demo-related">Plus Editorの操作を詳しく見る</a><a lang="en" href="https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/blocks/index.en.html#demo-related">More about this in Plus Editor</a></div>
+</figcaption>
+</figure>
+<figure class="slide" data-ja="editor-copy-ja" data-en="editor-copy-en" hidden>
+<video muted playsinline preload="none" aria-hidden="true"></video>
+<figcaption>
+<img class="pura" src="assets/portal/pura-explain.webp" width="220" height="202" loading="lazy" alt="">
+<div class="talk">
+<p class="says-pura"><b class="sr"><span lang="ja">プラ：</span><span lang="en">Pura: </span></b><span lang="ja">選んだ2本を、別のスプライトへドラッグ。</span><span lang="en">Drag two selected scripts onto another sprite.</span></p>
+<p class="says-moko"><b class="sr"><span lang="ja">モコ：</span><span lang="en">Moko: </span></b><span lang="ja">1回で両方コピーできた！</span><span lang="en">Both copied in one go!</span></p>
+</div>
+<img class="moko" src="assets/portal/moko-celebrate.webp" width="220" height="202" loading="lazy" alt="">
+<div class="slide-link"><a lang="ja" href="https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/blocks/#demo-copy">Plus Editorの操作を詳しく見る</a><a lang="en" href="https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/blocks/index.en.html#demo-copy">More about this in Plus Editor</a></div>
+</figcaption>
+</figure>
+<figure class="slide" data-ja="kamishibai-scene-ja" data-en="kamishibai-scene-en" hidden>
+<video muted playsinline preload="none" aria-hidden="true"></video>
+<figcaption>
+<img class="pura" src="assets/portal/pura-celebrate.webp" width="220" height="202" loading="lazy" alt="">
+<div class="talk">
+<p class="says-pura"><b class="sr"><span lang="ja">プラ：</span><span lang="en">Pura: </span></b><span lang="ja">紙芝居では、ぼくが舞台に登場するよ。</span><span lang="en">In a kamishibai, I step onto the stage.</span></p>
+<p class="says-moko"><b class="sr"><span lang="ja">モコ：</span><span lang="en">Moko: </span></b><span lang="ja">背景、登場、セリフの順に置くんだね。</span><span lang="en">Backdrop, entrance, then the line.</span></p>
+</div>
+<img class="moko" src="assets/portal/moko-explain.webp" width="220" height="202" loading="lazy" alt="">
+<div class="slide-link"><a href="https://kubohiroya.github.io/turbowarp-plus-guides-kamishibai-authoring/talk-lessons/index.html#chapter-02"><span lang="ja">紙芝居の作り方を詳しく見る</span><span lang="en">More about making kamishibai (Japanese)</span></a></div>
+</figcaption>
+</figure>
+<figure class="slide" data-ja="kamishibai-navigate-ja" data-en="kamishibai-navigate-en" hidden>
+<video muted playsinline preload="none" aria-hidden="true"></video>
+<figcaption>
+<img class="pura" src="assets/portal/pura-explain.webp" width="220" height="202" loading="lazy" alt="">
+<div class="talk">
+<p class="says-pura"><b class="sr"><span lang="ja">プラ：</span><span lang="en">Pura: </span></b><span lang="ja">昼の場面から、夜の場面へ移ろう。</span><span lang="en">Let’s go from the day scene to the night scene.</span></p>
+<p class="says-moko"><b class="sr"><span lang="ja">モコ：</span><span lang="en">Moko: </span></b><span lang="ja">あっ、星を見つけた！</span><span lang="en">Oh, I found a star!</span></p>
+</div>
+<img class="moko" src="assets/portal/moko-surprise.webp" width="220" height="202" loading="lazy" alt="">
+<div class="slide-link"><a href="https://kubohiroya.github.io/turbowarp-plus-guides-kamishibai-authoring/talk-lessons/index.html#chapter-04"><span lang="ja">紙芝居の作り方を詳しく見る</span><span lang="en">More about making kamishibai (Japanese)</span></a></div>
+</figcaption>
+</figure>
+<figure class="slide" data-ja="kamishibai-faces-ja" data-en="kamishibai-faces-en" hidden>
+<video muted playsinline preload="none" aria-hidden="true"></video>
+<figcaption>
+<img class="pura" src="assets/portal/pura-explain.webp" width="220" height="202" loading="lazy" alt="">
+<div class="talk">
+<p class="says-pura"><b class="sr"><span lang="ja">プラ：</span><span lang="en">Pura: </span></b><span lang="ja">物語に合わせて、表情を替えられるよ。</span><span lang="en">Change our faces to suit the story.</span></p>
+<p class="says-moko"><b class="sr"><span lang="ja">モコ：</span><span lang="en">Moko: </span></b><span lang="ja">びっくりした顔から、にっこり！</span><span lang="en">From surprised to smiling!</span></p>
+</div>
+<img class="moko" src="assets/portal/moko-celebrate.webp" width="220" height="202" loading="lazy" alt="">
+<div class="slide-link"><a href="https://kubohiroya.github.io/turbowarp-plus-guides-kamishibai-authoring/blocks/faces.html"><span lang="ja">紙芝居の作り方を詳しく見る</span><span lang="en">More about making kamishibai (Japanese)</span></a></div>
+</figcaption>
+</figure>
+<figure class="slide" data-ja="kamishibai-pose-ja" data-en="kamishibai-pose-en" hidden>
+<video muted playsinline preload="none" aria-hidden="true"></video>
+<figcaption>
+<img class="pura" src="assets/portal/pura-explain.webp" width="220" height="202" loading="lazy" alt="">
+<div class="talk">
+<p class="says-pura"><b class="sr"><span lang="ja">プラ：</span><span lang="en">Pura: </span></b><span lang="ja">カメラの前でポーズを取ると、物語が進むよ。</span><span lang="en">Strike a pose for the camera to move the story on.</span></p>
+<p class="says-moko"><b class="sr"><span lang="ja">モコ：</span><span lang="en">Moko: </span></b><span lang="ja">ひじを曲げて、腕を広げて……夜になった！</span><span lang="en">Bend, stretch… and it’s night!</span></p>
+</div>
+<img class="moko" src="assets/portal/moko-celebrate.webp" width="220" height="202" loading="lazy" alt="">
+<div class="slide-link"><a href="https://kubohiroya.github.io/turbowarp-plus-guides-kamishibai-authoring/blocks/pose.html"><span lang="ja">紙芝居の作り方を詳しく見る</span><span lang="en">More about making kamishibai (Japanese)</span></a></div>
+</figcaption>
+</figure>
+</div>
+<div class="tour-controls">
+<button type="button" class="previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="sr"><span lang="ja">前へ</span><span lang="en">Previous</span></span></button>
+<button type="button" class="toggle"><svg class="when-playing" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="when-paused" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span class="sr when-playing"><span lang="ja">一時停止</span><span lang="en">Pause</span></span><span class="sr when-paused"><span lang="ja">再生</span><span lang="en">Play</span></span></button>
+<button type="button" class="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span class="sr"><span lang="ja">次へ</span><span lang="en">Next</span></span></button>
+<span class="count" aria-hidden="true"></span>
+</div>
+</div>
+</section>
 </div>
 </div>
 
@@ -263,6 +403,68 @@ for (const button of document.querySelectorAll('[data-language]')) {
     document.querySelector('[data-language]:not([data-language="' + lang + '"])').focus();
   });
 }
+</script>
+<script>
+// The tour plays its clips once each in a random order, then starts over.
+(() => {
+  const tour = document.querySelector('.tour');
+  const slides = [...tour.querySelectorAll('.slide')];
+  for (let i = slides.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [slides[i], slides[j]] = [slides[j], slides[i]];
+  }
+  let current = 0;
+  let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let visible = false;
+  const video = () => slides[current].querySelector('video');
+
+  function setPlaying(value) {
+    playing = value;
+    tour.classList.toggle('paused', !playing);
+    update();
+  }
+  function update() {
+    if (!playing || !visible) return video().pause();
+    const clip = video();
+    // Browsers may refuse autoplay, for example in low power mode. Leave the play button showing.
+    clip.play().catch(error => {
+      if (error.name !== 'AbortError' && clip === video()) setPlaying(false);
+    });
+  }
+  function load() {
+    const slide = slides[current];
+    const clip = 'assets/portal/clips/' + slide.dataset[document.documentElement.lang === 'ja' ? 'ja' : 'en'];
+    if (video().getAttribute('src') === clip + '.mp4') return;
+    video().poster = clip + '.webp';
+    video().src = clip + '.mp4';
+  }
+  function show(index) {
+    video().pause();
+    current = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => { slide.hidden = i !== current; });
+    load();
+    if (video().currentTime) video().currentTime = 0;
+    tour.querySelector('.count').textContent = (current + 1) + ' / ' + slides.length;
+    update();
+  }
+
+  for (const slide of slides)
+    slide.querySelector('video').addEventListener('ended', () => { if (playing) show(current + 1); });
+  tour.querySelector('.previous').addEventListener('click', () => show(current - 1));
+  tour.querySelector('.next').addEventListener('click', () => show(current + 1));
+  tour.querySelector('.toggle').addEventListener('click', () => setPlaying(!playing));
+  new MutationObserver(() => { load(); update(); })
+    .observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+
+  tour.hidden = false;
+  tour.classList.toggle('paused', !playing);
+  show(0);
+  // Clips are fetched and played only while the tour is on screen.
+  new IntersectionObserver(entries => {
+    visible = entries[entries.length - 1].isIntersecting;
+    update();
+  }, { threshold: 0.25 }).observe(tour);
+})();
 </script>
 </body>
 </html>
