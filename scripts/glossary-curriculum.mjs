@@ -4,7 +4,7 @@ import {readFileSync,writeFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {join} from 'node:path';
-import {compile,courses,base,repository} from './course-glossary.mjs';
+import {compile,courses,base,isNumbered,repository} from './course-glossary.mjs';
 
 const root=fileURLToPath(new URL('../glossary/',import.meta.url));
 const read=file=>readFileSync(join(root,file),'utf8');
@@ -47,7 +47,7 @@ export function joinLessons(entries,occurrences=json('occurrences.json'),catalog
     assert.ok(Array.isArray(paths) && (paths.length||path.startsWith('features/')),ref);
     for(const href of paths){
       const match=/^(?:talk-lessons|blocks)\/[\w/-]+\.html#([\w-]+?)--[\w-]+$/.exec(href);
-      const chapter=course==='programming-basics' && /^talk-lessons\/index\.html#chapter-([0-9]{2})$/.exec(href);
+      const chapter=isNumbered(course) && /^talk-lessons\/index\.html#chapter-([0-9]{2})$/.exec(href);
       assert.ok((match||chapter) && new URL(href,base(course)).href.startsWith(base(course)),href);
       const key=chapter?Object.keys(titles).find(k=>k.startsWith(course+'/')&&titles[k].number===Number(chapter[1])):course+'/'+match[1];
       assert.ok(key,href);

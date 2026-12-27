@@ -1,5 +1,5 @@
 {
- "revision": "fb350003ffe755c122c1727235b7ba10035fa595",
+ "revision": "ff46f1c3f05b821706bc81a9eb77f757bf462219",
  "items": {
   "j17.SDF.algorithms-and-design.outcome4": {
    "standard": "j17",
@@ -396,6 +396,22 @@
    "kind": "area",
    "locator": "表1 IAS"
   },
+  "mext-i-1-a-2": {
+   "standard": "mext-i",
+   "title": "社会のルールと安全",
+   "summary": "法制度、情報セキュリティ、個人の責任や情報モラルの必要性を説明する。",
+   "url": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=192",
+   "kind": "knowledge-skills",
+   "locator": "第2章 第10節 第2款 第1 2(1)ア(イ) p.190"
+  },
+  "mext-i-4-a-1": {
+   "standard": "mext-i",
+   "title": "通信と安全確保",
+   "summary": "ネットワークの構成と動作、プロトコルの役割、通信の安全を守る方法を説明する。",
+   "url": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=193",
+   "kind": "knowledge-skills",
+   "locator": "第2章 第10節 第2款 第1 2(4)ア(ア) p.191"
+  },
   "mext-i-2-i-3": {
    "standard": "mext-i",
    "title": "伝わり方の改善",
@@ -424,14 +440,6 @@
    "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=111",
    "kind": "unit",
    "locator": "BOK p.111 SDF/Development Methods"
-  },
-  "mext-i-1-a-2": {
-   "standard": "mext-i",
-   "title": "社会のルールと安全",
-   "summary": "法制度、情報セキュリティ、個人の責任や情報モラルの必要性を説明する。",
-   "url": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=192",
-   "kind": "knowledge-skills",
-   "locator": "第2章 第10節 第2款 第1 2(1)ア(イ) p.190"
   },
   "j17.IM.information-management-concepts.outcome1": {
    "standard": "j17",
@@ -2699,6 +2707,154 @@
      "level": 2,
      "reason": "評価対象：公開判断、作品の版、確認結果、次の改善点を記録した。",
      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-story-publish.k4.yml#L180"
+    }
+   ]
+  },
+  "github/github-repository": {
+   "title": "リポジトリを作る",
+   "links": [
+    {
+     "item": "j17.IAS",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：PublicとPrivateの違いと、招待の役割を自分の言葉で説明できる。／応用課題：中身が分かる名前で、見せたい相手と公開範囲が合っているか。 GitHubに接続しない模擬実習と説明の評価。実際のリポジトリでの操作と、基準の項目全体の達成は別の確認を要する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-github/blob/e656ddb20cebd18eb719a9015797cf0db14fc6f2/story/lessons/github-repository.k4.yml#L75"
+    }
+   ]
+  },
+  "github/github-readme": {
+   "title": "READMEを書く",
+   "links": [
+    {
+     "item": "j17.HCI",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：READMEに必要な項目を挙げ、見出しと箇条書きをMarkdownで書ける。／応用課題：作品を知らない人が、それだけを読んで遊び始められるか。 GitHubに接続しない模擬実習と説明の評価。実際のリポジトリでの操作と、基準の項目全体の達成は別の確認を要する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-github/blob/e656ddb20cebd18eb719a9015797cf0db14fc6f2/story/lessons/github-readme.k4.yml#L75"
+    }
+   ]
+  },
+  "github/github-license": {
+   "title": "ライセンスを選ぶ",
+   "links": [
+    {
+     "item": "j17.SP",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：公開と利用の許可は別だと説明でき、選んだライセンスの条件を一つ言える。／応用課題：自分が作ったものと借りたものを分け、それぞれの条件を確かめたか。 GitHubに接続しない模擬実習と説明の評価。実際のリポジトリでの操作と、基準の項目全体の達成は別の確認を要する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-github/blob/e656ddb20cebd18eb719a9015797cf0db14fc6f2/story/lessons/github-license.k4.yml#L75"
+    },
+    {
+     "item": "mext-i-1-a-2",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：公開と利用の許可は別だと説明でき、選んだライセンスの条件を一つ言える。／応用課題：自分が作ったものと借りたものを分け、それぞれの条件を確かめたか。 GitHubに接続しない模擬実習と説明の評価。実際のリポジトリでの操作と、基準の項目全体の達成は別の確認を要する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-github/blob/e656ddb20cebd18eb719a9015797cf0db14fc6f2/story/lessons/github-license.k4.yml#L75"
+    }
+   ]
+  },
+  "github/github-template": {
+   "title": "テンプレートから始める",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：最初の履歴と目的の違いから、使い分けを説明できる。／応用課題：どの作品でも使うものだけを選び、書き換える場所が分かるか。 GitHubに接続しない模擬実習と説明の評価。実際のリポジトリでの操作と、基準の項目全体の達成は別の確認を要する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-github/blob/e656ddb20cebd18eb719a9015797cf0db14fc6f2/story/lessons/github-template.k4.yml#L70"
+    }
+   ]
+  },
+  "github/github-release": {
+   "title": "リリースで配る",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：三つの番号の意味と、受け取る人に必要な説明を言える。／応用課題：番号と変更が合い、前の版を使っていた人に違いが伝わるか。 GitHubに接続しない模擬実習と説明の評価。実際のリポジトリでの操作と、基準の項目全体の達成は別の確認を要する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-github/blob/e656ddb20cebd18eb719a9015797cf0db14fc6f2/story/lessons/github-release.k4.yml#L75"
+    }
+   ]
+  },
+  "github/github-pages": {
+   "title": "Pagesで見せる",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：index.htmlの場所と公開元の関係を説明できる。／応用課題：入り口の場所と公開元が合い、公開してはいけない情報を除いているか。 GitHubに接続しない模擬実習と説明の評価。実際のリポジトリでの操作と、基準の項目全体の達成は別の確認を要する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-github/blob/e656ddb20cebd18eb719a9015797cf0db14fc6f2/story/lessons/github-pages.k4.yml#L75"
+    }
+   ]
+  },
+  "github/github-wiki": {
+   "title": "Wikiにまとめる",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：三つの置き場所の違いを、自分の作品の例で説明できる。／応用課題：初めての人の入り口が短く、資料とやることが混ざっていないか。 GitHubに接続しない模擬実習と説明の評価。実際のリポジトリでの操作と、基準の項目全体の達成は別の確認を要する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-github/blob/e656ddb20cebd18eb719a9015797cf0db14fc6f2/story/lessons/github-wiki.k4.yml#L75"
+    }
+   ]
+  },
+  "github/github-rules": {
+   "title": "仲間とルールを決める",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：承認と検査の両方が必要な理由を説明できる。／応用課題：人数に合っていて、確認を飛ばす場合の扱いも決めているか。 GitHubに接続しない模擬実習と説明の評価。実際のリポジトリでの操作と、基準の項目全体の達成は別の確認を要する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-github/blob/e656ddb20cebd18eb719a9015797cf0db14fc6f2/story/lessons/github-rules.k4.yml#L75"
+    },
+    {
+     "item": "mext-ii-4-a-2",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：承認と検査の両方が必要な理由を説明できる。／応用課題：人数に合っていて、確認を飛ばす場合の扱いも決めているか。 GitHubに接続しない模擬実習と説明の評価。実際のリポジトリでの操作と、基準の項目全体の達成は別の確認を要する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-github/blob/e656ddb20cebd18eb719a9015797cf0db14fc6f2/story/lessons/github-rules.k4.yml#L75"
+    }
+   ]
+  },
+  "github/github-ssh": {
+   "title": "SSH鍵を使う",
+   "links": [
+    {
+     "item": "j17.IAS",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：二つの鍵の置き場所と、秘密鍵を渡してはいけない理由を説明できる。／応用課題：公開鍵と秘密鍵を取り違えず、もれたときの手順まで説明しているか。 GitHubに接続しない模擬実習と説明の評価。実際のリポジトリでの操作と、基準の項目全体の達成は別の確認を要する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-github/blob/e656ddb20cebd18eb719a9015797cf0db14fc6f2/story/lessons/github-ssh.k4.yml#L75"
+    },
+    {
+     "item": "mext-i-4-a-1",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：二つの鍵の置き場所と、秘密鍵を渡してはいけない理由を説明できる。／応用課題：公開鍵と秘密鍵を取り違えず、もれたときの手順まで説明しているか。 GitHubに接続しない模擬実習と説明の評価。実際のリポジトリでの操作と、基準の項目全体の達成は別の確認を要する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-github/blob/e656ddb20cebd18eb719a9015797cf0db14fc6f2/story/lessons/github-ssh.k4.yml#L75"
+    }
+   ]
+  },
+  "github/github-education": {
+   "title": "学生向けの特典を申し込む",
+   "links": [
+    {
+     "item": "j17.SP",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：条件、必要な書類、家の人や先生に相談することを挙げられる。／応用課題：最新の条件を公式ページで確かめ、個人情報を守る方法も書いたか。 GitHubに接続しない模擬実習と説明の評価。実際のリポジトリでの操作と、基準の項目全体の達成は別の確認を要する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-github/blob/e656ddb20cebd18eb719a9015797cf0db14fc6f2/story/lessons/github-education.k4.yml#L75"
+    },
+    {
+     "item": "mext-i-1-a-2",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：条件、必要な書類、家の人や先生に相談することを挙げられる。／応用課題：最新の条件を公式ページで確かめ、個人情報を守る方法も書いたか。 GitHubに接続しない模擬実習と説明の評価。実際のリポジトリでの操作と、基準の項目全体の達成は別の確認を要する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-github/blob/e656ddb20cebd18eb719a9015797cf0db14fc6f2/story/lessons/github-education.k4.yml#L75"
     }
    ]
   },

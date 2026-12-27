@@ -428,6 +428,7 @@ categories:
       - turbowarp-plus-guides-programming-basics
       - turbowarp-plus-guides-functions
       - turbowarp-plus-guides-git
+      - turbowarp-plus-guides-github
       - turbowarp-plus-guides-vibe-coding
       - turbowarp-plus-guides-extension-authoring
       - turbowarp-plus-guides-pair-programming
@@ -686,6 +687,13 @@ overrides:
     npm: false
     npmReason: *courseDistribution
     demoUrl: https://kubohiroya.github.io/turbowarp-plus-guides-remix/work/remix-4.0.sb3
+  turbowarp-plus-guides-github:
+    label: GitHub活用
+    description: Create a repository, publish with Releases and Pages, and work together, in ten units (in Japanese).
+    descriptionJa: リポジトリの作成からリリース・Pagesでの公開、共同制作まで、全10単元でGitHubの機能を確かめます。
+    npm: false
+    npmReason: *courseDistribution
+    demoUrl: https://kubohiroya.github.io/turbowarp-plus-guides-github/work/github-repository-4.0.sb3
   turbowarp-plus-guides-distribution:
     label: 作品の配布と発表
     description: Write launch instructions and reopen the SB3 you plan to share.
