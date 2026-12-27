@@ -9,8 +9,9 @@ test('every slide of the entry page tour has its clips, posters and characters',
   assert.ok(slides.length > 1);
   for (const slide of slides) {
     for (const lang of ['ja', 'en']) {
-      const clip = slide.match(new RegExp(` data-${lang}="([^"]+-${lang})"`))?.[1];
+      const clip = slide.match(new RegExp(` data-${lang}="([^"]+)"`))?.[1];
       assert.ok(clip, `Missing ${lang} clip: ${slide.slice(0, 100)}`);
+      assert.doesNotMatch(clip, lang === 'ja' ? /-en$/ : /-ja$/);
       for (const type of ['mp4', 'webp']) await access(new URL(`assets/portal/clips/${clip}.${type}`, site));
     }
     const images = [...slide.matchAll(/<img [^>]*src="([^"]+)"/g)];
