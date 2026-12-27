@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>教育課程の全件監査｜プラとモコの情報科学</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>
+.scroll{overflow:auto}table{border-collapse:collapse;background:var(--panel);width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:.35rem .7rem;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap}
+th:first-child{text-align:left}th[scope=row]{position:sticky;left:0;background:var(--panel)}
+thead,tfoot{background:var(--idle)}
+#more{margin:1rem 0}section{margin:1.25rem 0}
+</style>
+<!-- The family's own header, then the tabs the course list and the glossary share. -->
+<turbowarp-plus-header family-only section="learn" site-lang="ja"><a href="../">TurboWarp Plus</a></turbowarp-plus-header>
+<script src="https://kubohiroya.github.io/turbowarp-plus-site-header/dist/auto.js" type="module"></script>
+<nav class="page-nav" aria-label="まなぶ">
+<a href="../apps.html"><svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8v6H8zM2 12h2m16 0h2"/></svg>アプリ</a>
+<a href="../extensions.html"><svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h14v12H5zM9 10H3v11h11v-3M13 14h8V3H10v3"/></svg>拡張</a>
+<a href="../kamishibai-works.html"><svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h7a2 2 0 0 1 2 2v14a3 3 0 0 0-3-2H3zm18 0h-7a2 2 0 0 0-2 2v14a3 3 0 0 1 3-2h6z"/></svg>紙芝居作品</a>
+<a href="../courses.html"><svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v6q6 4 12 0v-6m4-2v7"/></svg>講座一覧</a>
+<a href="index.html" aria-current="true"><svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v6q6 4 12 0v-6m4-2v7"/></svg>学習経路・教育課程</a>
+<a href="../glossary.html"><svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v6q6 4 12 0v-6m4-2v7"/></svg>統合用語索引</a>
+<a href="../develop.html"><svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16M8 4v4m8 2v4m-6 2v4"/></svg>開発</a>
+<a href="../dashboard.html"><svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 4v10l-8 4-8-4V7zm-8 4 8 4 8-4m-8 4v10m-4-16 8 4"/></svg>ダッシュボード</a>
+</nav>
+<header><nav class="crumbs" aria-label="現在地"><a href="index.html">学習経路・教育課程</a><span>全件監査と差分</span></nav>
+<h1>どの目標に、どんな根拠があるか</h1>
+<p id="summary">教育課程データを読み込んでいます…</p></header>
+<main>
+<p>中学校技術D（2017年告示）、情報Ⅰ・Ⅱ（2018年告示）は内容の最小項目、J17-CS（2017年版）は到達目標を1件ずつ数えます。個人の成績を示す表ではありません。</p>
+<details><summary>分母・判定方法・比較に使った教材版</summary>
+<p>同じ項目に複数の単元があっても1件です。分野・知識単位・トピック・節は全件CSVに残し、下位への自動転記はしません。確認済みは個別の審査済み根拠が要求水準に達した場合。部分対応は活動の根拠があっても要求全体を確認できない場合です。未確認には未調査を含みます。補足実習は独立して数えるため、直接の対応と重なる場合があります。</p>
+<p>J17の説明・利用実装・比較評価を3段階で比較します。複数の根拠がある場合は最大水準を表示し、点数は合算しません。学習指導要領は項目別の要求文で照合し、数値差を計算しません。教材のリンクは公開版、判定理由は固定版に基づきます。</p>
+<p id="baseline"></p><div id="versions"></div>
+<p><a href="https://github.com/kubohiroya/turbowarp-plus-packages/issues/317">#317</a>の比較起点（<a href="https://github.com/kubohiroya/turbowarp-plus-curriculum/tree/4053185c5b6d085d68d83f4efa45a62c8909cdfb">15講座196単元</a>）で、目標IDに直接結び付くJ17の部分対応は16件です。旧調査値121件（コア82件）は個別IDを照合できていないため保留し、正式集計に加えていません。</p>
+</details>
+<details id="matrix"><summary>学校段階・19エリア別の件数と初回との差</summary>
+<div class="scroll" tabindex="0"><table><thead><tr><th>対象</th><th>分母</th><th>初回部分</th><th>今回部分</th><th>増減</th><th>確認済み</th><th>未確認</th><th>補足あり</th><th>担当</th></tr></thead><tbody></tbody></table></div>
+</details>
+<p>担当ごとの外部教材・実機で補う候補は、分野を選ぶと表示されます。採用版と評価結果が確定するまでは加算しません。</p>
+<section id="filters">
+<label>担当・分野<select id="area"><option value="">全件</option></select></label>
+<label>教材の扱い<select id="category"><option value="">全件</option><option value="A">A 活動を維持</option><option value="B">B 作品で再編</option><option value="C">C 教員参照のみ</option><option>未精査</option></select></label>
+<label>判定<select id="state"><option value="">全判定</option><option>部分対応</option><option>確認済み</option><option>未確認</option><option>補足あり</option><option>初回から変化</option><option>課題IDあり</option></select></label>
+<label>区分<select id="tier"><option value="">全区分</option><option>Core-Tier1</option><option>Core-Tier2</option><option>Elective</option><option>学習指導要領</option></select></label>
+<label>項目ID・課題・教材<input type="search" placeholder="例　手続き抽出、parallel-12"></label>
+</section>
+<div id="owner"></div><p role="status" id="status"></p><div id="results"></div>
+<button id="more" hidden>次の30件を表示</button>
+<section><h2>データと経緯</h2><p class="actions"><a href="v1/audit-targets.csv" download>評価対象 CSV</a><a href="v1/audit-all.csv" download>見出し・トピックを含む全件 CSV</a><a href="https://github.com/kubohiroya/turbowarp-plus-packages/issues/292">監査の経緯（#292）</a><a href="school.html">課題と評価シートを開く</a></p></section>
+</main>
+<footer>
+<div>
+<p>掲載内容は教材の固定版に基づきます。作品と解説は各講座の公開版を開きます。</p>
+<ul>
+<li><a href="../">TurboWarp Plus トップ</a></li>
+<li><a href="https://github.com/kubohiroya/turbowarp-plus-curriculum">出典・調査方法</a></li>
+<li><a href="v1/curriculum.json">対応データ（JSON）</a></li>
+</ul>
+</div>
+</footer>
+<script src="audit.js" defer></script></html>

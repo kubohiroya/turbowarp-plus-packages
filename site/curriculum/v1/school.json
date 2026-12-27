@@ -1,0 +1,2713 @@
+{
+  "mext-jhs-d-1-a": {
+    "lesson": "events/events-message",
+    "title": "記録と通信の原理",
+    "kind": "digital",
+    "task": "上映会の「入口」を4ビットの番号と文字で送る案を描く。受信後に対応する画像を自動で出すまでを説明しよう。　作品で試そう。番号に応じて背景を切り替え、未登録の番号も試す。",
+    "criteria": [
+      "番号に応じて背景を切り替え、未登録の番号も試すことができる",
+      "変更前後の結果を根拠に、選んだ方法と限界を説明できる"
+    ],
+    "artifact": "符号表と送受信図と変更した作品の記録",
+    "condition": "教材の数値を手計算してから実行する。自分の端末の性能と教材上の模擬計算機の値を区別する。",
+    "lab": "digital",
+    "id": "school-mext-jhs-d-1-a",
+    "item": "mext-jhs-d-1-a",
+    "related": [
+      "mext-jhs-d-1-a"
+    ],
+    "version": 2,
+    "category": "B",
+    "previous": "部分対応",
+    "decision": "部分対応",
+    "standard": "mext-jhs-d",
+    "edition": "2017",
+    "goal": "表現・記録・計算・通信の性質を、デジタル化、自動処理、システム化、安全対策と情報モラルに結び付ける。",
+    "source": "https://www.mext.go.jp/content/20230120-mxt_kyoiku02-100002604_02.pdf#page=136",
+    "locator": "第2章 第8節 第2 技術分野 2 D(1)ア p.134",
+    "titleLesson": "イベント・メッセージ：依頼をメッセージで渡す",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-events/talk-lessons/#chapter-02",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-events%2Fwork%2Fevents-message-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-events/blob/a5aebf24d1829498bf6ffb523d3bad776f45dadf/story/lessons/events-message.k4.yml#L110",
+    "practice": "送信名と受信名を一対ずつ照合し、担当する処理を説明する。",
+    "sources": [
+      [
+        "デジタル表現",
+        "https://kubohiroya.github.io/turbowarp-plus-guides-state-design/digital/"
+      ],
+      [
+        "実習の固定版",
+        "https://github.com/kubohiroya/turbowarp-plus-guides-state-design/blob/8c8630d9524cd7a02ee02f64333ce8dc25ca4851/docs/digital/index.html"
+      ]
+    ],
+    "evidence": [
+      {
+        "lesson": "extension-authoring/extension-authoring-share",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-extension-authoring/blob/4aee184420c412403380e64e420e3e6e1d8811c2/story/lessons/extension-authoring-share.k4.yml#L142",
+        "reason": "評価対象：配布する版、必要権限、動作確認条件、利用条件、未確認項目を受け手向けにまとめる。"
+      },
+      {
+        "lesson": "intro/chapter_48",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/lessons/chapter_48.k4.yml#L102",
+        "reason": "評価対象：接続方法と権限を区別する。認証できない場合は図解のみと記録する。"
+      }
+    ]
+  },
+  "mext-jhs-d-1-i": {
+    "lesson": "distribution/distribution-audience",
+    "title": "技術に込めた工夫",
+    "kind": "media",
+    "task": "騒がしい会場で、音声案内と点滅しない大きな矢印を比べよう。予算は端末1台。　作品で試そう。音と矢印を切り替えるボタンを作る。",
+    "criteria": [
+      "音と矢印を切り替えるボタンを作ることができる",
+      "変更前後の結果を根拠に、選んだ方法と限界を説明できる"
+    ],
+    "artifact": "工夫を読み取った図と比較表と変更した作品の記録",
+    "condition": "自作素材または利用条件を確認した素材を使う。実際の外部配布は不要。協力者がいないときは計画と自己確認まで。利用者の反応は未観察と記す。",
+    "lab": "media",
+    "id": "school-mext-jhs-d-1-i",
+    "item": "mext-jhs-d-1-i",
+    "related": [
+      "mext-jhs-d-1-i"
+    ],
+    "version": 2,
+    "category": "B",
+    "previous": "未確認",
+    "decision": "部分対応",
+    "standard": "mext-jhs-d",
+    "edition": "2017",
+    "goal": "利用者の要求、安全性、費用、環境負荷を踏まえ、身近な技術の設計上の工夫を読み取る。",
+    "source": "https://www.mext.go.jp/content/20230120-mxt_kyoiku02-100002604_02.pdf#page=136",
+    "locator": "第2章 第8節 第2 技術分野 2 D(1)イ p.134",
+    "titleLesson": "配布・発表：誰にどう届ける",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-distribution/talk-lessons/#chapter-01",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-distribution%2Fwork%2Fdistribution-audience-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e/story/lessons/distribution-audience.k4.yml#L108",
+    "practice": "想定する受け手の機器・入力方法・利用環境を明記して、最初の入口を一つ選ぶ。",
+    "sources": [
+      [
+        "上映会の案内",
+        "https://kubohiroya.github.io/turbowarp-plus-guides-distribution/media/"
+      ],
+      [
+        "実習の固定版",
+        "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/b681919165144b5420c14e3808da2683e8bb2b8e/docs/media/index.html"
+      ]
+    ],
+    "evidence": [
+      {
+        "lesson": "distribution/distribution-audience",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e/story/lessons/distribution-audience.k4.yml#L108",
+        "reason": "受け手と端末の制約を調べて入口を決める。"
+      }
+    ]
+  },
+  "mext-jhs-d-2-a": {
+    "lesson": "debugging/debugging-repair",
+    "title": "ネットワークと制作",
+    "kind": "network",
+    "task": "質問を送っても答えが出ない場面をつくる。どこまで届いたか調べ、送信名か受信条件を一つ修正し、同じ質問で再試験しよう。",
+    "criteria": [
+      "接続先の確認、情報の取得元、返信経路を示した",
+      "自作部分、失敗条件、修正後の実通信結果を示した"
+    ],
+    "artifact": "構成図、修正した作品と前後の記録",
+    "condition": "学校で許可された相手と架空の質問だけを交換する。1台の場合は役割を交代し、実通信・再接続は未実施と記す。接続情報は提出しない。",
+    "lab": "network",
+    "id": "school-mext-jhs-d-2-a",
+    "item": "mext-jhs-d-2-a",
+    "related": [
+      "mext-jhs-d-2-a"
+    ],
+    "version": 2,
+    "category": "A",
+    "previous": "部分対応",
+    "decision": "部分対応",
+    "standard": "mext-jhs-d",
+    "edition": "2017",
+    "goal": "ネットワークの構成と情報取得の仕組みを説明し、安全にプログラムを作って動作を確かめ、誤りを直す。",
+    "source": "https://www.mext.go.jp/content/20230120-mxt_kyoiku02-100002604_02.pdf#page=136",
+    "locator": "第2章 第8節 第2 技術分野 2 D(2)ア p.134",
+    "titleLesson": "デバッグ・テスト：一か所だけ直す",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-debugging/talk-lessons/#chapter-04",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-debugging%2Fwork%2Fdebugging-repair-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-debugging/blob/72fa85ce6f92ddba52f0910a1c555cf7d8c1c602/story/lessons/debugging-repair.k4.yml#L106",
+    "practice": "一か所だけ加点を修正し、同じ再現手順で結果を比較する。",
+    "sources": [
+      [
+        "上映会の案内所",
+        "https://kubohiroya.github.io/turbowarp-plus-guides-events/network/"
+      ],
+      [
+        "実習の固定版",
+        "https://github.com/kubohiroya/turbowarp-plus-guides-events/blob/ffdbfb67a807892f9cbd003fced6f65c99e3dc33/docs/network/index.html"
+      ]
+    ],
+    "evidence": [
+      {
+        "lesson": "debugging/debugging-repair",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-debugging/blob/72fa85ce6f92ddba52f0910a1c555cf7d8c1c602/story/lessons/debugging-repair.k4.yml#L106",
+        "reason": "評価対象：一か所だけ加点を修正し、同じ再現手順で結果を比較する。通信を使う作品への適用は未確認。"
+      }
+    ]
+  },
+  "mext-jhs-d-2-i": {
+    "lesson": "events/events-message",
+    "title": "双方向の設計と改善",
+    "kind": "network",
+    "task": "初めての来場者が会場を選べない。文字と絵の選択肢を作り、案内係からの返答で画面を変えよう。",
+    "criteria": [
+      "観察した困り事を条件に直し、双方の入力と出力を設計した",
+      "ペアで切断・再接続も試し、作業手順と案内を一つずつ改善した"
+    ],
+    "artifact": "画面案、分岐図、改訂版",
+    "condition": "学校で許可された相手と架空の質問だけを交換する。1台の場合は役割を交代し、実通信・再接続は未実施と記す。接続情報は提出しない。",
+    "lab": "network",
+    "id": "school-mext-jhs-d-2-i",
+    "item": "mext-jhs-d-2-i",
+    "related": [
+      "mext-jhs-d-2-i"
+    ],
+    "version": 2,
+    "category": "A",
+    "previous": "未確認",
+    "decision": "未確認",
+    "standard": "mext-jhs-d",
+    "edition": "2017",
+    "goal": "課題を見つけ、文字や画像などをどう組み合わせるかと処理手順を決め、制作過程と結果から改善する。",
+    "source": "https://www.mext.go.jp/content/20230120-mxt_kyoiku02-100002604_02.pdf#page=136",
+    "locator": "第2章 第8節 第2 技術分野 2 D(2)イ p.134",
+    "titleLesson": "イベント・メッセージ：依頼をメッセージで渡す",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-events/talk-lessons/#chapter-02",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-events%2Fwork%2Fevents-message-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-events/blob/a5aebf24d1829498bf6ffb523d3bad776f45dadf/story/lessons/events-message.k4.yml#L110",
+    "practice": "送信名と受信名を一対ずつ照合し、担当する処理を説明する。",
+    "sources": [
+      [
+        "上映会の案内所",
+        "https://kubohiroya.github.io/turbowarp-plus-guides-events/network/"
+      ],
+      [
+        "実習の固定版",
+        "https://github.com/kubohiroya/turbowarp-plus-guides-events/blob/ffdbfb67a807892f9cbd003fced6f65c99e3dc33/docs/network/index.html"
+      ]
+    ],
+    "evidence": []
+  },
+  "mext-jhs-d-3-a": {
+    "lesson": "state-design/state-design-owners",
+    "title": "計測と制御の実装",
+    "kind": "control",
+    "task": "暗くなったら灯る案内板を作る。明暗の境界で誤動作する条件を探し、修正してもう一度測ろう。",
+    "criteria": [
+      "センサー、判定、表示、再計測をつなぎ、停止方法を確認した",
+      "実測で不具合を再現し、同じ入力条件で修正を検証した"
+    ],
+    "artifact": "入出力図、作品、センサーの値と表示の記録",
+    "condition": "センサーを使う場合は許可済み端末で無地の紙を測る。記録値や手入力で代替できるが、実測や機器の動作は未確認とする。受付の乱数実験は常に模擬。",
+    "lab": "control",
+    "id": "school-mext-jhs-d-3-a",
+    "item": "mext-jhs-d-3-a",
+    "related": [
+      "mext-jhs-d-3-a"
+    ],
+    "version": 2,
+    "category": "A",
+    "previous": "未確認",
+    "decision": "未確認",
+    "standard": "mext-jhs-d",
+    "edition": "2017",
+    "goal": "センサーから出力装置までの仕組みを説明し、安全に実装、試験、修正を行う。",
+    "source": "https://www.mext.go.jp/content/20230120-mxt_kyoiku02-100002604_02.pdf#page=136",
+    "locator": "第2章 第8節 第2 技術分野 2 D(3)ア p.134",
+    "titleLesson": "変数・リストと状態の設計：書き換える担当を決める",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-state-design/talk-lessons/#chapter-04",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-state-design%2Fwork%2Fstate-design-owners-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-state-design/blob/64d0e5a0b4e7516ab991c317c288700f23ac49b9/story/lessons/state-design-owners.k4.yml#L114",
+    "practice": "表示側で加点しない理由を、二重更新が起きる場合の例で説明する。",
+    "sources": [
+      [
+        "上映会の照明と受付",
+        "https://kubohiroya.github.io/turbowarp-plus-guides-state-design/control/"
+      ],
+      [
+        "実習の固定版",
+        "https://github.com/kubohiroya/turbowarp-plus-guides-state-design/blob/8c8630d9524cd7a02ee02f64333ce8dc25ca4851/docs/control/index.html"
+      ]
+    ],
+    "evidence": []
+  },
+  "mext-jhs-d-3-i": {
+    "lesson": "state-design/state-design-model",
+    "title": "データの流れと設計",
+    "kind": "control",
+    "task": "入口の明かりが頻繁に切り替わる。点灯と消灯の境界を分けた案と一つの案で、同じ明るさ列を試そう。",
+    "criteria": [
+      "誰が困るか、入力、保持する状態、欠測時の出力を明記した",
+      "回数と見逃しを比較し、設計手順と動作の改善点を分けた"
+    ],
+    "artifact": "処理図、切替回数表、設計メモ",
+    "condition": "センサーを使う場合は許可済み端末で無地の紙を測る。記録値や手入力で代替できるが、実測や機器の動作は未確認とする。受付の乱数実験は常に模擬。",
+    "lab": "control",
+    "id": "school-mext-jhs-d-3-i",
+    "item": "mext-jhs-d-3-i",
+    "related": [
+      "mext-jhs-d-3-i"
+    ],
+    "version": 2,
+    "category": "A",
+    "previous": "未確認",
+    "decision": "未確認",
+    "standard": "mext-jhs-d",
+    "edition": "2017",
+    "goal": "身近な問題を課題化し、入出力の流れに沿って処理を設計し、過程と結果の両方を見直す。",
+    "source": "https://www.mext.go.jp/content/20230120-mxt_kyoiku02-100002604_02.pdf#page=136",
+    "locator": "第2章 第8節 第2 技術分野 2 D(3)イ p.134",
+    "titleLesson": "変数・リストと状態の設計：値は何を表す？",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-state-design/talk-lessons/#chapter-01",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-state-design%2Fwork%2Fstate-design-model-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-state-design/blob/64d0e5a0b4e7516ab991c317c288700f23ac49b9/story/lessons/state-design-model.k4.yml#L108",
+    "practice": "名前・意味・持ち主・初期値の四項目を練習用の値から一つずつ記す。",
+    "sources": [
+      [
+        "上映会の照明と受付",
+        "https://kubohiroya.github.io/turbowarp-plus-guides-state-design/control/"
+      ],
+      [
+        "実習の固定版",
+        "https://github.com/kubohiroya/turbowarp-plus-guides-state-design/blob/8c8630d9524cd7a02ee02f64333ce8dc25ca4851/docs/control/index.html"
+      ]
+    ],
+    "evidence": []
+  },
+  "mext-jhs-d-4-a": {
+    "lesson": "distribution/distribution-format",
+    "title": "社会と環境との関係",
+    "kind": "media",
+    "task": "紙の案内を全て端末表示にしたら、来場者・係・環境への影響はどう変わるだろう。　作品で試そう。案内を必要な時だけ表示する版を作り、表示時間を測る。",
+    "criteria": [
+      "案内を必要な時だけ表示する版を作り、表示時間を測ることができる",
+      "変更前後の結果を根拠に、選んだ方法と限界を説明できる"
+    ],
+    "artifact": "三者への影響図と変更した作品の記録",
+    "condition": "自作素材または利用条件を確認した素材を使う。実際の外部配布は不要。協力者がいないときは計画と自己確認まで。利用者の反応は未観察と記す。",
+    "lab": "media",
+    "id": "school-mext-jhs-d-4-a",
+    "item": "mext-jhs-d-4-a",
+    "related": [
+      "mext-jhs-d-4-a"
+    ],
+    "version": 2,
+    "category": "B",
+    "previous": "未確認",
+    "decision": "未確認",
+    "standard": "mext-jhs-d",
+    "edition": "2017",
+    "goal": "暮らしや社会、環境に対して情報技術がどのように働くかを説明する。",
+    "source": "https://www.mext.go.jp/content/20230120-mxt_kyoiku02-100002604_02.pdf#page=137",
+    "locator": "第2章 第8節 第2 技術分野 2 D(4)ア p.135",
+    "titleLesson": "配布・発表：配布形式を選ぶ",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-distribution/talk-lessons/#chapter-02",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-distribution%2Fwork%2Fdistribution-format-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e/story/lessons/distribution-format.k4.yml#L107",
+    "practice": "編集用SB3と実行用の形式を使い分け、出力物を開いて星5個の表示を確認する。",
+    "sources": [
+      [
+        "上映会の案内",
+        "https://kubohiroya.github.io/turbowarp-plus-guides-distribution/media/"
+      ],
+      [
+        "実習の固定版",
+        "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/b681919165144b5420c14e3808da2683e8bb2b8e/docs/media/index.html"
+      ]
+    ],
+    "evidence": []
+  },
+  "mext-jhs-d-4-i": {
+    "lesson": "distribution/distribution-showcase",
+    "title": "選択と応用",
+    "kind": "media",
+    "task": "来年も案内板を使うか決めよう。故障時の運用と図書室への転用も提案しよう。　作品で試そう。背景を図書室用に替え、案内文をリストから読む。",
+    "criteria": [
+      "背景を図書室用に替え、案内文をリストから読むことができる",
+      "変更前後の結果を根拠に、選んだ方法と限界を説明できる"
+    ],
+    "artifact": "採用判断書と改良図と変更した作品の記録",
+    "condition": "自作素材または利用条件を確認した素材を使う。実際の外部配布は不要。協力者がいないときは計画と自己確認まで。利用者の反応は未観察と記す。",
+    "lab": "media",
+    "id": "school-mext-jhs-d-4-i",
+    "item": "mext-jhs-d-4-i",
+    "related": [
+      "mext-jhs-d-4-i"
+    ],
+    "version": 2,
+    "category": "B",
+    "previous": "未確認",
+    "decision": "部分対応",
+    "standard": "mext-jhs-d",
+    "edition": "2017",
+    "goal": "技術を評価し、採用と運用の条件、別の用途への応用や新しい改良案を検討する。",
+    "source": "https://www.mext.go.jp/content/20230120-mxt_kyoiku02-100002604_02.pdf#page=137",
+    "locator": "第2章 第8節 第2 技術分野 2 D(4)イ p.135",
+    "titleLesson": "配布・発表：発表して改善する",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-distribution/talk-lessons/#chapter-06",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-distribution%2Fwork%2Fdistribution-showcase-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e/story/lessons/distribution-showcase.k4.yml#L108",
+    "practice": "発表時の質問・観察・次の改善案を分け、次に変える一つを選ぶ。",
+    "sources": [
+      [
+        "上映会の案内",
+        "https://kubohiroya.github.io/turbowarp-plus-guides-distribution/media/"
+      ],
+      [
+        "実習の固定版",
+        "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/b681919165144b5420c14e3808da2683e8bb2b8e/docs/media/index.html"
+      ]
+    ],
+    "evidence": [
+      {
+        "lesson": "distribution/distribution-showcase",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e/story/lessons/distribution-showcase.k4.yml#L108",
+        "reason": "配布した作品への質問と観察を区別して改良を提案する。"
+      }
+    ]
+  },
+  "mext-i-1-a-1": {
+    "lesson": "playtesting/playtesting-question",
+    "title": "問題解決の方法",
+    "kind": "media",
+    "task": "説明を読んでも次の場面に進めない箇所を探し、案内の媒体を一つ変えて試そう。",
+    "criteria": [
+      "観察事実と原因の予想を分けた",
+      "媒体の特性に沿った修正と再試行の結果を示した"
+    ],
+    "artifact": "観察記録と改訂画面",
+    "condition": "自作素材または利用条件を確認した素材を使う。実際の外部配布は不要。協力者がいないときは計画と自己確認まで。利用者の反応は未観察と記す。",
+    "lab": "media",
+    "id": "school-mext-i-1-a-1",
+    "item": "mext-i-1-a-1",
+    "related": [
+      "mext-i-1-a-1"
+    ],
+    "version": 2,
+    "category": "A",
+    "previous": "未確認",
+    "decision": "部分対応",
+    "standard": "mext-i",
+    "edition": "2018",
+    "goal": "情報や媒体の特徴を生かし、問題を見つけて解決に取り組む。",
+    "source": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=192",
+    "locator": "第2章 第10節 第2款 第1 2(1)ア(ア) p.190",
+    "titleLesson": "プレイテスト：何を知りたい？",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-playtesting/talk-lessons/#chapter-01",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-playtesting%2Fwork%2Fplaytesting-question-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-playtesting/blob/9252df65b4750f72ef45bc8f9fd115868d83eea9/story/lessons/playtesting-question.k4.yml#L108",
+    "practice": "初めての遊び手の観察で答えられる問いを一つ決め、自己操作確認との違いを説明する。",
+    "sources": [
+      [
+        "上映会の案内",
+        "https://kubohiroya.github.io/turbowarp-plus-guides-distribution/media/"
+      ],
+      [
+        "実習の固定版",
+        "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/b681919165144b5420c14e3808da2683e8bb2b8e/docs/media/index.html"
+      ]
+    ],
+    "evidence": [
+      {
+        "lesson": "playtesting/playtesting-question",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-playtesting/blob/9252df65b4750f72ef45bc8f9fd115868d83eea9/story/lessons/playtesting-question.k4.yml#L108",
+        "reason": "操作上の困り事を観察で答えられる問いに変える。"
+      }
+    ]
+  },
+  "mext-i-1-a-2": {
+    "lesson": "remix/remix-permission",
+    "title": "社会のルールと安全",
+    "kind": "media",
+    "task": "借りた画像に来場者の顔が写っている。配布の前に確認することを整理しよう。　作品で試そう。自作の絵に差し替えた配布版を試す。",
+    "criteria": [
+      "自作の絵に差し替えた配布版を試すことができる",
+      "変更前後の結果を根拠に、選んだ方法と限界を説明できる"
+    ],
+    "artifact": "素材台帳と公開判断と変更した作品の記録",
+    "condition": "自作素材または利用条件を確認した素材を使う。実際の外部配布は不要。協力者がいないときは計画と自己確認まで。利用者の反応は未観察と記す。",
+    "lab": "media",
+    "id": "school-mext-i-1-a-2",
+    "item": "mext-i-1-a-2",
+    "related": [
+      "mext-i-1-a-2"
+    ],
+    "version": 2,
+    "category": "B",
+    "previous": "部分対応",
+    "decision": "部分対応",
+    "standard": "mext-i",
+    "edition": "2018",
+    "goal": "法制度、情報セキュリティ、個人の責任や情報モラルの必要性を説明する。",
+    "source": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=192",
+    "locator": "第2章 第10節 第2款 第1 2(1)ア(イ) p.190",
+    "titleLesson": "リミックス：出典を確かめる",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-remix/talk-lessons/#chapter-02",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-remix%2Fwork%2Fremix-permission-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-remix/blob/cc67b50997aa23c2b8dd9ea919f6c58f65f7677e/story/lessons/remix-permission.k4.yml#L108",
+    "practice": "コードと画像の出典・利用条件・自分の変更を別々に確認する。不明な条件は許可済みにしない。",
+    "sources": [
+      [
+        "上映会の案内",
+        "https://kubohiroya.github.io/turbowarp-plus-guides-distribution/media/"
+      ],
+      [
+        "実習の固定版",
+        "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/b681919165144b5420c14e3808da2683e8bb2b8e/docs/media/index.html"
+      ]
+    ],
+    "evidence": [
+      {
+        "lesson": "github/github-license",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-github/blob/e656ddb20cebd18eb719a9015797cf0db14fc6f2/story/lessons/github-license.k4.yml#L75",
+        "reason": "評価対象：公開と利用の許可は別だと説明でき、選んだライセンスの条件を一つ言える。／応用課題：自分が作ったものと借りたものを分け、それぞれの条件を確かめたか。 GitHubに接続しない模擬実習と説明の評価。実際のリポジトリでの操作と、基準の項目全体の達成は別の確認を要する。"
+      },
+      {
+        "lesson": "github/github-education",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-github/blob/e656ddb20cebd18eb719a9015797cf0db14fc6f2/story/lessons/github-education.k4.yml#L75",
+        "reason": "評価対象：条件、必要な書類、家の人や先生に相談することを挙げられる。／応用課題：最新の条件を公式ページで確かめ、個人情報を守る方法も書いたか。 GitHubに接続しない模擬実習と説明の評価。実際のリポジトリでの操作と、基準の項目全体の達成は別の確認を要する。"
+      },
+      {
+        "lesson": "remix/remix-permission",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-remix/blob/cc67b50997aa23c2b8dd9ea919f6c58f65f7677e/story/lessons/remix-permission.k4.yml#L108",
+        "reason": "評価対象：コードと画像の出典・利用条件・自分の変更を別々に確認する。不明な条件は許可済みにしない。"
+      },
+      {
+        "lesson": "remix/remix-credit",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-remix/blob/cc67b50997aa23c2b8dd9ea919f6c58f65f7677e/story/lessons/remix-credit.k4.yml#L105",
+        "reason": "評価対象：受け手が再現できる形で出典・条件・変更・環境・最初の操作をまとめる。"
+      }
+    ]
+  },
+  "mext-i-1-a-3": {
+    "lesson": "distribution/distribution-format",
+    "title": "人と社会への影響",
+    "kind": "media",
+    "task": "案内を配信すると更新と再配布はどう変わるか。作り手と来場者の側から説明しよう。　作品で試そう。案内の更新日を表示し、旧版と比較する。",
+    "criteria": [
+      "案内の更新日を表示し、旧版と比較することができる",
+      "変更前後の結果を根拠に、選んだ方法と限界を説明できる"
+    ],
+    "artifact": "影響の因果図と変更した作品の記録",
+    "condition": "自作素材または利用条件を確認した素材を使う。実際の外部配布は不要。協力者がいないときは計画と自己確認まで。利用者の反応は未観察と記す。",
+    "lab": "media",
+    "id": "school-mext-i-1-a-3",
+    "item": "mext-i-1-a-3",
+    "related": [
+      "mext-i-1-a-3"
+    ],
+    "version": 2,
+    "category": "B",
+    "previous": "未確認",
+    "decision": "未確認",
+    "standard": "mext-i",
+    "edition": "2018",
+    "goal": "情報技術が果たす役割と影響を具体例で説明する。",
+    "source": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=192",
+    "locator": "第2章 第10節 第2款 第1 2(1)ア(ウ) p.190",
+    "titleLesson": "配布・発表：配布形式を選ぶ",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-distribution/talk-lessons/#chapter-02",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-distribution%2Fwork%2Fdistribution-format-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e/story/lessons/distribution-format.k4.yml#L107",
+    "practice": "編集用SB3と実行用の形式を使い分け、出力物を開いて星5個の表示を確認する。",
+    "sources": [
+      [
+        "上映会の案内",
+        "https://kubohiroya.github.io/turbowarp-plus-guides-distribution/media/"
+      ],
+      [
+        "実習の固定版",
+        "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/b681919165144b5420c14e3808da2683e8bb2b8e/docs/media/index.html"
+      ]
+    ],
+    "evidence": []
+  },
+  "mext-i-1-i-1": {
+    "lesson": "distribution/distribution-audience",
+    "title": "方法の選択",
+    "kind": "media",
+    "task": "入口で迷う原因を調べたい。聞き取り、行動観察、匿名の回数集計のどれを使う？　作品で試そう。迷った時のボタンを作り、匿名で押した回数だけ数える。",
+    "criteria": [
+      "迷った時のボタンを作り、匿名で押した回数だけ数えることができる",
+      "変更前後の結果を根拠に、選んだ方法と限界を説明できる"
+    ],
+    "artifact": "調査計画と試行結果と変更した作品の記録",
+    "condition": "自作素材または利用条件を確認した素材を使う。実際の外部配布は不要。協力者がいないときは計画と自己確認まで。利用者の反応は未観察と記す。",
+    "lab": "media",
+    "id": "school-mext-i-1-i-1",
+    "item": "mext-i-1-i-1",
+    "related": [
+      "mext-i-1-i-1"
+    ],
+    "version": 2,
+    "category": "B",
+    "previous": "未確認",
+    "decision": "部分対応",
+    "standard": "mext-i",
+    "edition": "2018",
+    "goal": "目的や制約を踏まえて、問題の発見と解決に役立つ技術の使い方を考える。",
+    "source": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=192",
+    "locator": "第2章 第10節 第2款 第1 2(1)イ(ア) p.190",
+    "titleLesson": "配布・発表：誰にどう届ける",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-distribution/talk-lessons/#chapter-01",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-distribution%2Fwork%2Fdistribution-audience-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e/story/lessons/distribution-audience.k4.yml#L108",
+    "practice": "想定する受け手の機器・入力方法・利用環境を明記して、最初の入口を一つ選ぶ。",
+    "sources": [
+      [
+        "上映会の案内",
+        "https://kubohiroya.github.io/turbowarp-plus-guides-distribution/media/"
+      ],
+      [
+        "実習の固定版",
+        "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/b681919165144b5420c14e3808da2683e8bb2b8e/docs/media/index.html"
+      ]
+    ],
+    "evidence": [
+      {
+        "lesson": "distribution/distribution-audience",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e/story/lessons/distribution-audience.k4.yml#L108",
+        "reason": "端末と入力方法を把握して、目的に応じた配布方法を検討する。"
+      }
+    ]
+  },
+  "mext-i-1-i-2": {
+    "lesson": "remix/remix-credit",
+    "title": "ルールの背景",
+    "kind": "media",
+    "task": "制作者名を消した二次配布が広がった。どこで何を伝えれば出典が追えるだろう。　作品で試そう。作品内に出典を表示し、素材を替えても追えるか試す。",
+    "criteria": [
+      "作品内に出典を表示し、素材を替えても追えるか試すことができる",
+      "変更前後の結果を根拠に、選んだ方法と限界を説明できる"
+    ],
+    "artifact": "配布経路図と表示案と変更した作品の記録",
+    "condition": "自作素材または利用条件を確認した素材を使う。実際の外部配布は不要。協力者がいないときは計画と自己確認まで。利用者の反応は未観察と記す。",
+    "lab": "media",
+    "id": "school-mext-i-1-i-2",
+    "item": "mext-i-1-i-2",
+    "related": [
+      "mext-i-1-i-2"
+    ],
+    "version": 2,
+    "category": "B",
+    "previous": "未確認",
+    "decision": "部分対応",
+    "standard": "mext-i",
+    "edition": "2018",
+    "goal": "情報の性質や流通の仕組みから、法制度やマナー、個人の責任とモラルの意味を考察する。",
+    "source": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=192",
+    "locator": "第2章 第10節 第2款 第1 2(1)イ(イ) p.190",
+    "titleLesson": "リミックス：次の人へ渡す",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-remix/talk-lessons/#chapter-06",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-remix%2Fwork%2Fremix-credit-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-remix/blob/cc67b50997aa23c2b8dd9ea919f6c58f65f7677e/story/lessons/remix-credit.k4.yml#L105",
+    "practice": "受け手が再現できる形で出典・条件・変更・環境・最初の操作をまとめる。",
+    "sources": [
+      [
+        "上映会の案内",
+        "https://kubohiroya.github.io/turbowarp-plus-guides-distribution/media/"
+      ],
+      [
+        "実習の固定版",
+        "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/b681919165144b5420c14e3808da2683e8bb2b8e/docs/media/index.html"
+      ]
+    ],
+    "evidence": [
+      {
+        "lesson": "remix/remix-credit",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-remix/blob/cc67b50997aa23c2b8dd9ea919f6c58f65f7677e/story/lessons/remix-credit.k4.yml#L105",
+        "reason": "再配布時に出典、条件、変更点を受け手へ伝える。"
+      }
+    ]
+  },
+  "mext-i-1-i-3": {
+    "lesson": "distribution/distribution-showcase",
+    "title": "社会への提案",
+    "kind": "media",
+    "task": "通信できない人も参加できる上映会にしよう。オンラインと紙の案を組み合わせるなら？　作品で試そう。通信なしで順に読める場面を追加する。",
+    "criteria": [
+      "通信なしで順に読める場面を追加することができる",
+      "変更前後の結果を根拠に、選んだ方法と限界を説明できる"
+    ],
+    "artifact": "運営提案書と変更した作品の記録",
+    "condition": "自作素材または利用条件を確認した素材を使う。実際の外部配布は不要。協力者がいないときは計画と自己確認まで。利用者の反応は未観察と記す。",
+    "lab": "media",
+    "id": "school-mext-i-1-i-3",
+    "item": "mext-i-1-i-3",
+    "related": [
+      "mext-i-1-i-3"
+    ],
+    "version": 2,
+    "category": "B",
+    "previous": "未確認",
+    "decision": "未確認",
+    "standard": "mext-i",
+    "edition": "2018",
+    "goal": "望ましい社会の実現に向けて情報と技術をどう活用するか考える。",
+    "source": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=193",
+    "locator": "第2章 第10節 第2款 第1 2(1)イ(ウ) p.191",
+    "titleLesson": "配布・発表：発表して改善する",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-distribution/talk-lessons/#chapter-06",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-distribution%2Fwork%2Fdistribution-showcase-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e/story/lessons/distribution-showcase.k4.yml#L108",
+    "practice": "発表時の質問・観察・次の改善案を分け、次に変える一つを選ぶ。",
+    "sources": [
+      [
+        "上映会の案内",
+        "https://kubohiroya.github.io/turbowarp-plus-guides-distribution/media/"
+      ],
+      [
+        "実習の固定版",
+        "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/b681919165144b5420c14e3808da2683e8bb2b8e/docs/media/index.html"
+      ]
+    ],
+    "evidence": []
+  },
+  "mext-i-2-a-2": {
+    "lesson": "playtesting/playtesting-observe",
+    "title": "情報デザインの役割",
+    "kind": "media",
+    "task": "色だけの指示に形と短い文を足す。どの行動に影響したかを観察しよう。",
+    "criteria": [
+      "デザイン上の手掛かりと実際の行動を対応付けた",
+      "公共の案内で複数の手掛かりを使う意義を説明した"
+    ],
+    "artifact": "変更前後の画面と行動記録",
+    "condition": "自作素材または利用条件を確認した素材を使う。実際の外部配布は不要。協力者がいないときは計画と自己確認まで。利用者の反応は未観察と記す。",
+    "lab": "media",
+    "id": "school-mext-i-2-a-2",
+    "item": "mext-i-2-a-2",
+    "related": [
+      "mext-i-2-a-2"
+    ],
+    "version": 2,
+    "category": "A",
+    "previous": "未確認",
+    "decision": "部分対応",
+    "standard": "mext-i",
+    "edition": "2018",
+    "goal": "人の理解や行動、社会の中でデザインが果たす役割を説明する。",
+    "source": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=193",
+    "locator": "第2章 第10節 第2款 第1 2(2)ア(イ) p.191",
+    "titleLesson": "プレイテスト：黙って見てみる",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-playtesting/talk-lessons/#chapter-02",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-playtesting%2Fwork%2Fplaytesting-observe-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-playtesting/blob/9252df65b4750f72ef45bc8f9fd115868d83eea9/story/lessons/playtesting-observe.k4.yml#L111",
+    "practice": "観察した事実と推測した理由を別欄に記録する。",
+    "sources": [
+      [
+        "上映会の案内",
+        "https://kubohiroya.github.io/turbowarp-plus-guides-distribution/media/"
+      ],
+      [
+        "実習の固定版",
+        "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/b681919165144b5420c14e3808da2683e8bb2b8e/docs/media/index.html"
+      ]
+    ],
+    "evidence": [
+      {
+        "lesson": "playtesting/playtesting-observe",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-playtesting/blob/9252df65b4750f72ef45bc8f9fd115868d83eea9/story/lessons/playtesting-observe.k4.yml#L111",
+        "reason": "画面上の操作が止まる場面を観察し推測と区別する。"
+      }
+    ]
+  },
+  "mext-i-2-a-3": {
+    "lesson": "kamishibai-authoring/kamishibai-authoring-scene",
+    "title": "表現の技法",
+    "kind": "media",
+    "task": "開始と終了が混同される案内を、余白・まとまり・文字の強弱を使って作り直そう。",
+    "criteria": [
+      "主な操作と補足情報の優先順位を示した",
+      "二つ以上の表現技法を使い、意図を説明した"
+    ],
+    "artifact": "改訂画面と注釈",
+    "condition": "自作素材または利用条件を確認した素材を使う。実際の外部配布は不要。協力者がいないときは計画と自己確認まで。利用者の反応は未観察と記す。",
+    "lab": "media",
+    "id": "school-mext-i-2-a-3",
+    "item": "mext-i-2-a-3",
+    "related": [
+      "mext-i-2-a-3"
+    ],
+    "version": 2,
+    "category": "A",
+    "previous": "未確認",
+    "decision": "部分対応",
+    "standard": "mext-i",
+    "edition": "2018",
+    "goal": "伝わりやすくするためのデザインの考え方を理解し、具体的な表現に使う。",
+    "source": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=193",
+    "locator": "第2章 第10節 第2款 第1 2(2)ア(ウ) p.191",
+    "titleLesson": "紙芝居をつくる：舞台とセリフを書く",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-kamishibai-authoring/talk-lessons/#chapter-02",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-kamishibai-authoring%2Fwork%2Fkamishibai-authoring-scene-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/011cd2d5fbd697ec80c3ef13521adfe871352f7c/story/lessons/kamishibai-authoring-scene.k4.yml#L110",
+    "practice": "場面の待ち時間を変更し、昼のセリフが読み切れる時間か再生して比べる。",
+    "sources": [
+      [
+        "上映会の案内",
+        "https://kubohiroya.github.io/turbowarp-plus-guides-distribution/media/"
+      ],
+      [
+        "実習の固定版",
+        "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/b681919165144b5420c14e3808da2683e8bb2b8e/docs/media/index.html"
+      ]
+    ],
+    "evidence": [
+      {
+        "lesson": "kamishibai-authoring/kamishibai-authoring-scene",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/011cd2d5fbd697ec80c3ef13521adfe871352f7c/story/lessons/kamishibai-authoring-scene.k4.yml#L110",
+        "reason": "読む時間を考慮してセリフの表示を調整する。"
+      }
+    ]
+  },
+  "mext-i-2-i-1": {
+    "lesson": "distribution/distribution-audience",
+    "title": "伝達手段の選択",
+    "kind": "digital",
+    "task": "低速回線で音の出せない会場に案内を届ける。音声、文字、画像を比べよう。　作品で試そう。音を切った状態で文字表示の長さを調整する。",
+    "criteria": [
+      "音を切った状態で文字表示の長さを調整することができる",
+      "変更前後の結果を根拠に、選んだ方法と限界を説明できる"
+    ],
+    "artifact": "容量の計算と媒体選択表と変更した作品の記録",
+    "condition": "教材の数値を手計算してから実行する。自分の端末の性能と教材上の模擬計算機の値を区別する。",
+    "lab": "digital",
+    "id": "school-mext-i-2-i-1",
+    "item": "mext-i-2-i-1",
+    "related": [
+      "mext-i-2-i-1"
+    ],
+    "version": 2,
+    "category": "B",
+    "previous": "未確認",
+    "decision": "部分対応",
+    "standard": "mext-i",
+    "edition": "2018",
+    "goal": "媒体と手段の関係を分析して用途に合う組み合わせを選ぶ。",
+    "source": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=193",
+    "locator": "第2章 第10節 第2款 第1 2(2)イ(ア) p.191",
+    "titleLesson": "配布・発表：誰にどう届ける",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-distribution/talk-lessons/#chapter-01",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-distribution%2Fwork%2Fdistribution-audience-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e/story/lessons/distribution-audience.k4.yml#L108",
+    "practice": "想定する受け手の機器・入力方法・利用環境を明記して、最初の入口を一つ選ぶ。",
+    "sources": [
+      [
+        "デジタル表現",
+        "https://kubohiroya.github.io/turbowarp-plus-guides-state-design/digital/"
+      ],
+      [
+        "実習の固定版",
+        "https://github.com/kubohiroya/turbowarp-plus-guides-state-design/blob/8c8630d9524cd7a02ee02f64333ce8dc25ca4851/docs/digital/index.html"
+      ]
+    ],
+    "evidence": [
+      {
+        "lesson": "distribution/distribution-format",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e/story/lessons/distribution-format.k4.yml#L107",
+        "reason": "再編集と再生の用途に応じて配布形式を選び出力を試す。"
+      }
+    ]
+  },
+  "mext-i-2-i-2": {
+    "lesson": "distribution/distribution-instructions",
+    "title": "目的に沿う設計",
+    "kind": "media",
+    "task": "初めての来場者が30秒以内に次の場面へ進める画面を設計しよう。",
+    "criteria": [
+      "対象・目的・成功条件を設定した",
+      "最初に目を向けてほしい場所と案内の順序を設計した"
+    ],
+    "artifact": "絵コンテと試験計画",
+    "condition": "自作素材または利用条件を確認した素材を使う。実際の外部配布は不要。協力者がいないときは計画と自己確認まで。利用者の反応は未観察と記す。",
+    "lab": "media",
+    "id": "school-mext-i-2-i-2",
+    "item": "mext-i-2-i-2",
+    "related": [
+      "mext-i-2-i-2"
+    ],
+    "version": 2,
+    "category": "A",
+    "previous": "未確認",
+    "decision": "部分対応",
+    "standard": "mext-i",
+    "edition": "2018",
+    "goal": "誰に何を伝えるかを明らかにし、効果を見込める設計を考える。",
+    "source": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=193",
+    "locator": "第2章 第10節 第2款 第1 2(2)イ(イ) p.191",
+    "titleLesson": "配布・発表：最初の操作を書く",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-distribution/talk-lessons/#chapter-04",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-distribution%2Fwork%2Fdistribution-instructions-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e/story/lessons/distribution-instructions.k4.yml#L111",
+    "practice": "初めて使う人が最初の成功まで進める手順と終了方法を短く書く。",
+    "sources": [
+      [
+        "上映会の案内",
+        "https://kubohiroya.github.io/turbowarp-plus-guides-distribution/media/"
+      ],
+      [
+        "実習の固定版",
+        "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/b681919165144b5420c14e3808da2683e8bb2b8e/docs/media/index.html"
+      ]
+    ],
+    "evidence": [
+      {
+        "lesson": "distribution/distribution-instructions",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e/story/lessons/distribution-instructions.k4.yml#L111",
+        "reason": "初めて使う相手のために初回の成功までの案内を設計する。"
+      }
+    ]
+  },
+  "mext-i-2-i-3": {
+    "lesson": "playtesting/playtesting-again",
+    "title": "伝わり方の改善",
+    "kind": "media",
+    "task": "設計した案内を実装し、操作を教えずに試してもらう。迷った箇所を一つ直して再評価しよう。",
+    "criteria": [
+      "設計と作品を対応付け、同じ条件で前後の行動を記録した",
+      "変化を根拠に改善の効果と残る課題を述べた"
+    ],
+    "artifact": "二つの版と観察表",
+    "condition": "自作素材または利用条件を確認した素材を使う。実際の外部配布は不要。協力者がいないときは計画と自己確認まで。利用者の反応は未観察と記す。",
+    "lab": "media",
+    "id": "school-mext-i-2-i-3",
+    "item": "mext-i-2-i-3",
+    "related": [
+      "mext-i-2-i-3"
+    ],
+    "version": 2,
+    "category": "A",
+    "previous": "部分対応",
+    "decision": "部分対応",
+    "standard": "mext-i",
+    "edition": "2018",
+    "goal": "設計に沿って表現し、受け手への効果を評価して改善する。",
+    "source": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=193",
+    "locator": "第2章 第10節 第2款 第1 2(2)イ(ウ) p.191",
+    "titleLesson": "プレイテスト：もう一度試してもらう",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-playtesting/talk-lessons/#chapter-05",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-playtesting%2Fwork%2Fplaytesting-again-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-playtesting/blob/9252df65b4750f72ef45bc8f9fd115868d83eea9/story/lessons/playtesting-again.k4.yml#L106",
+    "practice": "前後で揃えた条件と実際の反応を比較する。協力者なしなら観察は未実施とする。",
+    "sources": [
+      [
+        "上映会の案内",
+        "https://kubohiroya.github.io/turbowarp-plus-guides-distribution/media/"
+      ],
+      [
+        "実習の固定版",
+        "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/b681919165144b5420c14e3808da2683e8bb2b8e/docs/media/index.html"
+      ]
+    ],
+    "evidence": [
+      {
+        "lesson": "kamishibai-authoring/kamishibai-authoring-scene",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/011cd2d5fbd697ec80c3ef13521adfe871352f7c/story/lessons/kamishibai-authoring-scene.k4.yml#L110",
+        "reason": "評価対象：場面の待ち時間を変更し、昼のセリフが読み切れる時間か再生して比べる。"
+      },
+      {
+        "lesson": "playtesting/playtesting-change",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-playtesting/blob/9252df65b4750f72ef45bc8f9fd115868d83eea9/story/lessons/playtesting-change.k4.yml#L108",
+        "reason": "評価対象：案内文だけを変え、星の数・間隔・時間が変わらないことを確認する。"
+      },
+      {
+        "lesson": "playtesting/playtesting-again",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-playtesting/blob/9252df65b4750f72ef45bc8f9fd115868d83eea9/story/lessons/playtesting-again.k4.yml#L106",
+        "reason": "評価対象：前後で揃えた条件と実際の反応を比較する。協力者なしなら観察は未実施とする。"
+      }
+    ]
+  },
+  "mext-i-3-a-1": {
+    "lesson": "algorithms/algorithm",
+    "title": "装置と計算の限界",
+    "kind": "digital",
+    "task": "4ビットで15に1を足すとどうなる？ 入力装置から表示までの間で結果が変わる場所を調べよう。　作品で試そう。加算結果を16で割った余りを表示し、境界で試す。",
+    "criteria": [
+      "加算結果を16で割った余りを表示し、境界で試すことができる",
+      "変更前後の結果を根拠に、選んだ方法と限界を説明できる"
+    ],
+    "artifact": "装置図と命令実行表と変更した作品の記録",
+    "condition": "教材の数値を手計算してから実行する。自分の端末の性能と教材上の模擬計算機の値を区別する。",
+    "lab": "digital",
+    "id": "school-mext-i-3-a-1",
+    "item": "mext-i-3-a-1",
+    "related": [
+      "mext-i-3-a-1"
+    ],
+    "version": 2,
+    "category": "B",
+    "previous": "未確認",
+    "decision": "未確認",
+    "standard": "mext-i",
+    "edition": "2018",
+    "goal": "本体や周辺機器の仕組みと特徴を、内部表現や計算精度の限界と結び付ける。",
+    "source": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=193",
+    "locator": "第2章 第10節 第2款 第1 2(3)ア(ア) p.191",
+    "titleLesson": "アルゴリズムとは？",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-algorithms/talk-lessons/#chapter-01",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-algorithms%2Fwork%2Falgorithm-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/algorithm.k4.yml#L254",
+    "practice": "入力、初期値、繰返し回数、停止条件を説明し、空入力も確かめる。",
+    "sources": [
+      [
+        "デジタル表現",
+        "https://kubohiroya.github.io/turbowarp-plus-guides-state-design/digital/"
+      ],
+      [
+        "実習の固定版",
+        "https://github.com/kubohiroya/turbowarp-plus-guides-state-design/blob/8c8630d9524cd7a02ee02f64333ce8dc25ca4851/docs/digital/index.html"
+      ]
+    ],
+    "evidence": []
+  },
+  "mext-i-3-a-2": {
+    "lesson": "algorithms/linear-search",
+    "title": "アルゴリズムの実装",
+    "kind": "code",
+    "task": "空の作品から、在庫番号の一覧で最初の一致位置を返す処理を自分で作ろう。見つからないときは0を返す。",
+    "criteria": [
+      "手順図と自作の繰り返し・分岐が対応する",
+      "空、重複、末尾、未発見で期待値と実行値を照合した"
+    ],
+    "artifact": "手順図、自作SB3、入出力表",
+    "condition": "例題を見たあと別の空の作品を作る。完成例の入力値変更・追試だけでは独力実装を確認できない。端末なしでは手順図と机上テストまで。",
+    "id": "school-mext-i-3-a-2",
+    "item": "mext-i-3-a-2",
+    "related": [
+      "mext-i-3-a-2"
+    ],
+    "version": 2,
+    "category": "A",
+    "previous": "部分対応",
+    "decision": "部分対応",
+    "standard": "mext-i",
+    "edition": "2018",
+    "goal": "手順を表す方法を理解し、コンピュータやネットワークを利用するプログラムを作る。",
+    "source": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=193",
+    "locator": "第2章 第10節 第2款 第1 2(3)ア(イ) p.191",
+    "titleLesson": "線形探索",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-algorithms/talk-lessons/#chapter-03",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-algorithms%2Fwork%2Flinear-search-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/linear-search.k4.yml#L254",
+    "practice": "発見・未発見・空の入力について、停止条件と比較回数を説明する。",
+    "sources": [],
+    "evidence": [
+      {
+        "lesson": "template/binary-search",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-template/blob/76984c37925bb721dd13ad882f45a8d4f465dedd/story/inspector/binary-search.presentation.json#L10",
+        "reason": "実行手順を追い、条件を変更して出力を検証する。全体の独力実装は別課題。"
+      },
+      {
+        "lesson": "template/bubble-sort",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-template/blob/76984c37925bb721dd13ad882f45a8d4f465dedd/story/inspector/bubble-sort.presentation.json#L10",
+        "reason": "実行手順を追い、条件を変更して出力を検証する。全体の独力実装は別課題。"
+      },
+      {
+        "lesson": "algorithms/algorithm",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/algorithm.k4.yml#L254",
+        "reason": "完成例の予想・変更・説明：入力、初期値、繰返し回数、停止条件を説明し、空入力も確かめる。 独力実装・一般的な証明・達成水準の評価は別課題。"
+      },
+      {
+        "lesson": "algorithms/arrays",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/arrays.k4.yml#L254",
+        "reason": "完成例の予想・変更・説明：挿入・削除前後の位置と値を表で示し、添字の始点を区別する。 独力実装・一般的な証明・達成水準の評価は別課題。"
+      },
+      {
+        "lesson": "algorithms/linear-search",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/linear-search.k4.yml#L254",
+        "reason": "完成例の予想・変更・説明：発見・未発見・空の入力について、停止条件と比較回数を説明する。 独力実装・一般的な証明・達成水準の評価は別課題。"
+      },
+      {
+        "lesson": "algorithms/binary-search",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/binary-search.k4.yml#L264",
+        "reason": "完成例の予想・変更・説明：探索範囲の変化と未発見の場合を比較し、整列が必要な理由を説明する。 独力実装・一般的な証明・達成水準の評価は別課題。"
+      },
+      {
+        "lesson": "algorithms/bubble-sort",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/bubble-sort.k4.yml#L264",
+        "reason": "完成例の予想・変更・説明：重複を含む入力を観察し、比較6回・交換3回の理由と確定区間を説明する。 独力実装・一般的な証明・達成水準の評価は別課題。"
+      },
+      {
+        "lesson": "algorithms/complexity",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/complexity.k4.yml#L254",
+        "reason": "完成例の予想・変更・説明：入力規模別に回数を比較し、時間との違い、前提条件と最悪・個別入力を説明する。 独力実装・一般的な証明・達成水準の評価は別課題。"
+      },
+      {
+        "lesson": "programming-basics/first-project",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/720298e403aac63d2c1ab6720c12e61db485e377/story/unit-details.json#L2-L56",
+        "reason": "予想・自分で作成・実行確認：旗から2命令がつながったスクリプトを自分で組める。／同じ命令でも順序によって結果が違うことを観察して説明できる。／保存したSB3を自分で読み込み、再実行できる。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。"
+      },
+      {
+        "lesson": "programming-basics/coordinates",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/720298e403aac63d2c1ab6720c12e61db485e377/story/unit-details.json#L57-L111",
+        "reason": "予想・自分で作成・実行確認：位置と向きを別々に設定できる。／2種類の出発点と向きで到着位置を予想し確認できる。／旗で同じ出発条件に戻す理由を説明できる。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。"
+      },
+      {
+        "lesson": "programming-basics/input-events",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/720298e403aac63d2c1ab6720c12e61db485e377/story/unit-details.json#L112-L166",
+        "reason": "予想・自分で作成・実行確認：キーとクリックを別々のイベントから始められる。／入力ごとに対応する処理を説明できる。／現在位置からの変化と開始時の設定を区別できる。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。"
+      },
+      {
+        "lesson": "programming-basics/repeat",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/720298e403aac63d2c1ab6720c12e61db485e377/story/unit-details.json#L167-L221",
+        "reason": "予想・自分で作成・実行確認：展開した命令と繰り返しで同じ到着位置になることを確認できる。／内側と外側の命令の違いを説明できる。／キーと繰り返しを組み合わせた小作品を作れる。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。"
+      },
+      {
+        "lesson": "programming-basics/forever",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/720298e403aac63d2c1ab6720c12e61db485e377/story/unit-details.json#L222-L275",
+        "reason": "予想・自分で作成・実行確認：指定回数とずっとの違いを実行して説明できる。／表示時間を変えて結果を比較できる。／停止と再開始を確認できる。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。"
+      },
+      {
+        "lesson": "programming-basics/conditions",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/720298e403aac63d2c1ab6720c12e61db485e377/story/unit-details.json#L276-L330",
+        "reason": "予想・自分で作成・実行確認：値を返すブロックと条件を返すブロックを区別できる。／真・偽・境界を予想して試せる。／比較を変えた場合にどちらの分岐が動くか説明できる。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。"
+      },
+      {
+        "lesson": "programming-basics/variables",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/720298e403aac63d2c1ab6720c12e61db485e377/story/unit-details.json#L331-L385",
+        "reason": "予想・自分で作成・実行確認：変数を作り、設定・更新・読み取りを区別できる。／0・1・複数回操作・再開始の値を記録できる。／数値と文字列を必要に応じて使い分けられる。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。"
+      },
+      {
+        "lesson": "programming-basics/logic-stop",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/720298e403aac63d2c1ab6720c12e61db485e377/story/unit-details.json#L386-L440",
+        "reason": "予想・自分で作成・実行確認：基本：条件付きの繰り返しを終了させ、境界を試せる。／応用：または・かつ・ではないを使い分け、達成と中止を比較できる。／発展：独立イベントに更新防止条件を加え、再開始を確認できる。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。"
+      },
+      {
+        "lesson": "programming-basics/messages",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/720298e403aac63d2c1ab6720c12e61db485e377/story/unit-details.json#L441-L495",
+        "reason": "予想・自分で作成・実行確認：異なるスプライトに送信・受信処理を組める。／一致・不一致を意図的に作り効果を説明できる。／スプライトごとの役割を説明できる。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。"
+      },
+      {
+        "lesson": "programming-basics/lists",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/720298e403aac63d2c1ab6720c12e61db485e377/story/unit-details.json#L496-L550",
+        "reason": "予想・自分で作成・実行確認：空・1件・重複・複数件をリスト表示で確認できる。／番号と長さを区別して、1番目の取り出しを説明できる。／旗で消去し、空を考慮した読み出しを説明できる。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。"
+      },
+      {
+        "lesson": "programming-basics/custom-blocks",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/720298e403aac63d2c1ab6720c12e61db485e377/story/unit-details.json#L551-L605",
+        "reason": "予想・自分で作成・実行確認：重複を特定して定義にまとめ、2箇所から呼び出せる。／変更前後の動作が同じと確認できる。／定義を変更した時の影響と、必要に応じた部品化を説明できる。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。"
+      },
+      {
+        "lesson": "programming-basics/arguments",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/720298e403aac63d2c1ab6720c12e61db485e377/story/unit-details.json#L606-L660",
+        "reason": "予想・自分で作成・実行確認：引数を持つ定義と2種類の呼び出しを組める。／0・負の値を含め、入力による動作の違いを予測できる。／引数と変数、命令と値を返すブロックを区別できる。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。"
+      },
+      {
+        "lesson": "programming-basics/touching",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/720298e403aac63d2c1ab6720c12e61db485e377/story/unit-details.json#L716-L774",
+        "reason": "予想・自分で作成・実行確認：「触れている間」と「触れた瞬間」の違いを説明できる。／止まったままでも1回だけ数える順番を組める。／離れて戻った場合と再開始を試し、回数を説明できる。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。"
+      },
+      {
+        "lesson": "programming-basics/ask-answer",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/720298e403aac63d2c1ab6720c12e61db485e377/story/unit-details.json#L775-L833",
+        "reason": "予想・自分で作成・実行確認：質問、答え、比較のつながりを説明できる。／想定した答えごとに案内を変えられる。／空欄や表記の違いを試し、使う人に伝わる案内を付けられる。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。"
+      },
+      {
+        "lesson": "programming-basics/random-costume",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/720298e403aac63d2c1ab6720c12e61db485e377/story/unit-details.json#L834-L892",
+        "reason": "予想・自分で作成・実行確認：乱数を一度だけ選び、変数に残す理由を説明できる。／コスチュームとセリフを同じ値で切り替えられる。／値を固定した確認と、乱数での確認を使い分けられる。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。"
+      },
+      {
+        "lesson": "programming-basics/build",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/720298e403aac63d2c1ab6720c12e61db485e377/story/unit-details.json#L948-L1002",
+        "reason": "予想・自分で作成・実行確認：自分の計画に沿った最小版と機能追加版を作れる。／入力・必要な制御・変数と初期化・分担または部品化を自ら選択できる。／通常・境界・再開始を試し、制作版SB3を保存できる。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。"
+      },
+      {
+        "lesson": "refactoring/refactoring-baseline",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-refactoring/blob/704f2af96289b2a228ad781a5238bbba56c3ace4/story/lessons/refactoring-baseline.k4.yml#L96",
+        "reason": "評価対象：整理の前にTで成功を記録し、繰り返しにまとめた後も同じ成功になることと、2回に変えると失敗することを示す。"
+      }
+    ]
+  },
+  "mext-i-3-a-3": {
+    "lesson": "state-design/state-design-model",
+    "title": "モデルとシミュレーション",
+    "kind": "control",
+    "task": "入場者数と受付人数を使い、毎分末の待ち人数を更新するモデルを作ろう。",
+    "criteria": [
+      "初期値と仮定を置き、待ち人数が負にならない式を作った",
+      "手計算と最初の2分を照合し、観測との差から仮定を見直した"
+    ],
+    "artifact": "更新式、12分の推移表と改善案",
+    "condition": "センサーを使う場合は許可済み端末で無地の紙を測る。記録値や手入力で代替できるが、実測や機器の動作は未確認とする。受付の乱数実験は常に模擬。",
+    "lab": "control",
+    "id": "school-mext-i-3-a-3",
+    "item": "mext-i-3-a-3",
+    "related": [
+      "mext-i-3-a-3"
+    ],
+    "version": 2,
+    "category": "A",
+    "previous": "未確認",
+    "decision": "未確認",
+    "standard": "mext-i",
+    "edition": "2018",
+    "goal": "現実の事象をモデルで表し、模擬実験で妥当性を確認し改良する方法を説明する。",
+    "source": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=193",
+    "locator": "第2章 第10節 第2款 第1 2(3)ア(ウ) p.191",
+    "titleLesson": "変数・リストと状態の設計：値は何を表す？",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-state-design/talk-lessons/#chapter-01",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-state-design%2Fwork%2Fstate-design-model-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-state-design/blob/64d0e5a0b4e7516ab991c317c288700f23ac49b9/story/lessons/state-design-model.k4.yml#L108",
+    "practice": "名前・意味・持ち主・初期値の四項目を練習用の値から一つずつ記す。",
+    "sources": [
+      [
+        "上映会の照明と受付",
+        "https://kubohiroya.github.io/turbowarp-plus-guides-state-design/control/"
+      ],
+      [
+        "実習の固定版",
+        "https://github.com/kubohiroya/turbowarp-plus-guides-state-design/blob/8c8630d9524cd7a02ee02f64333ce8dc25ca4851/docs/control/index.html"
+      ]
+    ],
+    "evidence": []
+  },
+  "mext-i-3-i-1": {
+    "lesson": "algorithms/complexity",
+    "title": "情報の性質と処理能力",
+    "kind": "digital",
+    "task": "同じ長さの音を異なる標本化条件で保存し、同じ端末で処理したら何が変わるか調べよう。　作品で試そう。音を差し替えて作品の大きさと再生結果を測る。",
+    "criteria": [
+      "音を差し替えて作品の大きさと再生結果を測ることができる",
+      "変更前後の結果を根拠に、選んだ方法と限界を説明できる"
+    ],
+    "artifact": "容量と処理時間の比較表と変更した作品の記録",
+    "condition": "教材の数値を手計算してから実行する。自分の端末の性能と教材上の模擬計算機の値を区別する。",
+    "lab": "digital",
+    "id": "school-mext-i-3-i-1",
+    "item": "mext-i-3-i-1",
+    "related": [
+      "mext-i-3-i-1"
+    ],
+    "version": 2,
+    "category": "B",
+    "previous": "未確認",
+    "decision": "部分対応",
+    "standard": "mext-i",
+    "edition": "2018",
+    "goal": "扱う情報の特徴と計算機の能力がどう関係するかを考える。",
+    "source": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=193",
+    "locator": "第2章 第10節 第2款 第1 2(3)イ(ア) p.191",
+    "titleLesson": "計算量とアルゴリズムの比較",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-algorithms/talk-lessons/#chapter-15",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-algorithms%2Fwork%2Fcomplexity-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/complexity.k4.yml#L254",
+    "practice": "入力規模別に回数を比較し、時間との違い、前提条件と最悪・個別入力を説明する。",
+    "sources": [
+      [
+        "デジタル表現",
+        "https://kubohiroya.github.io/turbowarp-plus-guides-state-design/digital/"
+      ],
+      [
+        "実習の固定版",
+        "https://github.com/kubohiroya/turbowarp-plus-guides-state-design/blob/8c8630d9524cd7a02ee02f64333ce8dc25ca4851/docs/digital/index.html"
+      ]
+    ],
+    "evidence": [
+      {
+        "lesson": "algorithms/complexity",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/complexity.k4.yml#L254",
+        "reason": "入力規模と処理回数の関係を調べ時間との違いを説明する。"
+      }
+    ]
+  },
+  "mext-i-3-i-2": {
+    "lesson": "algorithms/binary-search",
+    "title": "手順の設計と改善",
+    "kind": "code",
+    "task": "検索回数が多いときに、並べ替えて二分探索する案が有利か自作して検証しよう。",
+    "criteria": [
+      "整列の前提と準備の費用を含めて比較した",
+      "同じ入力で正しさを確認し、実測から手順を改善した"
+    ],
+    "artifact": "二案の手順、自作SB3、改訂記録",
+    "condition": "例題を見たあと別の空の作品を作る。完成例の入力値変更・追試だけでは独力実装を確認できない。端末なしでは手順図と机上テストまで。",
+    "id": "school-mext-i-3-i-2",
+    "item": "mext-i-3-i-2",
+    "related": [
+      "mext-i-3-i-2"
+    ],
+    "version": 2,
+    "category": "A",
+    "previous": "部分対応",
+    "decision": "部分対応",
+    "standard": "mext-i",
+    "edition": "2018",
+    "goal": "目的に合う手順を設計・表現し、実装してその過程を評価し改善する。",
+    "source": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=193",
+    "locator": "第2章 第10節 第2款 第1 2(3)イ(イ) p.191",
+    "titleLesson": "二分探索",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-algorithms/talk-lessons/#chapter-04",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-algorithms%2Fwork%2Fbinary-search-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/binary-search.k4.yml#L264",
+    "practice": "探索範囲の変化と未発見の場合を比較し、整列が必要な理由を説明する。",
+    "sources": [],
+    "evidence": [
+      {
+        "lesson": "debugging/debugging-pause",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-debugging/blob/72fa85ce6f92ddba52f0910a1c555cf7d8c1c602/story/lessons/debugging-pause.k4.yml#L106",
+        "reason": "評価対象：受信処理A・Bの実行前後の値を記録し、どこで期待値を超えたか示す。"
+      },
+      {
+        "lesson": "debugging/debugging-repair",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-debugging/blob/72fa85ce6f92ddba52f0910a1c555cf7d8c1c602/story/lessons/debugging-repair.k4.yml#L106",
+        "reason": "評価対象：一か所だけ加点を修正し、同じ再現手順で結果を比較する。"
+      },
+      {
+        "lesson": "programming-basics/debug-test",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/720298e403aac63d2c1ab6720c12e61db485e377/story/unit-details.json#L661-L715",
+        "reason": "予想・自分で作成・実行確認：期待値と実測、不具合を再現する順序を記録できる。／原因の推定と修正箇所を説明できる。／同じ再現手順と正常系・境界・再開始の再テストを行える。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。"
+      },
+      {
+        "lesson": "programming-basics/plan",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/720298e403aac63d2c1ab6720c12e61db485e377/story/unit-details.json#L893-L947",
+        "reason": "計画と期待結果の記録：使う人・目的・入力・処理・結果を自分の言葉で記述できる。／初期値、制御および分担または部品化を選ぶ理由を記述できる。／通常・境界・再開始の期待結果を書き、計画を保存できる。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。"
+      },
+      {
+        "lesson": "programming-basics/build",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/720298e403aac63d2c1ab6720c12e61db485e377/story/unit-details.json#L948-L1002",
+        "reason": "予想・自分で作成・実行確認：自分の計画に沿った最小版と機能追加版を作れる。／入力・必要な制御・変数と初期化・分担または部品化を自ら選択できる。／通常・境界・再開始を試し、制作版SB3を保存できる。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。"
+      },
+      {
+        "lesson": "programming-basics/present",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-programming-basics/blob/720298e403aac63d2c1ab6720c12e61db485e377/story/unit-details.json#L1003-L1057",
+        "reason": "予想・自分で作成・実行確認：他者試用と自己テストを区別し、改善の根拠を書ける。／改善前後のSB3と比較結果を残し、再テストを行える。／完成版を再読込して、目的・操作・工夫を説明できる。 標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。"
+      },
+      {
+        "lesson": "refactoring/refactoring-extract",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-refactoring/blob/704f2af96289b2a228ad781a5238bbba56c3ace4/story/lessons/refactoring-extract.k4.yml#L97",
+        "reason": "評価対象：「星を1個取る」を定義して2か所を呼び出しに置き換え、使用数2とTの成功を記録する。"
+      }
+    ]
+  },
+  "mext-i-3-i-3": {
+    "lesson": "state-design/state-design-model",
+    "title": "モデルを使った意思決定",
+    "kind": "control",
+    "task": "受付を増やすなら何分目か。到着の集中する時刻を変えて決めよう。",
+    "criteria": [
+      "同じ人数で複数の到着パターンを試した",
+      "最大待ち人数と人員の費用から案を決め、仮定の限界を示した"
+    ],
+    "artifact": "予測グラフと配置案",
+    "condition": "センサーを使う場合は許可済み端末で無地の紙を測る。記録値や手入力で代替できるが、実測や機器の動作は未確認とする。受付の乱数実験は常に模擬。",
+    "lab": "control",
+    "id": "school-mext-i-3-i-3",
+    "item": "mext-i-3-i-3",
+    "related": [
+      "mext-i-3-i-3"
+    ],
+    "version": 2,
+    "category": "A",
+    "previous": "未確認",
+    "decision": "未確認",
+    "standard": "mext-i",
+    "edition": "2018",
+    "goal": "目的に応じてモデルを作り、シミュレーションの結果から解決策を導く。",
+    "source": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=193",
+    "locator": "第2章 第10節 第2款 第1 2(3)イ(ウ) p.191",
+    "titleLesson": "変数・リストと状態の設計：値は何を表す？",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-state-design/talk-lessons/#chapter-01",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-state-design%2Fwork%2Fstate-design-model-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-state-design/blob/64d0e5a0b4e7516ab991c317c288700f23ac49b9/story/lessons/state-design-model.k4.yml#L108",
+    "practice": "名前・意味・持ち主・初期値の四項目を練習用の値から一つずつ記す。",
+    "sources": [
+      [
+        "上映会の照明と受付",
+        "https://kubohiroya.github.io/turbowarp-plus-guides-state-design/control/"
+      ],
+      [
+        "実習の固定版",
+        "https://github.com/kubohiroya/turbowarp-plus-guides-state-design/blob/8c8630d9524cd7a02ee02f64333ce8dc25ca4851/docs/control/index.html"
+      ]
+    ],
+    "evidence": []
+  },
+  "mext-i-4-a-1": {
+    "lesson": "events/events-message",
+    "title": "通信と安全確保",
+    "kind": "network",
+    "task": "案内ページの読込と、相手への返信を別々の図で説明しよう。　作品で試そう。返信が来ないときの表示を追加する。",
+    "criteria": [
+      "返信が来ないときの表示を追加することができる",
+      "変更前後の結果を根拠に、選んだ方法と限界を説明できる"
+    ],
+    "artifact": "二つの通信図と変更した作品の記録",
+    "condition": "学校で許可された相手と架空の質問だけを交換する。1台の場合は役割を交代し、実通信・再接続は未実施と記す。接続情報は提出しない。",
+    "lab": "network",
+    "id": "school-mext-i-4-a-1",
+    "item": "mext-i-4-a-1",
+    "related": [
+      "mext-i-4-a-1"
+    ],
+    "version": 2,
+    "category": "B",
+    "previous": "未確認",
+    "decision": "部分対応",
+    "standard": "mext-i",
+    "edition": "2018",
+    "goal": "ネットワークの構成と動作、プロトコルの役割、通信の安全を守る方法を説明する。",
+    "source": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=193",
+    "locator": "第2章 第10節 第2款 第1 2(4)ア(ア) p.191",
+    "titleLesson": "イベント・メッセージ：依頼をメッセージで渡す",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-events/talk-lessons/#chapter-02",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-events%2Fwork%2Fevents-message-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-events/blob/a5aebf24d1829498bf6ffb523d3bad776f45dadf/story/lessons/events-message.k4.yml#L110",
+    "practice": "送信名と受信名を一対ずつ照合し、担当する処理を説明する。",
+    "sources": [
+      [
+        "上映会の案内所",
+        "https://kubohiroya.github.io/turbowarp-plus-guides-events/network/"
+      ],
+      [
+        "実習の固定版",
+        "https://github.com/kubohiroya/turbowarp-plus-guides-events/blob/ffdbfb67a807892f9cbd003fced6f65c99e3dc33/docs/network/index.html"
+      ]
+    ],
+    "evidence": [
+      {
+        "lesson": "github/github-ssh",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-github/blob/e656ddb20cebd18eb719a9015797cf0db14fc6f2/story/lessons/github-ssh.k4.yml#L75",
+        "reason": "評価対象：二つの鍵の置き場所と、秘密鍵を渡してはいけない理由を説明できる。／応用課題：公開鍵と秘密鍵を取り違えず、もれたときの手順まで説明しているか。 GitHubに接続しない模擬実習と説明の評価。実際のリポジトリでの操作と、基準の項目全体の達成は別の確認を要する。"
+      }
+    ]
+  },
+  "mext-i-4-a-2": {
+    "lesson": "state-design/state-design-lists",
+    "title": "データ管理とサービス",
+    "kind": "library",
+    "task": "同じ書名の本が2冊ある。貸出記録と蔵書を何で結べば一覧が作れる？",
+    "criteria": [
+      "蔵書IDを使い同じ書名を区別した",
+      "入力から検索、集計、利用者への表示までを説明した"
+    ],
+    "artifact": "表の定義と照合例",
+    "condition": "教材の架空の貸出記録と蔵書表を使う。原表を保存し、除外と整形の理由を書く。外部統計は不要。追加する場合は発行元、表番号、版、利用条件、取得日を記す。",
+    "lab": "library",
+    "id": "school-mext-i-4-a-2",
+    "item": "mext-i-4-a-2",
+    "related": [
+      "mext-i-4-a-2"
+    ],
+    "version": 2,
+    "category": "A",
+    "previous": "未確認",
+    "decision": "未確認",
+    "standard": "mext-i",
+    "edition": "2018",
+    "goal": "データの保存、管理、提供と、通信経由でサービスが届く仕組みを説明する。",
+    "source": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=193",
+    "locator": "第2章 第10節 第2款 第1 2(4)ア(イ) p.191",
+    "titleLesson": "変数・リストと状態の設計：リストに順番を残す",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-state-design/talk-lessons/#chapter-03",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-state-design%2Fwork%2Fstate-design-lists-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-state-design/blob/64d0e5a0b4e7516ab991c317c288700f23ac49b9/story/lessons/state-design-lists.k4.yml#L106",
+    "practice": "リストの順番と件数を記録し、表示を閉じる操作とRで空にする操作を区別する。",
+    "sources": [
+      [
+        "図書室の記録",
+        "https://kubohiroya.github.io/turbowarp-plus-guides-state-design/library/"
+      ],
+      [
+        "実習の固定版",
+        "https://github.com/kubohiroya/turbowarp-plus-guides-state-design/blob/505298c75fed893474b9595a7da429a42a222130/docs/library/index.html"
+      ]
+    ],
+    "evidence": []
+  },
+  "mext-i-4-a-3": {
+    "lesson": "state-design/state-design-lists",
+    "title": "データの整理と分析",
+    "kind": "library",
+    "task": "貸出日数の記録を整え、欠測と30日の値をどう扱うか決めて集計しよう。",
+    "criteria": [
+      "日数・識別子の型と欠測の扱いを明記した",
+      "平均値と中央値を計算し差の理由を示した"
+    ],
+    "artifact": "元表、整形手順、集計表",
+    "condition": "教材の架空の貸出記録と蔵書表を使う。原表を保存し、除外と整形の理由を書く。外部統計は不要。追加する場合は発行元、表番号、版、利用条件、取得日を記す。",
+    "lab": "library",
+    "id": "school-mext-i-4-a-3",
+    "item": "mext-i-4-a-3",
+    "related": [
+      "mext-i-4-a-3"
+    ],
+    "version": 2,
+    "category": "A",
+    "previous": "未確認",
+    "decision": "未確認",
+    "standard": "mext-i",
+    "edition": "2018",
+    "goal": "記録に適したデータ表現を理解し、データを集めて整理・分析する。",
+    "source": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=193",
+    "locator": "第2章 第10節 第2款 第1 2(4)ア(ウ) p.191–192",
+    "titleLesson": "変数・リストと状態の設計：リストに順番を残す",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-state-design/talk-lessons/#chapter-03",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-state-design%2Fwork%2Fstate-design-lists-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-state-design/blob/64d0e5a0b4e7516ab991c317c288700f23ac49b9/story/lessons/state-design-lists.k4.yml#L106",
+    "practice": "リストの順番と件数を記録し、表示を閉じる操作とRで空にする操作を区別する。",
+    "sources": [
+      [
+        "図書室の記録",
+        "https://kubohiroya.github.io/turbowarp-plus-guides-state-design/library/"
+      ],
+      [
+        "実習の固定版",
+        "https://github.com/kubohiroya/turbowarp-plus-guides-state-design/blob/505298c75fed893474b9595a7da429a42a222130/docs/library/index.html"
+      ]
+    ],
+    "evidence": []
+  },
+  "mext-i-4-i-1": {
+    "lesson": "events/events-guard",
+    "title": "ネットワーク設計",
+    "kind": "network",
+    "task": "校内で2台の案内端末を接続する。必要な機器、設定、通信できないときの切替を考えよう。　作品で試そう。接続できないときの案内に切り替える条件を試す。",
+    "criteria": [
+      "接続できないときの案内に切り替える条件を試すことができる",
+      "変更前後の結果を根拠に、選んだ方法と限界を説明できる"
+    ],
+    "artifact": "構成案と障害時の手順と変更した作品の記録",
+    "condition": "学校で許可された相手と架空の質問だけを交換する。1台の場合は役割を交代し、実通信・再接続は未実施と記す。接続情報は提出しない。",
+    "lab": "network",
+    "id": "school-mext-i-4-i-1",
+    "item": "mext-i-4-i-1",
+    "related": [
+      "mext-i-4-i-1"
+    ],
+    "version": 2,
+    "category": "B",
+    "previous": "未確認",
+    "decision": "未確認",
+    "standard": "mext-i",
+    "edition": "2018",
+    "goal": "用途に必要な機器や構成要素を選び、安全対策を考える。",
+    "source": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=194",
+    "locator": "第2章 第10節 第2款 第1 2(4)イ(ア) p.192",
+    "titleLesson": "イベント・メッセージ：進む前に状態を確かめる",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-events/talk-lessons/#chapter-05",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-events%2Fwork%2Fevents-guard-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-events/blob/a5aebf24d1829498bf6ffb523d3bad776f45dadf/story/lessons/events-guard.k4.yml#L113",
+    "practice": "終了あり・なしの二条件で星の数を比較し、必要な処理は残ったか示す。",
+    "sources": [
+      [
+        "上映会の案内所",
+        "https://kubohiroya.github.io/turbowarp-plus-guides-events/network/"
+      ],
+      [
+        "実習の固定版",
+        "https://github.com/kubohiroya/turbowarp-plus-guides-events/blob/ffdbfb67a807892f9cbd003fced6f65c99e3dc33/docs/network/index.html"
+      ]
+    ],
+    "evidence": []
+  },
+  "mext-i-4-i-2": {
+    "lesson": "distribution/distribution-format",
+    "title": "サービスの活用",
+    "kind": "library",
+    "task": "蔵書の重複入力を避けたい。共有表と検索サービスの使い分けを提案しよう。　作品で試そう。同じ蔵書番号を二度追加しない処理を試す。",
+    "criteria": [
+      "同じ蔵書番号を二度追加しない処理を試すことができる",
+      "変更前後の結果を根拠に、選んだ方法と限界を説明できる"
+    ],
+    "artifact": "選択表と利用手順と変更した作品の記録",
+    "condition": "教材の架空の貸出記録と蔵書表を使う。原表を保存し、除外と整形の理由を書く。外部統計は不要。追加する場合は発行元、表番号、版、利用条件、取得日を記す。",
+    "lab": "library",
+    "id": "school-mext-i-4-i-2",
+    "item": "mext-i-4-i-2",
+    "related": [
+      "mext-i-4-i-2"
+    ],
+    "version": 2,
+    "category": "B",
+    "previous": "未確認",
+    "decision": "未確認",
+    "standard": "mext-i",
+    "edition": "2018",
+    "goal": "提供されるサービスを課題解決にどう生かすかを検討する。",
+    "source": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=194",
+    "locator": "第2章 第10節 第2款 第1 2(4)イ(イ) p.192",
+    "titleLesson": "配布・発表：配布形式を選ぶ",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-distribution/talk-lessons/#chapter-02",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-distribution%2Fwork%2Fdistribution-format-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e/story/lessons/distribution-format.k4.yml#L107",
+    "practice": "編集用SB3と実行用の形式を使い分け、出力物を開いて星5個の表示を確認する。",
+    "sources": [
+      [
+        "図書室の記録",
+        "https://kubohiroya.github.io/turbowarp-plus-guides-state-design/library/"
+      ],
+      [
+        "実習の固定版",
+        "https://github.com/kubohiroya/turbowarp-plus-guides-state-design/blob/505298c75fed893474b9595a7da429a42a222130/docs/library/index.html"
+      ]
+    ],
+    "evidence": []
+  },
+  "mext-i-4-i-3": {
+    "lesson": "state-design/state-design-lists",
+    "title": "分析手法の見直し",
+    "kind": "library",
+    "task": "貸出日数を伝えるなら棒グラフと散布図のどちらを使う？ 30日の値を含む場合と外す場合を比べよう。",
+    "criteria": [
+      "収集方法と除外規則が結論に与える影響を述べた",
+      "目的に沿って表現を選び直し、修正前後を比較した"
+    ],
+    "artifact": "二つの図と修正理由",
+    "condition": "教材の架空の貸出記録と蔵書表を使う。原表を保存し、除外と整形の理由を書く。外部統計は不要。追加する場合は発行元、表番号、版、利用条件、取得日を記す。",
+    "lab": "library",
+    "id": "school-mext-i-4-i-3",
+    "item": "mext-i-4-i-3",
+    "related": [
+      "mext-i-4-i-3"
+    ],
+    "version": 2,
+    "category": "A",
+    "previous": "未確認",
+    "decision": "未確認",
+    "standard": "mext-i",
+    "edition": "2018",
+    "goal": "収集、整理、分析、可視化の方法を目的に合わせて選び、結果を評価して改良する。",
+    "source": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=194",
+    "locator": "第2章 第10節 第2款 第1 2(4)イ(ウ) p.192",
+    "titleLesson": "変数・リストと状態の設計：リストに順番を残す",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-state-design/talk-lessons/#chapter-03",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-state-design%2Fwork%2Fstate-design-lists-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-state-design/blob/64d0e5a0b4e7516ab991c317c288700f23ac49b9/story/lessons/state-design-lists.k4.yml#L106",
+    "practice": "リストの順番と件数を記録し、表示を閉じる操作とRで空にする操作を区別する。",
+    "sources": [
+      [
+        "図書室の記録",
+        "https://kubohiroya.github.io/turbowarp-plus-guides-state-design/library/"
+      ],
+      [
+        "実習の固定版",
+        "https://github.com/kubohiroya/turbowarp-plus-guides-state-design/blob/505298c75fed893474b9595a7da429a42a222130/docs/library/index.html"
+      ]
+    ],
+    "evidence": []
+  },
+  "mext-ii-1-a-2": {
+    "lesson": "git/git-history",
+    "title": "交流の多様化",
+    "kind": "history",
+    "task": "同じ修正依頼を対面、同時編集、非同期の履歴で伝えてみよう。時間と場所の制約がどう変わったかを説明しよう。　作品で試そう。案内文を直し、変更理由を履歴に残して以前の版と比べる。",
+    "criteria": [
+      "案内文を直し、変更理由を履歴に残して以前の版と比べることができる",
+      "変更前後の結果を根拠に、選んだ方法と限界を説明できる"
+    ],
+    "artifact": "三方式の記録と比較図と変更した作品の記録",
+    "condition": "練習作品のローカル履歴を使う。相手がいない場合は伝達方法の比較を計画までとする。",
+    "id": "school-mext-ii-1-a-2",
+    "item": "mext-ii-1-a-2",
+    "related": [
+      "mext-ii-1-a-2"
+    ],
+    "version": 2,
+    "category": "B",
+    "previous": "未確認",
+    "decision": "部分対応",
+    "standard": "mext-ii",
+    "edition": "2018",
+    "goal": "技術の進歩が人のやりとりにどのような選択肢を加えたか説明する。",
+    "source": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=195",
+    "locator": "第2章 第10節 第2款 第2 2(1)ア(イ) p.193",
+    "titleLesson": "Git：昨日のコードを読んでみよう",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-git/talk-lessons/local.html#chapter-05",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-history-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-history.k4.yml#L192",
+    "practice": "HEADと作業ツリーを変えずにB/Cを比較。",
+    "sources": [],
+    "evidence": [
+      {
+        "lesson": "pair-programming/pair-programming-switch",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-pair-programming/blob/e216b7e64e299777eed02d6601e278e73dda3003/story/lessons/pair-programming-switch.k4.yml#L139",
+        "reason": "履歴と作業の引継ぎを用いて遠隔での交代を考える。"
+      }
+    ]
+  },
+  "mext-ii-1-a-3": {
+    "lesson": "vibe-coding/vibe-intro",
+    "title": "知的活動への影響",
+    "kind": "pose",
+    "task": "人が決めた条件と学習した判定器で物語を進める。作り手が考える内容はどう変わる？",
+    "criteria": [
+      "条件を書く作業と例を選ぶ作業を分けた",
+      "誤判定の一例から演出上の制約と創作の可能性を説明した"
+    ],
+    "artifact": "設計メモ二案と判定例",
+    "condition": "教材内の固定された数値例を用いる。撮影不要。学習・比較・最終確認の例を混ぜず、実際の利用者への性能は推定しない。",
+    "lab": "pose",
+    "id": "school-mext-ii-1-a-3",
+    "item": "mext-ii-1-a-3",
+    "related": [
+      "mext-ii-1-a-3"
+    ],
+    "version": 2,
+    "category": "A",
+    "previous": "未確認",
+    "decision": "部分対応",
+    "standard": "mext-ii",
+    "edition": "2018",
+    "goal": "情報技術が思考や創作などに与えた影響を説明する。",
+    "source": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=195",
+    "locator": "第2章 第10節 第2款 第2 2(1)ア(ウ) p.193",
+    "titleLesson": "バイブコーディング：バイブコーディングって何？",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-vibe-coding/talk-lessons/#chapter-01",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-vibe-coding%2Fwork%2Fvibe-intro-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/blob/855bf0560c8a50f177473dd1b12d31506c7df4e6/story/lessons/vibe-intro.k4.yml#L101",
+    "practice": "AI案と手作業の違い、採用の前に動作を確かめる理由を説明する。",
+    "sources": [
+      [
+        "ポーズの判定",
+        "https://kubohiroya.github.io/turbowarp-plus-guides-playtesting/pose/"
+      ],
+      [
+        "実習の固定版",
+        "https://github.com/kubohiroya/turbowarp-plus-guides-playtesting/blob/17d9c6540b7e00849a6ba534331b52a076b057d4/docs/pose/index.html"
+      ]
+    ],
+    "evidence": [
+      {
+        "lesson": "vibe-coding/vibe-intro",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/blob/855bf0560c8a50f177473dd1b12d31506c7df4e6/story/lessons/vibe-intro.k4.yml#L101",
+        "reason": "手作業とAI案を比較し、作者が結果を確認する意義を述べる。"
+      }
+    ]
+  },
+  "mext-ii-1-i-2": {
+    "lesson": "remix/remix-credit",
+    "title": "コンテンツの価値",
+    "kind": "media",
+    "task": "上映後に別の班が改作できるようにする。観客だけに見せる場合と何が変わる？",
+    "criteria": [
+      "創作への参加が増える価値を説明した",
+      "意図しない再配布の影響と出典の引継ぎ方法を検討した"
+    ],
+    "artifact": "二つの公開案と判断書",
+    "condition": "自作素材または利用条件を確認した素材を使う。実際の外部配布は不要。協力者がいないときは計画と自己確認まで。利用者の反応は未観察と記す。",
+    "lab": "media",
+    "id": "school-mext-ii-1-i-2",
+    "item": "mext-ii-1-i-2",
+    "related": [
+      "mext-ii-1-i-2"
+    ],
+    "version": 2,
+    "category": "A",
+    "previous": "未確認",
+    "decision": "未確認",
+    "standard": "mext-ii",
+    "edition": "2018",
+    "goal": "交流手段が増えた社会でコンテンツを作り活用する意義を考える。",
+    "source": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=195",
+    "locator": "第2章 第10節 第2款 第2 2(1)イ(イ) p.193",
+    "titleLesson": "リミックス：次の人へ渡す",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-remix/talk-lessons/#chapter-06",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-remix%2Fwork%2Fremix-credit-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-remix/blob/cc67b50997aa23c2b8dd9ea919f6c58f65f7677e/story/lessons/remix-credit.k4.yml#L105",
+    "practice": "受け手が再現できる形で出典・条件・変更・環境・最初の操作をまとめる。",
+    "sources": [
+      [
+        "上映会の案内",
+        "https://kubohiroya.github.io/turbowarp-plus-guides-distribution/media/"
+      ],
+      [
+        "実習の固定版",
+        "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/b681919165144b5420c14e3808da2683e8bb2b8e/docs/media/index.html"
+      ]
+    ],
+    "evidence": []
+  },
+  "mext-ii-1-i-3": {
+    "lesson": "vibe-coding/vibe-alternatives",
+    "title": "システムとデータの価値",
+    "kind": "pose",
+    "task": "全員をポーズで判定する版と、押しボタンも選べる版を比較しよう。",
+    "criteria": [
+      "データ利用の目的と誤りによる不利益を特定した",
+      "撮影を望まない人の選択肢も含めて採用理由を示した"
+    ],
+    "artifact": "利用者別の便益と影響の表",
+    "condition": "教材内の固定された数値例を用いる。撮影不要。学習・比較・最終確認の例を混ぜず、実際の利用者への性能は推定しない。",
+    "lab": "pose",
+    "id": "school-mext-ii-1-i-3",
+    "item": "mext-ii-1-i-3",
+    "related": [
+      "mext-ii-1-i-3"
+    ],
+    "version": 2,
+    "category": "A",
+    "previous": "未確認",
+    "decision": "未確認",
+    "standard": "mext-ii",
+    "edition": "2018",
+    "goal": "人の知的活動の変化を踏まえ、システムを作ることやデータ利用の意義を考える。",
+    "source": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=195",
+    "locator": "第2章 第10節 第2款 第2 2(1)イ(ウ) p.193",
+    "titleLesson": "いくつかの作り方を試そう",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-vibe-coding/talk-lessons/#chapter-13",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-vibe-coding%2Fwork%2Fvibe-alternatives-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/blob/855bf0560c8a50f177473dd1b12d31506c7df4e6/story/lessons/vibe-alternatives.k4.yml#L118",
+    "practice": "同じ基準版から案を分け、観察と基準から採用または保留を判断する。",
+    "sources": [
+      [
+        "ポーズの判定",
+        "https://kubohiroya.github.io/turbowarp-plus-guides-playtesting/pose/"
+      ],
+      [
+        "実習の固定版",
+        "https://github.com/kubohiroya/turbowarp-plus-guides-playtesting/blob/17d9c6540b7e00849a6ba534331b52a076b057d4/docs/pose/index.html"
+      ]
+    ],
+    "evidence": []
+  },
+  "mext-ii-2-a-1": {
+    "lesson": "distribution/distribution-audience",
+    "title": "伝達形式と媒体",
+    "kind": "media",
+    "task": "一斉上映と一対一の体験で同じ案内を使えるか、音・文字・絵を切り替えて説明しよう。",
+    "criteria": [
+      "聞き返せるか、進行を止められるかを比較した",
+      "媒体の特性を二つの場面に結び付けた"
+    ],
+    "artifact": "場面別の再生台本",
+    "condition": "自作素材または利用条件を確認した素材を使う。実際の外部配布は不要。協力者がいないときは計画と自己確認まで。利用者の反応は未観察と記す。",
+    "lab": "media",
+    "id": "school-mext-ii-2-a-1",
+    "item": "mext-ii-2-a-1",
+    "related": [
+      "mext-ii-2-a-1"
+    ],
+    "version": 2,
+    "category": "A",
+    "previous": "未確認",
+    "decision": "部分対応",
+    "standard": "mext-ii",
+    "edition": "2018",
+    "goal": "人のやりとりの形態により、適した媒体が異なる理由を説明する。",
+    "source": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=195",
+    "locator": "第2章 第10節 第2款 第2 2(2)ア(ア) p.193",
+    "titleLesson": "配布・発表：誰にどう届ける",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-distribution/talk-lessons/#chapter-01",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-distribution%2Fwork%2Fdistribution-audience-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e/story/lessons/distribution-audience.k4.yml#L108",
+    "practice": "想定する受け手の機器・入力方法・利用環境を明記して、最初の入口を一つ選ぶ。",
+    "sources": [
+      [
+        "上映会の案内",
+        "https://kubohiroya.github.io/turbowarp-plus-guides-distribution/media/"
+      ],
+      [
+        "実習の固定版",
+        "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/b681919165144b5420c14e3808da2683e8bb2b8e/docs/media/index.html"
+      ]
+    ],
+    "evidence": [
+      {
+        "lesson": "distribution/distribution-audience",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e/story/lessons/distribution-audience.k4.yml#L108",
+        "reason": "受け手の機器と操作に合わせて入口を選ぶ。"
+      }
+    ]
+  },
+  "mext-ii-2-a-2": {
+    "lesson": "kamishibai-authoring/kamishibai-authoring-scene",
+    "title": "複合メディアの制作",
+    "kind": "media",
+    "task": "二場面の紙芝居に自作の効果音、字幕、絵の動きを組み合わせ、音を消しても進める版を作ろう。",
+    "criteria": [
+      "場面転換に合わせて三種類以上の素材を同期させた",
+      "無音でも内容と次の操作が分かることを再生確認した"
+    ],
+    "artifact": "作品、素材表、時間軸",
+    "condition": "自作素材または利用条件を確認した素材を使う。実際の外部配布は不要。協力者がいないときは計画と自己確認まで。利用者の反応は未観察と記す。",
+    "lab": "media",
+    "id": "school-mext-ii-2-a-2",
+    "item": "mext-ii-2-a-2",
+    "related": [
+      "mext-ii-2-a-2"
+    ],
+    "version": 2,
+    "category": "A",
+    "previous": "未確認",
+    "decision": "部分対応",
+    "standard": "mext-ii",
+    "edition": "2018",
+    "goal": "文字、音、静止画、映像などを組み合わせて作品を作る。",
+    "source": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=195",
+    "locator": "第2章 第10節 第2款 第2 2(2)ア(イ) p.193",
+    "titleLesson": "紙芝居をつくる：舞台とセリフを書く",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-kamishibai-authoring/talk-lessons/#chapter-02",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-kamishibai-authoring%2Fwork%2Fkamishibai-authoring-scene-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/011cd2d5fbd697ec80c3ef13521adfe871352f7c/story/lessons/kamishibai-authoring-scene.k4.yml#L110",
+    "practice": "場面の待ち時間を変更し、昼のセリフが読み切れる時間か再生して比べる。",
+    "sources": [
+      [
+        "上映会の案内",
+        "https://kubohiroya.github.io/turbowarp-plus-guides-distribution/media/"
+      ],
+      [
+        "実習の固定版",
+        "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/b681919165144b5420c14e3808da2683e8bb2b8e/docs/media/index.html"
+      ]
+    ],
+    "evidence": [
+      {
+        "lesson": "kamishibai-authoring/kamishibai-authoring-scene",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/011cd2d5fbd697ec80c3ef13521adfe871352f7c/story/lessons/kamishibai-authoring-scene.k4.yml#L110",
+        "reason": "文字と絵の時間的な組合せを作品上で変更する。"
+      }
+    ]
+  },
+  "mext-ii-2-a-3": {
+    "lesson": "distribution/distribution-format",
+    "title": "発信方法",
+    "kind": "media",
+    "task": "編集版、実行用配布、上映の三方式で、公開後の差替えと再利用の違いを説明しよう。",
+    "criteria": [
+      "受け手に必要な環境と操作を示した",
+      "目的別に適切な配布範囲と更新方法を説明した"
+    ],
+    "artifact": "配信比較表と再生手順",
+    "condition": "自作素材または利用条件を確認した素材を使う。実際の外部配布は不要。協力者がいないときは計画と自己確認まで。利用者の反応は未観察と記す。",
+    "lab": "media",
+    "id": "school-mext-ii-2-a-3",
+    "item": "mext-ii-2-a-3",
+    "related": [
+      "mext-ii-2-a-3"
+    ],
+    "version": 2,
+    "category": "A",
+    "previous": "未確認",
+    "decision": "部分対応",
+    "standard": "mext-ii",
+    "edition": "2018",
+    "goal": "多様な配信方法の特性と効果的な使い方を説明する。",
+    "source": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=195",
+    "locator": "第2章 第10節 第2款 第2 2(2)ア(ウ) p.193",
+    "titleLesson": "配布・発表：配布形式を選ぶ",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-distribution/talk-lessons/#chapter-02",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-distribution%2Fwork%2Fdistribution-format-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e/story/lessons/distribution-format.k4.yml#L107",
+    "practice": "編集用SB3と実行用の形式を使い分け、出力物を開いて星5個の表示を確認する。",
+    "sources": [
+      [
+        "上映会の案内",
+        "https://kubohiroya.github.io/turbowarp-plus-guides-distribution/media/"
+      ],
+      [
+        "実習の固定版",
+        "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/b681919165144b5420c14e3808da2683e8bb2b8e/docs/media/index.html"
+      ]
+    ],
+    "evidence": [
+      {
+        "lesson": "distribution/distribution-format",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e/story/lessons/distribution-format.k4.yml#L107",
+        "reason": "編集版と実行用の違いを確かめる。"
+      }
+    ]
+  },
+  "mext-ii-2-i-1": {
+    "lesson": "kamishibai-authoring/kamishibai-authoring-plan",
+    "title": "要求分析と媒体選択",
+    "kind": "media",
+    "task": "明るく騒がしい会場向けの案内を設計する。文字、動画、音から何を残す？　作品で試そう。文字の大きさと表示時間を変えて読み比べる。",
+    "criteria": [
+      "文字の大きさと表示時間を変えて読み比べることができる",
+      "変更前後の結果を根拠に、選んだ方法と限界を説明できる"
+    ],
+    "artifact": "素材選択表と絵コンテと変更した作品の記録",
+    "condition": "自作素材または利用条件を確認した素材を使う。実際の外部配布は不要。協力者がいないときは計画と自己確認まで。利用者の反応は未観察と記す。",
+    "lab": "media",
+    "id": "school-mext-ii-2-i-1",
+    "item": "mext-ii-2-i-1",
+    "related": [
+      "mext-ii-2-i-1"
+    ],
+    "version": 2,
+    "category": "B",
+    "previous": "未確認",
+    "decision": "部分対応",
+    "standard": "mext-ii",
+    "edition": "2018",
+    "goal": "目的や場面に合う伝達形式を考え、必要な素材と組み合わせを選ぶ。",
+    "source": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=195",
+    "locator": "第2章 第10節 第2款 第2 2(2)イ(ア) p.193",
+    "titleLesson": "紙芝居をつくる：場面を二つ考える",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-kamishibai-authoring/talk-lessons/#chapter-01",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-kamishibai-authoring%2Fwork%2Fkamishibai-authoring-plan-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/011cd2d5fbd697ec80c3ef13521adfe871352f7c/story/lessons/kamishibai-authoring-plan.k4.yml#L109",
+    "practice": "昼のヒント・夜の星と答えの流れを予想し、会話作品と練習作品の役割を区別する。",
+    "sources": [
+      [
+        "上映会の案内",
+        "https://kubohiroya.github.io/turbowarp-plus-guides-distribution/media/"
+      ],
+      [
+        "実習の固定版",
+        "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/b681919165144b5420c14e3808da2683e8bb2b8e/docs/media/index.html"
+      ]
+    ],
+    "evidence": [
+      {
+        "lesson": "distribution/distribution-audience",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e/story/lessons/distribution-audience.k4.yml#L108",
+        "reason": "対象と利用条件によって提供形式を選ぶ。"
+      }
+    ]
+  },
+  "mext-ii-2-i-2": {
+    "lesson": "playtesting/playtesting-change",
+    "title": "制作物の改善",
+    "kind": "media",
+    "task": "初見の人が操作をためらう場所を観察し、案内の表示時間か表現の一方だけを変えよう。",
+    "criteria": [
+      "目的に沿った成功条件で試した",
+      "変更箇所と結果を対応付け、残る問題を説明した"
+    ],
+    "artifact": "試作版、改訂版、観察比較",
+    "condition": "自作素材または利用条件を確認した素材を使う。実際の外部配布は不要。協力者がいないときは計画と自己確認まで。利用者の反応は未観察と記す。",
+    "lab": "media",
+    "id": "school-mext-ii-2-i-2",
+    "item": "mext-ii-2-i-2",
+    "related": [
+      "mext-ii-2-i-2"
+    ],
+    "version": 2,
+    "category": "A",
+    "previous": "未確認",
+    "decision": "部分対応",
+    "standard": "mext-ii",
+    "edition": "2018",
+    "goal": "情報デザインを意識して制作し、作品を評価して改善する。",
+    "source": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=195",
+    "locator": "第2章 第10節 第2款 第2 2(2)イ(イ) p.193",
+    "titleLesson": "プレイテスト：一度に一つ直す",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-playtesting/talk-lessons/#chapter-04",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-playtesting%2Fwork%2Fplaytesting-change-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-playtesting/blob/9252df65b4750f72ef45bc8f9fd115868d83eea9/story/lessons/playtesting-change.k4.yml#L108",
+    "practice": "案内文だけを変え、星の数・間隔・時間が変わらないことを確認する。",
+    "sources": [
+      [
+        "上映会の案内",
+        "https://kubohiroya.github.io/turbowarp-plus-guides-distribution/media/"
+      ],
+      [
+        "実習の固定版",
+        "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/b681919165144b5420c14e3808da2683e8bb2b8e/docs/media/index.html"
+      ]
+    ],
+    "evidence": [
+      {
+        "lesson": "playtesting/playtesting-change",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-playtesting/blob/9252df65b4750f72ef45bc8f9fd115868d83eea9/story/lessons/playtesting-change.k4.yml#L108",
+        "reason": "観察した困り事を一つ選び、操作説明を改訂する。"
+      }
+    ]
+  },
+  "mext-ii-2-i-3": {
+    "lesson": "distribution/distribution-showcase",
+    "title": "発信の影響と改善",
+    "kind": "media",
+    "task": "学内だけの案内を一般にも配る場合の問題を点検し、素材と配信方法の両方を直そう。",
+    "criteria": [
+      "届く範囲と誤解・再配布の影響を分析した",
+      "表現と配信方法を一つずつ修正し、再確認の手順を示した"
+    ],
+    "artifact": "公開前チェックと改訂版",
+    "condition": "自作素材または利用条件を確認した素材を使う。実際の外部配布は不要。協力者がいないときは計画と自己確認まで。利用者の反応は未観察と記す。",
+    "lab": "media",
+    "id": "school-mext-ii-2-i-3",
+    "item": "mext-ii-2-i-3",
+    "related": [
+      "mext-ii-2-i-3"
+    ],
+    "version": 2,
+    "category": "A",
+    "previous": "未確認",
+    "decision": "部分対応",
+    "standard": "mext-ii",
+    "edition": "2018",
+    "goal": "社会に及ぼす影響と効果を検討し、作品と発信方法を見直す。",
+    "source": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=195",
+    "locator": "第2章 第10節 第2款 第2 2(2)イ(ウ) p.193",
+    "titleLesson": "配布・発表：発表して改善する",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-distribution/talk-lessons/#chapter-06",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-distribution%2Fwork%2Fdistribution-showcase-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e/story/lessons/distribution-showcase.k4.yml#L108",
+    "practice": "発表時の質問・観察・次の改善案を分け、次に変える一つを選ぶ。",
+    "sources": [
+      [
+        "上映会の案内",
+        "https://kubohiroya.github.io/turbowarp-plus-guides-distribution/media/"
+      ],
+      [
+        "実習の固定版",
+        "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/b681919165144b5420c14e3808da2683e8bb2b8e/docs/media/index.html"
+      ]
+    ],
+    "evidence": [
+      {
+        "lesson": "distribution/distribution-showcase",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e/story/lessons/distribution-showcase.k4.yml#L108",
+        "reason": "発表時の反応を受けて配布版と説明の変更を決める。"
+      }
+    ]
+  },
+  "mext-ii-3-a-1": {
+    "lesson": "state-design/state-design-lists",
+    "title": "データの活用と整形",
+    "kind": "library",
+    "task": "図書室が貸出記録と蔵書表を統合する意義を考える。IDの空白や表記の違いを直し、件数を確認しよう。",
+    "criteria": [
+      "大量の異種データで生じる誤結合や偏りの影響を説明した",
+      "取得元・件数・変換規則と照合不能な行を残した"
+    ],
+    "artifact": "加工前後の表と操作記録",
+    "condition": "教材の架空の貸出記録と蔵書表を使う。原表を保存し、除外と整形の理由を書く。外部統計は不要。追加する場合は発行元、表番号、版、利用条件、取得日を記す。",
+    "lab": "library",
+    "id": "school-mext-ii-3-a-1",
+    "item": "mext-ii-3-a-1",
+    "related": [
+      "mext-ii-3-a-1"
+    ],
+    "version": 2,
+    "category": "A",
+    "previous": "未確認",
+    "decision": "未確認",
+    "standard": "mext-ii",
+    "edition": "2018",
+    "goal": "大量で多様なデータを扱う社会的意義を説明し、目的に合うデータを集め、整理・整形する。",
+    "source": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=195",
+    "locator": "第2章 第10節 第2款 第2 2(3)ア(ア) p.193",
+    "titleLesson": "変数・リストと状態の設計：リストに順番を残す",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-state-design/talk-lessons/#chapter-03",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-state-design%2Fwork%2Fstate-design-lists-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-state-design/blob/64d0e5a0b4e7516ab991c317c288700f23ac49b9/story/lessons/state-design-lists.k4.yml#L106",
+    "practice": "リストの順番と件数を記録し、表示を閉じる操作とRで空にする操作を区別する。",
+    "sources": [
+      [
+        "図書室の記録",
+        "https://kubohiroya.github.io/turbowarp-plus-guides-state-design/library/"
+      ],
+      [
+        "実習の固定版",
+        "https://github.com/kubohiroya/turbowarp-plus-guides-state-design/blob/505298c75fed893474b9595a7da429a42a222130/docs/library/index.html"
+      ]
+    ],
+    "evidence": []
+  },
+  "mext-ii-3-a-2": {
+    "lesson": "state-design/state-design-model",
+    "title": "モデル化と解釈",
+    "kind": "pose",
+    "task": "腕の高さと背景から二群の中心を計算し、新しい例がどちらに近いか予測しよう。",
+    "criteria": [
+      "学習例だけから中心を計算し、距離と分類を対応付けた",
+      "予測が境界付近で変わる理由を図で示した"
+    ],
+    "artifact": "座標図、計算表、判定結果",
+    "condition": "教材内の固定された数値例を用いる。撮影不要。学習・比較・最終確認の例を混ぜず、実際の利用者への性能は推定しない。",
+    "lab": "pose",
+    "id": "school-mext-ii-3-a-2",
+    "item": "mext-ii-3-a-2",
+    "related": [
+      "mext-ii-3-a-2"
+    ],
+    "version": 2,
+    "category": "A",
+    "previous": "未確認",
+    "decision": "未確認",
+    "standard": "mext-ii",
+    "edition": "2018",
+    "goal": "データから現象をモデル化し、処理結果を読み解いて表現する方法を身に付ける。",
+    "source": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=195",
+    "locator": "第2章 第10節 第2款 第2 2(3)ア(イ) p.193",
+    "titleLesson": "変数・リストと状態の設計：値は何を表す？",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-state-design/talk-lessons/#chapter-01",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-state-design%2Fwork%2Fstate-design-model-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-state-design/blob/64d0e5a0b4e7516ab991c317c288700f23ac49b9/story/lessons/state-design-model.k4.yml#L108",
+    "practice": "名前・意味・持ち主・初期値の四項目を練習用の値から一つずつ記す。",
+    "sources": [
+      [
+        "ポーズの判定",
+        "https://kubohiroya.github.io/turbowarp-plus-guides-playtesting/pose/"
+      ],
+      [
+        "実習の固定版",
+        "https://github.com/kubohiroya/turbowarp-plus-guides-playtesting/blob/17d9c6540b7e00849a6ba534331b52a076b057d4/docs/pose/index.html"
+      ]
+    ],
+    "evidence": []
+  },
+  "mext-ii-3-a-3": {
+    "lesson": "playtesting/playtesting-question",
+    "title": "モデルの評価方法",
+    "kind": "pose",
+    "task": "見逃しが重要な場面を決め、同じ評価例で二つの判定方法を比べよう。",
+    "criteria": [
+      "学習例と評価例を分け、見逃し率の分母と件数を明記した",
+      "正解率だけでは選べない理由を誤りの影響と結び付けた"
+    ],
+    "artifact": "混同行列と評価報告",
+    "condition": "教材内の固定された数値例を用いる。撮影不要。学習・比較・最終確認の例を混ぜず、実際の利用者への性能は推定しない。",
+    "lab": "pose",
+    "id": "school-mext-ii-3-a-3",
+    "item": "mext-ii-3-a-3",
+    "related": [
+      "mext-ii-3-a-3"
+    ],
+    "version": 2,
+    "category": "A",
+    "previous": "未確認",
+    "decision": "未確認",
+    "standard": "mext-ii",
+    "edition": "2018",
+    "goal": "モデルを評価する意味を説明し、処理結果に基づく評価を行う。",
+    "source": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=195",
+    "locator": "第2章 第10節 第2款 第2 2(3)ア(ウ) p.193",
+    "titleLesson": "プレイテスト：何を知りたい？",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-playtesting/talk-lessons/#chapter-01",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-playtesting%2Fwork%2Fplaytesting-question-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-playtesting/blob/9252df65b4750f72ef45bc8f9fd115868d83eea9/story/lessons/playtesting-question.k4.yml#L108",
+    "practice": "初めての遊び手の観察で答えられる問いを一つ決め、自己操作確認との違いを説明する。",
+    "sources": [
+      [
+        "ポーズの判定",
+        "https://kubohiroya.github.io/turbowarp-plus-guides-playtesting/pose/"
+      ],
+      [
+        "実習の固定版",
+        "https://github.com/kubohiroya/turbowarp-plus-guides-playtesting/blob/17d9c6540b7e00849a6ba534331b52a076b057d4/docs/pose/index.html"
+      ]
+    ],
+    "evidence": []
+  },
+  "mext-ii-3-i-1": {
+    "lesson": "state-design/state-design-model",
+    "title": "分析対象の選定",
+    "kind": "pose",
+    "task": "背景に頼らない判定器を目指す。正解と腕の高さを保ったまま、どの例を増やす？",
+    "criteria": [
+      "変える特徴と固定する特徴を示した",
+      "背景別・正解別の件数を確認し、学習用と評価用を分離した"
+    ],
+    "artifact": "収集計画と整形後の表",
+    "condition": "教材内の固定された数値例を用いる。撮影不要。学習・比較・最終確認の例を混ぜず、実際の利用者への性能は推定しない。",
+    "lab": "pose",
+    "id": "school-mext-ii-3-i-1",
+    "item": "mext-ii-3-i-1",
+    "related": [
+      "mext-ii-3-i-1"
+    ],
+    "version": 2,
+    "category": "A",
+    "previous": "未確認",
+    "decision": "未確認",
+    "standard": "mext-ii",
+    "edition": "2018",
+    "goal": "目的に合わせて収集するデータを選び、整理して分析できる形に整える。",
+    "source": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=195",
+    "locator": "第2章 第10節 第2款 第2 2(3)イ(ア) p.193",
+    "titleLesson": "変数・リストと状態の設計：値は何を表す？",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-state-design/talk-lessons/#chapter-01",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-state-design%2Fwork%2Fstate-design-model-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-state-design/blob/64d0e5a0b4e7516ab991c317c288700f23ac49b9/story/lessons/state-design-model.k4.yml#L108",
+    "practice": "名前・意味・持ち主・初期値の四項目を練習用の値から一つずつ記す。",
+    "sources": [
+      [
+        "ポーズの判定",
+        "https://kubohiroya.github.io/turbowarp-plus-guides-playtesting/pose/"
+      ],
+      [
+        "実習の固定版",
+        "https://github.com/kubohiroya/turbowarp-plus-guides-playtesting/blob/17d9c6540b7e00849a6ba534331b52a076b057d4/docs/pose/index.html"
+      ]
+    ],
+    "evidence": []
+  },
+  "mext-ii-3-i-2": {
+    "lesson": "state-design/state-design-lists",
+    "title": "予測と関連の説明",
+    "kind": "library",
+    "task": "本の厚さから貸出日数を予測する。平均での予測と回帰式での予測を同じ未使用例で比べよう。　作品で試そう。二通りの予測値と実測値との差をブロックで求める。",
+    "criteria": [
+      "二通りの予測値と実測値との差をブロックで求めることができる",
+      "変更前後の結果を根拠に、選んだ方法と限界を説明できる"
+    ],
+    "artifact": "予測値・誤差の表と採用理由と変更した作品の記録",
+    "condition": "教材の架空の貸出記録と蔵書表を使う。原表を保存し、除外と整形の理由を書く。外部統計は不要。追加する場合は発行元、表番号、版、利用条件、取得日を記す。",
+    "lab": "library",
+    "id": "school-mext-ii-3-i-2",
+    "item": "mext-ii-3-i-2",
+    "related": [
+      "mext-ii-3-i-2"
+    ],
+    "version": 2,
+    "category": "B",
+    "previous": "未確認",
+    "decision": "未確認",
+    "standard": "mext-ii",
+    "edition": "2018",
+    "goal": "将来予測や現象間の関連の解明に適したモデルと処理方法を選択し、解釈を示す。",
+    "source": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=195",
+    "locator": "第2章 第10節 第2款 第2 2(3)イ(イ) p.193",
+    "titleLesson": "変数・リストと状態の設計：リストに順番を残す",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-state-design/talk-lessons/#chapter-03",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-state-design%2Fwork%2Fstate-design-lists-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-state-design/blob/64d0e5a0b4e7516ab991c317c288700f23ac49b9/story/lessons/state-design-lists.k4.yml#L106",
+    "practice": "リストの順番と件数を記録し、表示を閉じる操作とRで空にする操作を区別する。",
+    "sources": [
+      [
+        "図書室の記録",
+        "https://kubohiroya.github.io/turbowarp-plus-guides-state-design/library/"
+      ],
+      [
+        "実習の固定版",
+        "https://github.com/kubohiroya/turbowarp-plus-guides-state-design/blob/505298c75fed893474b9595a7da429a42a222130/docs/library/index.html"
+      ]
+    ],
+    "evidence": []
+  },
+  "mext-ii-3-i-3": {
+    "lesson": "playtesting/playtesting-iterate",
+    "title": "分析過程の改善",
+    "kind": "pose",
+    "task": "背景だけを変えたペアの予測を調べる。精度が同じでも判定が入れ替わる例を探そう。",
+    "criteria": [
+      "誤りの内訳と変わった予測を対応付けた",
+      "改善に使った例を最終確認に使い回さず、説明と図を更新した"
+    ],
+    "artifact": "変更前後の判定表と再検証計画",
+    "condition": "教材内の固定された数値例を用いる。撮影不要。学習・比較・最終確認の例を混ぜず、実際の利用者への性能は推定しない。",
+    "lab": "pose",
+    "id": "school-mext-ii-3-i-3",
+    "item": "mext-ii-3-i-3",
+    "related": [
+      "mext-ii-3-i-3"
+    ],
+    "version": 2,
+    "category": "A",
+    "previous": "未確認",
+    "decision": "未確認",
+    "standard": "mext-ii",
+    "edition": "2018",
+    "goal": "モデルと結果を検証し、モデル化や処理、解釈、表現の手順を見直す。",
+    "source": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=195",
+    "locator": "第2章 第10節 第2款 第2 2(3)イ(ウ) p.193",
+    "titleLesson": "プレイテスト：次に変えることを決める",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-playtesting/talk-lessons/#chapter-06",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-playtesting%2Fwork%2Fplaytesting-iterate-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-playtesting/blob/9252df65b4750f72ef45bc8f9fd115868d83eea9/story/lessons/playtesting-iterate.k4.yml#L106",
+    "practice": "試した版、改善できた点、次に残った問い、次の一変更を記録する。",
+    "sources": [
+      [
+        "ポーズの判定",
+        "https://kubohiroya.github.io/turbowarp-plus-guides-playtesting/pose/"
+      ],
+      [
+        "実習の固定版",
+        "https://github.com/kubohiroya/turbowarp-plus-guides-playtesting/blob/17d9c6540b7e00849a6ba534331b52a076b057d4/docs/pose/index.html"
+      ]
+    ],
+    "evidence": []
+  },
+  "mext-ii-4-a-1": {
+    "lesson": "events/events-message",
+    "title": "情報の流れと保護",
+    "kind": "network",
+    "task": "質問の内容と接続に使う情報を別の色で図示する。誰がどこまで見られるかを調べよう。　作品で試そう。画面に表示する項目を減らし、返信に必要な情報が残るか試す。",
+    "criteria": [
+      "画面に表示する項目を減らし、返信に必要な情報が残るか試すことができる",
+      "変更前後の結果を根拠に、選んだ方法と限界を説明できる"
+    ],
+    "artifact": "情報経路図と保護策と変更した作品の記録",
+    "condition": "学校で許可された相手と架空の質問だけを交換する。1台の場合は役割を交代し、実通信・再接続は未実施と記す。接続情報は提出しない。",
+    "lab": "network",
+    "id": "school-mext-ii-4-a-1",
+    "item": "mext-ii-4-a-1",
+    "related": [
+      "mext-ii-4-a-1"
+    ],
+    "version": 2,
+    "category": "B",
+    "previous": "未確認",
+    "decision": "未確認",
+    "standard": "mext-ii",
+    "edition": "2018",
+    "goal": "システム内の情報の経路や処理方法、安全を確保する仕組みを説明する。",
+    "source": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=196",
+    "locator": "第2章 第10節 第2款 第2 2(4)ア(ア) p.194",
+    "titleLesson": "イベント・メッセージ：依頼をメッセージで渡す",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-events/talk-lessons/#chapter-02",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-events%2Fwork%2Fevents-message-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-events/blob/a5aebf24d1829498bf6ffb523d3bad776f45dadf/story/lessons/events-message.k4.yml#L110",
+    "practice": "送信名と受信名を一対ずつ照合し、担当する処理を説明する。",
+    "sources": [
+      [
+        "上映会の案内所",
+        "https://kubohiroya.github.io/turbowarp-plus-guides-events/network/"
+      ],
+      [
+        "実習の固定版",
+        "https://github.com/kubohiroya/turbowarp-plus-guides-events/blob/ffdbfb67a807892f9cbd003fced6f65c99e3dc33/docs/network/index.html"
+      ]
+    ],
+    "evidence": []
+  },
+  "mext-ii-4-a-2": {
+    "lesson": "vibe-coding/vibe-spec",
+    "title": "開発工程と管理",
+    "kind": "inquiry",
+    "task": "蔵書検索の要件を図にして、制作・試験・運用の担当と確認日を割り当てよう。",
+    "criteria": [
+      "要件から設計、版、試験番号までたどれる",
+      "遅延時の見直しと公開後の修正担当を説明した"
+    ],
+    "artifact": "要件追跡表と工程表",
+    "condition": "作品の複製で作業する。1台なら交代し、共同接続とは区別する。協力者なしなら試験計画までとし、利用者評価の結果は書かない。",
+    "lab": "inquiry",
+    "id": "school-mext-ii-4-a-2",
+    "item": "mext-ii-4-a-2",
+    "related": [
+      "mext-ii-4-a-2"
+    ],
+    "version": 2,
+    "category": "A",
+    "previous": "部分対応",
+    "decision": "部分対応",
+    "standard": "mext-ii",
+    "edition": "2018",
+    "goal": "設計の表記、設計から実装・試験・運用までの流れとプロジェクト管理を説明する。",
+    "source": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=196",
+    "locator": "第2章 第10節 第2款 第2 2(4)ア(イ) p.194",
+    "titleLesson": "作りたいものを設計しよう",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-vibe-coding/talk-lessons/#chapter-06",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-vibe-coding%2Fwork%2Fvibe-spec-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/blob/855bf0560c8a50f177473dd1b12d31506c7df4e6/story/lessons/vibe-spec.k4.yml#L99",
+    "practice": "状態と境界条件を表にして、仕様に対応する検査を定義する。",
+    "sources": [
+      [
+        "蔵書検索の改善",
+        "https://kubohiroya.github.io/turbowarp-plus-guides-pair-programming/inquiry/"
+      ],
+      [
+        "実習の固定版",
+        "https://github.com/kubohiroya/turbowarp-plus-guides-pair-programming/blob/7b34080c855e7cc451cdcb5947cdd3f03cf5a0b1/docs/inquiry/index.html"
+      ]
+    ],
+    "evidence": [
+      {
+        "lesson": "git/git-pr-review",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-pr-review.k4.yml#L191",
+        "reason": "評価対象：レビューコメントと修正・再レビューの記録。"
+      },
+      {
+        "lesson": "github/github-rules",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-github/blob/e656ddb20cebd18eb719a9015797cf0db14fc6f2/story/lessons/github-rules.k4.yml#L75",
+        "reason": "評価対象：承認と検査の両方が必要な理由を説明できる。／応用課題：人数に合っていて、確認を飛ばす場合の扱いも決めているか。 GitHubに接続しない模擬実習と説明の評価。実際のリポジトリでの操作と、基準の項目全体の達成は別の確認を要する。"
+      },
+      {
+        "lesson": "vibe-coding/vibe-spec",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/blob/855bf0560c8a50f177473dd1b12d31506c7df4e6/story/lessons/vibe-spec.k4.yml#L99",
+        "reason": "評価対象：状態と境界条件を表にして、仕様に対応する検査を定義する。"
+      },
+      {
+        "lesson": "vibe-coding/vibe-testing",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/blob/855bf0560c8a50f177473dd1b12d31506c7df4e6/story/lessons/vibe-testing.k4.yml#L180",
+        "reason": "評価対象：正常系・境界・回帰と構造検査の違いを示し、未検査の項目を区別する。"
+      }
+    ]
+  },
+  "mext-ii-4-a-3": {
+    "lesson": "algorithms/linear-search",
+    "title": "プログラムの制作",
+    "kind": "inquiry",
+    "task": "検索語を受け取り一致する全ての書名を返す部品を実装し、空欄を区別しよう。",
+    "criteria": [
+      "入力・出力・責務を説明して実装した",
+      "複数一致、該当なし、空欄を区別して検査した"
+    ],
+    "artifact": "自作部品と入出力記録",
+    "condition": "作品の複製で作業する。1台なら交代し、共同接続とは区別する。協力者なしなら試験計画までとし、利用者評価の結果は書かない。",
+    "lab": "inquiry",
+    "id": "school-mext-ii-4-a-3",
+    "item": "mext-ii-4-a-3",
+    "related": [
+      "mext-ii-4-a-3"
+    ],
+    "version": 2,
+    "category": "A",
+    "previous": "未確認",
+    "decision": "部分対応",
+    "standard": "mext-ii",
+    "edition": "2018",
+    "goal": "システムの一部を担うプログラムの作り方を理解し、実装する。",
+    "source": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=196",
+    "locator": "第2章 第10節 第2款 第2 2(4)ア(ウ) p.194",
+    "titleLesson": "線形探索",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-algorithms/talk-lessons/#chapter-03",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-algorithms%2Fwork%2Flinear-search-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/linear-search.k4.yml#L254",
+    "practice": "発見・未発見・空の入力について、停止条件と比較回数を説明する。",
+    "sources": [
+      [
+        "蔵書検索の改善",
+        "https://kubohiroya.github.io/turbowarp-plus-guides-pair-programming/inquiry/"
+      ],
+      [
+        "実習の固定版",
+        "https://github.com/kubohiroya/turbowarp-plus-guides-pair-programming/blob/7b34080c855e7cc451cdcb5947cdd3f03cf5a0b1/docs/inquiry/index.html"
+      ]
+    ],
+    "evidence": [
+      {
+        "lesson": "component-design/transfer",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-component-design/blob/65298055021b38c88456df9983f7f84edc18d539/story/lessons/transfer.k4.yml#L254",
+        "reason": "部品の契約・複数の利用側での実習：sprite3の取込、自作呼出しの結果6・OK、星とクイズの別作品の結果と版を記録できる。 部品単位の試作・説明と評価。業務システム全体、独力実装の達成、全到達目標の認定は別の確認を要する。"
+      },
+      {
+        "lesson": "component-design/capstone",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-component-design/blob/65298055021b38c88456df9983f7f84edc18d539/story/lessons/capstone.k4.yml#L254",
+        "reason": "部品の契約・複数の利用側での実習：同じ部品の二つの作品、契約・版・出典、正常/境界/NG・回帰結果、初見利用者の確認と改善点を提示する。 部品単位の試作・説明と評価。業務システム全体、独力実装の達成、全到達目標の認定は別の確認を要する。"
+      }
+    ]
+  },
+  "mext-ii-4-i-1": {
+    "lesson": "distribution/distribution-audience",
+    "title": "サービスの社会的役割",
+    "kind": "inquiry",
+    "task": "図書室で検索システムが使えない人がいたらどうする？ 司書と利用者にとっての役割を再検討しよう。　作品で試そう。書名の一部でも候補を出すように検索条件を変える。",
+    "criteria": [
+      "書名の一部でも候補を出すように検索条件を変えることができる",
+      "変更前後の結果を根拠に、選んだ方法と限界を説明できる"
+    ],
+    "artifact": "サービス案と運用判断書と変更した作品の記録",
+    "condition": "作品の複製で作業する。1台なら交代し、共同接続とは区別する。協力者なしなら試験計画までとし、利用者評価の結果は書かない。",
+    "lab": "inquiry",
+    "id": "school-mext-ii-4-i-1",
+    "item": "mext-ii-4-i-1",
+    "related": [
+      "mext-ii-4-i-1"
+    ],
+    "version": 2,
+    "category": "B",
+    "previous": "未確認",
+    "decision": "未確認",
+    "standard": "mext-ii",
+    "edition": "2018",
+    "goal": "システムとサービスのあり方、社会的な役割や影響を考察する。",
+    "source": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=196",
+    "locator": "第2章 第10節 第2款 第2 2(4)イ(ア) p.194",
+    "titleLesson": "配布・発表：誰にどう届ける",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-distribution/talk-lessons/#chapter-01",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-distribution%2Fwork%2Fdistribution-audience-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e/story/lessons/distribution-audience.k4.yml#L108",
+    "practice": "想定する受け手の機器・入力方法・利用環境を明記して、最初の入口を一つ選ぶ。",
+    "sources": [
+      [
+        "蔵書検索の改善",
+        "https://kubohiroya.github.io/turbowarp-plus-guides-pair-programming/inquiry/"
+      ],
+      [
+        "実習の固定版",
+        "https://github.com/kubohiroya/turbowarp-plus-guides-pair-programming/blob/7b34080c855e7cc451cdcb5947cdd3f03cf5a0b1/docs/inquiry/index.html"
+      ]
+    ],
+    "evidence": []
+  },
+  "mext-ii-4-i-2": {
+    "lesson": "pair-programming/pair-programming-roles",
+    "title": "機能分割と統合",
+    "kind": "inquiry",
+    "task": "入力、照合、一覧を別の担当で作る。蔵書IDと書名がずれない受け渡し方を設計しよう。",
+    "criteria": [
+      "データ型・順序・空欄時の動作を共有した",
+      "分割による効率と運用時の変更箇所を検討し、結合結果を示した"
+    ],
+    "artifact": "部品図、受渡し仕様、結合試験表",
+    "condition": "作品の複製で作業する。1台なら交代し、共同接続とは区別する。協力者なしなら試験計画までとし、利用者評価の結果は書かない。",
+    "lab": "inquiry",
+    "id": "school-mext-ii-4-i-2",
+    "item": "mext-ii-4-i-2",
+    "related": [
+      "mext-ii-4-i-2"
+    ],
+    "version": 2,
+    "category": "A",
+    "previous": "未確認",
+    "decision": "部分対応",
+    "standard": "mext-ii",
+    "edition": "2018",
+    "goal": "開発効率や運用を考慮して機能を分け、作ったものを統合できるよう設計する。",
+    "source": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=196",
+    "locator": "第2章 第10節 第2款 第2 2(4)イ(イ) p.194",
+    "titleLesson": "ペアプログラミング：二人で一つの作業",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-pair-programming/talk-lessons/#chapter-01",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-pair-programming%2Fwork%2Fpair-programming-roles-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-pair-programming/blob/e216b7e64e299777eed02d6601e278e73dda3003/story/lessons/pair-programming-roles.k4.yml#L142",
+    "practice": "同じ練習コードを使い、ドライバー・ナビゲーター・代表者・接続中の人が何を担当するか説明する。",
+    "sources": [
+      [
+        "蔵書検索の改善",
+        "https://kubohiroya.github.io/turbowarp-plus-guides-pair-programming/inquiry/"
+      ],
+      [
+        "実習の固定版",
+        "https://github.com/kubohiroya/turbowarp-plus-guides-pair-programming/blob/7b34080c855e7cc451cdcb5947cdd3f03cf5a0b1/docs/inquiry/index.html"
+      ]
+    ],
+    "evidence": [
+      {
+        "lesson": "component-design/responsibility",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-component-design/blob/65298055021b38c88456df9983f7f84edc18d539/story/lessons/responsibility.k4.yml#L263",
+        "reason": "部品の契約・複数の利用側での実習：表示変更で得点が不変、計算変更で表示が追従することを確かめ、二つの責務を説明できる。 部品単位の試作・説明と評価。業務システム全体、独力実装の達成、全到達目標の認定は別の確認を要する。"
+      },
+      {
+        "lesson": "component-design/parameter",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-component-design/blob/65298055021b38c88456df9983f7f84edc18d539/story/lessons/parameter.k4.yml#L254",
+        "reason": "部品の契約・複数の利用側での実習：固定値と引数版を二用途で比較し、単価・上限変更が一方の利用側だけに反映されると示す。 部品単位の試作・説明と評価。業務システム全体、独力実装の達成、全到達目標の認定は別の確認を要する。"
+      },
+      {
+        "lesson": "component-design/dependency",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-component-design/blob/65298055021b38c88456df9983f7f84edc18d539/story/lessons/dependency.k4.yml#L254",
+        "reason": "部品の契約・複数の利用側での実習：暗黙前後・明示前後を記録し、値・メッセージ・必要なスプライトの依存を明記できる。 部品単位の試作・説明と評価。業務システム全体、独力実装の達成、全到達目標の認定は別の確認を要する。"
+      },
+      {
+        "lesson": "component-design/replaceable",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-component-design/blob/65298055021b38c88456df9983f7f84edc18d539/story/lessons/replaceable.k4.yml#L254",
+        "reason": "部品の契約・複数の利用側での実習：未満・等しい・超える・ゼロで両実装を比較し、不一致を検出する変更と復元を記録する。 部品単位の試作・説明と評価。業務システム全体、独力実装の達成、全到達目標の認定は別の確認を要する。"
+      },
+      {
+        "lesson": "component-design/transfer",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-component-design/blob/65298055021b38c88456df9983f7f84edc18d539/story/lessons/transfer.k4.yml#L254",
+        "reason": "部品の契約・複数の利用側での実習：sprite3の取込、自作呼出しの結果6・OK、星とクイズの別作品の結果と版を記録できる。 部品単位の試作・説明と評価。業務システム全体、独力実装の達成、全到達目標の認定は別の確認を要する。"
+      },
+      {
+        "lesson": "component-design/capstone",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-component-design/blob/65298055021b38c88456df9983f7f84edc18d539/story/lessons/capstone.k4.yml#L254",
+        "reason": "部品の契約・複数の利用側での実習：同じ部品の二つの作品、契約・版・出典、正常/境界/NG・回帰結果、初見利用者の確認と改善点を提示する。 部品単位の試作・説明と評価。業務システム全体、独力実装の達成、全到達目標の認定は別の確認を要する。"
+      },
+      {
+        "lesson": "vibe-coding/vibe-decompose",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/blob/855bf0560c8a50f177473dd1b12d31506c7df4e6/story/lessons/vibe-decompose.k4.yml#L100",
+        "reason": "開発要求を小さな変更へ分け依存と合格条件を設定する。"
+      }
+    ]
+  },
+  "mext-ii-4-i-3": {
+    "lesson": "debugging/debugging-regression",
+    "title": "制作過程の改善",
+    "kind": "inquiry",
+    "task": "初版と改訂版で同じ検索を繰り返す。前の一覧が残る不具合を確認し、開発の進め方も見直そう。",
+    "criteria": [
+      "変更理由・担当・再試験結果を版に結び付けた",
+      "回帰を防ぐ作業手順を追加し、次の版で試した"
+    ],
+    "artifact": "二つの版、差分、試験と振り返り",
+    "condition": "作品の複製で作業する。1台なら交代し、共同接続とは区別する。協力者なしなら試験計画までとし、利用者評価の結果は書かない。",
+    "lab": "inquiry",
+    "id": "school-mext-ii-4-i-3",
+    "item": "mext-ii-4-i-3",
+    "related": [
+      "mext-ii-4-i-3"
+    ],
+    "version": 2,
+    "category": "A",
+    "previous": "部分対応",
+    "decision": "部分対応",
+    "standard": "mext-ii",
+    "edition": "2018",
+    "goal": "システムを構成するプログラムを開発し、制作過程を評価して改善する。",
+    "source": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=196",
+    "locator": "第2章 第10節 第2款 第2 2(4)イ(ウ) p.194",
+    "titleLesson": "デバッグ・テスト：テストで約束を残す",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-debugging/talk-lessons/#chapter-05",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-debugging%2Fwork%2Fdebugging-regression-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-debugging/blob/72fa85ce6f92ddba52f0910a1c555cf7d8c1c602/story/lessons/debugging-regression.k4.yml#L106",
+    "practice": "修正前の失敗と修正後の成功を同じ検査で記録し、偶然動いた場合との違いを説明する。",
+    "sources": [
+      [
+        "蔵書検索の改善",
+        "https://kubohiroya.github.io/turbowarp-plus-guides-pair-programming/inquiry/"
+      ],
+      [
+        "実習の固定版",
+        "https://github.com/kubohiroya/turbowarp-plus-guides-pair-programming/blob/7b34080c855e7cc451cdcb5947cdd3f03cf5a0b1/docs/inquiry/index.html"
+      ]
+    ],
+    "evidence": [
+      {
+        "lesson": "component-design/two-clients",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-component-design/blob/65298055021b38c88456df9983f7f84edc18d539/story/lessons/two-clients.k4.yml#L254",
+        "reason": "部品の契約・複数の利用側での実習：4件の基準結果、変更で失敗1、復元で成功4を記録し、一方だけを試す危険を説明する。 部品単位の試作・説明と評価。業務システム全体、独力実装の達成、全到達目標の認定は別の確認を要する。"
+      },
+      {
+        "lesson": "component-design/capstone",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-component-design/blob/65298055021b38c88456df9983f7f84edc18d539/story/lessons/capstone.k4.yml#L254",
+        "reason": "部品の契約・複数の利用側での実習：同じ部品の二つの作品、契約・版・出典、正常/境界/NG・回帰結果、初見利用者の確認と改善点を提示する。 部品単位の試作・説明と評価。業務システム全体、独力実装の達成、全到達目標の認定は別の確認を要する。"
+      },
+      {
+        "lesson": "debugging/debugging-regression",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-debugging/blob/72fa85ce6f92ddba52f0910a1c555cf7d8c1c602/story/lessons/debugging-regression.k4.yml#L106",
+        "reason": "評価対象：修正前の失敗と修正後の成功を同じ検査で記録し、偶然動いた場合との違いを説明する。"
+      },
+      {
+        "lesson": "refactoring/refactoring-baseline",
+        "url": "https://github.com/kubohiroya/turbowarp-plus-guides-refactoring/blob/704f2af96289b2a228ad781a5238bbba56c3ace4/story/lessons/refactoring-baseline.k4.yml#L96",
+        "reason": "評価対象：整理の前にTで成功を記録し、繰り返しにまとめた後も同じ成功になることと、2回に変えると失敗することを示す。"
+      }
+    ]
+  },
+  "mext-ii-5": {
+    "lesson": "pair-programming/pair-programming-goal",
+    "title": "情報と情報技術を活用した問題発見・解決の探究",
+    "kind": "inquiry",
+    "task": "身近な困り事を自分で発見しよう。蔵書検索の例を参考に、情報Ⅰの調査と情報Ⅱの制作を組み合わせ、新しい価値を検証しよう。",
+    "criteria": [
+      "自分で設定した問いと成功条件を、調査・実装・評価の根拠につないだ",
+      "既存案と比べて誰にどんな価値が増えたかと限界を説明した"
+    ],
+    "artifact": "問い、調査記録、試作と改訂、発表資料",
+    "condition": "作品の複製で作業する。1台なら交代し、共同接続とは区別する。協力者なしなら試験計画までとし、利用者評価の結果は書かない。",
+    "lab": "inquiry",
+    "id": "school-mext-ii-5",
+    "item": "mext-ii-5",
+    "related": [
+      "mext-ii-5"
+    ],
+    "version": 2,
+    "category": "A",
+    "previous": "未確認",
+    "decision": "未確認",
+    "standard": "mext-ii",
+    "edition": "2018",
+    "goal": "情報ⅠとⅡの学びを組み合わせ、自ら問題を発見し、新しい価値を生む解決策を追究する。",
+    "source": "https://www.mext.go.jp/content/20230721-mxt_kyoikujinzai02-000033067_06.pdf#page=196",
+    "locator": "第2章 第10節 第2款 第2 2(5) p.194",
+    "titleLesson": "ペアプログラミング：確かめられる目標",
+    "guide": "https://kubohiroya.github.io/turbowarp-plus-guides-pair-programming/talk-lessons/#chapter-02",
+    "editor": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor&autoplay=1&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-pair-programming%2Fwork%2Fpair-programming-goal-4.0.sb3",
+    "pin": "https://github.com/kubohiroya/turbowarp-plus-guides-pair-programming/blob/e216b7e64e299777eed02d6601e278e73dda3003/story/lessons/pair-programming-goal.k4.yml#L137",
+    "practice": "星6個を目標に、変更前の数と期待値、二人で使う確認方法を記録する。",
+    "sources": [
+      [
+        "蔵書検索の改善",
+        "https://kubohiroya.github.io/turbowarp-plus-guides-pair-programming/inquiry/"
+      ],
+      [
+        "実習の固定版",
+        "https://github.com/kubohiroya/turbowarp-plus-guides-pair-programming/blob/7b34080c855e7cc451cdcb5947cdd3f03cf5a0b1/docs/inquiry/index.html"
+      ]
+    ],
+    "evidence": []
+  }
+}

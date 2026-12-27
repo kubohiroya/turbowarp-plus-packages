@@ -179,7 +179,7 @@
    "key": "intro-visibility",
    "kana": "こうかいはんい",
    "definition": "作品やリポジトリを誰が見られるかを示す範囲です。全員に公開する場合と、許可した人だけに見せる場合があります。",
-   "reviewed": "bc87e6a3cb535f8294307f485e050654d2197e6b9fbcf8398ad2c6f204fccb2f"
+   "reviewed": "74110aec1fc8eddd016dceaee51d921756627c4944c09eb5dfd8b9240f36631e"
   },
   "コード": {
    "key": "intro-code",
@@ -671,7 +671,7 @@
    "key": "remix-license",
    "kana": "らいせんす",
    "definition": "作者などが、何をどんな条件で使ってよいかを示した許可。",
-   "reviewed": "d9ac57f11c18202fb4c23234d7bd3350388ccd6230d8c83dbb93bc3873233d0c"
+   "reviewed": "143d264e9180b115fdaec21ce4c00140bca659c156772323d22b870adb67b59f"
   },
   "観察": {
    "key": "playtesting-observation",
@@ -785,7 +785,7 @@
    "key": "intro-github-pages",
    "kana": "ぎっとはぶぺーじず",
    "definition": "GitHubのリポジトリからWebページを公開するサービスです。",
-   "reviewed": "142f946057f1bda090874c991839dac9daecda8f1ec5d0aeed0c4a927a64ed11"
+   "reviewed": "39bf3385a56cc5cbe530dd9e2e9d489636e47c4a767c644eedb913f343b33067"
   },
   "YAML": {
    "key": "intro-yaml",
@@ -911,6 +911,18 @@
    "kana": "らんすう",
    "definition": "決めた範囲の中から、そのつど選ばれる、前もって予測できない数。",
    "reviewed": "dc6bd65f338372e046f9e4b1d451e739534253fb97df4c206c00a3fa7db30057"
+  },
+  "README": {
+   "key": "intro-readme",
+   "kana": "りーどみー",
+   "definition": "作品やリポジトリの説明を書いた文書です。GitHubではリポジトリを開くと最初に表示されます。",
+   "reviewed": "7f2d989f26d7bb3211c5423e34ba2b5be8ed552fdce0a2b010a8f37c0ec4230c"
+  },
+  "リリース": {
+   "key": "intro-release",
+   "kana": "りりーす",
+   "definition": "配布する版を決めて公開することです。GitHubでは、タグを付けた版に説明と配るファイルを添えます。",
+   "reviewed": "e39777c755a09a573a5e31516e228d7e92b2f9e24f59a8da588929a2e9479d5b"
   }
  }
 }

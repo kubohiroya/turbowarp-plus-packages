@@ -665,5 +665,15 @@
 ["programming-basics","16","乱数","らんすう","決めた範囲の中から、そのつど選ばれる予測できない値。","talk-lessons/index.html#chapter-16"],
 ["programming-basics","17","設計","せっけい","作りたいものを小さく分け、入力・処理・結果や完成条件を決めること。","talk-lessons/index.html#chapter-17"],
 ["programming-basics","18","実装","じっそう","設計した動きを実際のプログラムとして組み立てること。","talk-lessons/index.html#chapter-18"],
-["programming-basics","19","改善","かいぜん","試した結果から問題や使いにくさを見つけ、変更すること。","talk-lessons/index.html#chapter-19"]
+["programming-basics","19","改善","かいぜん","試した結果から問題や使いにくさを見つけ、変更すること。","talk-lessons/index.html#chapter-19"],
+["github","01","公開範囲","こうかいはんい","リポジトリをだれが見られるかの設定。Publicはだれでも、Privateは許可した人だけ。","talk-lessons/index.html#chapter-01"],
+["github","02","README","りーどみー","リポジトリを開くと最初に表示される説明の文書。ふつうREADME.mdという名前で置く。","talk-lessons/index.html#chapter-02"],
+["github","03","ライセンス","らいせんす","作品を使う、直す、配るときの条件を、作者が示したもの。","talk-lessons/index.html#chapter-03"],
+["github","04","テンプレートリポジトリ","てんぷれーとりぽじとり","フォルダーやファイルの構成を写して、新しいリポジトリを作れるひな形。","talk-lessons/index.html#chapter-04"],
+["github","05","リリース","りりーす","ある時点の作品に版の番号と説明を付け、配るファイルをまとめたもの。","talk-lessons/index.html#chapter-05"],
+["github","06","GitHub Pages","ぎっとはぶぺーじず","リポジトリのHTMLなどを、Webサイトとして公開する機能。","talk-lessons/index.html#chapter-06"],
+["github","07","Wiki","うぃき","リポジトリに付けられる、複数ページの資料をまとめる場所。","talk-lessons/index.html#chapter-07"],
+["github","08","ルールセット","るーるせっと","ブランチを変更するときに守る条件を、リポジトリに設定する機能。","talk-lessons/index.html#chapter-08"],
+["github","09","SSH鍵","えすえすえいちかぎ","接続する人を確かめるための鍵の組。公開鍵を登録し、秘密鍵は手元に置く。","talk-lessons/index.html#chapter-09"],
+["github","10","GitHub Education","ぎっとはぶえでゅけーしょん","学生や先生が、審査を受けて開発用のツールなどの特典を使える制度。","talk-lessons/index.html#chapter-10"]
 ]

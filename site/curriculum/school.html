@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中高情報・J17-CSの課題と評価シート｜プラとモコの情報科学</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>
+#sheet{overflow-wrap:anywhere;display:grid;gap:1rem}
+#task{font-size:1.14rem;font-weight:600}
+#choice{flex-basis:60%}
+#goal{padding:.7rem 1rem;background:var(--tint);border-radius:8px}
+textarea{box-sizing:border-box;width:100%;font:inherit;border:1px solid var(--field);border-radius:8px;background:var(--panel);color:inherit;padding:.5rem;min-height:5rem;resize:vertical}
+#sheet label{display:block;margin:.7rem 0;font-weight:600}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+#feedback{display:block;background:var(--tint);border-radius:8px;padding:.7rem}
+#note{white-space:pre-wrap;display:none}
+@media print{
+ turbowarp-plus-header,nav,header p,#filters,button,footer,#status,textarea,#sourceInfo,.screen,.actions{display:none!important}
+ body{background:white;color:black}header,main,article{padding:0;border:0}
+ h1,h2{font-size:14pt;margin:.2rem 0}#sheet{overflow-wrap:anywhere;display:block}body,#task{font-size:10pt}
+ #note{display:block;min-height:5rem;border-bottom:1px solid #777}select{font-size:10pt;padding:0}
+ label,fieldset{break-inside:avoid}
+}
+#bayes table{width:100%;border-collapse:collapse;margin:.8rem 0}
+#bayes td,#bayes th{border:1px solid var(--border);text-align:center;padding:.35rem}
+#bayes thead{background:var(--tint)}
+#bayes td:first-of-type{background:#fff1c9;color:#1a1d26}
+#loanReport{display:block;white-space:pre-line;padding:.65rem;background:var(--tint);margin-top:.5rem}
+</style>
+<!-- The family's own header, then the tabs the course list and the glossary share. -->
+<turbowarp-plus-header family-only section="learn" site-lang="ja"><a href="../">TurboWarp Plus</a></turbowarp-plus-header>
+<script src="https://kubohiroya.github.io/turbowarp-plus-site-header/dist/auto.js" type="module"></script>
+<nav class="page-nav" aria-label="まなぶ">
+<a href="../apps.html"><svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8v6H8zM2 12h2m16 0h2"/></svg>アプリ</a>
+<a href="../extensions.html"><svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h14v12H5zM9 10H3v11h11v-3M13 14h8V3H10v3"/></svg>拡張</a>
+<a href="../kamishibai-works.html"><svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h7a2 2 0 0 1 2 2v14a3 3 0 0 0-3-2H3zm18 0h-7a2 2 0 0 0-2 2v14a3 3 0 0 1 3-2h6z"/></svg>紙芝居作品</a>
+<a href="../courses.html"><svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v6q6 4 12 0v-6m4-2v7"/></svg>講座一覧</a>
+<a href="index.html" aria-current="true"><svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v6q6 4 12 0v-6m4-2v7"/></svg>学習経路・教育課程</a>
+<a href="../glossary.html"><svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v6q6 4 12 0v-6m4-2v7"/></svg>統合用語索引</a>
+<a href="../develop.html"><svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16M8 4v4m8 2v4m-6 2v4"/></svg>開発</a>
+<a href="../dashboard.html"><svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 4v10l-8 4-8-4V7zm-8 4 8 4 8-4m-8 4v10m-4-16 8 4"/></svg>ダッシュボード</a>
+</nav>
+<header><nav class="crumbs" aria-label="現在地"><a href="index.html">学習経路・教育課程</a><span>課題と評価シート</span></nav>
+<h1>課題と評価シート</h1><p>作品で試したことを記録し、シートを印刷できます。関連する目標は<a href="audit.html">教員用の台帳</a>で確認できます。</p>
+</header><main>
+<section id="filters" hidden>
+<label>科目<select id="subject"><option value="mext-jhs-d">中学校 技術D</option><option value="mext-i">情報Ⅰ</option><option value="mext-ii">情報Ⅱ</option><option value="SDF">SDF 開発基礎</option><option value="SE">SE ソフトウェア工学</option><option value="IAS">IAS 情報セキュリティ</option><option value="IS">IS 人工知能・機械学習</option><option value="IM">IM データ管理</option></select></label>
+<label id="choice">課題<select id="item"></select></label>
+</section>
+<p id="status" role="status">読み込み中…</p>
+<div id="sheet" hidden style="display:none">
+<article>
+<small id="id"></small><h2 id="name"></h2>
+<p id="goal"></p>
+<div id="case" hidden>
+<p><b>上映会の受付</b>　席はA・B、来場者はP・Q。初めは空席で、一人一席、一席一人。本人だけが取り消せます。拒否時は台帳を変えません。課題で別の指定があればそちらを使います。</p>
+<details id="lab" class="screen"><summary>予約の全探索を試す（2人・2席）</summary>
+<p>有効な台帳をすべて挙げ、各台帳で4通りの申込みを試します。取消や同時実行は対象外です。違反が起きる台帳を一つ予想してから実行しましょう。</p>
+<button type="button" id="bad">空席だけ確認</button>
+<button type="button" id="good">申込者も確認</button>
+<p role="status" id="result"></p></details></div>
+<section id="guideAI" hidden>
+<p><b>文化祭の案内係</b>　プラとモコが展示室を案内します。経路を探す、合図を見分ける、観測から推論する。それぞれ何を入力し、どんな結果が必要でしょうか。</p>
+<details id="bayes"><summary>合図の判定をどこまで信じる？</summary>
+<p>架空の100回の観測で、合図があるときの80%、ないときの10%で「あり」と判定します。実際の合図の頻度だけを変え、判定が「あり」の中で正しい割合を予想しましょう。</p>
+<label>実際に合図があった回数<select id="prior"></select></label>
+<table><caption>観測100回の内訳（回）</caption><thead><tr><th>実際</th><th>判定あり</th><th>判定なし</th></tr></thead>
+<tbody><tr><th>合図あり</th><td id="tp"></td><td id="fn"></td></tr>
+<tr><th>合図なし</th><td id="fp"></td><td id="tn"></td></tr></tbody></table>
+<button id="reveal">計算を確かめる</button>
+<p role="status" id="posterior"></p>
+<p>この表は確率の教材用に設定した例です。ポーズ実習の実測結果とは別に扱います。</p>
+</details></section>
+<p><b>モコ</b>　<span id="task"></span></p>
+<p><b>プラ</b>　<span id="prompt"></span></p>
+<p id="condition"></p>
+<div id="links" class="actions"></div>
+<p><strong>提出物</strong>　<span id="artifact"></span></p>
+<details id="sourceInfo"><summary>先生へ　原典・既存課題と追加する範囲</summary>
+<div id="sources"></div>
+</details>
+</article>
+<article>
+<h2>結果と根拠を記録しよう</h2>
+<p class="screen">入力はこのページの中だけで保持します。名前や接続情報は書かず、残す場合は再読み込みや終了の前に印刷してください。</p>
+<label>実施した範囲<select id="mode">
+<option value="">未記録</option><option value="full">課題に指定された条件で実施</option>
+<option value="alternative">代替・模擬のみ</option><option value="plan">予想・計画まで</option></select></label>
+<label>予想、操作、結果、理由、次に確かめること<textarea id="memo" rows="5" placeholder="例　変更前後で条件をそろえたか。どの版のどこを見れば結果を確かめられるか。"></textarea></label>
+<div id="note"></div>
+<fieldset><legend><b>二つの観点で確認する</b></legend>
+<p>0点は根拠がない場合、1点は一部を示せた場合、2点は提出物から観点全体を確かめられる場合。未観察は採点を保留します。</p>
+<label><span id="first"></span><select id="mark1"></select></label>
+<label><span id="second"></span><select id="mark2"></select></label>
+</fieldset>
+<output id="feedback"></output>
+<p class="screen">授業用の評価例です。個人の成績や教材の充足判定には自動反映されません。</p>
+<div class="actions"><button id="print">この項目を印刷・PDF保存</button><button id="clear">この項目の記録を消す</button></div>
+</article></div>
+<section class="screen"><h2>課題と目標の対応表（同じ課題IDは共通）</h2><p class="actions"><a href="v1/school.csv" download>中高 CSV</a><a href="v1/development.csv" download>開発 CSV</a><a href="v1/security.csv" download>情報セキュリティ CSV</a><a href="v1/intelligence.csv" download>人工知能 CSV</a><a href="v1/management.csv" download>データ管理 CSV</a><a href="audit.html">全件監査と差分を見る</a></p></section>
+</main>
+<footer>
+<div>
+<p>掲載内容は教材の固定版に基づきます。作品と解説は各講座の公開版を開きます。</p>
+<ul>
+<li><a href="../">TurboWarp Plus トップ</a></li>
+<li><a href="https://github.com/kubohiroya/turbowarp-plus-curriculum">出典・調査方法</a></li>
+<li><a href="v1/curriculum.json">対応データ（JSON）</a></li>
+</ul>
+</div>
+</footer>
+<script src="school.js" defer></script></html>

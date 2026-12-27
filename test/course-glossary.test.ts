@@ -8,7 +8,7 @@ type Entry = {name:string; key:string; items:{course:string;id:string}[]};
 const entries:Entry[] = compile();
 test('all source terms are reachable once, including the feature guide',()=>{
   const refs=entries.flatMap(e=>e.items.map(i=>i.course+'/'+i.id));
-  assert.equal(Object.keys(courses).length,18);
+  assert.equal(Object.keys(courses).length,19);
   assert.equal(refs.length,data.length);
   assert.equal(new Set(refs).size,data.length);
   const html=render(entries);
@@ -47,6 +47,17 @@ test('component design terms retain cross-course keys and each unit is indexed',
   assert.equal(data.filter(row=>row[0]==='component-design').length,15);
 });
 
+test('GitHub course terms join existing entries and link to each numbered unit',()=>{
+  const find=(ref:string)=>entries.find(e=>e.items.some(i=>i.course+'/'+i.id===ref))!;
+  assert.equal(find('github/01').key,'intro-visibility');
+  assert.equal(find('github/03').key,'remix-license');
+  assert.equal(find('github/06').key,'intro-github-pages');
+  assert.equal(data.filter(row=>row[0]==='github').length,10);
+  const units=joinLessons(entries).filter((u:{course:string})=>u.course==='github');
+  assert.deepEqual(units.map((u:{terms:Map<string,{href:string}>})=>[...u.terms.values()].map(t=>t.href.split('#')[1])),
+    Array.from({length:10},(_,i)=>['chapter-'+String(i+1).padStart(2,'0')]));
+});
+
 test('updates cannot silently change a reviewed definition or lose a course',()=>{
   const copy=structuredClone(data);
   copy.find(r=>r[0]==='git' && r[1]==='push')![4]+='変更';
@@ -77,19 +88,19 @@ test('Git glossary and lesson map open the conversation in the matching part',()
 
 test('join by course and unit ID, keeping unassessed lessons separate',()=>{
   const units=joinLessons(entries);
-  assert.equal(units.length,247);
+  assert.equal(units.length,257);
   const algorithms=units.filter((u:{course:string})=>u.course==='algorithms');
   assert.equal(algorithms.length,15);
   assert.ok(algorithms.every((u:{terms:Map<string,unknown>})=>u.terms.size>0));
-  assert.equal(new Set(units.map((u:{course:string})=>u.course)).size,19);
+  assert.equal(new Set(units.map((u:{course:string})=>u.course)).size,20);
   const html:string=renderMap();
-  for(const [status,count] of Object.entries({'対応あり':247})){
+  for(const [status,count] of Object.entries({'対応あり':257})){
     assert.equal(html.split('data-status="'+status+'"').length-1,count);
   }
-  assert.equal(html.split('data-match="').length-1,463);
+  assert.equal(html.split('data-match="').length-1,477);
   const glossary=render(entries);
   const keys=new Set([...html.matchAll(/data-key="([^"]+)"/g)].map(m=>m[1]));
-  assert.equal(keys.size,444);
+  assert.equal(keys.size,449);
   assert.deepEqual(keys,new Set([...glossary.matchAll(/glossary-lessons.html\?term=([^"]+)"/g)].map(m=>m[1])));
   for(const key of keys)assert.ok(glossary.includes('id="term-'+key+'"'));
   assert.throws(()=>joinLessons(entries,{}));

@@ -978,5 +978,45 @@
  "programming-basics/present": {
   "number": 19,
   "title": "試して改善し、作品を残す"
+ },
+ "github/github-repository": {
+  "number": 1,
+  "title": "リポジトリを作る"
+ },
+ "github/github-readme": {
+  "number": 2,
+  "title": "READMEを書く"
+ },
+ "github/github-license": {
+  "number": 3,
+  "title": "ライセンスを選ぶ"
+ },
+ "github/github-template": {
+  "number": 4,
+  "title": "テンプレートから始める"
+ },
+ "github/github-release": {
+  "number": 5,
+  "title": "リリースで配る"
+ },
+ "github/github-pages": {
+  "number": 6,
+  "title": "Pagesで見せる"
+ },
+ "github/github-wiki": {
+  "number": 7,
+  "title": "Wikiにまとめる"
+ },
+ "github/github-rules": {
+  "number": 8,
+  "title": "仲間とルールを決める"
+ },
+ "github/github-ssh": {
+  "number": 9,
+  "title": "SSH鍵を使う"
+ },
+ "github/github-education": {
+  "number": 10,
+  "title": "学生向けの特典を申し込む"
  }
 }

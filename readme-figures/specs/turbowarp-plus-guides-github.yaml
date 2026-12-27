@@ -1,0 +1,10 @@
+kind: demo
+project: https://kubohiroya.github.io/turbowarp-plus-guides-github/work/github-repository-4.0.sb3
+alt:
+  en: "Pura and Moko introduce the first lesson of the GitHub course (in Japanese)"
+  ja: "プラとモコがGitHub活用講座の第1単元「リポジトリを作る」を始める"
+steps:
+  - flag: true
+  - wait: 4000
+clip:
+  - stage: [0, 0, 480, 360]
