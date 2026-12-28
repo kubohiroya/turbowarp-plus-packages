@@ -102,10 +102,10 @@
   },
   "turbowarp-named-functions/samples/call-greeting-function.sb3": {
     "extensions": {
-      "kubohiroyanamedfunctions": "0.12.0"
+      "kubohiroyanamedfunctions": "0.13.0"
     },
-    "sha256": "a513dea8615512649b3c78c102e2d05172d32712580c2bebc0bb35a19a4822ed",
-    "sourceSHA256": "68611bbf4fd7bb6fcd6a068037174d2106dc071e211ea6803da4cd83e433c508"
+    "sha256": "c2c2006bcfff9aee346105108917438a8b1bf8b85d0c83b0209999bb2f3b22fb",
+    "sourceSHA256": "482d5b9af8379a12decbe4864a84b4e72da1ebe76eda8e640ce1a1ccc7d7f9c9"
   },
   "turbowarp-openai-realtime-api/samples/relay-text-reply.sb3": {
     "extensions": {
