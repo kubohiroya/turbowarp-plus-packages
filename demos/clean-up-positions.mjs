@@ -38,7 +38,9 @@ try {
       globalThis.__TWTSS_FEATURE_FLAGS__ = { opticalTimeSyncV1: true, placementSolveV1: true };
     });
     await page.goto(editor);
-    await page.waitForFunction(() => window.vm && document.querySelector('.blocklyWorkspace'), null, { timeout: 60000 });
+    // The editor first loads its own empty project. Loading another one before that ends fails.
+    await page.waitForFunction(() => window.vm && document.querySelector('.blocklyWorkspace') &&
+      window.ReduxStore?.getState().scratchGui.projectState.loadingState.startsWith('SHOWING'), null, { timeout: 60000 });
     await page.evaluate(base64 => {
       const bytes = Uint8Array.from(atob(base64), c => c.charCodeAt(0)).buffer;
       window.loadState = 'pending';
