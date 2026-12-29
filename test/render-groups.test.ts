@@ -132,7 +132,7 @@ test('dashboard separates runnable extensions, support and forks without losing 
     assert.ok(repos('use').includes('teachable-machine-training'));
     assert.ok(repos('extensions').includes('turbowarp-teachable-machine'));
     assert.ok(repos('extensions').includes('turbowarp-browser-storage'));
-    assert.equal(repos('extensions').length, 45);
+    assert.equal(repos('extensions').length, 46);
     assert.equal(repos('infrastructure').length, 16);
     assert.ok(repos('infrastructure').includes('turbowarp-plus-site-header'));
     assert.ok(!repos('use').includes('turbowarp-plus-site-header'));
@@ -146,7 +146,7 @@ test('dashboard separates runnable extensions, support and forks without losing 
     assert.equal(repos('forks').length, 6);
     assert.ok(repos('forks').includes('rubygana'));
     for (const repo of ['turbowarp-title-menu', 'turbowarp-runtime-expression', 'turbowarp-named-data',
-      'turbowarp-named-functions', 'turbowarp-named-values', 'turbowarp-jotai-adapter', 'turbowarp-react-islands', 'turbowarp-diagnostic-overlay']) {
+      'turbowarp-named-functions', 'turbowarp-named-values', 'turbowarp-jotai-adapter', 'turbowarp-react-islands', 'turbowarp-diagnostic-overlay', 'turbowarp-compute']) {
       assert.ok(repos('extensions').includes(repo), repo);
     }
     for (const repo of ['turbowarp-extension-template', 'turbowarp-extension-manifest', 'turbowarp-extension-data-editor',
