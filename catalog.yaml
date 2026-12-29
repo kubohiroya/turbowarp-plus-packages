@@ -727,8 +727,8 @@ overrides:
     availability: setup
     dashboardGroup: extensions
   turbowarp-named-functions:
-    description: Make functions with blocks, giving each a name and inputs, then call them and use the results. An AI can call them too.
-    descriptionJa: 名前と入力を決めた「関数」をブロックで作り、呼び出して結果を受け取ります。AIから呼び出せるようにもできます。
+    description: Make functions with blocks, giving each a name and inputs, then call them and use the results. Use a function on every item of a list with filter, map, and reduce. An AI can call them too.
+    descriptionJa: 名前と入力を決めた「関数」をブロックで作り、呼び出して結果を受け取ります。リストの全項目に関数を使うfilter・map・reduceもあります。AIから呼び出せるようにもできます。
     dashboardGroup: extensions
   turbowarp-jotai-adapter:
     description: An experimental extension for building settings data for Jotai, a state library for React, with blocks.
