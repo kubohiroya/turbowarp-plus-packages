@@ -1,0 +1,20 @@
+kind: concept
+alt:
+  en: turbowarp-named-values gives names to constants and sets of choices, and scripts use them by name
+  ja: turbowarp-named-values は定数と選択肢の集まりに名前を付け、スクリプトから名前で使えるようにする
+concept:
+  tagline:
+    en: Names constants and sets of choices, and uses them anywhere in a project.
+    ja: 定数と選択肢の集まりに名前を付け、作品のどこからでも使います。
+  leftLabel: { en: "DEFINE", ja: "定義" }
+  left:
+    - { en: "Constants", ja: "定数" }
+    - { en: "Choices split from text", ja: "文字を分割した選択肢" }
+  core:
+    - { en: "Look up by name", ja: "名前で取り出す" }
+    - { en: "Check and count choices", ja: "選択肢を調べる・数える" }
+    - { en: "Declare a variable's choices", ja: "変数の選択肢を宣言" }
+  rightLabel: { en: "USE", ja: "利用" }
+  right:
+    - { en: "Values in scripts", ja: "スクリプトの値" }
+    - { en: "Choices in menus", ja: "メニューの選択肢" }
