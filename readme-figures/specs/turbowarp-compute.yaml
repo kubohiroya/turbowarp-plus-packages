@@ -1,0 +1,20 @@
+kind: concept
+alt:
+  en: turbowarp-compute converts a function made with blocks to WebAssembly or WebGPU, runs it on many items in Workers, and hands the results to another function
+  ja: turbowarp-compute はブロックで作った関数を WebAssembly や WebGPU に変換し、Worker でたくさんの項目を計算して、結果を別の関数に渡す
+concept:
+  tagline:
+    en: Runs functions made with blocks on many items, without stopping the project.
+    ja: ブロックで作った関数を、作品を止めずにたくさんの項目で計算します。
+  leftLabel: { en: "INPUT", ja: "入力" }
+  left:
+    - { en: "A named function", ja: "名前付き関数" }
+    - { en: "Items or a count", ja: "項目または個数" }
+  core:
+    - { en: "Convert blocks to Wasm or WGSL", ja: "ブロックを Wasm・WGSL に変換" }
+    - { en: "Compute in Workers or on the GPU", ja: "Worker・GPU で計算" }
+    - { en: "Progress, cancel and time limit", ja: "進み具合・取り消し・期限" }
+  rightLabel: { en: "OUTPUT", ja: "出力" }
+  right:
+    - { en: "Results in a function", ja: "関数で受け取る結果" }
+    - { en: "Number buffers", ja: "数値バッファー" }

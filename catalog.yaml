@@ -264,6 +264,7 @@ categories:
       - turbowarp-react-islands
       - turbowarp-diagnostic-overlay
       - turbowarp-parallel
+      - turbowarp-compute
 
   # Includes: values held and transformed inside the project: structured and
   #   binary data, text, HTML and Markdown built as values, and key-value
@@ -750,6 +751,10 @@ overrides:
   turbowarp-parallel:
     description: Run the same calculation in several ways and compare the speed and how much the screen freezes. Made for learning about parallel processing.
     descriptionJa: 同じ計算をいくつもの方法で実行し、速さや画面の止まり方の違いを比べます。並列処理を学ぶための拡張です。
+    dashboardGroup: extensions
+  turbowarp-compute:
+    description: Run a function made with blocks on many items in the background, at the speed of WebAssembly or WebGPU, and get the results in another function. You need the Named Functions extension.
+    descriptionJa: ブロックで作った関数を、たくさんの項目に対して画面を止めずに計算します。WebAssemblyやWebGPUの速さで動き、結果は別の関数で受け取ります。Named Functions拡張と一緒に使います。
     dashboardGroup: extensions
   turbowarp-kamishibai-site-navigation:
     dashboardGroup: infrastructure
