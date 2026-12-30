@@ -37,9 +37,10 @@ export async function loadCatalog(path = 'catalog.yaml'): Promise<Catalog> {
         throw new Error(`${path}: "availability" for "${repo}" must be setup or unimplemented`);
       }
       if (override.startupLink !== undefined) {
-        const {with: before, note} = override.startupLink ?? {};
+        const {with: before, note, editorHold} = override.startupLink ?? {};
         if (override.availability !== 'setup' || !override.startupLink ||
           (before !== undefined && (!Array.isArray(before) || !before.length || before.some((name) => typeof name !== 'string'))) ||
+          (editorHold !== undefined && (typeof editorHold !== 'string' || !editorHold.trim())) ||
           (note !== undefined && (typeof note?.en !== 'string' || !note.en.trim() || typeof note.ja !== 'string' || !note.ja.trim()))) {
           throw new Error(`${path}: "startupLink" for "${repo}" requires availability: setup, repository names and an English/Japanese note`);
         }
