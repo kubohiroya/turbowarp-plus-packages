@@ -635,6 +635,18 @@ test('a package naming its extensions in package.json yields one entry per exten
   assert.equal(script!.entry.variants!.length, 1);
 });
 
+test('a declared extension whose header names no picture gets the one its package ships', async t => {
+  const flat = 'https://data.jsdelivr.com/v1/package/npm/@owner/kamishibai@4.0.7/flat';
+  const catalog = [{artifact: 'dist/runtime-authoring.js'}, {artifact: 'dist/script-a.js'}];
+  serve(t, declaredResponses(catalog, {[flat]: {files: [{name: '/assets/block-icon.svg'}]}}));
+  const [runtime, script] = await publishedExtensions(declaredPackage);
+  assert.equal(runtime!.entry.banner, 'data:image/svg+xml,%3Csvg%2F%3E');
+  assert.equal(script!.entry.banner, `${declaredBase}/assets/block-icon.svg`);
+  t.mock.restoreAll();
+  serve(t, declaredResponses(catalog));
+  assert.equal((await publishedExtensions(declaredPackage))[1]!.entry.banner, undefined);
+});
+
 test('a package declared only on its main branch lists nothing until npm has a version carrying the declaration', async t => {
   serve(t, {
     [`${declaredBase}/package.json`]: {name: '@owner/kamishibai', version: '4.0.7'},
