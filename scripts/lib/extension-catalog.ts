@@ -393,11 +393,18 @@ async function readPublishedExtensions(pkg: DashboardPackage, allowPrerelease: b
     throw new Error(`Published manifest mismatch: ${name}@${version}`);
   }
   const declared = declaredCatalog(manifest);
-  if (declared) return readDeclaredExtensions(pkg, manifest, base, declared, signal);
+  if (declared) return readDeclaredExtensions(pkg, manifest, base, declared, packagedPicture(base, tree), signal);
   // The declaration is noticed on the repository's main branch, which can run ahead of npm.
   // A package collected only because of it has nothing to list until a version carrying it is published.
   if (pkg.extensionCatalog && pkg.unsandboxed === undefined) return [];
   return [await readDiscoveredExtension(pkg, manifest, base, tree, signal)];
+}
+
+/** The picture a package ships, for an extension whose header names none. */
+function packagedPicture(base: string, tree: { files: { name: string }[] }): string | undefined {
+  const path = ['/assets/banner.svg', '/assets/banner.png', '/assets/block-icon.svg']
+    .find(candidate => tree.files.some(file => file.name === candidate));
+  return path && `${base}${path}`;
 }
 
 /** The fields every catalog entry takes from one published artifact's header. */
@@ -438,7 +445,7 @@ const headerDescriptions = (metadata: Record<string, string>): Record<string, st
  * extension it is listed under. Builds whose bytes are identical are listed once.
  */
 async function readDeclaredExtensions(pkg: DashboardPackage, manifest: PublishedManifest, base: string,
-  declared: DeclaredCatalogExtension[], signal: AbortSignal): Promise<PublishedExtension[]> {
+  declared: DeclaredCatalogExtension[], packaged: string | undefined, signal: AbortSignal): Promise<PublishedExtension[]> {
   const packageDeclaration = readPackageResourceDeclaration(manifest);
   const read = async (artifact: string) => {
     const url = `${base}/${artifact}`;
@@ -455,7 +462,7 @@ async function readDeclaredExtensions(pkg: DashboardPackage, manifest: Published
     const resourceDeclaration = item.resourceDeclaration !== undefined ?
       parseResourceDeclaration(item.resourceDeclaration) : packageDeclaration;
     const entry = headerEntry(pkg, manifest, main.url, main.bytes, metadata, headerDescriptions(metadata),
-      metadata.banner ? banner(metadata.banner, main.url) : undefined, resourceDeclaration);
+      (metadata.banner ? banner(metadata.banner, main.url) : undefined) ?? packaged, resourceDeclaration);
     const seen = new Set([entry.sha256]);
     const variants: EditorExtensionVariant[] = [];
     for (const artifact of item.variants ?? []) {
@@ -499,9 +506,7 @@ async function readDiscoveredExtension(pkg: DashboardPackage, manifest: Publishe
       const summary = describeFromReadme(readme, {names: [name, pkg.repo]});
       if (summary) descriptions.ja = summary;
     }
-    const bannerPath = ['/assets/banner.svg', '/assets/banner.png', '/assets/block-icon.svg']
-      .find(candidate => tree.files.some(file => file.name === candidate));
-    const picture = metadata.banner ? secure(metadata.banner, url) : bannerPath ? `${base}${bannerPath}` : undefined;
+    const picture = metadata.banner ? secure(metadata.banner, url) : packagedPicture(base, tree);
     return { manifest, entry: headerEntry(pkg, manifest, url, bytes, metadata, descriptions, picture, resourceDeclaration) };
   }
   throw new Error(`No runnable extension header in ${name}@${manifest.version}`);
