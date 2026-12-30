@@ -989,9 +989,6 @@ overrides:
       note:
         en: Only time matching is turned on, not camera placement.
         ja: 有効になるのは、時刻のずれを調べる機能だけです。
-      # 0.8.6 fails to load a second time in the same tab ("The editor ID or an opcode is already
-      # registered."), so a project that has it cannot be reopened or take another extension.
-      editorHold: The build with its blocks on cannot be loaded twice in one tab
   turbowarp-camera-source:
     description: Let several extensions use one camera at the same time, or give each its own camera.
     descriptionJa: 1台のカメラを、複数の拡張で同時に使えるようにします。用途ごとに別のカメラも使えます。
