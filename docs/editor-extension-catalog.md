@@ -95,6 +95,7 @@ Pages workflowおよび `build` / `build:no-thumbnails` に組み込み、ダッ
 | `url` | 完全固定npm版の読み込み用JSのHTTPS URL。 |
 | `sha256` | `url` が返す JS のバイト列の SHA-256（小文字16進64桁）。公式配布物と読み込むコードの内容を照合するために使います。 |
 | `variants` | 同じ版が提供する別ビルドの `{url, sha256}` の配列。 |
+| `startup` | `url` のビルドが、起動時の設定なしではブロックを出さないときに付けます（`catalog.yaml` の `availability: setup`）。`startup.url` は、ブロックを有効にしたビルドです。`variants` のどれかを指し、`startupLink` のある拡張にだけ付けます（`startupLink.editorHold` に理由を書くと、付けません）。`startup.note` は、そのビルドでも使えない機能の説明 `{en, ja}` です。Editorは、追加の画面でこれを知らせ、`startup.url` があれば選べるようにします。旧Editorは無視します。 |
 | `category` | `categories[].id` を参照するカテゴリID。新たに生成する全機能拡張に付与します。 |
 | `description` / `descriptions` | 既定の説明とロケール別説明。宣言コメントを優先し、日本語がなければ同じnpm版の `README.ja.md` の要約を使用します。 |
 | `author` / `license` | 製作者名とライセンス。製作者名は公開manifestの `author.name`（または文字列の名前）を優先し、なければ宣言コメントを使用します。 |

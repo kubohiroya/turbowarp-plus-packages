@@ -542,7 +542,9 @@ categories:
 # `startupLink: { with: [<repo>, ...], note: { en, ja } }` goes with `setup` and
 # adds a link that opens the Plus Editor with the published `*.startup-flags.js`
 # build, after the extensions named in `with`. Add it only when the blocks it
-# turns on are of use; `note` says what stays off.
+# turns on are of use; `note` says what stays off. The Editor offers the same
+# build, with the same `note`, where the extension is added, unless
+# `startupLink.editorHold: <reason>` keeps it out for now.
 # `editorCatalogHold: <reason>` keeps an extension (and whatever depends on it)
 # out of the Editor extension catalog even when its dependency ranges are met.
 # Remove the key to let it back in.
@@ -925,8 +927,6 @@ overrides:
   turbowarp-structured-data:
     description: Load JSON or YAML data under a name, then read or change the values inside.
     descriptionJa: JSONやYAMLのデータに名前を付けて読み込み、中の値を取り出したり書き換えたりします。
-    availability: setup
-    startupLink: {}
   turbowarp-document-data:
     description: Load an HTML or Markdown document, then read or change the text inside.
     descriptionJa: HTMLやMarkdownの文書を読み込み、中の文章を取り出したり書き換えたりします。
@@ -987,8 +987,11 @@ overrides:
     startupLink:
       with: [turbowarp-camera-source]
       note:
-        en: The link turns on time matching only, not camera placement.
-        ja: リンクから使えるのは、時刻のずれを調べる機能だけです。
+        en: Only time matching is turned on, not camera placement.
+        ja: 有効になるのは、時刻のずれを調べる機能だけです。
+      # 0.8.6 fails to load a second time in the same tab ("The editor ID or an opcode is already
+      # registered."), so a project that has it cannot be reopened or take another extension.
+      editorHold: The build with its blocks on cannot be loaded twice in one tab
   turbowarp-camera-source:
     description: Let several extensions use one camera at the same time, or give each its own camera.
     descriptionJa: 1台のカメラを、複数の拡張で同時に使えるようにします。用途ごとに別のカメラも使えます。

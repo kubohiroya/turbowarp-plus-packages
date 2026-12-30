@@ -11,6 +11,8 @@ export interface StartupLink {
   with?: string[];
   /** What the build leaves off. */
   note?: { en: string; ja: string };
+  /** Why the Editor's own screen for adding extensions must not offer this build for now. */
+  editorHold?: string;
 }
 
 export interface SiteConfig {

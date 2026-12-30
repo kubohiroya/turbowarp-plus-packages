@@ -33,6 +33,12 @@ export interface EditorExtension {
    * bytes. A project may carry any of them; the Editor and its review match each by digest.
    */
   variants?: EditorExtensionVariant[];
+  /**
+   * Present when the build at `url` shows no blocks (`availability: setup`), so that the Editor can
+   * say so where the extension is added. `url` is the variant with its blocks on, given only when
+   * `startupLink` says those blocks are of use and nothing holds it (`editorHold`); `note` is what stays off even there.
+   */
+  startup?: {url?: string; note?: {en: string; ja: string}};
   dependencies: string[];
 }
 export interface EditorExtensionVariant {
@@ -263,6 +269,15 @@ export async function publishedExtension(
   return (await publishedExtensions(pkg, options))[0]!;
 }
 
+/** State whether this extension needs setting up, from the catalog.yaml of today and the builds that exist. */
+function withStartup(entry: EditorExtension, pkg: DashboardPackage): EditorExtension {
+  const {startup: _previous, ...rest} = entry;
+  if (pkg.availability !== 'setup') return rest;
+  const url = pkg.startupLink && !pkg.startupLink.editorHold && entry.variants?.find(variant => variant.url.endsWith('.startup-flags.js'))?.url;
+  const note = pkg.startupLink?.note;
+  return {...rest, startup: url ? {url, ...(note ? {note} : {})} : {}};
+}
+
 /** Every extension one exact published version provides: the declared ones, or the one discovered. */
 export async function publishedExtensions(
   pkg: DashboardPackage,
@@ -270,8 +285,9 @@ export async function publishedExtensions(
 ): Promise<PublishedExtension[]> {
   const scope = new AbortController();
   try {
-    return await readPublishedExtensions(pkg, allowPrerelease,
+    const records = await readPublishedExtensions(pkg, allowPrerelease,
       signal ? AbortSignal.any([signal, scope.signal]) : scope.signal);
+    return records.map(record => ({...record, entry: withStartup(record.entry, pkg)}));
   } catch (error) {
     scope.abort(error);
     throw error;
@@ -663,7 +679,7 @@ function persistableManifest({name, version, jsdelivr, unpkg, author, license,
  * from the previous run.
  */
 function withCurrentLocalFields(kept: PublishedExtension, pkg: DashboardPackage): PublishedExtension {
-  const entry = {...kept.entry, category: pkg.category};
+  const entry = {...withStartup(kept.entry, pkg), category: pkg.category};
   delete entry.docsURL;
   const docsURL = extensionDocsURL(pkg);
   return {...kept, entry: docsURL ? {...entry, docsURL} : entry};

@@ -725,3 +725,35 @@ test('declared dependency IDs are checked against a catalog by the same rule the
   assert.throws(() => assembleEditorCatalog('t', [{entry: entry('parent'), manifest: {}, declaredDependencies: ['typo']}]),
     /Missing extension dependency: parent requires typo/);
 });
+
+test('an extension without blocks by default says so, and names the build that has them only when it is of use', async t => {
+  const responses = () => ({
+    ...declaredResponses([{artifact: 'dist/runtime-authoring.js', variants: ['dist/runtime.startup-flags.js']}]),
+    [`${declaredBase}/dist/runtime.startup-flags.js`]: `${runtimeHeader}// flags\n`,
+  });
+  const startup = async (extra: Partial<DashboardPackage>) => {
+    serve(t, responses());
+    const [record] = await publishedExtensions({...declaredPackage, ...extra});
+    t.mock.restoreAll();
+    return record!.entry.startup;
+  };
+  const url = `${declaredBase}/dist/runtime.startup-flags.js`;
+  const note = {en: 'Part only', ja: '一部だけ'};
+  assert.equal(await startup({}), undefined);
+  assert.deepEqual(await startup({availability: 'setup'}), {});
+  assert.deepEqual(await startup({availability: 'setup', startupLink: {}}), {url});
+  assert.deepEqual(await startup({availability: 'setup', startupLink: {note}}), {url, note});
+  assert.deepEqual(await startup({availability: 'setup', startupLink: {note, editorHold: 'reason'}}), {});
+  // A package whose blocks came to be on by default loses the mark even while its entry is carried over.
+  serve(t, responses());
+  const waiting = {...declaredPackage, availability: 'setup', startupLink: {}} as DashboardPackage;
+  const report = (pkg: DashboardPackage) => ({generatedAt: 'now', categories: [{id: 'kamishibai', title: 'Kamishibai'}],
+    packages: [pkg]} as unknown as DashboardReport);
+  const first = await collectEditorCatalog(report(waiting));
+  assert.deepEqual(first.catalog.extensions[0]!.startup, {url});
+  t.mock.restoreAll();
+  serve(t, {});
+  const second = await collectEditorCatalog(report(declaredPackage), {previous: first.state});
+  assert.equal(second.carriedOver.length, 1);
+  assert.equal(second.catalog.extensions[0]!.startup, undefined);
+});

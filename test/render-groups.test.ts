@@ -116,7 +116,7 @@ test('dashboard separates runnable extensions, support and forks without losing 
     const needSetup = [...extensions.matchAll(/<tr [^>]*data-repo="([^"]+)"[\s\S]*?<\/tr>/g)]
       .filter(([row]) => row.includes('>設定が必要<')).map(([, repo]) => repo).sort();
     assert.deepEqual(needSetup, packages.filter((pkg) => pkg.availability === 'setup').map((pkg) => pkg.repo).sort());
-    assert.equal(needSetup.length, 7);
+    assert.equal(needSetup.length, 6);
     assert.deepEqual([...extensions.matchAll(/<section data-category="([^"]+)"/g)].map(([, id]) => id), categoriesFor('extensions'));
     assert.match(extensions, /<h1[^>]*><span lang="en">Extensions<\/span><span lang="ja">拡張</);
     assert.match(extensions, /<turbowarp-plus-header [^>]*section="extensions"/);

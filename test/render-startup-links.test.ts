@@ -16,7 +16,7 @@ test('extensions that need setup link to the published build with their blocks o
     const catalog = await loadCatalog(join(project, 'catalog.yaml'));
     const linked = catalog.entries.filter((entry) => entry.startupLink);
     assert.deepEqual(linked.map((entry) => entry.repo).sort(), ['turbowarp-binary-data', 'turbowarp-document-data',
-      'turbowarp-structured-data', 'turbowarp-time-space-sync', 'turbowarp-webrtc-qrcode-pairing']);
+      'turbowarp-time-space-sync', 'turbowarp-webrtc-qrcode-pairing']);
     const packages = catalog.entries.map((entry) => ({
       repo: entry.repo, label: entry.label, category: entry.category, dashboardGroup: entry.dashboardGroup,
       availability: entry.availability, startupLink: entry.startupLink, note: null, errors: [],
@@ -48,7 +48,7 @@ test('extensions that need setup link to the published build with their blocks o
       const href = row(repo).match(/class="startup-link" href="([^"]+)"/)?.[1];
       return href ? new URL(href.replaceAll('&amp;', '&')).searchParams.getAll('extension') : null;
     };
-    assert.deepEqual(opened('turbowarp-structured-data'), [cdn('turbowarp-structured-data', 'main.startup-flags')]);
+    assert.deepEqual(opened('turbowarp-document-data'), [cdn('turbowarp-document-data', 'main.startup-flags')]);
     assert.deepEqual(opened('turbowarp-webrtc-qrcode-pairing'), [cdn('turbowarp-webrtc', 'main'),
       cdn('turbowarp-camera-source', 'main'), cdn('turbowarp-zxing', 'main'),
       cdn('turbowarp-webrtc-qrcode-pairing', 'main.startup-flags')]);
