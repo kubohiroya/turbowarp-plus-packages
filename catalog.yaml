@@ -1002,6 +1002,11 @@ overrides:
     description: Read people's movements with several cameras and move 3D avatars.
     descriptionJa: 複数のカメラで人の動きを読み取り、3Dのアバターを動かします。
     availability: setup
+    startupLink:
+      with: [turbowarp-camera-source]
+      note:
+        en: Only reading poses from a camera is turned on, not 3D movements or avatars. You need the Camera Source extension, a camera and a browser with WebGPU.
+        ja: 有効になるのは、カメラから姿勢を読み取る機能だけです。3Dの動きやアバターの機能は使えません。機能拡張 Camera Source、カメラ、WebGPU 対応のブラウザーが必要です。
   turbowarp-visual-tracking:
     description: "[In preparation] For finding a camera's position and direction from its video. Not usable yet."
     descriptionJa: 【準備中】映像から、カメラの位置や向きを調べる拡張です。まだ使えません。

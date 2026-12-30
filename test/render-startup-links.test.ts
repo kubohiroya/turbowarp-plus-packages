@@ -16,7 +16,7 @@ test('extensions that need setup link to the published build with their blocks o
     const catalog = await loadCatalog(join(project, 'catalog.yaml'));
     const linked = catalog.entries.filter((entry) => entry.startupLink);
     assert.deepEqual(linked.map((entry) => entry.repo).sort(), ['turbowarp-binary-data', 'turbowarp-document-data',
-      'turbowarp-time-space-sync', 'turbowarp-webrtc-qrcode-pairing']);
+      'turbowarp-realtime-motion-capture', 'turbowarp-time-space-sync', 'turbowarp-webrtc-qrcode-pairing']);
     const packages = catalog.entries.map((entry) => ({
       repo: entry.repo, label: entry.label, category: entry.category, dashboardGroup: entry.dashboardGroup,
       availability: entry.availability, startupLink: entry.startupLink, note: null, errors: [],
@@ -53,7 +53,9 @@ test('extensions that need setup link to the published build with their blocks o
       cdn('turbowarp-camera-source', 'main'), cdn('turbowarp-zxing', 'main'),
       cdn('turbowarp-webrtc-qrcode-pairing', 'main.startup-flags')]);
     assert.match(row('turbowarp-time-space-sync'), /時刻のずれを調べる機能だけです/);
-    for (const repo of ['turbowarp-binary-data', 'turbowarp-named-data', 'turbowarp-realtime-motion-capture']) {
+    assert.deepEqual(opened('turbowarp-realtime-motion-capture'), [cdn('turbowarp-camera-source', 'main'),
+      cdn('turbowarp-realtime-motion-capture', 'main.startup-flags')]);
+    for (const repo of ['turbowarp-binary-data', 'turbowarp-named-data']) {
       assert.equal(opened(repo), null, repo);
       assert.match(row(repo), /使い方の説明を見て/);
     }
