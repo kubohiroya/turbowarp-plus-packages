@@ -1,3 +1,4 @@
+import {withExtensionDisplay} from './lib/extension-display.ts';
 import {readFile, writeFile} from 'node:fs/promises';
 import {snapshot, verifyDeployment} from './lib/extension-releases.ts';
 import {installableCatalog, publishedBuilds} from './lib/extension-distribution.ts';
@@ -14,5 +15,5 @@ if (publish) {
   verifyDeployment(releases, catalog);
   await writeFile(new URL('../site/extension-releases-v1.json', import.meta.url), JSON.stringify(releases) + '\n');
 }
-await writeFile(new URL('../site/extensions-v1.json', import.meta.url), JSON.stringify(catalog, null, 2) + '\n');
+await writeFile(new URL('../site/extensions-v1.json', import.meta.url), JSON.stringify(withExtensionDisplay(catalog), null, 2) + '\n');
 console.log('Verified', builds.length, 'current builds');

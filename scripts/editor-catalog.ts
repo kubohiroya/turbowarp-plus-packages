@@ -1,3 +1,4 @@
+import {withExtensionDisplay} from './lib/extension-display.ts';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -40,7 +41,7 @@ const { catalog, state, carriedOver, excluded } = await collectEditorCatalog(rep
   previous: await previousState(),
 });
 await mkdir(join(root, 'site'), {recursive: true});
-await writeFile(join(root, 'site/extensions-v1.json'), `${JSON.stringify(catalog, null, 2)}\n`);
+await writeFile(join(root, 'site/extensions-v1.json'), `${JSON.stringify(withExtensionDisplay(catalog), null, 2)}\n`);
 await writeFile(statePath, `${JSON.stringify(state, null, 2)}\n`);
 console.log(`wrote site/extensions-v1.json (${catalog.extensions.length} extensions)`);
 for (const { package: name, attempts, error } of carriedOver) {
