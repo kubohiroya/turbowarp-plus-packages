@@ -17,6 +17,7 @@ import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { DashboardPackage, DashboardReport, DemoProject, GitHubSummary, NpmStatus } from './lib/types.ts';
+import type {DisplayCatalog} from './lib/extension-display.ts';
 import type { EditorExtension } from './lib/extension-catalog.ts';
 import { categoryCycles, categoryNetwork, categoryRelationships } from './lib/relationships.ts';
 
@@ -31,11 +32,13 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = join(ROOT, 'data', 'dashboard.json');
 const SITE = join(ROOT, 'site');
 // Read the generated public catalog, whose declarations describe its exact npm artifacts.
+let published: DisplayCatalog | undefined;
 let resourceDisplays = new Map<string, {version: string; html: string}>();
 let publishedBuilds = new Map<string, {url: string; startup?: string}>();
 try {
   const catalog = JSON.parse(await readFile(join(SITE, 'extensions-v1.json'), 'utf8'));
   const {catalogResourceDisplays} = await import('./lib/resource-display.ts');
+  if (catalog.display) published = catalog;
   resourceDisplays = catalogResourceDisplays(catalog);
   publishedBuilds = new Map((catalog.extensions as EditorExtension[]).map(({package: name, url, variants}) =>
     [name, {url, startup: variants?.find((variant) => variant.url.endsWith('.startup-flags.js'))?.url}]));
@@ -151,6 +154,9 @@ a:hover { text-decoration: underline; }
 .page-nav-all { display: inline-flex; margin-inline-start: auto; padding-inline-start: 6px; border-inline-start: 1px solid var(--border); }
 .page-nav small { font-size: 12px; font-variant-numeric: tabular-nums; color: var(--muted); }
 .main-content { min-width: 0; }
+.meta-extension { padding: 12px 16px; margin-bottom: 10px; background: var(--idle-bg); }
+.meta-extension summary { cursor: pointer; }
+.meta-extension p { margin: 8px 0 0; }
 .category-toc {
   position: sticky; top: 16px; max-height: calc(100dvh - 32px); overflow-y: auto;
   padding: 18px 14px; background: var(--panel); border: 1px solid var(--border);
@@ -769,7 +775,12 @@ function apply() {
       row.hidden = !visible;
       if (visible) { shown++; if(row.dataset.courseId)matchedCourses.add(row.dataset.courseId); }
     }
-    section.hidden = shown === 0;
+    let matchedSet = false;
+    for (const item of section.querySelectorAll('[data-meta-search]')) {
+      item.hidden = active.length > 0 || Boolean(needle && !item.dataset.metaSearch.includes(needle));
+      if (!item.hidden) { matchedSet = true; matching++; }
+    }
+    section.hidden = shown === 0 && !matchedSet;
     matching += shown;
   }
   for (const link of tocLinks) {
@@ -840,7 +851,7 @@ followWorkBookmark();
 const dialogState = new WeakMap();
 function listDestination(link) {
   if (link.dataset.listPackage) return document.getElementById('package-' + link.dataset.listPackage);
-  const sections = categorySections.filter((section) => section.dataset.sourceCategory === link.dataset.listCategory);
+  const sections = categorySections.filter((section) => section.dataset.sourceCategory?.split(' ').includes(link.dataset.listCategory));
   return sections.find((section) => !section.hidden) || sections[0];
 }
 function revealListDestination(target) {
@@ -852,6 +863,15 @@ function revealListDestination(target) {
   history.replaceState(null, '', '#' + target.id);
   target.focus({ preventScroll: true });
   target.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+}
+for (const link of document.querySelectorAll('.meta-extension a[href^="#"], a[href^="#set-"]')) {
+  link.addEventListener('click', event => {
+    const target = document.getElementById(link.hash.slice(1));
+    if (!target) return;
+    event.preventDefault();
+    if (target.tagName === 'DETAILS') target.open = true;
+    revealListDestination(target);
+  });
 }
 for (const link of document.querySelectorAll('[data-list-category], [data-list-package]')) {
   const destination = listDestination(link);
@@ -1746,12 +1766,74 @@ function workTable(packages: DashboardPackage[], editorUrl: string, thumbs: Read
   </table></div>`;
 }
 
+const displayEntry = (repo: string) => published?.extensions.find(e => e.package.endsWith('/' + repo));
+const metaMembers = (members: string[]) => {
+  const all = new Set<string>();
+  const visit = (id: string) => {
+    if (all.has(id)) return;
+    const set = published?.display.meta.find(e => e.id === id);
+    if (set) {
+      if (set.runtime) visit(set.runtime);
+      set.members.forEach(visit);
+    } else {
+      all.add(id);
+      published?.extensions.find(e => e.id === id)?.dependencies.forEach(visit);
+    }
+  };
+  members.forEach(visit);
+  return [...all];
+};
+function specialCategories() {
+  if (!published) return '';
+  const names: Record<string, [string,string]> = {
+    plusstage: ['Stage size','ステージサイズ'], twplusactorstate: ['Actor state','アクターの状態'],
+    kubohiroyaeditorguide: ['Plus Editor Guide','Plusエディター案内']
+  };
+  const items = published.extensions;
+  return published.display.categories.filter(c => !c.palette && c.extensions.length).map(c =>
+    '<details class="panel meta-extension" data-special="' + esc(c.id) + '"><summary>' +
+    t(esc(c.title), esc(c.titleJa)) + ' (' + c.extensions.length + ')</summary><ul>' +
+    c.extensions.map(id => {
+      const item = items.find(e => e.id === id);
+      const name = item ? esc(item.name) : names[id] ? t(...names[id]) : esc(id);
+      return '<li>' + (item ? '<a href="dashboard.html#package-' + esc(item.package.split('/').pop()) + '">' + name + '</a>' : name) +
+        ' <code>' + esc(id) + '</code></li>';
+    }).join('') + '</ul></details>').join('');
+}
+function memberOf(repo: string) {
+  const id = displayEntry(repo)?.id;
+  const sets = published?.display.meta.filter(set => id && metaMembers([set.id]).includes(id));
+  if (!sets?.length) return '';
+  return '<div class="sub">' + t('Included in ', '収録先　') + sets.map(set =>
+    '<a href="#set-' + esc(set.id) + '">' + t(esc(set.name), esc(set.nameJa)) + '</a>').join(' / ') + '</div>';
+}
+function metaCards(category: string) {
+  if (!published) return '';
+  const items = published.extensions;
+  const links = (ids: string[]) => ids.map(id => {
+    const e = items.find(item => item.id === id);
+    if (e) return '<a href="#package-' + esc(e.package.split('/').pop()) + '">' + esc(e.name.replace(/^TurboWarp-/, '')) + '</a>';
+    const set = published?.display.meta.find(meta => meta.id === id);
+    return set ? '<a href="#set-' + esc(id) + '">' + t(esc(set.name), esc(set.nameJa)) + '</a>' : esc(id);
+  }).join(', ');
+  return published.display.meta.filter(set => 'plus-' + set.category === category).map(set => {
+    const members = [...new Set([...(set.runtime ? [set.runtime] : []), ...set.members])];
+    const extra = metaMembers(members).filter(id => !members.includes(id));
+    return '<details class="panel meta-extension" id="set-' + esc(set.id) + '" data-meta-search="' +
+      esc([set.id, set.name, set.nameJa, set.description, set.descriptionJa].join(' ').toLowerCase()) + '">' +
+      '<summary><strong>' + t(esc(set.name), esc(set.nameJa)) + '</strong>　' + t('Meta extension','メタ機能拡張') +
+      '　v' + esc(set.version) + '　' + esc(set.author) + '　' + t(esc(set.description),esc(set.descriptionJa)) + '</summary>' +
+      '<p>' + t('Members', '直接収録') + ' (' + members.length + ')　' + links(members) + '</p>' +
+      (extra.length ? '<p>' + t('Dependencies','依存先') + ' (' + extra.length + ')　' + links(extra) + '</p>' : '') + '</details>';
+  }).join('');
+}
+
 function row(pkg: DashboardPackage, thumb: Thumbnail | undefined, editorUrl: string) {
   const gh: Partial<GitHubSummary> = pkg.github ?? {};
   const { en = '', ja = '' } = pkg.descriptions ?? {};
 
   // Both languages are searchable whichever one is on screen.
-  const haystack = [pkg.repo, pkg.label, pkg.npm?.name, en, ja, pkg.category]
+  const haystack = [pkg.repo, pkg.label, pkg.npm?.name, en, ja, pkg.category, displayEntry(pkg.repo)?.id]
     .filter(Boolean)
     .join(' ')
     .toLowerCase();
@@ -1776,7 +1858,7 @@ function row(pkg: DashboardPackage, thumb: Thumbnail | undefined, editorUrl: str
   <td class="name">
     <div class="pkg">${icon}<a href="${esc(gh.url ?? '#')}">${esc(pkg.label)}</a>${archived}</div>
     <div class="desc">${summary}</div>
-    ${workLink}${releaseLink}
+    ${workLink}${releaseLink}${memberOf(pkg.repo)}
     ${pkg.npm?.name && resourceDisplays.has(pkg.npm.name) ? resourceDisplays.get(pkg.npm.name)!.html : ''}
     ${sandboxBadge(pkg)}
     ${note}
@@ -1810,7 +1892,7 @@ function startupUrl(pkg: DashboardPackage, editorUrl: string, npmNames: Readonly
 /** An extension as someone choosing blocks sees it; its development state stays on the dashboard. */
 function extensionRow(pkg: DashboardPackage, thumb: Thumbnail | undefined, editorUrl: string, npmNames: ReadonlyMap<string, string>) {
   const {en = '', ja = ''} = pkg.descriptions ?? {};
-  const search = [pkg.repo, pkg.label, pkg.npm?.name, en, ja, pkg.category].filter(Boolean).join(' ').toLowerCase();
+  const search = [pkg.repo, pkg.label, pkg.npm?.name, en, ja, pkg.category, displayEntry(pkg.repo)?.id].filter(Boolean).join(' ').toLowerCase();
   const pagesUrl = pkg.pages?.enabled && pkg.pages.live !== false
     ? publicHttps(pkg.pages.url ?? pkg.github?.homepageUrl) : undefined;
   const source = publicHttps(pkg.github?.url);
@@ -1839,7 +1921,7 @@ function extensionRow(pkg: DashboardPackage, thumb: Thumbnail | undefined, edito
   return `<tr data-search="${esc(search)}" data-repo="${esc(pkg.repo)}" data-flags="" id="package-${esc(pkg.repo)}" tabindex="-1">
   <td class="work-name">${pagesUrl ? pageThumbnail(pagesUrl, thumb, `${pkg.label} home page`) : ''}
     <div class="extension-name">${packageIcon(pkg)}${href ? `<a href="${esc(href)}">${name}</a>` : name}${unpublished}${setup}</div>
-    ${description}${setupNote}
+    ${description}${setupNote}${memberOf(pkg.repo)}
     <div class="extension-needs">${pkg.npm?.name ? resourceDisplays.get(pkg.npm.name)?.html ?? '' : ''}${sandboxBadge(pkg)}</div>
   </td>
   <td>${demoCell(pkg, editorUrl)}</td>
@@ -2506,7 +2588,35 @@ async function main() {
     }];
   })})).filter((group) => group.categories.length);
 
+  // Keep the app page independent of the primary extension rows in the dashboard.
+  const appGroups = groups.filter(group => group.id === 'use').map(group => ({...group}));
   const extensionGroup = groups.find((group) => group.id === 'extensions');
+  if (extensionGroup && published) {
+    const catalog = published;
+    const old = extensionGroup.categories;
+    const mapped = new Set<string>();
+    const ordered = catalog.display.categories.flatMap(group => {
+      const packages = group.extensions.flatMap(id => {
+        const entry = catalog.extensions.find(e => e.id === id);
+        const pkg = entry && report.packages.find(p => entry.package.endsWith('/' + p.repo));
+        if (!pkg || mapped.has(pkg.repo) || (!group.palette && group.id !== 'upcoming')) return [];
+        mapped.add(pkg.repo);
+        return [{...pkg, label: entry!.name}];
+      });
+      if (!packages.length) return [];
+      const sourceCategory = visibleCategories.find(c => c.id === packages[0].category);
+      if (!sourceCategory) throw new Error('Missing dependency category for ' + packages[0].repo);
+      return [{...sourceCategory, id: 'plus-' + group.id, title: group.title, titleJa: group.titleJa,
+        description: '', descriptionJa: '', packages, sourceCategory}];
+    });
+    // Keep packages outside the installable catalog accessible in their existing sections.
+    extensionGroup.categories = [...ordered, ...old.map(c => ({...c, packages: c.packages.filter(p => !mapped.has(p.repo))}))
+      .filter(c => c.packages.length)];
+    for (const group of groups) {
+      if (group.id !== 'extensions') group.categories = group.categories.map(c =>
+        ({...c, packages: c.packages.filter(p => !mapped.has(p.repo))})).filter(c => c.packages.length);
+    }
+  }
   // An extension with no working blocks yet is listed under development instead.
   const extensions = extensionGroup && {...extensionGroup, categories: extensionGroup.categories
     .map((category) => ({...category, packages: category.packages.filter((pkg) => pkg.availability !== 'unimplemented')}))
@@ -2519,7 +2629,6 @@ async function main() {
     packages: extensions.categories.flatMap((category) => category.packages),
   };
 
-  const appGroups = groups.filter((group) => group.id === 'use');
   const upcoming = extensionGroup?.categories.flatMap((category) => category.packages)
     .filter((pkg) => pkg.availability === 'unimplemented') ?? [];
   const upcomingLabels = {
@@ -2564,6 +2673,8 @@ async function main() {
     .map((category) => {
       const packages = category.packages;
       const source = category.sourceCategory;
+      const sources = category.id.startsWith('plus-') ?
+        visibleCategories.filter(c => packages.some(pkg => pkg.category === c.id)) : [source];
 
       const editorUrl = report.site?.demoEditorUrl ?? DEFAULT_DEMO_EDITOR;
       const heading = t(esc(category.title), esc(category.titleJa ?? category.title));
@@ -2571,18 +2682,19 @@ async function main() {
         ? `<p class="lead">${t(esc(category.description), esc(category.descriptionJa ?? category.description))}</p>`
         : '';
 
-      return [category.id, `<section data-category="${esc(category.id)}" data-source-category="${esc(source.id)}" id="category-${esc(category.id)}" aria-labelledby="category-heading-${esc(category.id)}" tabindex="-1">
+      return [category.id, `<section data-category="${esc(category.id)}" data-source-category="${sources.map(c => esc(c.id)).join(' ')}" id="category-${esc(category.id)}" aria-labelledby="category-heading-${esc(category.id)}" tabindex="-1">
   <div class="category-heading"><h4 id="category-heading-${esc(category.id)}">${categoryIcon(source.id)}${heading}</h4>
-    <button type="button" class="category-graph" data-graph-open="relationships-${esc(source.id)}" aria-haspopup="dialog" aria-controls="relationships-${esc(source.id)}" title="${esc(source.title)} / ${esc(source.titleJa ?? source.title)}: All packages in this dependency category / 依存カテゴリ全体のパッケージ相関図">
+    ${sources.map(source => `<button type="button" class="category-graph" data-graph-open="relationships-${esc(source.id)}" aria-haspopup="dialog" aria-controls="relationships-${esc(source.id)}" title="${esc(source.title)} / ${esc(source.titleJa ?? source.title)}: All packages in this dependency category / 依存カテゴリ全体のパッケージ相関図">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 7L16 7M7 9L11 17M17 9L13 17"/><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="19" r="3"/></svg>
       <span class="sr-only">${t(`View all relationships: ${esc(source.title)}`, `依存カテゴリ全体のパッケージ相関図を表示：${esc(source.titleJa ?? source.title)}`)}</span>
-    </button>
+    </button>`).join('')}
   </div>
   ${lead}
+  ${metaCards(category.id)}
   <div class="panel"><table>
     <thead><tr>${head}</tr></thead>
     <tbody>
-${packages.map((pkg) => row(pkg, thumbs.get(pkg.repo), editorUrl)).join('\n')}
+${packages.map(pkg => row(pkg, thumbs.get(pkg.repo), editorUrl)).join('\n')}
     </tbody>
   </table></div>
 </section>`] as const;
@@ -2726,6 +2838,7 @@ ${stats}
 </div>
 ${toolbar(filters)}
 ${groupedSections}
+${specialCategories()}
 </section>
 </main>
 
@@ -2755,6 +2868,7 @@ ${toolbar('')}
 ${extensions.categories.map((category) => `<section data-category="${esc(category.id)}" id="category-${esc(category.id)}" aria-labelledby="category-heading-${esc(category.id)}" tabindex="-1">
   <h2 id="category-heading-${esc(category.id)}">${categoryIcon(category.sourceCategory.id)} ${t(esc(category.title), esc(category.titleJa ?? category.title))}</h2>
   ${category.description ? `<p class="lead">${t(esc(category.description), esc(category.descriptionJa ?? category.description))}</p>` : ''}
+  ${metaCards(category.id)}
   <div class="panel"><table class="work-table extension-list">
     <thead><tr><th class="work-name">${t('Extension', '拡張')}</th><th>${t('Demo', 'デモ')}</th><th>${t('Links', 'リンク')}</th></tr></thead>
     <tbody>
@@ -2762,6 +2876,7 @@ ${category.packages.map((pkg) => extensionRow(pkg, thumbs.get(pkg.repo), editorU
     </tbody>
   </table></div>
 </section>`).join('\n')}
+${specialCategories()}
 </div>
 </main>`, extensionsPage));
   }
