@@ -1,6 +1,6 @@
-# 6拡張と Extension Loader の配布候補を検証する
+# 6拡張と Extension Loader の公開版・配布候補を検証する
 
-[Epic #442](https://github.com/kubohiroya/turbowarp-plus-packages/issues/442)・[共通試験 #447](https://github.com/kubohiroya/turbowarp-plus-packages/issues/447) の公開前検証。2027年1月1日の候補は6拡張が各 0.0.1、Extension Loader が 0.23.0。既存の作品で使う ID と opcode を維持する。
+[Epic #442](https://github.com/kubohiroya/turbowarp-plus-packages/issues/442)・[共通試験 #447](https://github.com/kubohiroya/turbowarp-plus-packages/issues/447) の対象は6拡張が各 0.0.1、Extension Loader が 0.23.0。既存の作品で使う ID と opcode を維持する。
 
 | 拡張 | 保存用 ID | カタログで直接要求する拡張 | 非サンドボックス実行 |
 |---|---|---|---|
@@ -11,7 +11,30 @@
 | Chat UI | kubohiroyachatui | なし | 必須 |
 | Chat | kubohiroyachat | なし | 作品用ホストとの通信時に必要 |
 
-## 検証の範囲
+## 公開カタログから検証する（`--published`）
+
+Plus Editor で Loader 0.23.0 を固定し、`npm ci` と通常の `npm run build:pages` を済ませる。配布物は差し替えない。ビルドに使った Plus Editor の作業ツリーを `PLUS_EDITOR_DIR`、`build-info.json` と `editor.html` があるディレクトリを `EDITOR_SITE_DIR` に絶対パスで指定する。本リポジトリで次を実行する。各拡張の作業ツリーやローカルのアーカイブは不要。
+
+```sh
+npm ci
+npx playwright install chromium --only-shell
+export EDITOR_REVISION="$(git -C "$PLUS_EDITOR_DIR" rev-parse HEAD)"
+node --import tsx test/compat/editor.mjs --published
+```
+
+- Plus Editor・GUI・VM・Packager のリビジョン、Loader の固定版とビルドに記録された npm の integrity を照合する。
+- [公開カタログ](https://kubohiroya.github.io/turbowarp-plus-packages/extensions-v1.json) の6件から依存をたどり、Named Values 0.8.0、Structured Data 0.19.0、Named Functions 0.29.1、Named Data 0.10.1、YAML JSON 0.14.1、Document Data 0.10.4 を含む12件の配信 URL、版、SHA-256 を検証する。公開版が変わったら信頼できる配布元と変更内容を確認してから `release.mjs` の期待値を更新する。
+- ヘッドレス Chromium でも公開カタログと jsDelivr から直接取得する。対象外の TurboWarp ギャラリーは空にする。6件の選択から6依存が自動追加され、保存した SB3 のコード・権限・ハッシュが一致することを確かめる。この一覧で共通作品を構成し、通常順と逆順について下記と同じ再読込・単一 HTML 試験を行う。
+
+### 2027年1月1日の実行結果
+
+Plus Editor `845d6f8` の Loader を 0.23.0 に固定したローカルビルド `90ee2f8` で成功した。公開一覧は 2026-12-31 21:50:16 UTC 生成の56件で、SHA-256 は `c4e64e7fd319e2824fee23bdc86809e26428bd78303eb8e5ef39e786d2ec8d1d`。
+
+- 未使用拡張の保存 OFF・通常順と ON・逆順で、12件の導入と SB3 の別タブでの再読込各2回に成功した。単一 HTML は両条件ともコンパイラー有効・無効で再生でき、HTTP(S) 要求は0件だった。
+- 原本の HP は100、クローンは23。通常受信は1回で、キー指定では浦島太郎だけが「指定席」を1回受信した。作品切替後の旧参照は2件とも `NO_TARGET`。列の合計30、比較・書き込み各1回、会話履歴1件、Chat の未入室状態 `out` を確認した。
+- この試験ではブロックを手動で配置していない。Chat の実際の入室・通信、録画合成と OS の保存ダイアログは対象外。
+
+## 公開前の配布候補での検証範囲（`--release`）
 
 公開一覧の取得時刻は 2026-12-31 20:32:52 UTC。50件にローカルの6件を加えた。Plus Editor の「機能拡張の追加」で新設6件だけを選択し、自動で追加される Named Values 0.7.1、Structured Data 0.19.0、Named Data 0.10.1、Named Functions 0.29.1、YAML JSON 0.14.1、Document Data 0.10.4 を含む12件を確認した。
 
@@ -20,7 +43,7 @@
 - 原本の HP は100、クローンは23。通常配送とキー指定の受信が各1回、列の合計30、比較と書き込みが各1回、会話履歴1件、Chat は未入室。Data Observer が利用する Loader v1 の `getById` で同じ VM の Structured Data の `observe` を取得できることも確認した。
 - Chat の通信は別試験。単体版の登録前にホストが `provideProjectChat` で作品用の中継と参加確認を提供する。ローカル中継と2つのブラウザー環境で取消・承認・相互送信・再接続・退出を確認した。試験用ステージの WebM に招待画面が映らないことを確認した。製品の入室画面、録画時の合成、画面共有、実機の日本語入力、Guide・共同編集との併用は未検証。
 
-## 再現手順
+## 配布候補での再現手順
 
 1. [共通試験の配置](README.md) で Playwright の Chromium を用意する。このリポジトリでは `npm ci` を実行する。Node.js 26、tar、unzip、zip を使用した。以下は本リポジトリを起点に、専用の作業ディレクトリで行う。各候補のフォルダーには対象版のアーカイブ1組だけを置く。
 

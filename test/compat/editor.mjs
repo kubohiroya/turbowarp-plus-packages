@@ -11,7 +11,9 @@ import {project, results, variable} from './project.mjs';
 
 const root = resolve(process.env.EPIC_442_DIR ?? resolve(import.meta.dirname, '../../..'));
 const editor = process.env.PLUS_EDITOR_DIR ?? resolve(root, 'turbowarp-plus-editor');
-const {chromium, devices} = createRequire(resolve(root, 'named-values-public/package.json'))('@playwright/test');
+const published = process.argv.includes('--published');
+const {chromium, devices} = published ? await import('playwright') :
+  createRequire(resolve(root, 'named-values-public/package.json'))('@playwright/test');
 const Zip = createRequire(resolve(editor, 'package.json'))('@turbowarp/jszip');
 assert(process.env.EDITOR_SITE_DIR && process.env.EDITOR_REVISION, 'Set EDITOR_SITE_DIR and EDITOR_REVISION');
 const fresh = process.argv.includes('--fresh');
@@ -26,7 +28,24 @@ assert.equal(info.extensionIntegration.vmRevision, pins.vmRevision);
 assert.equal(info.extensionIntegration.packagerRevision, pins.packagerRevision);
 const prefix = 'http://127.0.0.1:8744/turbowarp-plus-editor/';
 const hash = (data, algorithm = 'sha256') => createHash(algorithm).update(data).digest('hex');
-const release = process.argv.includes('--release') ? await (await import('./release.mjs')).releaseCatalog(root) : undefined;
+assert(process.argv.filter(arg => ['--catalog', '--release', '--published'].includes(arg)).length <= 1,
+  'Choose one catalog source');
+let release;
+if (published) {
+  const name = '@kubohiroya/turbowarp-extension-loader';
+  const lock = JSON.parse(await readFile(resolve(editor, 'package-lock.json'))).packages;
+  const pkg = JSON.parse(await readFile(resolve(editor, 'package.json')));
+  assert.equal(pkg.devDependencies[name], '0.23.0');
+  assert.equal(lock[''].devDependencies[name], '0.23.0');
+  assert.equal(lock['node_modules/' + name].version, '0.23.0');
+  assert.equal(info.extensionIntegration.loaderSource, 'npm');
+  assert.equal(info.extensionIntegration.loaderVersion, '0.23.0');
+  assert.equal(info.extensionIntegration.loaderIntegrity, lock['node_modules/' + name].integrity);
+  console.log('Plus Editor', info.siteRevision, 'Loader', info.extensionIntegration.loaderVersion);
+  release = await (await import('./release.mjs')).publishedCatalog();
+} else if (process.argv.includes('--release')) {
+  release = await (await import('./release.mjs')).releaseCatalog(root);
+}
 const catalog = !!release || process.argv.includes('--catalog');
 const files = process.argv.includes('--files');
 const mode = catalog ? 'catalog' : 'delivery';
