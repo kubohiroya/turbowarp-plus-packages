@@ -28,6 +28,16 @@ assert.equal(info.extensionIntegration.vmRevision, pins.vmRevision);
 assert.equal(info.extensionIntegration.packagerRevision, pins.packagerRevision);
 const prefix = 'http://127.0.0.1:8744/turbowarp-plus-editor/';
 const hash = (data, algorithm = 'sha256') => createHash(algorithm).update(data).digest('hex');
+const rollbackDir = process.env.ROLLBACK_SITE_DIR && resolve(process.env.ROLLBACK_SITE_DIR);
+if (rollbackDir) {
+  assert(published, 'ROLLBACK_SITE_DIR requires --published');
+  const previous = JSON.parse(await readFile(resolve(rollbackDir, 'build-info.json')));
+  assert.equal(previous.siteRevision, '845d6f806f987b0d049b7b863d07a9a97d18fe20');
+  assert.equal(previous.extensionIntegration.loaderVersion, '0.22.0');
+  assert.equal(previous.revision, pins.guiRevision);
+  assert.equal(previous.extensionIntegration.vmRevision, pins.vmRevision);
+  assert.equal(previous.extensionIntegration.packagerRevision, pins.packagerRevision);
+}
 assert(process.argv.filter(arg => ['--catalog', '--release', '--published'].includes(arg)).length <= 1,
   'Choose one catalog source');
 let release;
@@ -157,7 +167,7 @@ async function save(page) {
   return bytes;
 }
 
-async function check(page, {keys, constant}, enabled) {
+async function check(page, {keys, constant}, enabled, {legacyLoader = false} = {}) {
   await page.evaluate(on => {
     vm.setCompilerOptions({enabled: on});
     const rt = vm.runtime;
@@ -177,7 +187,7 @@ async function check(page, {keys, constant}, enabled) {
   const expected = {...results(keys, mode)};
   if (constant) expected.codeValue = '005';
   assert.deepEqual(data, expected);
-  if (release) assert(await page.evaluate(() =>
+  if (release && !legacyLoader) assert(await page.evaluate(() =>
     typeof vm.extensionManager.getExtensionServicePort().getById('kubohiroyastructureddata')?.observe === 'function'
   ), 'Structured Data via Loader v1');
   assert.equal(await page.evaluate(() => window.flagCompiled), enabled, 'green flag compilation');
@@ -383,25 +393,50 @@ async function newProjectInfo(page) {
   return info;
 }
 
-async function exercise(browser, scenario) {
+async function editorContext(browser, site, errors) {
   // Use the download and file-input routes, avoiding native desktop dialogs.
   const context = await browser.newContext({userAgent: files ? undefined : devices['Pixel 7'].userAgent, locale: 'ja-JP',
     viewport: {width: 1280, height: 900}, serviceWorkers: 'block'});
   if (files) await context.addInitScript(inMemoryPicker);
   context.setDefaultTimeout(30000);
-  const errors = [];
   context.on('page', p => p.on('pageerror', error => errors.push(error.message)));
   await context.route(/^https?:/, async route => {
     const url = route.request().url();
     if (!url.startsWith(prefix)) return route.abort();
-    const path = resolve(dir, decodeURIComponent(url.slice(prefix.length).split('?')[0]));
-    if (!path.startsWith(dir + sep)) return route.abort();
+    const path = resolve(site, decodeURIComponent(url.slice(prefix.length).split('?')[0]));
+    if (!path.startsWith(site + sep)) return route.abort();
     try { await route.fulfill({path}); } catch { await route.abort().catch(() => {}); }
   });
+  return context;
+}
+
+async function startEditor(context) {
+  const page = await context.newPage();
+  await page.goto(prefix + 'editor.html?lang=ja&twPlusStandardLayout=1');
+  await page.waitForFunction(() => globalThis.vm?.runtime.targets.length > 0);
+  return page;
+}
+
+// Read the same SB3 in a fresh context. Do not save it with the old Loader.
+async function checkRollback(browser, bytes, scenario) {
+  const errors = [];
+  const context = await editorContext(browser, rollbackDir, errors);
   try {
-    let page = await context.newPage();
-    await page.goto(prefix + 'editor.html?lang=ja&twPlusStandardLayout=1');
-    await page.waitForFunction(() => globalThis.vm?.runtime.targets.length > 0);
+    const page = await startEditor(context);
+    const child = await open(page, bytes);
+    await check(child, scenario, true, {legacyLoader: true});
+    assert.deepEqual(errors, []);
+    console.log({...scenario, rollback: '0.22.0', sha256: hash(bytes)});
+  } finally {
+    await context.close();
+  }
+}
+
+async function exercise(browser, scenario) {
+  const errors = [];
+  const context = await editorContext(browser, dir, errors);
+  try {
+    let page = await startEditor(context);
     const properties = scenario.fresh ? await newProjectInfo(page) : undefined;
     const selected = catalog ? await fromCatalog(context, page, bundles, save, Zip, release) : undefined;
     let bytes = await archive(scenario, properties, selected);
@@ -426,6 +461,7 @@ async function exercise(browser, scenario) {
     await pack(context, bytes, scenario);
     assert.deepEqual(errors, []);
     console.log({...scenario, offline: 'ok'});
+    if (rollbackDir) await checkRollback(browser, bytes, scenario);
   } finally {
     await context.close();
   }
