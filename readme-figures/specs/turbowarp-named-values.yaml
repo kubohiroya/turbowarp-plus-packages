@@ -1,20 +1,22 @@
 kind: concept
 alt:
-  en: turbowarp-named-values gives names to constants and sets of choices, and scripts use them by name
-  ja: turbowarp-named-values は定数と選択肢の集まりに名前を付け、スクリプトから名前で使えるようにする
+  en: turbowarp-named-values names constants and choices, and adds scope variables, events with data, and saving and restoring the state of a project
+  ja: turbowarp-named-values は定数と選択肢に名前を付け、スコープ変数、データ付きのイベント、作品の状態の保存と復元を加える
 concept:
   tagline:
-    en: Names constants and sets of choices, and uses them anywhere in a project.
-    ja: 定数と選択肢の集まりに名前を付け、作品のどこからでも使います。
+    en: Names constants and choices, sends events with data, and saves the state of a project.
+    ja: 定数や選択肢に名前を付け、データ付きのイベントを送り、作品の状態を保存します。
   leftLabel: { en: "DEFINE", ja: "定義" }
   left:
     - { en: "Constants", ja: "定数" }
-    - { en: "Choices split from text", ja: "文字を分割した選択肢" }
+    - { en: "Sets of choices", ja: "選択肢" }
+    - { en: "Scope variables", ja: "スコープ変数" }
   core:
     - { en: "Look up by name", ja: "名前で取り出す" }
-    - { en: "Check and count choices", ja: "選択肢を調べる・数える" }
-    - { en: "Declare a variable's choices", ja: "変数の選択肢を宣言" }
+    - { en: "Send events with data", ja: "データ付きのイベントを送る" }
+    - { en: "Save and restore the state", ja: "状態を保存・復元する" }
   rightLabel: { en: "USE", ja: "利用" }
   right:
     - { en: "Values in scripts", ja: "スクリプトの値" }
-    - { en: "Choices in menus", ja: "メニューの選択肢" }
+    - { en: "Handlers of events", ja: "イベントを受け取る処理" }
+    - { en: "Saved games", ja: "セーブデータ" }
