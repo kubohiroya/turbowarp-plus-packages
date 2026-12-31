@@ -1,0 +1,16 @@
+kind: concept
+alt:
+  en: TurboWarp Table — Sum a column of a Scratch list arranged as a table.
+  ja: TurboWarp Table でScratch のリストを表として扱い、列の合計を求めます。
+concept:
+  tagline:
+    en: Sum a column of a Scratch list arranged as a table.
+    ja: Scratch のリストを表として扱い、列の合計を求めます。
+  leftLabel: { en: "Input", ja: "入力" }
+  left:
+    - { en: "Price column", ja: "価格の列" }
+  core:
+    - { en: "Add 10 and 20", ja: "10 と 20 を足す" }
+  rightLabel: { en: "Result", ja: "結果" }
+  right:
+    - { en: "Total of 30", ja: "合計 30" }

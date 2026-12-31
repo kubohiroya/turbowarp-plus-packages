@@ -1,0 +1,16 @@
+kind: concept
+alt:
+  en: TurboWarp Chat — Exchange messages in a project room after confirming participation.
+  ja: TurboWarp Chat で参加を確認してから作品の部屋で発言を送受信します。
+concept:
+  tagline:
+    en: Exchange messages in a project room after confirming participation.
+    ja: 参加を確認してから作品の部屋で発言を送受信します。
+  leftLabel: { en: "Input", ja: "入力" }
+  left:
+    - { en: "Invitation", ja: "招待" }
+  core:
+    - { en: "Confirm and join via host", ja: "ホストで参加を確認する" }
+  rightLabel: { en: "Result", ja: "結果" }
+  right:
+    - { en: "Room messages", ja: "部屋の発言" }

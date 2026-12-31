@@ -1,0 +1,16 @@
+kind: concept
+alt:
+  en: TurboWarp Events — Send a symbol and data to multiple receivers.
+  ja: TurboWarp Events でシンボルとデータを複数の受信処理に届けます。
+concept:
+  tagline:
+    en: Send a symbol and data to multiple receivers.
+    ja: シンボルとデータを複数の受信処理に届けます。
+  leftLabel: { en: "Input", ja: "入力" }
+  left:
+    - { en: "Event symbol", ja: "イベントのシンボル" }
+  core:
+    - { en: "Send with data", ja: "データを添えて送る" }
+  rightLabel: { en: "Result", ja: "結果" }
+  right:
+    - { en: "Receiver scripts", ja: "受信スクリプト" }

@@ -1,0 +1,16 @@
+kind: concept
+alt:
+  en: TurboWarp Chat UI — Show dialogue and collect a choice without a network connection.
+  ja: TurboWarp Chat UI で通信を使わずに会話を表示して選択を受け取ります。
+concept:
+  tagline:
+    en: Show dialogue and collect a choice without a network connection.
+    ja: 通信を使わずに会話を表示して選択を受け取ります。
+  leftLabel: { en: "Input", ja: "入力" }
+  left:
+    - { en: "Dialogue", ja: "会話文" }
+  core:
+    - { en: "Display choices", ja: "選択肢を表示する" }
+  rightLabel: { en: "Result", ja: "結果" }
+  right:
+    - { en: "Selected answer", ja: "選んだ答え" }

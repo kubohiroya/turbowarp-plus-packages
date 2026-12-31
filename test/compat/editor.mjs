@@ -26,7 +26,8 @@ assert.equal(info.extensionIntegration.vmRevision, pins.vmRevision);
 assert.equal(info.extensionIntegration.packagerRevision, pins.packagerRevision);
 const prefix = 'http://127.0.0.1:8744/turbowarp-plus-editor/';
 const hash = (data, algorithm = 'sha256') => createHash(algorithm).update(data).digest('hex');
-const catalog = process.argv.includes('--catalog');
+const release = process.argv.includes('--release') ? await (await import('./release.mjs')).releaseCatalog(root) : undefined;
+const catalog = !!release || process.argv.includes('--catalog');
 const files = process.argv.includes('--files');
 const mode = catalog ? 'catalog' : 'delivery';
 assert(!(catalog && (files || fresh || explicit)), 'Run --catalog by itself');
@@ -42,7 +43,7 @@ if (catalog) packages.push(
   ['turbowarp-chat-ui', 'kubohiroyachatui'],
   ['turbowarp-chat', 'kubohiroyachat']
 );
-const bundles = await Promise.all(packages.map(async ([repo, id]) => {
+const bundles = release?.bundles ?? await Promise.all(packages.map(async ([repo, id]) => {
   const dist = resolve(root, repo, 'dist');
   const pkg = JSON.parse(await readFile(resolve(dist, 'extension-package.json')));
   assert.equal(pkg.id, id);
@@ -128,10 +129,11 @@ async function open(page, bytes) {
 
 async function save(page) {
   await file(page).click();
-  const download = page.waitForEvent('download');
   await page.getByRole('button', {name: 'プロジェクトのコピーを保存…', exact: true}).click();
-  await page.getByRole('dialog', {name: 'プロジェクトのコピーを保存'}).getByRole('button', {name: '保存', exact: true}).click();
-  const bytes = await readFile(await (await download).path());
+  const confirm = page.getByRole('dialog', {name: 'プロジェクトのコピーを保存'}).getByRole('button', {name: '保存', exact: true});
+  await confirm.waitFor();
+  const [download] = await Promise.all([page.waitForEvent('download'), confirm.click()]);
+  const bytes = await readFile(await download.path());
   await page.getByRole('dialog', {name: 'コピーのダウンロードを開始しました'}).getByRole('button', {name: 'OK'}).click();
   return bytes;
 }
@@ -156,6 +158,9 @@ async function check(page, {keys, constant}, enabled) {
   const expected = {...results(keys, mode)};
   if (constant) expected.codeValue = '005';
   assert.deepEqual(data, expected);
+  if (release) assert(await page.evaluate(() =>
+    typeof vm.extensionManager.getExtensionServicePort().getById('kubohiroyastructureddata')?.observe === 'function'
+  ), 'Structured Data via Loader v1');
   assert.equal(await page.evaluate(() => window.flagCompiled), enabled, 'green flag compilation');
 }
 
@@ -379,7 +384,7 @@ async function exercise(browser, scenario) {
     await page.goto(prefix + 'editor.html?lang=ja&twPlusStandardLayout=1');
     await page.waitForFunction(() => globalThis.vm?.runtime.targets.length > 0);
     const properties = scenario.fresh ? await newProjectInfo(page) : undefined;
-    const selected = catalog ? await fromCatalog(context, page, bundles, save, Zip) : undefined;
+    const selected = catalog ? await fromCatalog(context, page, bundles, save, Zip, release) : undefined;
     let bytes = await archive(scenario, properties, selected);
     for (let round = 0; round < 3; round++) {
       const child = await open(page, bytes);

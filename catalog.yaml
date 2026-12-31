@@ -260,6 +260,8 @@ categories:
       - turbowarp-named-data
       - turbowarp-named-functions
       - turbowarp-named-values
+      - turbowarp-events
+      - turbowarp-clones
       - turbowarp-jotai-adapter
       - turbowarp-react-islands
       - turbowarp-diagnostic-overlay
@@ -293,6 +295,8 @@ categories:
     descriptionJa: 構造化データ、ドキュメント、テキスト、ストレージ。
     packages:
       - turbowarp-structured-data
+      - turbowarp-table
+      - turbowarp-data-observer
       - turbowarp-document-data
       - turbowarp-yaml-json
       - turbowarp-markdown
@@ -317,6 +321,7 @@ categories:
     packages:
       - turbowarp-svg-text
       - turbowarp-bubble
+      - turbowarp-chat-ui
       - turbowarp-asset-cache
       - turbowarp-extended-notification
 
@@ -385,6 +390,7 @@ categories:
     descriptionJa: ピア接続、HTTP ブリッジ、外部サービス連携。
     packages:
       - turbowarp-webrtc
+      - turbowarp-chat
       - turbowarp-webrtc-qrcode-pairing
       - turbowarp-http-server
       - turbowarp-cloudflare-worker
@@ -734,6 +740,33 @@ overrides:
     description: Make functions with blocks, giving each a name and inputs, then call them and use the results. Use a function on every item of a list with filter, map, and reduce. An AI can call them too.
     descriptionJa: 名前と入力を決めた「関数」をブロックで作り、呼び出して結果を受け取ります。リストの全項目に関数を使うfilter・map・reduceもあります。AIから呼び出せるようにもできます。
     dashboardGroup: extensions
+  turbowarp-events:
+    description: Send a symbol event with data and receive it in multiple scripts.
+    descriptionJa: シンボルにデータを添えてイベントを送り、複数のスクリプトで受け取ります。
+    dashboardGroup: extensions
+    pages: false
+  turbowarp-clones:
+    description: Find a clone by key, read its variables or send an event to it.
+    descriptionJa: キーでクローンを指定して、その個体の変数を読んだりイベントを送ったりします。
+    dashboardGroup: extensions
+    pages: false
+  turbowarp-table:
+    description: Search, edit and sum columns in a Scratch list.
+    descriptionJa: Scratch のリストを表として扱い、行を探したり列を更新・集計したりします。
+    pages: false
+  turbowarp-data-observer:
+    description: Count operations on Structured Data and review changes.
+    descriptionJa: Structured Data の操作回数を数え、変更の履歴を調べます。
+    pages: false
+  turbowarp-chat-ui:
+    description: Display dialogue, choices and text input without connecting to a chat room.
+    descriptionJa: 通信を使わずに会話画面を作り、発言や選択肢を表示して入力を受け取ります。
+    pages: false
+  turbowarp-chat:
+    description: Exchange messages in a project room on a host that provides a relay and asks before joining.
+    descriptionJa: 作品用の中継と参加確認を提供するホストで、部屋に入って発言を送受信します。
+    availability: setup
+    pages: false
   turbowarp-named-values:
     description: Give names to constants and choices, then use them anywhere in the project. You can also use variables that exist only inside a scope, send events with data, and save and restore the state of the project.
     descriptionJa: 定数や選択肢に名前を付け、作品のどこからでも使えます。スコープの中だけで使う変数、データ付きのイベント、作品の状態の保存と復元もできます。
