@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {groups, withExtensionDisplay} from '../scripts/lib/extension-display.ts';
+import {groups, plusOnly, withExtensionDisplay} from '../scripts/lib/extension-display.ts';
 import type {EditorCatalog} from '../scripts/lib/extension-catalog.ts';
 
 const ids = groups.filter((g) => g.id !== 'local').flatMap((g) => g.extensions);
@@ -46,4 +46,12 @@ test('a nested set can provide a runtime, but cannot reference an unknown member
   assert.equal(withExtensionDisplay(catalog, [a, b]).display.meta[1].runtime, ids[0]);
   assert.throws(() => withExtensionDisplay(catalog, [b]), /Unknown/);
   assert.throws(() => withExtensionDisplay(catalog, [b, {...a, members: [b.id]}]), /Cyclic/);
+});
+test('every extension has exactly one packaging kind, and a published one is never Plus only', () => {
+  const {standard, plusOnly: host} = display.packaging;
+  assert.deepEqual([...standard].sort(), [...ids].sort());
+  assert.deepEqual(host, groups.find((g) => g.id === 'local')!.extensions);
+  assert.equal(standard.some((id) => host.includes(id)), false);
+  assert.throws(() => withExtensionDisplay({...catalog,
+    extensions: [...catalog.extensions, {...catalog.extensions[0], id: plusOnly[0]}]}), /declared as Plus only/);
 });

@@ -134,6 +134,8 @@ Pages workflowおよび `build` / `build:no-thumbnails` に組み込み、ダッ
 
 - `display.categories` の配列順と各分類の `extensions` の順が既定の表示順です。`title` と `titleJa` が表示名です。`palette` が真の分類だけに切替用パレットを用意します。`local` は Plus Editor 同梱の拡張で、配布物の取得先を持ちません。
 - `display.meta` は ID、日英の名称と説明、版、作者、アイコン、主分類、直接収録する `members` を持ちます。メンバーには他のセットの ID も使えます。独自のブロックを提供するときは、その実行用拡張の ID を `runtime` に指定します。
+- `display.packaging` は、HTML の書き出し先による違いを拡張の種類で示します。`standard` はカタログで配布する拡張で、標準の TurboWarp Packager が出力した HTML でも読み込めます。`plusOnly` は Plus Editor の実行環境に組み込む拡張です。標準の Packager では「Unknown extension」となり、作品全体が起動しません。表示分類とは別に `scripts/lib/extension-display.ts` の `plusOnly` で宣言します。すべての拡張は、どちらか一方に入ります。
+- `standard` は、作品が拡張のコードか URL を標準の形（`extensionURLs`）で持つことが前提です。格納方式が「作品 JSON 内のデータ」なら満たします。ブロックごとの動作は保証しません。作品ごとの判定と実測の結果は[共通事項の案](project-capabilities-common.ja.md#4-配布-html-への経路)を参照してください。
 - セットの選択時には実行用拡張とメンバーを展開し、各拡張の依存を加え、拡張 ID ごとに一度だけ読み込みます。セット ID は作品の拡張 ID に追加しません。配信対象から外れたメンバーがあれば、そのセットも除外します。
 
 ## 収録と依存の規則
