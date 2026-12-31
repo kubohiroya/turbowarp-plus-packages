@@ -735,8 +735,8 @@ overrides:
     descriptionJa: 名前と入力を決めた「関数」をブロックで作り、呼び出して結果を受け取ります。リストの全項目に関数を使うfilter・map・reduceもあります。AIから呼び出せるようにもできます。
     dashboardGroup: extensions
   turbowarp-named-values:
-    description: Give names to constants and sets of choices, then use them anywhere in the project. You can also declare which choices a variable takes.
-    descriptionJa: 定数や選択肢の集まりに名前を付け、作品のどこからでも使えます。変数の値をどの選択肢から選ぶかも決められます。
+    description: Give names to constants and choices, then use them anywhere in the project. You can also use variables that exist only inside a scope, send events with data, and save and restore the state of the project.
+    descriptionJa: 定数や選択肢に名前を付け、作品のどこからでも使えます。スコープの中だけで使う変数、データ付きのイベント、作品の状態の保存と復元もできます。
     dashboardGroup: extensions
   turbowarp-jotai-adapter:
     description: An experimental extension for building settings data for Jotai, a state library for React, with blocks.
