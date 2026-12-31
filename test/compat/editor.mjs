@@ -6,6 +6,7 @@ import {tmpdir} from 'node:os';
 import {resolve, sep} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
+import {fromCatalog} from './catalog.mjs';
 import {project, results, variable} from './project.mjs';
 
 const root = resolve(process.env.EPIC_442_DIR ?? resolve(import.meta.dirname, '../../..'));
@@ -25,19 +26,31 @@ assert.equal(info.extensionIntegration.vmRevision, pins.vmRevision);
 assert.equal(info.extensionIntegration.packagerRevision, pins.packagerRevision);
 const prefix = 'http://127.0.0.1:8744/turbowarp-plus-editor/';
 const hash = (data, algorithm = 'sha256') => createHash(algorithm).update(data).digest('hex');
+const catalog = process.argv.includes('--catalog');
+const files = process.argv.includes('--files');
+const mode = catalog ? 'catalog' : 'delivery';
+assert(!(catalog && (files || fresh || explicit)), 'Run --catalog by itself');
 const packages = [
   ['named-values-public', 'kubohiroyanamedvalues'],
   ['turbowarp-events', 'kubohiroyaevents'],
   ['turbowarp-clones', 'kubohiroyaactors']
 ];
+if (catalog) packages.push(
+  ['turbowarp-data-observer/node_modules/@kubohiroya/turbowarp-structured-data', 'kubohiroyastructureddata'],
+  ['turbowarp-table', 'kubohiroyatable'],
+  ['turbowarp-data-observer', 'kubohiroyadataobserver'],
+  ['turbowarp-chat-ui', 'kubohiroyachatui'],
+  ['turbowarp-chat', 'kubohiroyachat']
+);
 const bundles = await Promise.all(packages.map(async ([repo, id]) => {
   const dist = resolve(root, repo, 'dist');
   const pkg = JSON.parse(await readFile(resolve(dist, 'extension-package.json')));
   assert.equal(pkg.id, id);
-  assert.equal(pkg.execution, 'unsandboxed');
+  if (!catalog) assert.equal(pkg.execution, 'unsandboxed');
+  else assert(['sandboxed', 'unsandboxed'].includes(pkg.execution));
   const code = await readFile(resolve(dist, pkg.bundle.file));
   assert.equal(hash(code), pkg.bundle.sha256);
-  return {code, spec: {id, execution: pkg.execution, sha256: pkg.bundle.sha256,
+  return {pkg, code, spec: {id, execution: pkg.execution, sha256: pkg.bundle.sha256,
     source: {type: 'embedded-file', path: 'extensions/' + id + '.js'}}};
 }));
 const definitions = [
@@ -45,10 +58,10 @@ const definitions = [
   {kind: 'constant', name: 'Code', id: 'code', scope: 'global', use: 'general', value: '005', future: {unit: 'tag'}}
 ];
 
-async function archive({keys, policy, reverse, constant}, properties) {
+async function archive({keys, policy, reverse, constant}, properties, selected) {
   const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="2" height="2"><circle r="1"/></svg>';
   const asset = hash(svg, 'md5');
-  const json = project(asset, keys, true);
+  const json = project(asset, keys, mode);
   json.targets[0].extensionStorage.kubohiroyanamedvalues.definitions = definitions;
   if (constant) {
     const stage = json.targets[0];
@@ -65,11 +78,11 @@ async function archive({keys, policy, reverse, constant}, properties) {
     if (typeof policy === 'boolean') json.turboWarpPlusProject.includeUnusedExtensions = policy;
   }
   const zip = new Zip().file(asset + '.svg', svg);
-  const specs = bundles.map(item => item.spec);
+  const specs = selected ? [...selected] : bundles.map(item => item.spec);
   if (reverse) specs.reverse();
   json.extensions = specs.map(spec => spec.id);
   json.turboWarpPlus = {schemaVersion: 1, extensions: specs};
-  for (const {code, spec} of bundles) zip.file(spec.source.path, code);
+  for (const spec of specs) zip.file(spec.source.path, bundles.find(b => b.spec.id === spec.id).code);
   return zip.file('project.json', JSON.stringify(json)).generateAsync({type: 'nodebuffer', compression: 'DEFLATE'});
 }
 
@@ -140,7 +153,7 @@ async function check(page, {keys, constant}, enabled) {
   await page.waitForFunction(() => vm.runtime.threads.length === 0 && vm.runtime.getTargetForStage().variables.deliveries.value > 0);
   const data = await page.evaluate(() => Object.fromEntries(
     Object.entries(vm.runtime.getTargetForStage().variables).map(([k, v]) => [k, v.value])));
-  const expected = results(keys, true);
+  const expected = {...results(keys, mode)};
   if (constant) expected.codeValue = '005';
   assert.deepEqual(data, expected);
   assert.equal(await page.evaluate(() => window.flagCompiled), enabled, 'green flag compilation');
@@ -346,7 +359,6 @@ async function newProjectInfo(page) {
   return info;
 }
 
-const files = process.argv.includes('--files');
 async function exercise(browser, scenario) {
   // Use the download and file-input routes, avoiding native desktop dialogs.
   const context = await browser.newContext({userAgent: files ? undefined : devices['Pixel 7'].userAgent, locale: 'ja-JP',
@@ -367,7 +379,8 @@ async function exercise(browser, scenario) {
     await page.goto(prefix + 'editor.html?lang=ja&twPlusStandardLayout=1');
     await page.waitForFunction(() => globalThis.vm?.runtime.targets.length > 0);
     const properties = scenario.fresh ? await newProjectInfo(page) : undefined;
-    let bytes = await archive(scenario, properties);
+    const selected = catalog ? await fromCatalog(context, page, bundles, save, Zip) : undefined;
+    let bytes = await archive(scenario, properties, selected);
     for (let round = 0; round < 3; round++) {
       const child = await open(page, bytes);
       await page.close();
@@ -405,6 +418,7 @@ try {
     {keys: true, policy: true, reverse: true},
     {keys: false, policy: 'absent'}
   ]) {
+    if (catalog && (scenario.fresh || typeof scenario.policy !== 'boolean')) continue;
     if (fresh && !scenario.fresh) continue;
     if (explicit && (scenario.fresh || typeof scenario.policy !== 'boolean')) continue;
     await exercise(browser, scenario);

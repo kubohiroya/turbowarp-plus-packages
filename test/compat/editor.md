@@ -2,7 +2,31 @@
 
 [共通試験 #447](https://github.com/kubohiroya/turbowarp-plus-packages/issues/447) のうち、[定義の保持 #449](https://github.com/kubohiroya/turbowarp-plus-packages/issues/449)、[個体変数 #453](https://github.com/kubohiroya/turbowarp-plus-packages/issues/453)、[個別配送 #462](https://github.com/kubohiroya/turbowarp-plus-packages/issues/462)、[キー指定 #467](https://github.com/kubohiroya/turbowarp-plus-packages/issues/467) を扱う。2027年1月1日のローカル検証。
 
-## 版と結果
+## 6拡張をローカルカタログから追加する試験
+
+2027年1月1日、Plus Editor `845d6f8` の別作業ツリーで、[Loader #103](https://github.com/kubohiroya/turbowarp-extension-loader/pull/103) のマージ後の `c3b8939` を使った。GUI・VM・Packager・Workbench は下記の従来試験と同じ。3拡張の保存試験は Events `5b8b19f`、Clones `4dd5aee`、Named Values 0.7.1 でダウンロード7条件、ファイル保存7条件とも成功した。
+
+6拡張の試験では、上の3件に Structured Data 0.19.0、Table `3f33db7`、Data Observer `5fa5633`、Chat UI `39525a5`、Chat `7fe51ef` を加えた。全8件を同じ作品に含める。Named Values と Structured Data のバンドルは確認時の公開カタログの SHA-256 と一致した。新設6件は未掲載のため手元の候補版を使った。
+
+1. [共通試験](README.md) と同じ配置で8件の配布物を用意する。Structured Data は Data Observer のインストール済み依存から読む。Plus Editor の別作業ツリーで `npm ci` を実行し、Loader の別作業ツリーで `npm run build` した `dist` 一式を `node_modules/@kubohiroya/turbowarp-extension-loader/dist` と入れ替えてから `npm run build:pages` を実行する。`build-info.json` の Loader 表示は固定元の 0.22.0 のままであり、このビルドは配布しない。
+2. 下記の再現方法と同様にディレクトリを指定し、次を実行する。既存の3拡張試験は最初の2つの node コマンドで、カタログ試験は最後の行で実行できる。
+
+```sh
+export EDITOR_REVISION=845d6f806f987b0d049b7b863d07a9a97d18fe20
+node test/compat/editor.mjs
+node test/compat/editor.mjs --files
+node test/compat/editor.mjs --catalog
+```
+
+Playwright でカタログと配布 URL への応答だけをローカルの一覧とコードで代替する。依存指定は Data Observer から Structured Data への参照に絞った。Plus Editor の「作品の設定」から「機能拡張の追加」を開き、8件を「作品の中から」で追加する。保存した SB3 の全コードとハッシュ、実行権限を照合する。保存された拡張一覧と同一のコードを共通試験のブロック入り作品に組み込み、以後は配布 URL の代替を解除した状態で操作する。試験側から VM に拡張の実装を注入しない。
+
+- 未使用の拡張を含める設定が OFF の通常順と ON の逆順を検査する。ダウンロードと別タブでの再読込を2回繰り返し、最後の SB3 を単一 HTML に変換する。HTML はコンパイラー OFF・ON とも HTTP(S) 要求0件で再生できた。
+- 修正前の Table `c1b17bd` と Data Observer `23825d0` は同じ8件を読み込んでも合計、比較回数、書き込み回数が空文字だった。修正後は専用リストの price 列の合計が30、比較1回、Structured Data で A に `[1]` を設定した書き込みが1回。会話履歴1件、Chat の未入室状態 `out`、HP 23、通常受信1回、浦島太郎宛ての個別受信1回も照合する。
+- Data Observer は VM の `_loadedExtensions` でサービス名を調べ、Loader の v1 ポートが所有するインスタンスの `observe` を使う。VM の更新時は登録方式も再確認する。接続できないときは `UNAVAILABLE` になる。
+
+公開カタログの全依存の解決、実際の中継への入室・通信、録画の分離は検証範囲外。切り戻しは元の SB3 を保持し、検証用ビルドを使用せず、固定版と従来のホスト接続に戻す。
+
+## 3拡張の従来の版と結果
 
 Plus Editor [907f5ef のCI成果物](https://github.com/kubohiroya/turbowarp-plus-editor/actions/runs/52948215502) と、同じ固定先で Extension Loader を差し替えた検証用ビルドを使用した。GUI は `5b86478`、VM は `87679cf`、Packager は `d690225`、Workbench は 0.111.1。いずれも下記の独立した3本をSB3に同梱した。拡張の製品カタログへの登録やリリースを前提にしない。
 
@@ -45,7 +69,7 @@ node test/compat/editor.mjs --files
 - ファイル保存経路では再読込後にVMの複製とスプライト取り込みを実行。取り込み用のsprite.jsonは同名のHPに別IDを設定する。複製・取り込み後の個体はそれぞれ31と32で、原本は100。旧IDと別の所有者による読み取りは `INVALID_VARIABLE`。
 - 2回目のSB3を Plus Packager の画面で単一HTMLに変換し、ネットワークを切って開く。HTTP(S)要求は0件。コンパイラーはVMのAPIで切り替え、緑の旗のスレッドで実際の状態を照合する。Plus Editor は初回・再読込1回目・2回目の順にOFF・ON・OFF、HTMLはOFFとONを別々に起動する。
 
-OSの実ダイアログ、新規作成から全ブロックを手で配置する操作、カタログ経由の導入、ほかの4拡張との製品画面での同時利用は未検証。
+この3拡張の試験では OS の実ダイアログ、新規作成から全ブロックを手で配置する操作、カタログ経由の導入は扱わない。
 
 ## 所属索引と切り戻し
 

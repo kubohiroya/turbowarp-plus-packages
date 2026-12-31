@@ -7,14 +7,16 @@ export const roles = ['亀', '浦島太郎', '乙姫'];
 export const keyed = {...expected, names: '["HP","actorName"]', recipient: roles[1], directData: '指定席',
   directCount: 1, stillRegistered: false, targetMatch: true, legacyMatch: true};
 
-export function results(keys, deliveryOnly = false) {
+export function results(keys, mode = 'host') {
   const result = keys ? keyed : expected;
-  if (!deliveryOnly) return result;
+  if (mode === 'catalog') return {...result, writes: 1};
+  if (mode !== 'delivery') return result;
   const {sum, observed, messages, phase, ...delivery} = result;
   return delivery;
 }
 
-export function project(asset, keys = false, deliveryOnly = false) {
+export function project(asset, keys = false, mode = 'host') {
+  const deliveryOnly = mode === 'delivery';
   const afterMake = deliveryOnly ? 'send' : 'sum';
   const costume = {name: 'blank', dataFormat: 'svg', assetId: asset, md5ext: asset + '.svg',
     rotationCenterX: 1, rotationCenterY: 1};
@@ -71,8 +73,14 @@ export function project(asset, keys = false, deliveryOnly = false) {
   }
   if (!deliveryOnly) {
     record('sum', 'make', 'start', 'kubohiroyatable_sum', {LIST: literal(list), COLUMN: literal('price')});
-    block('start', 'kubohiroyadataobserver_start', 'sum', 'compare', {NAME: literal('A'), MODE: literal('counts')});
-    block('compare', 'kubohiroyadataobserver_compare', 'start', 'observed', {NAME: literal('A')});
+    const write = mode === 'catalog';
+    block('start', 'kubohiroyadataobserver_start', 'sum', write ? 'parse' : 'compare', {NAME: literal('A'), MODE: literal('counts')});
+    if (write) {
+      // Count an operation on the registered Structured Data instance.
+      block('parse', 'kubohiroyastructureddata_parseJson', 'start', 'writes', {NAME: literal('A'), TEXT: literal('[1]')});
+      record('writes', 'parse', 'compare', 'kubohiroyadataobserver_count', {NAME: literal('A'), OP: literal('write')});
+    }
+    block('compare', 'kubohiroyadataobserver_compare', write ? 'writes' : 'start', 'observed', {NAME: literal('A')});
     record('observed', 'compare', 'view', 'kubohiroyadataobserver_count', {NAME: literal('A'), OP: literal('compare')});
     block('view', 'kubohiroyachatui_createView', 'observed', 'speaker', view);
     block('speaker', 'kubohiroyachatui_setSpeaker', 'view', 'say', {...speaker, NAME: literal('先生'), SIDE: literal('left')});
@@ -105,7 +113,7 @@ export function project(asset, keys = false, deliveryOnly = false) {
 
   return {monitors: [], meta: {semver: '3.0.0'}, extensions: [], targets: [
     {...common, name: 'Stage', isStage: true, layerOrder: 0, tempo: 60, videoTransparency: 50, videoState: 'off',
-      variables: Object.fromEntries(Object.keys(results(keys, deliveryOnly)).map(key =>
+      variables: Object.fromEntries(Object.keys(results(keys, mode)).map(key =>
         [key, [key, ['deliveries', 'directCount'].includes(key) ? 0 : 'pending']])), lists: {}, blocks: stageBlocks,
       extensionStorage: {kubohiroyanamedvalues: {version: 1, definitions: [
         {kind: 'symbol', name: 'Jump', id: 'go', scope: 'global', use: 'event'}
