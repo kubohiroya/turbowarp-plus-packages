@@ -49,7 +49,7 @@ async function open() {
 async function read(page) {
   await page.waitForFunction(() => {
     const v = globalThis.vm?.runtime.getTargetForStage()?.variables;
-    return v?.phase && v.phase.value !== 'pending' && v.life.value !== 'pending' && v.received.value !== 'pending' && v.deliveries.value > 0;
+    return v?.phase && v.phase.value !== 'pending' && v.names.value !== 'pending' && v.life.value !== 'pending' && v.received.value !== 'pending' && v.deliveries.value > 0;
   }, null, {timeout: 6000}).catch(async error => {
     const state = await page.evaluate(() => ({
       message: document.getElementById('error-message')?.textContent,
@@ -88,7 +88,10 @@ async function roundtrip(enabled) {
     const saved = await page.evaluate(json => connection.save(json), json);
     assert.ok(saved.extensions.includes('kubohiroyanamedvalues'));
     assert.equal(saved.targets[0].extensionStorage.kubohiroyanamedvalues.definitions[0].id, 'go');
-    assert.equal(saved.targets[1].extensionStorage.kubohiroyanamedvalues.publicVariables[0].variableId, 'hp');
+    const sprite = saved.targets[1];
+    assert.equal(sprite.extensionStorage?.kubohiroyanamedvalues?.publicVariables, undefined);
+    const menu = Object.values(sprite.blocks).find(block => block.opcode === 'kubohiroyaactors_menu_variables');
+    assert.equal(menu.fields.variables[0], variable);
     await page.evaluate(() => vm.greenFlag());
     const result = await read(page);
     const details = await page.evaluate(() => connection.inspect());
@@ -99,8 +102,8 @@ async function roundtrip(enabled) {
     assert.equal(details.health.ok, true);
     assert.equal(details.health.value, 23);
     assert.equal(details.original, 100);
-    assert.equal(details.revoked.code, 'PRIVATE');
-    assert.equal(details.privateItem, '');
+    assert.deepEqual(details.hasHP, {ok: true, value: true});
+    assert.deepEqual(details.variables, {ok: true, value: [{ownerId: details.owner, variableId: 'hp', name: 'HP'}]});
     assert.ok(!owners.has(details.owner));
     owners.add(details.owner);
     if (round < 2) bytes = await zip.file('project.json', JSON.stringify(saved)).generateAsync({type: 'nodebuffer'});
