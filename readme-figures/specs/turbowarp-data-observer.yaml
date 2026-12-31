@@ -1,0 +1,16 @@
+kind: concept
+alt:
+  en: TurboWarp Data Observer — Count writes while observing Structured Data.
+  ja: TurboWarp Data Observer でStructured Data の操作を観察し、書き込みを数えます。
+concept:
+  tagline:
+    en: Count writes while observing Structured Data.
+    ja: Structured Data の操作を観察し、書き込みを数えます。
+  leftLabel: { en: "Input", ja: "入力" }
+  left:
+    - { en: "Write to A", ja: "A に書き込み" }
+  core:
+    - { en: "Record the operation", ja: "操作を記録する" }
+  rightLabel: { en: "Result", ja: "結果" }
+  right:
+    - { en: "One write", ja: "書き込み 1 回" }

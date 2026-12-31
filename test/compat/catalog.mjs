@@ -5,15 +5,15 @@ const url = 'https://kubohiroya.github.io/turbowarp-plus-packages/extensions-v1.
 const metadata = 'https://extensions.turbowarp.org/generated-metadata/extensions-v0.json';
 const headers = {'access-control-allow-origin': '*'};
 
-export async function fromCatalog(context, page, bundles, save, Zip) {
-  const entries = bundles.map(({spec, pkg}) => ({
+export async function fromCatalog(context, page, bundles, save, Zip, release) {
+  const entries = bundles.map(({spec, pkg, entry}) => entry ?? ({
     id: spec.id, name: pkg.name, version: pkg.version, sha256: spec.sha256,
     url: 'https://catalog-test.invalid/' + pkg.bundle.file,
     dependencies: spec.id === 'kubohiroyadataobserver' ? ['kubohiroyastructureddata'] : [],
     unsandboxed: pkg.execution === 'unsandboxed' ? 'required' : 'optional',
     description: pkg.description, license: pkg.license
   }));
-  const catalog = async route => route.fulfill({headers, json: {schemaVersion: 1, extensions: entries}});
+  const catalog = async route => route.fulfill({headers, json: release?.catalog ?? {schemaVersion: 1, extensions: entries}});
   const gallery = async route => route.fulfill({headers, json: {extensions: []}});
   await context.route(url, catalog);
   await context.route(metadata, gallery);
@@ -35,10 +35,18 @@ export async function fromCatalog(context, page, bundles, save, Zip) {
   await button('機能拡張の追加').click();
   await button('TurboWarp Plus').click();
   const review = page.locator('.twextsec-review');
+  if (release) {
+    for (const id of release.ids) {
+      await page.locator('label').filter({has: page.locator('small', {hasText: new RegExp(id + '$')})})
+        .getByRole('checkbox').check();
+    }
+    await button('追加内容を確認').click();
+  }
   await review.locator('.twextsec-bulk').getByRole('radio', {name: '作品の中から', exact: true}).click();
   for (const {id} of entries) {
     const row = review.locator('.twextsec-row[data-key="' + id + '"]');
-    await row.getByRole('checkbox').check();
+    if (release) assert(await row.getByRole('checkbox').isChecked(), 'Selected dependency ' + id);
+    else await row.getByRole('checkbox').check();
     assert(await row.locator('input[value="embedded-file"]').isChecked());
   }
   await review.getByRole('button', {name: '追加', exact: true}).click();

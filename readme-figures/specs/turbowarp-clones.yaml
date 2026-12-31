@@ -1,0 +1,16 @@
+kind: concept
+alt:
+  en: TurboWarp Clones — Use a key to send an event to one clone of a sprite.
+  ja: TurboWarp Clones でスプライトのクローンをキーで指定し、その個体にイベントを届けます。
+concept:
+  tagline:
+    en: Use a key to send an event to one clone of a sprite.
+    ja: スプライトのクローンをキーで指定し、その個体にイベントを届けます。
+  leftLabel: { en: "Input", ja: "入力" }
+  left:
+    - { en: "Sprite and key", ja: "スプライトとキー" }
+  core:
+    - { en: "Look up the clone", ja: "クローンを特定する" }
+  rightLabel: { en: "Result", ja: "結果" }
+  right:
+    - { en: "One receiver", ja: "指定した個体" }

@@ -20,10 +20,10 @@ const catalog: EditorCatalog = {
 };
 const {display} = withExtensionDisplay(catalog);
 test('one primary category per extension and two distinct Kamishibai IDs', () => {
-  assert.equal(new Set(ids).size, 50);
+  assert.equal(new Set(ids).size, 56);
   assert.deepEqual(
     display.categories.map((c) => c.extensions.length),
-    [4, 6, 4, 6, 3, 4, 4, 5, 6, 4, 2, 1, 1, 3]
+    [5, 8, 4, 8, 3, 4, 4, 5, 7, 4, 2, 1, 1, 3]
   );
   assert.equal(display.categories.filter((c) => c.palette).length, 10);
   assert.equal(display.meta.length, 10);
@@ -54,4 +54,18 @@ test('every extension has exactly one packaging kind, and a published one is nev
   assert.equal(standard.some((id) => host.includes(id)), false);
   assert.throws(() => withExtensionDisplay({...catalog,
     extensions: [...catalog.extensions, {...catalog.extensions[0], id: plusOnly[0]}]}), /declared as Plus only/);
+});
+
+test('the six standalone extensions only appear when available and retain saved IDs', () => {
+  const slots = new Map([
+    ['kubohiroyaevents', 'variables'], ['kubohiroyaactors', 'stage'],
+    ['kubohiroyatable', 'storage'], ['kubohiroyadataobserver', 'storage'],
+    ['kubohiroyachatui', 'stage'], ['kubohiroyachat', 'web']
+  ]);
+  const old = withExtensionDisplay({...catalog, extensions: catalog.extensions.filter(e => !slots.has(e.id))});
+  for (const [id, category] of slots) {
+    assert.equal(display.categories.find(c => c.extensions.includes(id) && c.palette)?.id, category);
+    assert.ok(!old.display.categories.some(c => c.extensions.includes(id)));
+  }
+  assert.deepEqual(old.display.meta, display.meta);
 });

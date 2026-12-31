@@ -116,7 +116,8 @@ test('dashboard separates runnable extensions, support and forks without losing 
     const needSetup = [...extensions.matchAll(/<tr [^>]*data-repo="([^"]+)"[\s\S]*?<\/tr>/g)]
       .filter(([row]) => row.includes('>設定が必要<')).map(([, repo]) => repo).sort();
     assert.deepEqual(needSetup, packages.filter((pkg) => pkg.availability === 'setup').map((pkg) => pkg.repo).sort());
-    assert.equal(needSetup.length, 6);
+    assert.equal(needSetup.length, 7);
+    assert.ok(needSetup.includes('turbowarp-chat'));
     assert.deepEqual([...extensions.matchAll(/<section data-category="([^"]+)"/g)].map(([, id]) => id), categoriesFor('extensions'));
     assert.match(extensions, /<h1[^>]*><span lang="en">Extensions<\/span><span lang="ja">拡張</);
     assert.match(extensions, /<turbowarp-plus-header [^>]*section="extensions"/);
@@ -132,7 +133,10 @@ test('dashboard separates runnable extensions, support and forks without losing 
     assert.ok(repos('use').includes('teachable-machine-training'));
     assert.ok(repos('extensions').includes('turbowarp-teachable-machine'));
     assert.ok(repos('extensions').includes('turbowarp-browser-storage'));
-    assert.equal(repos('extensions').length, 46);
+    assert.equal(repos('extensions').length, 52);
+    for (const slug of ['events', 'clones', 'table', 'data-observer', 'chat-ui', 'chat']) {
+      assert.ok(listed.includes('turbowarp-' + slug), slug);
+    }
     assert.equal(repos('infrastructure').length, 16);
     assert.ok(repos('infrastructure').includes('turbowarp-plus-site-header'));
     assert.ok(!repos('use').includes('turbowarp-plus-site-header'));

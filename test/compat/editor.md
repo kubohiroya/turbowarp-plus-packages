@@ -2,6 +2,8 @@
 
 [共通試験 #447](https://github.com/kubohiroya/turbowarp-plus-packages/issues/447) のうち、[定義の保持 #449](https://github.com/kubohiroya/turbowarp-plus-packages/issues/449)、[個体変数 #453](https://github.com/kubohiroya/turbowarp-plus-packages/issues/453)、[個別配送 #462](https://github.com/kubohiroya/turbowarp-plus-packages/issues/462)、[キー指定 #467](https://github.com/kubohiroya/turbowarp-plus-packages/issues/467) を扱う。2027年1月1日のローカル検証。
 
+配布候補の npm アーカイブと ZIP、公開済みの全依存を使う検証は [配布候補の統合試験](release.md) を参照してください。
+
 ## 6拡張をローカルカタログから追加する試験
 
 2027年1月1日、Plus Editor `845d6f8` の別作業ツリーで、[Loader #103](https://github.com/kubohiroya/turbowarp-extension-loader/pull/103) のマージ後の `c3b8939` を使った。GUI・VM・Packager・Workbench は下記の従来試験と同じ。3拡張の保存試験は Events `5b8b19f`、Clones `4dd5aee`、Named Values 0.7.1 でダウンロード7条件、ファイル保存7条件とも成功した。

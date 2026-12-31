@@ -8,7 +8,7 @@ export const groups = [
     title: 'Variables and functions',
     titleJa: '変数と関数',
     palette: true,
-    extensions: ['kubohiroyanameddata', 'kubohiroyanamedvalues', 'kubohiroyanamedfunctions', 'kubohiroyaruntimeexpression']
+    extensions: ['kubohiroyanameddata', 'kubohiroyanamedvalues', 'kubohiroyanamedfunctions', 'kubohiroyaruntimeexpression', 'kubohiroyaevents']
   },
   {
     id: 'storage',
@@ -17,6 +17,8 @@ export const groups = [
     palette: true,
     extensions: [
       'kubohiroyastructureddata',
+      'kubohiroyatable',
+      'kubohiroyadataobserver',
       'kubohiroyayamljson',
       'kubohiroyakvs',
       'kubohiroyabrowserstorage',
@@ -39,6 +41,8 @@ export const groups = [
     extensions: [
       'kubohiroyasvgtext',
       'kubohiroyabubble',
+      'kubohiroyaactors',
+      'kubohiroyachatui',
       'kubohiroyaassetcache',
       'kubohiroyaextendednotification',
       'kubohiroyaturbowarptitlemenu',
@@ -85,6 +89,7 @@ export const groups = [
     titleJa: '通信とWebアプリ',
     palette: true,
     extensions: [
+      'kubohiroyachat',
       'kubohiroyawebrtc',
       'kubohiroyawebrtcqrcodepairing',
       'kubohiroyaturbowarphttpserver',
