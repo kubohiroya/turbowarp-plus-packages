@@ -3,7 +3,11 @@ export const variable = JSON.stringify({variableId: 'hp'});
 export const list = JSON.stringify({listId: 'prices', scope: 'sprite'});
 export const expected = {life: 23, hasHP: true, names: '["HP"]', sum: 30, observed: 1, messages: 1, phase: 'out', received: 'jump', deliveries: 1};
 
-export function project(asset) {
+export const roles = ['亀', '浦島太郎', '乙姫'];
+export const keyed = {...expected, names: '["HP","actorName"]', recipient: roles[1], directData: '指定席',
+  directCount: 1, stillRegistered: false, targetMatch: true, legacyMatch: true};
+
+export function project(asset, keys = false) {
   const costume = {name: 'blank', dataFormat: 'svg', assetId: asset, md5ext: asset + '.svg',
     rotationCenterX: 1, rotationCenterY: 1};
   const common = {costumes: [costume], currentCostume: 0, sounds: [], volume: 100, broadcasts: {}, comments: {}};
@@ -20,8 +24,43 @@ export function project(asset) {
   }
   const view = {VIEW: literal('class')};
   const speaker = {...view, SPEAKER: literal('teacher')};
-  block('flag', 'event_whenflagclicked', null, 'make');
-  block('make', 'control_create_clone_of', 'flag', 'sum', {CLONE_OPTION: literal('_myself_')});
+  const create = {CLONE_OPTION: literal('_myself_')};
+  if (keys) {
+    // Each clone inherits its own role. Only the new fixture has the legacy name variable.
+    block('flag', 'event_whenflagclicked', null, 'role0');
+    roles.forEach((role, i) => {
+      block('role' + i, 'data_setvariableto', i ? 'make' + (i - 1) : 'flag', 'make' + i,
+        {VALUE: literal(role)}, {VARIABLE: ['actorName', 'role']});
+      block('make' + i, 'control_create_clone_of', 'role' + i, i + 1 < roles.length ? 'role' + (i + 1) : 'restore', create);
+    });
+    block('restore', 'data_setvariableto', 'make2', 'waitForKey', {VALUE: literal('')}, {VARIABLE: ['actorName', 'role']});
+    const address = {SPRITE: literal('Villager'), KEY: literal(roles[1])};
+    block('waitForKey', 'control_wait_until', 'restore', 'make', {CONDITION: [2, 'registered']});
+    block('registered', 'kubohiroyaactors_hasKey', 'waitForKey', null, address);
+    block('make', 'kubohiroyaactors_sendToKey', 'waitForKey', 'sum',
+      {...address, EVENT: literal('go:Jump'), DATA: literal('指定席')});
+
+    // Renaming the recipient must not change its key. The old lookup must use the new name.
+    block('direct', 'kubohiroyaactors_whenAddressed', null, 'recipient', {}, {EVENT: ['go:Jump', null]});
+    record('recipient', 'direct', 'rename', 'kubohiroyaactors_myName');
+    block('rename', 'kubohiroyaactors_nameSelf', 'recipient', 'targetMatch', {NAME: literal('太郎')});
+    record('targetMatch', 'rename', 'legacyMatch', 'operator_equals',
+      {OPERAND1: reporter('me'), OPERAND2: reporter('byKey')});
+    block('me', 'kubohiroyaactors_self', 'targetMatchValue', null);
+    block('byKey', 'kubohiroyaactors_getByKey', 'targetMatchValue', null, address);
+    record('legacyMatch', 'targetMatch', 'directData', 'operator_equals',
+      {OPERAND1: reporter('legacyMe'), OPERAND2: reporter('byName')});
+    block('legacyMe', 'kubohiroyaactors_self', 'legacyMatchValue', null);
+    block('byName', 'kubohiroyaactors_find', 'legacyMatchValue', null, {SPRITE: literal('Villager'), NAME: literal('太郎')});
+    record('directData', 'legacyMatch', 'release', 'kubohiroyaactors_eventData');
+    block('release', 'kubohiroyaactors_unregisterKey', 'directData', 'stillRegistered');
+    record('stillRegistered', 'release', 'incrementDirect', 'kubohiroyaactors_hasKey', address);
+    block('incrementDirect', 'data_changevariableby', 'stillRegistered', null, {VALUE: [1, [4, '1']]},
+      {VARIABLE: ['directCount', 'directCount']});
+  } else {
+    block('flag', 'event_whenflagclicked', null, 'make');
+    block('make', 'control_create_clone_of', 'flag', 'sum', create);
+  }
   record('sum', 'make', 'start', 'kubohiroyatable_sum', {LIST: literal(list), COLUMN: literal('price')});
   block('start', 'kubohiroyadataobserver_start', 'sum', 'compare', {NAME: literal('A'), MODE: literal('counts')});
   block('compare', 'kubohiroyadataobserver_compare', 'start', 'observed', {NAME: literal('A')});
@@ -40,8 +79,10 @@ export function project(asset) {
     stageBlocks[id] = blocks[id];
     delete blocks[id];
   }
-  block('clone', 'control_start_as_clone', null, 'change');
-  block('change', 'data_setvariableto', 'clone', 'life', {VALUE: reporter('number')}, {VARIABLE: ['HP', 'hp']});
+  block('clone', 'control_start_as_clone', null, keys ? 'register' : 'change');
+  if (keys) block('register', 'kubohiroyaactors_registerKey', 'clone', 'change',
+    {KEY: [3, [12, 'actorName', 'role'], [10, '']]});
+  block('change', 'data_setvariableto', keys ? 'register' : 'clone', 'life', {VALUE: reporter('number')}, {VARIABLE: ['HP', 'hp']});
   block('number', 'operator_add', 'change', null, {NUM1: [1, [4, '20']], NUM2: [1, [4, '3']]});
   record('life', 'change', 'hasHP', 'kubohiroyaactors_readVariable', {VARIABLE: literal(variable), REF: reporter('ref')});
   block('ref', 'kubohiroyaactors_self', 'lifeValue', null);
@@ -54,12 +95,13 @@ export function project(asset) {
 
   return {monitors: [], meta: {semver: '3.0.0'}, extensions: [], targets: [
     {...common, name: 'Stage', isStage: true, layerOrder: 0, tempo: 60, videoTransparency: 50, videoState: 'off',
-      variables: Object.fromEntries(Object.keys(expected).map(key => [key, [key, key === 'deliveries' ? 0 : 'pending']])), lists: {}, blocks: stageBlocks,
+      variables: Object.fromEntries(Object.keys(keys ? keyed : expected).map(key =>
+        [key, [key, ['deliveries', 'directCount'].includes(key) ? 0 : 'pending']])), lists: {}, blocks: stageBlocks,
       extensionStorage: {kubohiroyanamedvalues: {version: 1, definitions: [
         {kind: 'symbol', name: 'Jump', id: 'go', scope: 'global', use: 'event'}
       ]}}},
     {...common, name: 'Villager', isStage: false, layerOrder: 1, visible: true, x: 0, y: 0, size: 100,
-      direction: 90, draggable: false, rotationStyle: 'all around', variables: {hp: ['HP', 100]},
+      direction: 90, draggable: false, rotationStyle: 'all around', variables: {hp: ['HP', 100], ...(keys ? {role: ['actorName', '']} : {})},
       lists: {prices: ['prices', ['{"price":10}', '{"price":20}']]}, blocks}
   ]};
 }
