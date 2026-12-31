@@ -151,7 +151,7 @@ runtime-adapter に、次の場面を流す試験用の関数を置き、各パ�
 
 | 機能 | 所有パッケージ | 拡張 ID | 表示分類 | 提供 |
 |---|---|---|---|---|
-| S1 #429 | 新設 `turbowarp-actors` | 新 `kubohiroyaactors` | 04 ステージと演出 | カタログ |
+| S1 #429 | `turbowarp-clones`（旧 `turbowarp-actors`） | 互換維持 `kubohiroyaactors` | 04 ステージと演出 | カタログ |
 | S2 #430 | named-values に追加 | 既存 `kubohiroyanamedvalues` | 01 変数と関数 | カタログ |
 | S3 #431 | algorithm-trace の公開サブパス | 新 `kubohiroyadataobserver` | 02 データと保存 | カタログ |
 | S4 #436 | 新設 `turbowarp-chat-ui` | 新 `kubohiroyachatui` | 04 ステージと演出 | カタログ |
