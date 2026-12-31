@@ -1,6 +1,6 @@
-# 6拡張と Extension Loader の配布候補を検証する
+# 6拡張と Extension Loader の公開版・配布候補を検証する
 
-[Epic #442](https://github.com/kubohiroya/turbowarp-plus-packages/issues/442)・[共通試験 #447](https://github.com/kubohiroya/turbowarp-plus-packages/issues/447) の公開前検証。2027年1月1日の候補は6拡張が各 0.0.1、Extension Loader が 0.23.0。既存の作品で使う ID と opcode を維持する。
+[Epic #442](https://github.com/kubohiroya/turbowarp-plus-packages/issues/442)・[共通試験 #447](https://github.com/kubohiroya/turbowarp-plus-packages/issues/447) の対象は6拡張が各 0.0.1、Extension Loader が 0.23.0。既存の作品で使う ID と opcode を維持する。
 
 | 拡張 | 保存用 ID | カタログで直接要求する拡張 | 非サンドボックス実行 |
 |---|---|---|---|
@@ -11,7 +11,50 @@
 | Chat UI | kubohiroyachatui | なし | 必須 |
 | Chat | kubohiroyachat | なし | 作品用ホストとの通信時に必要 |
 
-## 検証の範囲
+## 公開カタログから検証する（`--published`）
+
+Plus Editor で Loader 0.23.0 を固定し、`npm ci` と通常の `npm run build:pages` を済ませる。配布物は差し替えない。ビルドに使った Plus Editor の作業ツリーを `PLUS_EDITOR_DIR`、`build-info.json` と `editor.html` があるディレクトリを `EDITOR_SITE_DIR` に絶対パスで指定する。本リポジトリで次を実行する。各拡張の作業ツリーやローカルのアーカイブは不要。
+
+```sh
+npm ci
+npx playwright install chromium --only-shell
+export EDITOR_REVISION="$(git -C "$PLUS_EDITOR_DIR" rev-parse HEAD)"
+node --import tsx test/compat/editor.mjs --published
+```
+
+- Plus Editor・GUI・VM・Packager のリビジョン、Loader の固定版とビルドに記録された npm の integrity を照合する。
+- [公開カタログ](https://kubohiroya.github.io/turbowarp-plus-packages/extensions-v1.json) の6件から依存をたどり、Named Values 0.8.0、Structured Data 0.19.0、Named Functions 0.29.1、Named Data 0.10.1、YAML JSON 0.14.1、Document Data 0.10.4 を含む12件の配信 URL、版、SHA-256 を検証する。公開版が変わったら信頼できる配布元と変更内容を確認してから `release.mjs` の期待値を更新する。
+- ヘッドレス Chromium でも公開カタログと jsDelivr から直接取得する。対象外の TurboWarp ギャラリーは空にする。6件の選択から6依存が自動追加され、保存した SB3 のコード・権限・ハッシュが一致することを確かめる。この一覧で共通作品を構成し、通常順と逆順について下記と同じ再読込・単一 HTML 試験を行う。
+
+### 直前のビルドで読み込む
+
+Plus Editor の `845d6f8`（Loader 0.22.0）を別の作業ツリーでビルドする。その出力先を指定すると、保存設定ごとに現行版が最後に保存した SB3 を、新しいブラウザー環境で旧版に読み込む。元のファイルには書き込まない。
+
+```sh
+ROLLBACK_SITE_DIR=/path/to/previous/build node --import tsx test/compat/editor.mjs --published
+```
+
+旧版のリビジョン、GUI、VM、Packager、Loader の版を照合する。旧版ではコンパイラーを有効にして、現行版と同じ作品の実行結果を検査する。Loader 0.23.0 で加わった `getById` の検査は現行版だけで行う。旧版での再保存は保証しない。
+
+### 2027年1月1日の実行結果
+
+Plus Editor `845d6f8` の Loader を 0.23.0 に固定したローカルビルド `90ee2f8` で成功した。公開一覧は 2026-12-31 21:50:16 UTC 生成の56件で、SHA-256 は `c4e64e7fd319e2824fee23bdc86809e26428bd78303eb8e5ef39e786d2ec8d1d`。
+
+- 未使用拡張の保存 OFF・通常順と ON・逆順で、12件の導入と SB3 の別タブでの再読込各2回に成功した。単一 HTML は両条件ともコンパイラー有効・無効で再生でき、HTTP(S) 要求は0件だった。
+- 両条件の保存後の SB3 を別のブラウザー環境で Plus Editor `845d6f8`（Loader 0.22.0）に読み込んだ。上書きせずに実行し、現行版と同じ結果を確認した。
+- 原本の HP は100、クローンは23。通常受信は1回で、キー指定では浦島太郎だけが「指定席」を1回受信した。作品切替後の旧参照は2件とも `NO_TARGET`。列の合計30、比較・書き込み各1回、会話履歴1件、Chat の未入室状態 `out` を確認した。
+- この試験ではブロックを手動で配置していない。Chat の実際の入室・通信、録画合成と OS の保存ダイアログは対象外。
+
+### 関連試験と制約
+
+- Plus Editor の型検査、配布パッケージ9件、拡張ホスト56件、Workbench の保存7件が成功した。Loader 関連のブラウザー試験では67件に加え、Template 0.13.0 の npm と GitHub Release からの読み込み2件も成功した。未使用の拡張を保存する試験では設定を明示的に有効にし、クラシック表示の置換結果は編集したパレットを選び直して確認した。
+- Plus Editor の結線、サイトのビルド成果物、12件の配信 JS を検索し、廃止した `public-variables/v1` ポートへの参照がないことを確認した。
+- #449 では Named Values 0.8.0、Events と Clones 0.0.1 の3件を使い、旧作品を含むダウンロード7条件とファイル保存7条件で再読込とオフライン再生が成功した。OS の保存先選択はメモリー上のファイルハンドルで代替した。複製とスプライト取り込みでクローンの HP は31と32、原本は100のまま。
+- #450 では、Named Values のブロックを配置せずに他拡張の欄からローカルシンボルを参照するスプライトを単独で書き出すと、Loader 0.23.0 で定義が失われた。別作品への二重取り込みでグローバル定義を共有してしまう。Loader の修正候補だけを組み込んだ別ビルドでは、二重取り込み後のローカル ID は別々になり、グローバル参照は共有された。修正版の公開と採用まで元の SB3 を保管し、この条件でのスプライト単体の移植を避ける。
+- #467 の実 VM ではキー配送時の対象外読み取りが起動ポートの外で0件、対象ハットの起動が1件。起動ポート内の所属確認は10・100・250個体に対して索引 OFF で11・101・251件、ON で各1件。今回の並行試験では時間を採用判断に使わず、所属索引は既定 OFF を維持した。
+- #436・#437 の別試験では Guide 表示中に模擬 IME の変換確定で送信されず、次の Enter で1回だけ受信した。作品用ホスト未設定では接続試行0回。試験用の入室確認とローカル中継では再接続、重複排除、共同編集用チャットとの履歴分離を確認し、ステージ画像と SB3 に招待コードが混入しなかった。製品の接続先、同意画面、録画合成、実機入力は未検証。
+
+## 公開前の配布候補での検証範囲（`--release`）
 
 公開一覧の取得時刻は 2026-12-31 20:32:52 UTC。50件にローカルの6件を加えた。Plus Editor の「機能拡張の追加」で新設6件だけを選択し、自動で追加される Named Values 0.7.1、Structured Data 0.19.0、Named Data 0.10.1、Named Functions 0.29.1、YAML JSON 0.14.1、Document Data 0.10.4 を含む12件を確認した。
 
@@ -20,7 +63,7 @@
 - 原本の HP は100、クローンは23。通常配送とキー指定の受信が各1回、列の合計30、比較と書き込みが各1回、会話履歴1件、Chat は未入室。Data Observer が利用する Loader v1 の `getById` で同じ VM の Structured Data の `observe` を取得できることも確認した。
 - Chat の通信は別試験。単体版の登録前にホストが `provideProjectChat` で作品用の中継と参加確認を提供する。ローカル中継と2つのブラウザー環境で取消・承認・相互送信・再接続・退出を確認した。試験用ステージの WebM に招待画面が映らないことを確認した。製品の入室画面、録画時の合成、画面共有、実機の日本語入力、Guide・共同編集との併用は未検証。
 
-## 再現手順
+## 配布候補での再現手順
 
 1. [共通試験の配置](README.md) で Playwright の Chromium を用意する。このリポジトリでは `npm ci` を実行する。Node.js 26、tar、unzip、zip を使用した。以下は本リポジトリを起点に、専用の作業ディレクトリで行う。各候補のフォルダーには対象版のアーカイブ1組だけを置く。
 

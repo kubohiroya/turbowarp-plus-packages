@@ -1,7 +1,7 @@
-// #447. Supply the product dialog with local release candidates. No catalog is published.
+// #447. Only the published mode lets the browser request the reviewed distribution URLs.
 import assert from 'node:assert/strict';
 
-const url = 'https://kubohiroya.github.io/turbowarp-plus-packages/extensions-v1.json';
+export const catalogURL = 'https://kubohiroya.github.io/turbowarp-plus-packages/extensions-v1.json';
 const metadata = 'https://extensions.turbowarp.org/generated-metadata/extensions-v0.json';
 const headers = {'access-control-allow-origin': '*'};
 
@@ -13,12 +13,14 @@ export async function fromCatalog(context, page, bundles, save, Zip, release) {
     unsandboxed: pkg.execution === 'unsandboxed' ? 'required' : 'optional',
     description: pkg.description, license: pkg.license
   }));
-  const catalog = async route => route.fulfill({headers, json: release?.catalog ?? {schemaVersion: 1, extensions: entries}});
+  const catalog = route => release?.published ? route.continue() :
+    route.fulfill({headers, json: release?.catalog ?? {schemaVersion: 1, extensions: entries}});
   const gallery = async route => route.fulfill({headers, json: {extensions: []}});
-  await context.route(url, catalog);
+  await context.route(catalogURL, catalog);
   await context.route(metadata, gallery);
   for (const [i, entry] of entries.entries()) {
-    await context.route(entry.url, route => route.fulfill({headers, contentType: 'application/javascript', body: bundles[i].code}));
+    await context.route(entry.url, route => release?.published ? route.continue() :
+      route.fulfill({headers, contentType: 'application/javascript', body: bundles[i].code}));
   }
   const button = name => page.getByRole('button', {name, exact: true});
   async function settings() {
@@ -63,7 +65,7 @@ export async function fromCatalog(context, page, bundles, save, Zip, release) {
     assert.equal(saved.execution, 'unsandboxed');
     assert.deepEqual(await zip.file(saved.source.path).async('nodebuffer'), code);
   }
-  await context.unroute(url, catalog);
+  await context.unroute(catalogURL, catalog);
   await context.unroute(metadata, gallery);
   for (const entry of entries) await context.unroute(entry.url);
   console.log('Catalog selection and SB3 verified', specs.map(s => s.id));

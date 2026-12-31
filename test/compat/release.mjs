@@ -1,5 +1,4 @@
-// #442 / #447. Use the production catalog reader on trusted local npm archives.
-// No upload, registry lookup or substitution for a missing dependency.
+// #442 / #447. Test either trusted local candidates or the public distribution.
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
@@ -8,6 +7,7 @@ import {resolve} from 'node:path';
 import {loadCatalog} from '../../scripts/lib/catalog.ts';
 import {assembleEditorCatalog, officialExtensions, publishedExtension} from '../../scripts/lib/extension-catalog.ts';
 import {withExtensionDisplay} from '../../scripts/lib/extension-display.ts';
+import {catalogURL} from './catalog.mjs';
 
 const candidates = new Map([
   ['events', 'kubohiroyaevents'], ['clones', 'kubohiroyaactors'], ['table', 'kubohiroyatable'],
@@ -79,17 +79,57 @@ export async function releaseCatalog(root) {
   }
   const built = assembleEditorCatalog(snapshot.generatedAt, records, new Set(), family.categories);
   const catalog = withExtensionDisplay({...built, official: officialExtensions(records), revoked: snapshot.revoked});
+  return verifiedBundles(catalog, ids, id => local.get(id) ?? readFile(resolve(root, 'deps', id + '.js')));
+}
+
+export async function publishedCatalog() {
+  const get = async url => {
+    const response = await fetch(url, {redirect: 'error', signal: AbortSignal.timeout(30000)});
+    assert.equal(response.status, 200, url);
+    return Buffer.from(await response.arrayBuffer());
+  };
+  const data = await get(catalogURL);
+  const catalog = JSON.parse(data);
+  assert.equal(catalog.schemaVersion, 1);
+  console.log('Published catalog', catalog.generatedAt, createHash('sha256').update(data).digest('hex'));
+  const pins = new Map([
+    ...Array.from(candidates, ([slug, id]) => [id, [slug, '0.0.1']]),
+    ['kubohiroyanamedvalues', ['named-values', '0.8.0']],
+    ['kubohiroyanamedfunctions', ['named-functions', '0.29.1']],
+    ['kubohiroyastructureddata', ['structured-data', '0.19.0', 'structured-data']],
+    ['kubohiroyanameddata', ['named-data', '0.10.1', 'named-data']],
+    ['kubohiroyayamljson', ['yaml-json', '0.14.1']],
+    ['kubohiroyadocumentdata', ['document-data', '0.10.4', 'document-data']]
+  ]);
+  const verified = await verifiedBundles(catalog, new Set(candidates.values()), (id, entry) => {
+    assert(pins.has(id), 'Unexpected dependency ' + id);
+    const [slug, version, file = 'turbowarp-' + slug] = pins.get(id);
+    assert.equal(entry.version, version, id);
+    const pkg = '@kubohiroya/turbowarp-' + slug + '@' + version;
+    assert.equal(entry.url, 'https://cdn.jsdelivr.net/npm/' + pkg + '/dist/' + file + '.js', id);
+    return get(entry.url);
+  });
+  assert.equal(verified.bundles.length, pins.size);
+  return {...verified, published: true};
+}
+
+async function verifiedBundles(catalog, ids, readCode) {
   const entries = new Map(catalog.extensions.map(entry => [entry.id, entry]));
+  assert.equal(entries.size, catalog.extensions.length);
   const bundles = [];
   const seen = new Set();
+  const visiting = new Set();
   async function add(id) {
     if (seen.has(id)) return;
+    assert(!visiting.has(id), 'Cyclic dependency ' + id);
+    visiting.add(id);
     assert.match(id, /^[a-zA-Z0-9]+$/);
     const entry = entries.get(id);
     assert(entry, id);
     for (const dep of entry.dependencies) await add(dep);
-    assert(!snapshot.revoked?.includes(entry.sha256), 'Revoked bundle ' + id);
-    const code = local.get(id) ?? await readFile(resolve(root, 'deps', id + '.js'));
+    visiting.delete(id);
+    assert(!catalog.revoked?.includes(entry.sha256), 'Revoked bundle ' + id);
+    const code = await readCode(id, entry);
     assert.equal(createHash('sha256').update(code).digest('hex'), entry.sha256, id);
     bundles.push({code, entry, spec: {id, sha256: entry.sha256}});
     seen.add(id);
