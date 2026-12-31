@@ -18,6 +18,54 @@ PLUS_EDITOR_DIR=/path/to/turbowarp-plus-editor node test/compat/run.mjs
 
 Clones の `readVariable`、`hasVariable`、`listVariables` を使い、すべての条件でクローンの HP が23、存在判定が真、変数名の一覧が `["HP"]` になることを確認する。保存側の6条件では原本の HP が100のまま、変数IDを持つメニューが復元され、変数の公開指定が生成されないことも検査する。Named Values はイベントのシンボル用で、変数の読み取りには使わない。[改称後の Clones](https://github.com/kubohiroya/turbowarp-clones/issues/5) を `turbowarp-clones` に配置する。保存済みの拡張 ID `kubohiroyaactors` と opcode は維持する。ほかのパッケージは個体変数対応を含む版を使う。
 
+## キー指定配送（[#467](https://github.com/kubohiroya/turbowarp-plus-packages/issues/467)・[#462](https://github.com/kubohiroya/turbowarp-plus-packages/issues/462)）
+
+上の手順に加え、同じ親ディレクトリの `turbowarp-extension-loader` で `npm ci --ignore-scripts` と `npm run build` を実行する。別の場所でビルドした場合は、下の `LOADER_DIR` にその絶対パスを渡す。Events は #462 の修正を含む版を使う。テスト用のVM、配布用ランタイム、拡張は手元のビルドを使い、製品の設定は変更しない。
+
+```sh
+export EPIC_442_DIR="${EPIC_442_DIR:-$(dirname "$PWD")}"
+export PLUS_EDITOR_DIR="${PLUS_EDITOR_DIR:-$EPIC_442_DIR/turbowarp-plus-editor}"
+export LOADER_DIR="${LOADER_DIR:-$EPIC_442_DIR/turbowarp-extension-loader/dist/scratch-vm}"
+node test/compat/run.mjs
+node test/compat/run.mjs --keys
+node test/compat/key-vm.mjs
+node test/compat/load.mjs
+```
+
+### 共通作品
+
+| 試験 | 条件 | 結果 |
+|---|---|---|
+| 既存作品 | コンパイラー両設定 × 4段階 | 8件成功。HPのみの作品で既存の実行結果を維持 |
+| `--keys` | 日英 × コンパイラー両設定 × 所属索引ON/OFF × 4段階 | 32件成功。浦島太郎の専用ハットだけが「指定席」を1回受信 |
+
+4段階は初回、同じVMへのSB3再読込2回、再読込に使ったSB3から生成したPlus単一HTML。新作品では同じスプライトの亀・浦島太郎・乙姫がそれぞれキーを登録する。受信時に浦島太郎の `actorName` を「太郎」に変更しても、元のキーと旧名前検索が同じ個体を指す。解除後は未登録になる。通常送信の `jump` はステージだけに1回届く。起動したハットの種類、起動先、コンパイル状態を検査する。
+
+再読込時は以前の3参照が `STALE_REF` になり、同じキーを再登録できる。保存時には旧拡張ID、opcode、変数IDを照合する。新作品の個体変数は `HP` と `actorName`。同一の個体についてキーなし・再登録中・解除後のすべてで HP 23、存在判定は真、一覧は `["HP","actorName"]` となり、原本は HP 100 を維持する。
+
+以前の試験用作品16条件では保存側の Test Runtime 0.3.6 に実行ポートがあり、Loader の索引指定が反映されなかった。新作品では保存側も固定VMを使ってテスト用ランタイムを再構築し、保存側とHTMLの双方で初回接続時に Loader が設定を読み取ることを必須にした。製品画面での操作は [#447](https://github.com/kubohiroya/turbowarp-plus-packages/issues/447) で確認する。
+
+### 実VMと負荷試験
+
+`key-vm.mjs` はコンパイラー両設定と索引ON/OFFの4条件で、異なるスプライトの同一キー、ハットのイベント欄変更、提供者の取り外し・復旧、満杯待ち中の削除とキー再利用、停止と再実行を確認する。Events `2b8b417` では取り外し前のポートから個別送信できた。修正版では `UNAVAILABLE` になり、通常送信は3体すべてに届いた。満杯待ちの旧送信は `STALE_REF` となり、代わりの個体には届かなかった。
+
+同じスクリプトで原本1体、ステージなし、クローン10・100・250体の末尾に送信した。12条件すべてで専用ハットの起動は1件、スクリプト一覧の再取得は0件。起動ポート外の対象配列の添字読み取りは各17回で、原本・宛先以外は0回。起動ポート内は索引OFFで11・101・251回、ONで各1回だった。通常送信は毎回原本と全クローンに届いた。
+
+各欄は `sendToKey` 呼び出しから受理までの中央値 / p95（µs）。10回の予熱後に50回計時し、読み取り回数は別に計数した。ブロックの実行と次の送信までのキュー解消は計時外。時間は環境や実行順の影響を受けるため合否に使わない。
+
+| コンパイラー | 索引 | 10体 | 100体 | 250体 |
+|---|---|---:|---:|---:|
+| OFF | OFF | 15.875 / 22.458 | 14.437 / 31.833 | 11.771 / 34.292 |
+| OFF | ON | 9.084 / 21.917 | 7.375 / 13.542 | 7.937 / 21.459 |
+| ON | OFF | 10.021 / 16.667 | 9.708 / 17.333 | 9.062 / 15.834 |
+| ON | ON | 7.604 / 11.083 | 8.375 / 11.416 | 12.250 / 58.541 |
+
+索引で読み取りは減ったが、250体・コンパイラー有効時には時間が増えた。初回・削除後の再構築も含め、製品での有効化は保留する。個体数と無関係な登録数を独立に変える9条件は [模擬VMでの負荷試験](load.md) を参照。
+
+### 検証版
+
+2026年12月31日、Apple M1 Max、Darwin 27.3.0 arm64、Node.js 26.7.0。Clones `4dd5aee`、Events `9505d16`、Extension Loader `2930cec`、Named Values 0.7.1、Table `c1b17bd`、Data Observer `23825d0`、Chat UI `39525a5`、Chat `7fe51ef` を使用。Plus Editor `907f5ef` の固定先と同じ GUI `5b86478`、VM `87679cf`、Packager `d690225` を使用した。
+
 ## 2026年12月31日の旧構成での検証
 
 | 参照先 | ローカル検証版 | 確認した結果 |
