@@ -44,14 +44,11 @@ export function install(vm) {
       const stage = runtime.getTargetForStage();
       const service = runtime[actors.ACTORS_PORT];
       const ref = service.forTarget(clone).self();
-      const read = () => service.forTarget(stage).readVariable(ref, {ownerId: owner.id, variableId: 'hp'});
+      const api = service.forTarget(stage);
+      const variable = {ownerId: owner.id, variableId: 'hp'};
       const menus = [actor.variableItems(stage.id)[0].value, tables.getLists()[0].value];
-      const health = read();
-      values.setVariablePublic(runtime, owner.id, 'hp', false);
-      const revoked = read();
-      const privateItem = actor.variableItems(stage.id)[0].value;
-      values.setVariablePublic(runtime, owner.id, 'hp', true);
-      return {owner: owner.id, menus, health, revoked, privateItem, original: owner.variables.hp.value};
+      return {owner: owner.id, menus, health: api.readVariable(ref, variable), hasHP: api.hasVariable(ref, variable),
+        variables: api.listVariables(ref), original: owner.variables.hp.value};
     }
   };
 }

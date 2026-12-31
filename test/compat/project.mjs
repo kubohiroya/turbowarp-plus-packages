@@ -1,7 +1,7 @@
 // #447. Generate a small project with real VM blocks, including menus that have to survive target ID changes.
 export const variable = JSON.stringify({variableId: 'hp'});
 export const list = JSON.stringify({listId: 'prices', scope: 'sprite'});
-export const expected = {life: 23, sum: 30, observed: 1, messages: 1, phase: 'out', received: 'jump', deliveries: 1};
+export const expected = {life: 23, hasHP: true, names: '["HP"]', sum: 30, observed: 1, messages: 1, phase: 'out', received: 'jump', deliveries: 1};
 
 export function project(asset) {
   const costume = {name: 'blank', dataFormat: 'svg', assetId: asset, md5ext: asset + '.svg',
@@ -43,8 +43,14 @@ export function project(asset) {
   block('clone', 'control_start_as_clone', null, 'change');
   block('change', 'data_setvariableto', 'clone', 'life', {VALUE: reporter('number')}, {VARIABLE: ['HP', 'hp']});
   block('number', 'operator_add', 'change', null, {NUM1: [1, [4, '20']], NUM2: [1, [4, '3']]});
-  record('life', 'change', null, 'kubohiroyaactors_readVariable', {VARIABLE: literal(variable), REF: reporter('ref')});
-  block('ref', 'kubohiroyaactors_self', 'life', null);
+  record('life', 'change', 'hasHP', 'kubohiroyaactors_readVariable', {VARIABLE: literal(variable), REF: reporter('ref')});
+  block('ref', 'kubohiroyaactors_self', 'lifeValue', null);
+  record('hasHP', 'life', 'names', 'kubohiroyaactors_hasVariable', {VARIABLE: [1, 'hpMenu'], REF: reporter('hasRef')});
+  block('hpMenu', 'kubohiroyaactors_menu_variables', 'hasHPValue', null, {}, {variables: [variable]});
+  blocks.hpMenu.shadow = true;
+  block('hasRef', 'kubohiroyaactors_self', 'hasHPValue', null);
+  record('names', 'hasHP', null, 'kubohiroyaactors_listVariables', {REF: reporter('listRef')});
+  block('listRef', 'kubohiroyaactors_self', 'namesValue', null);
 
   return {monitors: [], meta: {semver: '3.0.0'}, extensions: [], targets: [
     {...common, name: 'Stage', isStage: true, layerOrder: 0, tempo: 60, videoTransparency: 50, videoState: 'off',
@@ -54,7 +60,6 @@ export function project(asset) {
       ]}}},
     {...common, name: 'Villager', isStage: false, layerOrder: 1, visible: true, x: 0, y: 0, size: 100,
       direction: 90, draggable: false, rotationStyle: 'all around', variables: {hp: ['HP', 100]},
-      lists: {prices: ['prices', ['{"price":10}', '{"price":20}']]}, blocks,
-      extensionStorage: {kubohiroyanamedvalues: {version: 1, publicVariables: [{variableId: 'hp', access: 'read'}]}}}
+      lists: {prices: ['prices', ['{"price":10}', '{"price":20}']]}, blocks}
   ]};
 }
