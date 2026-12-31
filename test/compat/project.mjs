@@ -7,7 +7,15 @@ export const roles = ['亀', '浦島太郎', '乙姫'];
 export const keyed = {...expected, names: '["HP","actorName"]', recipient: roles[1], directData: '指定席',
   directCount: 1, stillRegistered: false, targetMatch: true, legacyMatch: true};
 
-export function project(asset, keys = false) {
+export function results(keys, deliveryOnly = false) {
+  const result = keys ? keyed : expected;
+  if (!deliveryOnly) return result;
+  const {sum, observed, messages, phase, ...delivery} = result;
+  return delivery;
+}
+
+export function project(asset, keys = false, deliveryOnly = false) {
+  const afterMake = deliveryOnly ? 'send' : 'sum';
   const costume = {name: 'blank', dataFormat: 'svg', assetId: asset, md5ext: asset + '.svg',
     rotationCenterX: 1, rotationCenterY: 1};
   const common = {costumes: [costume], currentCostume: 0, sounds: [], volume: 100, broadcasts: {}, comments: {}};
@@ -37,7 +45,7 @@ export function project(asset, keys = false) {
     const address = {SPRITE: literal('Villager'), KEY: literal(roles[1])};
     block('waitForKey', 'control_wait_until', 'restore', 'make', {CONDITION: [2, 'registered']});
     block('registered', 'kubohiroyaactors_hasKey', 'waitForKey', null, address);
-    block('make', 'kubohiroyaactors_sendToKey', 'waitForKey', 'sum',
+    block('make', 'kubohiroyaactors_sendToKey', 'waitForKey', afterMake,
       {...address, EVENT: literal('go:Jump'), DATA: literal('指定席')});
 
     // Renaming the recipient must not change its key. The old lookup must use the new name.
@@ -59,18 +67,20 @@ export function project(asset, keys = false) {
       {VARIABLE: ['directCount', 'directCount']});
   } else {
     block('flag', 'event_whenflagclicked', null, 'make');
-    block('make', 'control_create_clone_of', 'flag', 'sum', create);
+    block('make', 'control_create_clone_of', 'flag', afterMake, create);
   }
-  record('sum', 'make', 'start', 'kubohiroyatable_sum', {LIST: literal(list), COLUMN: literal('price')});
-  block('start', 'kubohiroyadataobserver_start', 'sum', 'compare', {NAME: literal('A'), MODE: literal('counts')});
-  block('compare', 'kubohiroyadataobserver_compare', 'start', 'observed', {NAME: literal('A')});
-  record('observed', 'compare', 'view', 'kubohiroyadataobserver_count', {NAME: literal('A'), OP: literal('compare')});
-  block('view', 'kubohiroyachatui_createView', 'observed', 'speaker', view);
-  block('speaker', 'kubohiroyachatui_setSpeaker', 'view', 'say', {...speaker, NAME: literal('先生'), SIDE: literal('left')});
-  block('say', 'kubohiroyachatui_say', 'speaker', 'messages', {...speaker, TEXT: literal('Hello')});
-  record('messages', 'say', 'phase', 'kubohiroyachatui_count', view);
-  record('phase', 'messages', 'send', 'kubohiroyachat_phase');
-  block('send', 'kubohiroyaevents_send', 'phase', null, {EVENT: literal('go:Jump'), DATA: literal('jump')});
+  if (!deliveryOnly) {
+    record('sum', 'make', 'start', 'kubohiroyatable_sum', {LIST: literal(list), COLUMN: literal('price')});
+    block('start', 'kubohiroyadataobserver_start', 'sum', 'compare', {NAME: literal('A'), MODE: literal('counts')});
+    block('compare', 'kubohiroyadataobserver_compare', 'start', 'observed', {NAME: literal('A')});
+    record('observed', 'compare', 'view', 'kubohiroyadataobserver_count', {NAME: literal('A'), OP: literal('compare')});
+    block('view', 'kubohiroyachatui_createView', 'observed', 'speaker', view);
+    block('speaker', 'kubohiroyachatui_setSpeaker', 'view', 'say', {...speaker, NAME: literal('先生'), SIDE: literal('left')});
+    block('say', 'kubohiroyachatui_say', 'speaker', 'messages', {...speaker, TEXT: literal('Hello')});
+    record('messages', 'say', 'phase', 'kubohiroyachatui_count', view);
+    record('phase', 'messages', 'send', 'kubohiroyachat_phase');
+  }
+  block('send', 'kubohiroyaevents_send', deliveryOnly ? 'make' : 'phase', null, {EVENT: literal('go:Jump'), DATA: literal('jump')});
   block('receive', 'kubohiroyaevents_whenReceived', null, 'received', {}, {EVENT: ['go:Jump', null], N: ['1', null]});
   record('received', 'receive', 'inc', 'kubohiroyaevents_eventData');
   block('inc', 'data_changevariableby', 'received', null, {VALUE: [1, [4, '1']]}, {VARIABLE: ['deliveries', 'deliveries']});
@@ -95,7 +105,7 @@ export function project(asset, keys = false) {
 
   return {monitors: [], meta: {semver: '3.0.0'}, extensions: [], targets: [
     {...common, name: 'Stage', isStage: true, layerOrder: 0, tempo: 60, videoTransparency: 50, videoState: 'off',
-      variables: Object.fromEntries(Object.keys(keys ? keyed : expected).map(key =>
+      variables: Object.fromEntries(Object.keys(results(keys, deliveryOnly)).map(key =>
         [key, [key, ['deliveries', 'directCount'].includes(key) ? 0 : 'pending']])), lists: {}, blocks: stageBlocks,
       extensionStorage: {kubohiroyanamedvalues: {version: 1, definitions: [
         {kind: 'symbol', name: 'Jump', id: 'go', scope: 'global', use: 'event'}
