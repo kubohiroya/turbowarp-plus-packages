@@ -205,7 +205,7 @@ runtime-adapter に、次の場面を流す試験用の関数を置き、各パ�
 - 起動しない拡張を1つでも使うと、作品全体が止まります。使わない部分だけを無効にすることはできません。
 - 「起動する」は、拡張が読み込まれ、作品が始まることを指します。個々のブロックの動作は確かめていません。機器、通信、許可の要否は、各拡張のリソース宣言で確認します。
 - 6件（named-data、document-data、binary-data、time-space-sync、realtime-motion-capture、webrtc-qrcode-pairing）は、読み込めても既定の版ではブロックが0個です。`availability: setup` の扱いに従います。
-- 「Plus Editor の HTML」の列は、今回は出力していません。根拠は出力処理のコードと、[loader の PR #64](https://github.com/kubohiroya/turbowarp-extension-loader/pull/64) の検証記録です。この記録では、`twplusactorstate` を使う HTML がオフラインで動いています。`plusstage` と `kubohiroyaeditorguide` は、出力した HTML での動作を確認した記録を見つけていません。
+- 「Plus Editor の HTML」の列のうち、同梱の3件は、Plus Editor（de5b19e）に対応中の修正を組み込んだビルドで HTML を出力しました。3件ともオフラインで読み込まれ、旗のスクリプトが動きました。個々のブロックの動作は確かめていません。カタログの拡張の行は、出力処理のコードが根拠です。
 
 ### 事前に区別する方法
 
@@ -226,7 +226,7 @@ runtime-adapter に、次の場面を流す試験用の関数を置き、各パ�
 
 ### 書き出し先の振り分けで見つかった問題
 
-Plus Manifest がない作品で、同梱の拡張と、URL で追加したカスタム拡張を併用すると、`usesBuiltinExtensions` が偽を返します。作品は標準の Packager に渡され、起動しない HTML になります。ステージサイズの設定だけを使う作品にも、書き出し時に `plusstage` が加わりますが、ブロックがなければ標準の Packager でも起動するため、対象ではありません。loader 0.19.21 の受け渡し処理では再現しましたが、Editor の画面からは再現していません。[turbowarp-extension-loader#95](https://github.com/kubohiroya/turbowarp-extension-loader/issues/95) で対応します。
+Plus Manifest がない作品で、同梱の拡張と、URL で追加したカスタム拡張を併用すると、`usesBuiltinExtensions` が偽を返します。作品は標準の Packager に渡され、起動しない HTML になります。ステージサイズの設定だけを使う作品にも、書き出し時に `plusstage` が加わりますが、ブロックがなければ標準の Packager でも起動するため、対象ではありません。公開中の Plus Editor の「書き出し…」でも再現しました。[turbowarp-extension-loader#95](https://github.com/kubohiroya/turbowarp-extension-loader/issues/95) で対応します。
 
 ### 最初の確認
 
@@ -267,4 +267,4 @@ runtime-adapter の追加は任意の新機能だけで、既存の API は変�
 - npm の公開版を読んだもの: runtime-adapter 0.6.1、named-data 0.10.1、document-data 0.10.4、algorithm-trace 0.2.0、plus-editor-actor-state 0.1.5、plus-editor-workbench 0.108.2、plus-editor-guide 0.20.9、extension-loader 0.19.21。
 - 実行して確認したもの: フォークの VM（`e623546`）でのイベントの順序と、2.3 のハットの挙動。Node.js 上で、描画なし。
 - 標準の Packager: npm 版 3.14.0（Plus Editor が固定する Packager のコミットとは別に確認）。カタログ50件は公開カタログの SHA-256 と一致したコードを使った。
-- 未確認: Plus Editor の HTML の実際の出力、カタログの拡張の個々のブロック、描画を伴う動作、named-values と async-input に追加した場合のパレットの使い勝手。
+- 未確認: カタログの拡張を使う Plus Editor の HTML の実際の出力、カタログの拡張の個々のブロック、描画を伴う動作、named-values と async-input に追加した場合のパレットの使い勝手。
