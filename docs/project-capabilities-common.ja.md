@@ -201,7 +201,8 @@ runtime-adapter に、次の場面を流す試験用の関数を置き、各パ�
 | Plus Editor 同梱の拡張 | 起動しない | 起動する | 3件とも `Unknown extension` で停止 |
 | カタログの拡張と同梱の拡張の併用 | 起動しない | 起動する（Plus Manifest がある作品） | カタログの拡張は読み込まれたが、作品は停止 |
 
-- 起動しない拡張が1つでもあると、作品全体が止まります。使わない部分だけを無効にすることはできません。
+- 起動するかどうかは、ブロックとモニターで使っている拡張で決まります。`extensions` に載っているだけの拡張は影響しません。
+- 起動しない拡張を1つでも使うと、作品全体が止まります。使わない部分だけを無効にすることはできません。
 - 「起動する」は、拡張が読み込まれ、作品が始まることを指します。個々のブロックの動作は確かめていません。機器、通信、許可の要否は、各拡張のリソース宣言で確認します。
 - 6件（named-data、document-data、binary-data、time-space-sync、realtime-motion-capture、webrtc-qrcode-pairing）は、読み込めても既定の版ではブロックが0個です。`availability: setup` の扱いに従います。
 - 「Plus Editor の HTML」の列は、今回は出力していません。根拠は出力処理のコードと、[loader の PR #64](https://github.com/kubohiroya/turbowarp-extension-loader/pull/64) の検証記録です。この記録では、`twplusactorstate` を使う HTML がオフラインで動いています。`plusstage` と `kubohiroyaeditorguide` は、出力した HTML での動作を確認した記録を見つけていません。
@@ -225,7 +226,7 @@ runtime-adapter に、次の場面を流す試験用の関数を置き、各パ�
 
 ### 書き出し先の振り分けで見つかった問題
 
-Plus Manifest がない作品で、同梱の拡張と、URL で追加したカスタム拡張を併用すると、`usesBuiltinExtensions` が偽を返します。作品は標準の Packager に渡され、起動しない HTML になります。ステージサイズの設定だけを使う作品も、書き出し時に `plusstage` が加わるため対象になり得ます。loader 0.19.21 の受け渡し処理では再現しましたが、Editor の画面からは再現していません。[turbowarp-extension-loader#95](https://github.com/kubohiroya/turbowarp-extension-loader/issues/95) で対応します。
+Plus Manifest がない作品で、同梱の拡張と、URL で追加したカスタム拡張を併用すると、`usesBuiltinExtensions` が偽を返します。作品は標準の Packager に渡され、起動しない HTML になります。ステージサイズの設定だけを使う作品にも、書き出し時に `plusstage` が加わりますが、ブロックがなければ標準の Packager でも起動するため、対象ではありません。loader 0.19.21 の受け渡し処理では再現しましたが、Editor の画面からは再現していません。[turbowarp-extension-loader#95](https://github.com/kubohiroya/turbowarp-extension-loader/issues/95) で対応します。
 
 ### 最初の確認
 

@@ -1305,10 +1305,10 @@ function packagingGuide() {
   return `<details class="panel meta-extension"><summary><strong>${t('Which HTML export can I use?', 'どのHTML書き出しを使えるか')}</strong></summary>
     <table class="work-table" id="packaging-guide"><thead><tr><th>${t('Kind of extension', '拡張の種類')}</th><th>${t('Standard TurboWarp Packager', '標準のTurboWarp Packager')}</th><th>${t('Plus Editor HTML', 'Plus EditorのHTML')}</th></tr></thead><tbody>${
     rows.map(([en, ja, a, aJa, b, bJa]) => `<tr><td>${t(en, ja)}</td><td>${t(a, aJa)}</td><td>${t(b, bJa)}</td></tr>`).join('')}</tbody></table>
-    <p>${t('One extension that does not start stops the whole project. Starting does not promise that every block works: devices, networks and permissions depend on where the HTML is opened, so see the resource use of each extension.',
-    '起動しない拡張が1つでもあると、作品全体が起動しません。起動しても、すべてのブロックが動くとは限りません。機器、通信、許可が必要なブロックはHTMLを開く環境によるので、各拡張の「リソースの利用」を確認してください。')}</p>
-    <p>${t('The Plus Editor chooses its own HTML export for a project with an extension from the TurboWarp Plus list, or with included extensions only. If a project mixes included extensions with a custom extension added by address, and has none from the list, it is sent to the standard Packager and does not start.',
-    'Plus Editorは、TurboWarp Plusの一覧から追加した拡張がある作品と、同梱の拡張だけを使う作品を、自身のHTML書き出しに渡します。一覧の拡張がなく、同梱の拡張とURLで追加したカスタム拡張を併用した作品は、標準のPackagerに渡され、起動しません。')}</p></details>`;
+    <p>${t('One block of an extension that does not start stops the whole project. Starting does not promise that every block works: devices, networks and permissions depend on where the HTML is opened, so see the resource use of each extension.',
+    '起動しない拡張のブロックが1つでもあると、作品全体が起動しません。起動しても、すべてのブロックが動くとは限りません。機器、通信、許可が必要なブロックはHTMLを開く環境によるので、各拡張の「リソースの利用」を確認してください。')}</p>
+    <p>${t('The Plus Editor chooses its own HTML export for a project with an extension from the TurboWarp Plus list, or with included extensions only. If a project mixes blocks of included extensions with a custom extension added by address, and has none from the list, neither HTML works.',
+    'Plus Editorは、TurboWarp Plusの一覧から追加した拡張がある作品と、同梱の拡張だけを使う作品を、自身のHTML書き出しに渡します。一覧の拡張がなく、同梱の拡張のブロックとURLで追加したカスタム拡張を併用した作品は、どちらのHTMLでも使えません。')}</p></details>`;
 }
 
 const categoryIconPaths: Record<string, string> = {
