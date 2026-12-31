@@ -186,7 +186,7 @@ runtime-adapter に、次の場面を流す試験用の関数を置き、各パ�
 
 **A1 と A2 には既存の経路があります。** Guide は登録されますが、案内の実体がない状態（`() => null`）なので、B2 には再生側の実体を渡す結線が必要です。A3、A4、B1、B2 の新しい ID も、この一覧と登録処理に加えます。
 
-これはコードを読んで確認した結果です。生成した HTML ではまだ動かしていません。
+これはコードを読んで確認した結果です。`twplusactorstate` は、出力した HTML での動作も PR #64 に記録されています。
 
 ### 標準の Packager で動く範囲
 
@@ -199,20 +199,20 @@ runtime-adapter に、次の場面を流す試験用の関数を置き、各パ�
 | カタログの拡張（URL を `extensionURLs` に持つ） | 起動する | 起動する | 1件で確認。出力時に取得したコードが HTML に入る |
 | カタログの拡張（上記以外の格納方式） | 起動しない | 起動する | 作品に `extensionURLs` がない状態を模した2例が `Unknown extension` で停止 |
 | Plus Editor 同梱の拡張 | 起動しない | 起動する | 3件とも `Unknown extension` で停止 |
-| カタログの拡張と同梱の拡張の併用 | 起動しない | 起動する | カタログの拡張は読み込まれたが、作品は停止 |
+| カタログの拡張と同梱の拡張の併用 | 起動しない | 起動する（Plus Manifest がある作品） | カタログの拡張は読み込まれたが、作品は停止 |
 
 - 起動しない拡張が1つでもあると、作品全体が止まります。使わない部分だけを無効にすることはできません。
 - 「起動する」は、拡張が読み込まれ、作品が始まることを指します。個々のブロックの動作は確かめていません。機器、通信、許可の要否は、各拡張のリソース宣言で確認します。
 - 6件（named-data、document-data、binary-data、time-space-sync、realtime-motion-capture、webrtc-qrcode-pairing）は、読み込めても既定の版ではブロックが0個です。`availability: setup` の扱いに従います。
-- 「Plus Editor の HTML」の列は、出力処理のコードを読んだ結果です。同梱の拡張を使う HTML は、まだ実際に出力していません。
+- 「Plus Editor の HTML」の列は、今回は出力していません。根拠は出力処理のコードと、[loader の PR #64](https://github.com/kubohiroya/turbowarp-extension-loader/pull/64) の検証記録です。この記録では、`twplusactorstate` を使う HTML がオフラインで動いています。`plusstage` と `kubohiroyaeditorguide` は、出力した HTML での動作を確認した記録を見つけていません。
 
 ### 事前に区別する方法
 
 | 時点 | 示す場所 | 内容 | 状況 |
 |---|---|---|---|
 | 拡張を選ぶとき | カタログの `display.packaging`、ダッシュボードと拡張一覧の表示 | `standard` か `plusOnly` か | この案と同時に実装 |
-| Plus Editor で追加するとき | 追加画面 | 同じ値を表示し、`plusOnly` を加える前に知らせる | 要対応（code-views、workbench） |
-| 書き出すとき | 「どこで開けるか」の画面（`inspectProjectOpenability`） | 標準の Packager の行を加え、原因の拡張と、格納方式の変更で直るかを示す | 要対応（workbench） |
+| Plus Editor で追加するとき | 追加画面 | 同梱の拡張の説明に制約を加え、追加する前に知らせる | [turbowarp-plus-editor-workbench#431](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/issues/431) |
+| 書き出すとき | 「どこで開けるか」の画面（`inspectProjectOpenability`） | 標準の Packager の行を加え、原因の拡張と、格納方式の変更で直るかを示す | [turbowarp-plus-editor-workbench#431](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/issues/431) |
 
 書き出し時の判定は、保存した作品の JSON だけで決まります。使っている拡張ごとに、標準ブロックか、`extensionURLs` にあるか、どちらでもないかを調べます。最後の場合が1つでもあれば「起動しない」とします。標準の TurboWarp の判定と違い、URL から読み込む拡張のサンドボックスは注意の対象にしません。
 
@@ -225,7 +225,7 @@ runtime-adapter に、次の場面を流す試験用の関数を置き、各パ�
 
 ### 書き出し先の振り分けで見つかった問題
 
-Plus Manifest がない作品で、同梱の拡張と、URL で追加したカスタム拡張を併用すると、`usesBuiltinExtensions` が偽を返します。作品は標準の Packager に渡され、起動しない HTML になります。ステージサイズの設定だけを使う作品も、書き出し時に `plusstage` が加わるため対象になり得ます。関数の戻り値は確認しましたが、Editor の画面からは再現していません。着手前に extension-loader で修正するか、書き出し前に止める必要があります。
+Plus Manifest がない作品で、同梱の拡張と、URL で追加したカスタム拡張を併用すると、`usesBuiltinExtensions` が偽を返します。作品は標準の Packager に渡され、起動しない HTML になります。ステージサイズの設定だけを使う作品も、書き出し時に `plusstage` が加わるため対象になり得ます。loader 0.19.21 の受け渡し処理では再現しましたが、Editor の画面からは再現していません。[turbowarp-extension-loader#95](https://github.com/kubohiroya/turbowarp-extension-loader/issues/95) で対応します。
 
 ### 最初の確認
 
