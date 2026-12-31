@@ -16,7 +16,7 @@ PLUS_EDITOR_DIR=/path/to/turbowarp-plus-editor node test/compat/run.mjs
 
 ## 個体変数の検証（#429・#453）
 
-Actors の `readVariable`、`hasVariable`、`listVariables` を使い、すべての条件でクローンの HP が23、存在判定が真、変数名の一覧が `["HP"]` になることを確認する。保存側の6条件では原本の HP が100のまま、変数IDを持つメニューが復元され、変数の公開指定が生成されないことも検査する。Named Values はイベントのシンボル用で、変数の読み取りには使わない。各パッケージの `feat/actors/instance-variables` またはこれを含む版を使う。
+Clones の `readVariable`、`hasVariable`、`listVariables` を使い、すべての条件でクローンの HP が23、存在判定が真、変数名の一覧が `["HP"]` になることを確認する。保存側の6条件では原本の HP が100のまま、変数IDを持つメニューが復元され、変数の公開指定が生成されないことも検査する。Named Values はイベントのシンボル用で、変数の読み取りには使わない。[改称後の Clones](https://github.com/kubohiroya/turbowarp-clones/issues/5) を `turbowarp-clones` に配置する。保存済みの拡張 ID `kubohiroyaactors` と opcode は維持する。ほかのパッケージは個体変数対応を含む版を使う。
 
 ## 2026年12月31日の旧構成での検証
 

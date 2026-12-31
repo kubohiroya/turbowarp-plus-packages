@@ -1,5 +1,5 @@
 import * as values from 'packages/named-values-public/lib-module/bundle-module.js';
-import * as actors from 'packages/turbowarp-actors/lib-module/bundle-module.js';
+import * as clones from 'packages/turbowarp-clones/lib-module/bundle-module.js';
 import * as events from 'packages/turbowarp-events/lib-module/bundle-module.js';
 import * as table from 'packages/turbowarp-table/lib-module/bundle-module.js';
 import * as observer from 'packages/turbowarp-data-observer/lib-module/bundle-module.js';
@@ -29,7 +29,7 @@ export function install(vm) {
   };
   const named = register(values.createExtension(scratch));
   register(events.createExtension(scratch));
-  const actor = register(actors.createExtension(scratch));
+  const clonesExtension = register(clones.createExtension(scratch));
   const lists = table.createScratchLists(model, runtime, named);
   const tables = register(table.createExtension(scratch, undefined, lists));
   const source = data.createExtension(scratch);
@@ -42,11 +42,11 @@ export function install(vm) {
       const owner = runtime.targets.find(t => !t.isStage && t.isOriginal);
       const clone = runtime.targets.find(t => !t.isOriginal);
       const stage = runtime.getTargetForStage();
-      const service = runtime[actors.ACTORS_PORT];
+      const service = runtime[clones.CLONES_PORT];
       const ref = service.forTarget(clone).self();
       const api = service.forTarget(stage);
       const variable = {ownerId: owner.id, variableId: 'hp'};
-      const menus = [actor.variableItems(stage.id)[0].value, tables.getLists()[0].value];
+      const menus = [clonesExtension.variableItems(stage.id)[0].value, tables.getLists()[0].value];
       return {owner: owner.id, menus, health: api.readVariable(ref, variable), hasHP: api.hasVariable(ref, variable),
         variables: api.listVariables(ref), original: owner.variables.hp.value};
     }
