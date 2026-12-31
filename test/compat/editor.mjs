@@ -29,11 +29,17 @@ assert.equal(info.extensionIntegration.packagerRevision, pins.packagerRevision);
 const prefix = 'http://127.0.0.1:8744/turbowarp-plus-editor/';
 const hash = (data, algorithm = 'sha256') => createHash(algorithm).update(data).digest('hex');
 const rollbackDir = process.env.ROLLBACK_SITE_DIR && resolve(process.env.ROLLBACK_SITE_DIR);
+const rollbackVersions = new Map([
+  ['49b5df15a53657fdc47d1b1f6fa99a6338589dfd', '0.23.0'],
+  ['845d6f806f987b0d049b7b863d07a9a97d18fe20', '0.22.0']
+]);
+let rollbackVersion;
 if (rollbackDir) {
   assert(published, 'ROLLBACK_SITE_DIR requires --published');
   const previous = JSON.parse(await readFile(resolve(rollbackDir, 'build-info.json')));
-  assert.equal(previous.siteRevision, '845d6f806f987b0d049b7b863d07a9a97d18fe20');
-  assert.equal(previous.extensionIntegration.loaderVersion, '0.22.0');
+  rollbackVersion = rollbackVersions.get(previous.siteRevision);
+  assert(rollbackVersion, 'Unknown rollback revision');
+  assert.equal(previous.extensionIntegration.loaderVersion, rollbackVersion);
   assert.equal(previous.revision, pins.guiRevision);
   assert.equal(previous.extensionIntegration.vmRevision, pins.vmRevision);
   assert.equal(previous.extensionIntegration.packagerRevision, pins.packagerRevision);
@@ -43,13 +49,14 @@ assert(process.argv.filter(arg => ['--catalog', '--release', '--published'].incl
 let release;
 if (published) {
   const name = '@kubohiroya/turbowarp-extension-loader';
+  const loaderVersion = '0.23.1';
   const lock = JSON.parse(await readFile(resolve(editor, 'package-lock.json'))).packages;
   const pkg = JSON.parse(await readFile(resolve(editor, 'package.json')));
-  assert.equal(pkg.devDependencies[name], '0.23.0');
-  assert.equal(lock[''].devDependencies[name], '0.23.0');
-  assert.equal(lock['node_modules/' + name].version, '0.23.0');
+  assert.equal(pkg.devDependencies[name], loaderVersion);
+  assert.equal(lock[''].devDependencies[name], loaderVersion);
+  assert.equal(lock['node_modules/' + name].version, loaderVersion);
   assert.equal(info.extensionIntegration.loaderSource, 'npm');
-  assert.equal(info.extensionIntegration.loaderVersion, '0.23.0');
+  assert.equal(info.extensionIntegration.loaderVersion, loaderVersion);
   assert.equal(info.extensionIntegration.loaderIntegrity, lock['node_modules/' + name].integrity);
   console.log('Plus Editor', info.siteRevision, 'Loader', info.extensionIntegration.loaderVersion);
   release = await (await import('./release.mjs')).publishedCatalog();
@@ -424,9 +431,9 @@ async function checkRollback(browser, bytes, scenario) {
   try {
     const page = await startEditor(context);
     const child = await open(page, bytes);
-    await check(child, scenario, true, {legacyLoader: true});
+    await check(child, scenario, true, {legacyLoader: rollbackVersion === '0.22.0'});
     assert.deepEqual(errors, []);
-    console.log({...scenario, rollback: '0.22.0', sha256: hash(bytes)});
+    console.log({...scenario, rollback: rollbackVersion, sha256: hash(bytes)});
   } finally {
     await context.close();
   }

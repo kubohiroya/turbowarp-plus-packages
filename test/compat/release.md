@@ -1,6 +1,6 @@
 # 6拡張と Extension Loader の公開版・配布候補を検証する
 
-[Epic #442](https://github.com/kubohiroya/turbowarp-plus-packages/issues/442)・[共通試験 #447](https://github.com/kubohiroya/turbowarp-plus-packages/issues/447) の対象は6拡張が各 0.0.1、Extension Loader が 0.23.0。既存の作品で使う ID と opcode を維持する。
+[Epic #442](https://github.com/kubohiroya/turbowarp-plus-packages/issues/442)・[共通試験 #447](https://github.com/kubohiroya/turbowarp-plus-packages/issues/447) の対象は6拡張が各 0.0.1、Extension Loader が 0.23.1。既存の作品で使う ID と opcode を維持する。
 
 | 拡張 | 保存用 ID | カタログで直接要求する拡張 | 非サンドボックス実行 |
 |---|---|---|---|
@@ -13,7 +13,7 @@
 
 ## 公開カタログから検証する（`--published`）
 
-Plus Editor で Loader 0.23.0 を固定し、`npm ci` と通常の `npm run build:pages` を済ませる。配布物は差し替えない。ビルドに使った Plus Editor の作業ツリーを `PLUS_EDITOR_DIR`、`build-info.json` と `editor.html` があるディレクトリを `EDITOR_SITE_DIR` に絶対パスで指定する。本リポジトリで次を実行する。各拡張の作業ツリーやローカルのアーカイブは不要。
+Plus Editor で Loader 0.23.1 を固定し、`npm ci` と通常の `npm run build:pages` を済ませる。配布物は差し替えない。ビルドに使った Plus Editor の作業ツリーを `PLUS_EDITOR_DIR`、`build-info.json` と `editor.html` があるディレクトリを `EDITOR_SITE_DIR` に絶対パスで指定する。本リポジトリで次を実行する。各拡張の作業ツリーやローカルのアーカイブは不要。
 
 ```sh
 npm ci
@@ -28,15 +28,15 @@ node --import tsx test/compat/editor.mjs --published
 
 ### 直前のビルドで読み込む
 
-Plus Editor の `845d6f8`（Loader 0.22.0）を別の作業ツリーでビルドする。その出力先を指定すると、保存設定ごとに現行版が最後に保存した SB3 を、新しいブラウザー環境で旧版に読み込む。元のファイルには書き込まない。
+Plus Editor の `49b5df1`（Loader 0.23.0）または `845d6f8`（Loader 0.22.0）を別の作業ツリーでビルドする。その出力先を指定すると、保存設定ごとに現行版が最後に保存した SB3 を、新しいブラウザー環境で旧版に読み込む。元のファイルには書き込まない。
 
 ```sh
 ROLLBACK_SITE_DIR=/path/to/previous/build node --import tsx test/compat/editor.mjs --published
 ```
 
-旧版のリビジョン、GUI、VM、Packager、Loader の版を照合する。旧版ではコンパイラーを有効にして、現行版と同じ作品の実行結果を検査する。Loader 0.23.0 で加わった `getById` の検査は現行版だけで行う。旧版での再保存は保証しない。
+旧版のリビジョン、GUI、VM、Packager、Loader の版を照合する。旧版ではコンパイラーを有効にして、現行版と同じ作品の実行結果を検査する。Loader 0.23.0 で加わった `getById` の検査は 0.22.0 の場合だけ省略する。旧版での再保存は保証しない。
 
-### 2027年1月1日の実行結果
+### Loader 0.23.0 での実行結果（2027年1月1日）
 
 Plus Editor `845d6f8` の Loader を 0.23.0 に固定したローカルビルド `90ee2f8` で成功した。公開一覧は 2026-12-31 21:50:16 UTC 生成の56件で、SHA-256 は `c4e64e7fd319e2824fee23bdc86809e26428bd78303eb8e5ef39e786d2ec8d1d`。
 
@@ -50,7 +50,7 @@ Plus Editor `845d6f8` の Loader を 0.23.0 に固定したローカルビルド
 - Plus Editor の型検査、配布パッケージ9件、拡張ホスト56件、Workbench の保存7件が成功した。Loader 関連のブラウザー試験では67件に加え、Template 0.13.0 の npm と GitHub Release からの読み込み2件も成功した。未使用の拡張を保存する試験では設定を明示的に有効にし、クラシック表示の置換結果は編集したパレットを選び直して確認した。
 - Plus Editor の結線、サイトのビルド成果物、12件の配信 JS を検索し、廃止した `public-variables/v1` ポートへの参照がないことを確認した。
 - #449 では Named Values 0.8.0、Events と Clones 0.0.1 の3件を使い、旧作品を含むダウンロード7条件とファイル保存7条件で再読込とオフライン再生が成功した。OS の保存先選択はメモリー上のファイルハンドルで代替した。複製とスプライト取り込みでクローンの HP は31と32、原本は100のまま。
-- #450 では、Named Values のブロックを配置せずに他拡張の欄からローカルシンボルを参照するスプライトを単独で書き出すと、Loader 0.23.0 で定義が失われた。別作品への二重取り込みでグローバル定義を共有してしまう。Loader の修正候補だけを組み込んだ別ビルドでは、二重取り込み後のローカル ID は別々になり、グローバル参照は共有された。修正版の公開と採用まで元の SB3 を保管し、この条件でのスプライト単体の移植を避ける。
+- #450 では、Named Values のブロックを配置せずに他拡張の欄からローカルシンボルを参照するスプライトを単独で書き出すと、Loader 0.23.0 で定義が失われた。別作品への二重取り込みでグローバル定義を共有してしまう。Loader の修正候補だけを組み込んだ別ビルドでは、二重取り込み後のローカル ID は別々になり、グローバル参照は共有された。[Loader #105](https://github.com/kubohiroya/turbowarp-extension-loader/pull/105) の修正は 0.23.1 に含まれる。旧版に戻す場合は元の SB3 を保管し、この条件でのスプライト単体の移植を避ける。失われた定義は元の SB3 から修正版で書き出し直す。
 - #467 の実 VM ではキー配送時の対象外読み取りが起動ポートの外で0件、対象ハットの起動が1件。起動ポート内の所属確認は10・100・250個体に対して索引 OFF で11・101・251件、ON で各1件。今回の並行試験では時間を採用判断に使わず、所属索引は既定 OFF を維持した。
 - #436・#437 の別試験では Guide 表示中に模擬 IME の変換確定で送信されず、次の Enter で1回だけ受信した。作品用ホスト未設定では接続試行0回。試験用の入室確認とローカル中継では再接続、重複排除、共同編集用チャットとの履歴分離を確認し、ステージ画像と SB3 に招待コードが混入しなかった。製品の接続先、同意画面、録画合成、実機入力は未検証。
 

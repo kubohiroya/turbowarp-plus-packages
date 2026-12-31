@@ -2,7 +2,7 @@
 
 [共通試験 #447](https://github.com/kubohiroya/turbowarp-plus-packages/issues/447) のうち、[定義の保持 #449](https://github.com/kubohiroya/turbowarp-plus-packages/issues/449)、[個体変数 #453](https://github.com/kubohiroya/turbowarp-plus-packages/issues/453)、[個別配送 #462](https://github.com/kubohiroya/turbowarp-plus-packages/issues/462)、[キー指定 #467](https://github.com/kubohiroya/turbowarp-plus-packages/issues/467) を扱う。2027年1月1日のローカル検証。
 
-公開カタログの12件と Loader 0.23.0 を使う手順、直前の版への切り戻し、スプライト単体の書き出しに関する制約は [公開版の統合試験](release.md) を参照してください。以下は公開前の試験記録です。
+公開カタログの12件と Loader 0.23.1 を使う手順、直前の版への切り戻し、スプライト単体の書き出しに関する制約は [公開版の統合試験](release.md) を参照してください。以下は公開前の試験記録です。
 
 ## 6拡張をローカルカタログから追加する試験
 
