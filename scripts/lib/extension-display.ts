@@ -130,6 +130,13 @@ export const groups = [
   }
 ];
 
+/**
+ * Extensions the Plus host builds into its own runtime and publishes no code for. The standard TurboWarp Packager has
+ * neither, so its HTML stops at "Unknown extension" for the whole project, however little of one is used. This is
+ * apart from the display group: a host extension may be listed under an ordinary category.
+ */
+export const plusOnly = ['plusstage', 'twplusactorstate', 'kubohiroyaeditorguide'];
+
 export interface MetaDefinition {
   id: string;
   category: string;
@@ -256,11 +263,13 @@ const sets: MetaDefinition[] = [
 
 export function withExtensionDisplay(catalog: EditorCatalog, definitions = sets) {
   const available = new Set(catalog.extensions.map((entry) => entry.id));
+  for (const id of plusOnly) if (available.has(id)) throw new Error('Published extension declared as Plus only: ' + id);
   const assigned = new Set<string>();
   const categories = groups.map((group) => ({
     ...group,
     extensions: group.extensions.filter((id) => {
       if (assigned.has(id)) throw new Error('Duplicate display assignment: ' + id);
+      if (group.id === 'local' && !plusOnly.includes(id)) throw new Error('Host extension without a packaging kind: ' + id);
       assigned.add(id);
       return group.id === 'local' || available.has(id);
     })
@@ -304,7 +313,9 @@ export function withExtensionDisplay(catalog: EditorCatalog, definitions = sets)
       icon: 'layers',
       ...set
     }));
-  return {...catalog, display: {categories, meta}};
+  // Which HTML exporter runs a project, known from the kind of its extensions before anything is exported.
+  const packaging = {standard: [...available], plusOnly: [...plusOnly]};
+  return {...catalog, display: {categories, meta, packaging}};
 }
 
 export type DisplayCatalog = ReturnType<typeof withExtensionDisplay>;
