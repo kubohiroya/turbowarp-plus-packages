@@ -93,7 +93,12 @@ export async function publishedCatalog() {
   assert.equal(catalog.schemaVersion, 1);
   console.log('Published catalog', catalog.generatedAt, createHash('sha256').update(data).digest('hex'));
   const pins = new Map([
-    ...Array.from(candidates, ([slug, id]) => [id, [slug, slug === 'chat-ui' ? '0.0.1' : '0.0.2']]),
+    [candidates.get('events'), ['events', '0.0.2']],
+    [candidates.get('clones'), ['clones', '0.0.2']],
+    [candidates.get('table'), ['table', '0.0.3']],
+    [candidates.get('data-observer'), ['data-observer', '0.0.3']],
+    [candidates.get('chat-ui'), ['chat-ui', '0.0.1']],
+    [candidates.get('chat'), ['chat', '0.0.3']],
     ['kubohiroyanamedvalues', ['named-values', '0.11.2']],
     ['kubohiroyanamedfunctions', ['named-functions', '0.31.2']],
     ['kubohiroyastructureddata', ['structured-data', '0.19.1', 'structured-data']],
