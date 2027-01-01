@@ -4,6 +4,8 @@
 
 変数を捕捉した関数と、Named Values・Named Functions の公開版の組み合わせは [closures.md](closures.md) に記録する。
 
+複製・状態の復元・依存の不足・停止をまたぐ、公開版どうしの横断試験は [cross.md](cross.md) に記録する。
+
 ## 再現手順
 
 1. 同じ親ディレクトリに本リポジトリと下表の作業ツリーを配置する。Named Values は `named-values-public`、ほかはリポジトリ名で配置する。各拡張で `pnpm install --frozen-lockfile` と `pnpm build` を実行する。Named Values で Playwright の Chromium を用意する。
