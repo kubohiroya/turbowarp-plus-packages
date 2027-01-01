@@ -23,6 +23,7 @@ Named Values 0.11.2、Named Functions 0.31.3、Structured Data 0.19.3、Table 0.
 node test/compat/cross.mjs            # すべて
 node test/compat/cross.mjs a1 a3      # 選んだ試験だけ
 VERSIONS="table=0.0.4" node test/compat/cross.mjs a1
+LOCAL="table=/path/to/turbowarp-table/dist/turbowarp-table.js" node test/compat/cross.mjs  # 公開前のビルド
 ```
 
 `CHROMIUM_PATH` でブラウザー、`SITE` で調べる Plus Editor の場所を変えられる。作品は `cross-project.mjs` が組み立てる。
