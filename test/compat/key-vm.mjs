@@ -198,7 +198,6 @@ async function measure({rt, owner, service, addClone, step}, enabled, indexed, n
     await step();
     assert.equal(inbox(last).length, i + 1);
   }
-  samples.sort((a, b) => a - b);
 
   // Count reads during one admission. Exclude VM steps and the script itself.
   const counts = {outside: 0, membership: 0, unrelated: 0, starts: 0, scripts: 0};
@@ -257,10 +256,57 @@ async function measure({rt, owner, service, addClone, step}, enabled, indexed, n
   assert.equal(result.accepted, n + 1);
   await step();
   for (const target of [owner, ...targets]) assert.deepEqual(ordinary(target), ['regular']);
+  console.log(JSON.stringify({enabled, indexed, n, ...counts, ...summary(samples)}));
+}
+
+// Use a new runtime per sample. Alternate the order to reduce systematic warm-up bias.
+async function phases(enabled, n) {
+  const series = [false, true].map(() => ({first: [], repeat: [], shifted: []}));
+  for (let i = 0; i < warmup + rounds; i++) {
+    for (const index of [i % 2, 1 - i % 2]) {
+      await run(async ({rt, owner, service, addClone, step}) => {
+        const targets = Array.from({length: n}, (_, j) => addClone(owner, String(j)));
+        const last = targets.at(-1);
+        const sender = service.forTarget(owner);
+        const recipient = {ownerId: owner.id};
+        const key = String(n - 1);
+        const received = [];
+        for (const phase of ['first', 'repeat', 'shifted']) {
+          if (phase === 'shifted') {
+            // The VM replaces its array. The same recipient now occupies a different slot.
+            rt.disposeTarget(targets[0]);
+            const replacement = addClone(owner, 'replacement');
+            assert.equal(rt.targets[n - 1], last);
+            assert.equal(rt.targets[n], replacement);
+          }
+          const start = performance.now();
+          const result = await sender.sendToKey(recipient, key, hit, phase);
+          const us = (performance.now() - start) * 1000;
+          if (i >= warmup) series[index][phase].push(us);
+          assert.equal(ok(result), 1);
+          await step();
+          received.push(phase);
+          for (const target of rt.targets) {
+            assert.deepEqual(inbox(target), target === last ? received : []);
+            assert.deepEqual(ordinary(target), []);
+          }
+        }
+      }, enabled, Boolean(index), n);
+    }
+  }
+  for (const [index, durations] of series.entries()) {
+    for (const [phase, samples] of Object.entries(durations)) {
+      console.log(JSON.stringify({enabled, indexed: Boolean(index), n, phase, ...summary(samples)}));
+    }
+  }
+}
+
+function summary(samples) {
+  assert.equal(samples.length, rounds);
+  samples.sort((a, b) => a - b);
   const median = (samples[Math.floor((rounds - 1) / 2)] + samples[Math.floor(rounds / 2)]) / 2;
   const p95 = samples[Math.ceil(rounds * 0.95) - 1];
-  console.log(JSON.stringify({enabled, indexed, n, ...counts,
-    medianUs: Number(median.toFixed(3)), p95Us: Number(p95.toFixed(3))}));
+  return {medianUs: Number(median.toFixed(3)), p95Us: Number(p95.toFixed(3))};
 }
 
 async function run(test, enabled, indexed, n) {
@@ -275,6 +321,10 @@ async function run(test, enabled, indexed, n) {
 console.log(JSON.stringify({node: process.version, os: [process.platform, release(), process.arch],
   cpu: cpus()[0].model, vm: pins.vmRevision, rounds, warmup}));
 for (const enabled of [false, true]) {
+  if (process.argv.includes('--phases')) {
+    for (const n of [10, 100, 250]) await phases(enabled, n);
+    continue;
+  }
   for (const indexed of [false, true]) {
     await run(lifecycle, enabled, indexed);
     console.log(JSON.stringify({enabled, indexed, lifecycle: 'ok'}));

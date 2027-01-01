@@ -23,8 +23,26 @@ node --import tsx test/compat/editor.mjs --published
 ```
 
 - Plus Editor・GUI・VM・Packager のリビジョン、Loader の固定版とビルドに記録された npm の integrity を照合する。
-- [公開カタログ](https://kubohiroya.github.io/turbowarp-plus-packages/extensions-v1.json) の6件から依存をたどり、Named Values 0.11.1、Structured Data 0.19.1、Named Functions 0.31.0、Named Data 0.10.1、YAML JSON 0.14.1、Document Data 0.10.4 を含む12件の配信 URL、版、SHA-256 を検証する。公開版が変わったら信頼できる配布元と変更内容を確認してから `release.mjs` の期待値を更新する。
+- [公開カタログ](https://kubohiroya.github.io/turbowarp-plus-packages/extensions-v1.json) の6件から依存をたどり、Named Values 0.11.1、Structured Data 0.19.1、Named Functions 0.31.0、Named Data 0.10.1、YAML JSON 0.14.2、Document Data 0.10.5 を含む12件の配信 URL、版、SHA-256 を検証する。公開版が変わったら信頼できる配布元と変更内容を確認してから `release.mjs` の期待値を更新する。
 - ヘッドレス Chromium でも公開カタログと jsDelivr から直接取得する。対象外の TurboWarp ギャラリーは空にする。6件の選択から6依存が自動追加され、保存した SB3 のコード・権限・ハッシュが一致することを確かめる。この一覧で共通作品を構成し、通常順と逆順について下記と同じ再読込・単一 HTML 試験を行う。
+
+### 新規作品から全6拡張のブロックを置く（#429・#449・#453）
+
+上の環境変数を設定して次を実行する。配布前の候補では `--published` を `--release` に替える。通常の実行試験とは別に行う。
+
+```sh
+node --import tsx test/compat/editor.mjs --published --palette
+```
+
+1. ヘッドレス Chromium の「新規」で始め、公開カタログから6拡張を追加する。標準の「変数を作る」で HP と MP を「このスプライトのみ」に作る。
+2. 各カテゴリのパレットと VM が対象別に宣言した公開ブロックを照合する。パレットのスクロール位置を合わせ、ブラウザー内のポインターで1個ずつドラッグする。ドロップ後は ScratchBlocks で重ならない位置に整列する。ステージに切り替え、Clones のステージ専用ハットも置く。
+3. Clones の個体変数読み取りで MP を選び、コピーを保存する。別タブで開いて保存し、再びメニューから HP を選んで保存する。各 SB3 の格納先別 opcode と変数 ID を確認する。動作試験用の作品データは注入しない。
+
+2027年1月2日、[Plus Editor `5146c3f`](https://github.com/kubohiroya/turbowarp-plus-editor/commit/5146c3f12ae35e0894a3c34ae13c203f52d6d414) と上記12拡張で確認した。スプライト117個（Clones 25、Events 8、Table 21、Data Observer 15、Chat UI 27、Chat 21）とステージ1個、合計118個の配置・再読込と変数の選び直しに成功した。メニューなどの入力用ブロックは件数に含めない。
+
+同じ構成で通常の `--published` も実施した。拡張許可直後の保存操作でメニューを取得できないことがあり、許可画面が閉じるのを待ってから操作するようにした。保存設定OFFの通常順、ONの逆順でSB3を各2回再読込し、単一HTMLをそれぞれコンパイラーON・OFFで実行した。HTTP(S)要求は0件。全ブロックを置いた作品の各機能の実行、OSの保存先ダイアログや実端末の入力はこの試験の対象外。
+
+試験のみの変更で、製品の既定設定は変更しない。切り戻すときは試験と期待版を一緒に戻す。公開一覧の版が異なる場合に照合を省略しない。
 
 ### 直前のビルドで読み込む
 
