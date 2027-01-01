@@ -40,6 +40,9 @@ const absent = (error: unknown) => error instanceof CommandFailure &&
   (/HTTP 404|\(404\)|"status":\s*"404"/u.test(error.stderr) || /\bE404\b/u.test(error.stdout + error.stderr));
 /** Preparation changed nothing, so the input commit on the base is itself the release candidate. */
 const onBase = (step: PackagePlan, entry: ExecutionEntry) => Boolean(entry.commit) && entry.commit === step.headSha;
+/** Whether merging the release PR starts the publishing workflow by itself. */
+const publishesOnMerge = (profile: ReleaseProfile, entry: ExecutionEntry) =>
+  profile.publish.mode !== 'cli' && Boolean(profile.publish.pushBranches?.includes(entry.base!));
 const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&');
 /** Documentation that names the package with a pinned version, in the family's README/docs convention. */
 const pinnedDocument = (file: string) => /^README[^/]*\.md$/u.test(file) ||
@@ -516,9 +519,38 @@ export class GithubNpmReleaseDriver implements ReleaseDriver {
     if (parent !== step.headSha) await this.candidateChecks(step, profile, entry, entry.mergeCommit, 'main CI', false);
   }
 
-  async tagged(step: PackagePlan, _profile: ReleaseProfile, entry: ExecutionEntry): Promise<void> {
+  /** Wait for the one workflow run that publishes this release: started by the merge, by the tag, or by our dispatch. */
+  private async publishingRun(step: PackagePlan, profile: ReleaseProfile, entry: ExecutionEntry): Promise<void> {
+    const publish = profile.publish;
+    assert(publish.mode !== 'cli');
+    const path = `repos/${step.repository}/actions/workflows/${publish.workflow}/runs?per_page=100`;
+    const onMerge = publishesOnMerge(profile, entry);
+    await this.wait(async () => {
+      const runs = (await this.api<{ workflow_runs: { id: number; event: string; head_sha: string; head_branch: string; created_at: string; status: string; conclusion: string }[] }>(path)).workflow_runs;
+      const matches = runs.filter(run => entry.workflowRun ? run.id === entry.workflowRun :
+        onMerge ? run.event === 'push' && run.head_sha === entry.mergeCommit && run.head_branch === entry.base :
+          publish.mode === 'tag-workflow' ? run.event === 'push' && run.head_sha === entry.mergeCommit && run.head_branch === tagOf(step) :
+          run.event === 'workflow_dispatch' && run.created_at >= entry.dispatchStartedAt! && run.head_branch === entry.base && run.head_sha === entry.dispatchHeadSha);
+      assert(matches.length <= 1, '公開workflowが一意ではありません。自動選択を停止します。');
+      if (!matches.length) return null;
+      entry.workflowRun = matches[0].id;
+      await this.save();
+      if (matches[0].status !== 'completed') return null;
+      assert.equal(matches[0].conclusion, 'success', `公開workflow失敗: ${matches[0].id}。修正・再実行後にresumeしてください。`);
+      return matches[0];
+    }, '公開workflow');
+  }
+
+  async tagged(step: PackagePlan, profile: ReleaseProfile, entry: ExecutionEntry): Promise<void> {
     if (step.action === 'update-only' || unpublishedReference(step) || entry.withoutRelease) return;
     assert(entry.mergeCommit);
+    if (step.action === 'publish' && profile.publish.mode === 'tag-workflow' && publishesOnMerge(profile, entry)) {
+      // The merge started the run that creates the tag, the GitHub Release and the npm version. A tag pushed from here
+      // would start it a second time, and its rebuilt archive differs from the one already attached.
+      await this.publishingRun(step, profile, entry);
+      assert.equal(await this.tagSha(step), entry.mergeCommit, '公開workflowが作ったタグがリリースのcommitを指していません。');
+      return;
+    }
     const existing = await this.tagSha(step);
     if (existing) assert.equal(existing, entry.mergeCommit, '既存タグは別のSHAです。移動・上書きしません。');
     else {
@@ -590,10 +622,9 @@ export class GithubNpmReleaseDriver implements ReleaseDriver {
         assert(this.fromSource(profile, entry, visible), '中断された公開の版が、このリリースのコミットから公開されていません。');
       }
     } else {
-      const path = `repos/${step.repository}/actions/workflows/${profile.publish.workflow}/runs?per_page=100`;
       // The merge of the release PR already started the workflow. Dispatching another would race it to publish
       // the same version, and the loser fails with E409.
-      const onMerge = profile.publish.mode === 'dispatch-workflow' && Boolean(profile.publish.pushBranches?.includes(entry.base!));
+      const onMerge = publishesOnMerge(profile, entry);
       if (profile.publish.mode === 'dispatch-workflow' && !onMerge && !entry.dispatchStartedAt) {
         assert(!old, '別の公開処理が版を公開済みです。workflowを再起動せず、実行記録を確認してください。');
         const head = await this.api<{ object: { sha: string } }>(`repos/${step.repository}/git/ref/heads/${encodeURIComponent(entry.base!)}`);
@@ -605,21 +636,7 @@ export class GithubNpmReleaseDriver implements ReleaseDriver {
         for (const [key, value] of Object.entries(profile.publish.inputs ?? {})) args.push('-f', `${key}=${value.replaceAll('{version}', versionOf(step)).replaceAll('{tag}', tagOf(step))}`);
         await this.run(args);
       }
-      const run = await this.wait(async () => {
-        const runs = (await this.api<{ workflow_runs: { id: number; event: string; head_sha: string; head_branch: string; created_at: string; status: string; conclusion: string }[] }>(path)).workflow_runs;
-        const matches = runs.filter(run => entry.workflowRun ? run.id === entry.workflowRun :
-          profile.publish.mode === 'tag-workflow' ? run.event === 'push' && run.head_sha === entry.mergeCommit && run.head_branch === tagOf(step) :
-            onMerge ? run.event === 'push' && run.head_sha === entry.mergeCommit && run.head_branch === entry.base :
-            run.event === 'workflow_dispatch' && run.created_at >= entry.dispatchStartedAt! && run.head_branch === entry.base && run.head_sha === entry.dispatchHeadSha);
-        assert(matches.length <= 1, '公開workflowが一意ではありません。自動選択を停止します。');
-        if (!matches.length) return null;
-        entry.workflowRun = matches[0].id;
-        await this.save();
-        if (matches[0].status !== 'completed') return null;
-        assert.equal(matches[0].conclusion, 'success', `公開workflow失敗: ${matches[0].id}。修正・再実行後にresumeしてください。`);
-        return matches[0];
-      }, '公開workflow');
-      entry.workflowRun = run.id;
+      await this.publishingRun(step, profile, entry);
     }
     const published = await this.wait(() => this.registry(step, profile, versionOf(step)), 'npm反映');
     assert(this.fromSource(profile, entry, published), '公開版がこのリリースのコミットから公開されていません。下流は実行しません。');

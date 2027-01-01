@@ -15,7 +15,10 @@ export interface ReleaseProfile {
   artifacts?: string[];
   publish: { mode: 'cli'; provenance: boolean } |
     { mode: 'tag-workflow' | 'dispatch-workflow'; workflow: string; inputs?: Record<string, string>;
-      /** Branches whose push also starts the workflow, so merging the release PR there publishes without a dispatch. */
+      /**
+       * Branches whose push also publishes, so merging the release PR there needs no dispatch and, for a tag workflow
+       * (recorded only when the job creates the tag itself), no tag from the executor.
+       */
       pushBranches?: string[] };
   npm?: Command;
   /**

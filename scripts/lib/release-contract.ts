@@ -36,6 +36,15 @@ function constrainedEvents(condition: unknown): Set<string> | undefined {
   }
   return events;
 }
+/** A step that creates the release tag on GitHub, by `git push` or through the refs API. */
+const CREATES_TAG = /\bgit push origin ["']?refs\/tags\/|\bgh api\b[^\n]*\/git\/refs\b[^\n]*refs\/tags\//u;
+const createsTag = (name: string, jobs: Record<string, any>, seen = new Set<string>()): boolean => {
+  const job = jobs[name];
+  if (!job || seen.has(name)) return false;
+  seen.add(name);
+  return (Array.isArray(job.steps) && job.steps.some((step: any) => typeof step.run === 'string' && CREATES_TAG.test(step.run))) ||
+    [job.needs ?? []].flat().some((needed: string) => createsTag(needed, jobs, seen));
+};
 const object = (value: unknown): Record<string, any> => {
   assert(value && typeof value === 'object' && !Array.isArray(value), 'リリース契約にobjectが必要です。');
   return value as Record<string, any>;
@@ -170,12 +179,15 @@ export function profileFromContract(manifestText: string, workflowText: string, 
       (!eventConstraint || eventConstraint.has('push')) && !condition.includes('refs/heads/');
     const dispatch = Object.hasOwn(events, 'workflow_dispatch') &&
       (!eventConstraint || eventConstraint.has('workflow_dispatch')) && !condition.includes('refs/tags/');
-    if (hint?.mode === 'tag-workflow' ? tag : !hint && tag) candidates.push({ job: name, mode: 'tag-workflow' });
-    else if (dispatch && (!hint || hint.mode === 'dispatch-workflow')) {
-      // A job that also runs on a push to a branch publishes on its own when the release PR merges there.
-      const branches = Array.isArray(events.push?.branches) && events.push.branches.every((branch: unknown) => typeof branch === 'string') &&
-        (!eventConstraint || eventConstraint.has('push')) && !condition.includes('refs/tags/') ? events.push.branches as string[] : undefined;
-      candidates.push({ job: name, mode: 'dispatch-workflow', ...(branches?.length ? { pushBranches: branches } : {}) });
+    // A job that also runs on a push to a branch publishes on its own when the release PR merges there.
+    const branches = Array.isArray(events.push?.branches) && events.push.branches.every((branch: unknown) => typeof branch === 'string') &&
+      (!eventConstraint || eventConstraint.has('push')) && !condition.includes('refs/tags/') ? events.push.branches as string[] : [];
+    if (hint?.mode === 'tag-workflow' ? tag : !hint && tag) {
+      // Only a workflow that creates the release tag itself, in this job or one it waits for, can finish from the
+      // branch push; any other still needs the executor's tag.
+      candidates.push({ job: name, mode: 'tag-workflow', ...(branches.length && createsTag(name, object(workflow.jobs)) ? { pushBranches: branches } : {}) });
+    } else if (dispatch && (!hint || hint.mode === 'dispatch-workflow')) {
+      candidates.push({ job: name, mode: 'dispatch-workflow', ...(branches.length ? { pushBranches: branches } : {}) });
     }
   }
   assert(candidates.length === 1, `汎用OIDC公開jobを一意に特定できません。${problems.join(' / ')}`);
