@@ -18,6 +18,7 @@ export const groups = [
     extensions: [
       'kubohiroyastructureddata',
       'kubohiroyatable',
+      'kubohiroyaarrays',
       'kubohiroyadataobserver',
       'kubohiroyayamljson',
       'kubohiroyakvs',

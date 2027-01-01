@@ -296,6 +296,7 @@ categories:
     packages:
       - turbowarp-structured-data
       - turbowarp-table
+      - turbowarp-arrays
       - turbowarp-data-observer
       - turbowarp-document-data
       - turbowarp-yaml-json
@@ -754,6 +755,9 @@ overrides:
     description: Search, edit and sum columns in a Scratch list.
     descriptionJa: Scratch のリストを表として扱い、行を探したり列を更新・集計したりします。
     pages: false
+  turbowarp-arrays:
+    description: Handle large arrays of numbers. Read a costume as a picture, calculate with all of its numbers at once, and let a sprite look like the result.
+    descriptionJa: 大量の数をまとめて扱います。コスチュームを画像として読み込んで計算し、結果をスプライトの見た目にできます。
   turbowarp-data-observer:
     description: Count operations on Structured Data and review changes.
     descriptionJa: Structured Data の操作回数を数え、変更の履歴を調べます。

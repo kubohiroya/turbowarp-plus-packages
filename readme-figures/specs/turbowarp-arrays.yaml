@@ -1,0 +1,20 @@
+kind: concept
+alt:
+  en: TurboWarp Arrays turns a costume, a list or JSON into an array, calculates with all of its numbers, and shows or returns the result
+  ja: TurboWarp Arrays はコスチューム・リスト・JSON を配列データにし、全部の数をまとめて計算して、結果を表示したり取り出したりします。
+concept:
+  tagline:
+    en: Calculates with many numbers at once.
+    ja: たくさんの数を、まとめて計算します。
+  leftLabel: { en: "INPUT", ja: "入力" }
+  left:
+    - { en: "Costume", ja: "コスチューム" }
+    - { en: "List or JSON", ja: "リスト・JSON" }
+  core:
+    - { en: "Arrays with rows and columns", ja: "行と列を持つ配列データ" }
+    - { en: "Calculate with all numbers", ja: "全部の数をまとめて計算" }
+    - { en: "Share with other extensions", ja: "ほかの拡張と受け渡し" }
+  rightLabel: { en: "OUTPUT", ja: "出力" }
+  right:
+    - { en: "Look of a sprite", ja: "スプライトの見た目" }
+    - { en: "Sum, mean, list", ja: "合計・平均・リスト" }
