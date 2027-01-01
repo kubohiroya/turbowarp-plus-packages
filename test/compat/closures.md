@@ -2,16 +2,16 @@
 
 [捕捉した変数と組み合わせ試験 #455](https://github.com/kubohiroya/turbowarp-plus-packages/issues/455) の記録。npm に公開された版だけを使う。2027年1月2日（日本時間）に Named Functions 0.30.0 で確認し、保存した無名関数の値を直した 0.31.0（[#117](https://github.com/kubohiroya/turbowarp-named-functions/issues/117)）で同じ日に確認し直した。
 
-## 採用した版
+## 既定の試験対象
 
 | 拡張 | 版 |
 |---|---|
-| Named Values | 0.11.0 |
-| Named Functions | 0.31.0 |
-| Table | 0.0.1 |
-| Events | 0.0.1 |
+| Named Values | 0.11.2 |
+| Named Functions | 0.31.2 |
+| Table | 0.0.2 |
+| Events | 0.0.2 |
 
-エディターは公開中の Plus Editor（サイト `5146c3f`、GUI `5b86478`、VM `87679cf`、Loader 0.23.1）と、TurboWarp の GUI `1d25ab0` を手元でビルドしたもの。
+以前の 0.31.0 の検証に使ったのは当時公開中の Plus Editor（サイト `5146c3f`、GUI `5b86478`、VM `87679cf`、Loader 0.23.1）と、TurboWarp の GUI `1d25ab0` を手元でビルドしたもの。
 
 ## 確認手順
 
@@ -26,7 +26,7 @@ node test/compat/closures.mjs --edits                  # 編集と保存を繰�
 
 作品は `closures-project.mjs` が組み立てる。npm の書庫は integrity を照合してから使う。結果のリストは実行のたびに空にするので、保存された前回の結果では合格しない。
 
-## 結果
+## Named Functions 0.31.0 での結果
 
 両エディター、読込順の正逆、コンパイラーの有効・無効の8条件で、初回と SB3 に保存して開き直した後の計16回がすべて成功した。
 
