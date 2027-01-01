@@ -1,6 +1,6 @@
 # 6拡張と Extension Loader の公開版・配布候補を検証する
 
-[Epic #442](https://github.com/kubohiroya/turbowarp-plus-packages/issues/442)・[共通試験 #447](https://github.com/kubohiroya/turbowarp-plus-packages/issues/447) の対象は Events・Clones・Table・Data Observer・Chat が各 0.0.2、Chat UI が 0.0.1、Extension Loader が 0.23.1。既存の作品で使う ID と opcode を維持する。
+[Epic #442](https://github.com/kubohiroya/turbowarp-plus-packages/issues/442)・[共通試験 #447](https://github.com/kubohiroya/turbowarp-plus-packages/issues/447) の対象は Table・Data Observer・Chat が各 0.0.3、Events・Clones が各 0.0.2、Chat UI が 0.0.1、Extension Loader が 0.23.1。既存の作品で使う ID と opcode を維持する。
 
 | 拡張 | 保存用 ID | カタログで直接要求する拡張 | 非サンドボックス実行 |
 |---|---|---|---|
