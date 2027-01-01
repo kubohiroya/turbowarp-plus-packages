@@ -9,9 +9,9 @@ import {catalogURL, fromCatalog} from './catalog.mjs';
 
 const editor = process.env.PLUS_EDITOR_DIR ?? resolve(import.meta.dirname, '../../../turbowarp-plus-editor');
 const Zip = createRequire(resolve(editor, 'package.json'))('@turbowarp/jszip');
-const site = 'https://kubohiroya.github.io/turbowarp-plus-editor/';
+const site = process.env.SITE ?? 'https://kubohiroya.github.io/turbowarp-plus-editor/';
 const CLONES = 'kubohiroyaactors';
-const VERSION = '0.0.2';
+const VERSION = '0.0.3';
 const MENU = CLONES + '_menu_variables';
 const DELETED = '（削除された変数）';
 const sha256 = data => createHash('sha256').update(data).digest('hex');
@@ -153,6 +153,21 @@ async function addVariable(page, sprite, name) {
   await region(page, sprite).getByText(name, {exact: true}).first().waitFor();
 }
 
+const row = (page, sprite, variable) => region(page, sprite).getByRole('row')
+  .filter({has: page.getByText(variable, {exact: true})});
+
+/** The list of variables counts the blocks that read one, and keeps it while there are any. */
+async function uses(page, sprite, variable, count) {
+  await edit(page, sprite);
+  await view(page, sprite, 'プロパティ');
+  const found = row(page, sprite, variable);
+  await found.hover();
+  await found.getByText(String(count), {exact: true}).first().waitFor();
+  const remove = found.getByRole('button', {name: '変数を削除'});
+  await remove.waitFor();
+  assert.equal(await remove.isDisabled(), count > 0, variable);
+}
+
 async function placeReader(page, sprite) {
   await view(page, sprite, '自由配置');
   await region(page, sprite).getByRole('button', {name: 'パレットのメニュー'}).or(page.getByTitle('パレットのメニュー')).first().click();
@@ -249,14 +264,33 @@ try {
     await edit(page, copy);
     await shows(page, copy + ' / MP');
   });
-  await step('delete the variable', async () => {
-    await view(page, copy, 'プロパティ');
-    await region(page, copy).getByText('MP', {exact: true}).first().hover();
-    await page.getByRole('button', {name: '変数を削除'}).or(page.getByText('変数を削除')).last().click();
+  // The blocks of two sprites use the variable of one of them.
+  await step('keep the variable while a block uses it', async () => {
+    await edit(page, imported);
+    await choose(page, copy + ' / MP');
+    await shows(page, copy + ' / MP');
+    await uses(page, copy, 'MP', 2);
+    await edit(page, copy);
+    await choose(page, copy + ' / HP');
+    await uses(page, copy, 'MP', 1);
+    await uses(page, copy, 'HP', 1);
+    await edit(page, imported);
+    await choose(page, copy + ' / HP');
+    await uses(page, copy, 'HP', 2);
+  });
+  await step('delete the variable that no block uses any more', async () => {
+    await uses(page, copy, 'MP', 0);
+    await row(page, copy, 'MP').getByRole('button', {name: '変数を削除'}).click();
     await page.getByRole('dialog').getByRole('button', {name: '削除', exact: true}).click();
-    await view(page, copy, '自由配置');
+    await row(page, copy, 'MP').waitFor({state: 'detached'});
+  });
+  await step('delete the sprite with the variable', async () => {
+    page.once('dialog', dialog => dialog.accept());
+    await menuAction(page, copy, '削除');
+    await page.waitForFunction(name => !vm.runtime.targets.some(target => target.getName() === name), copy);
+    await edit(page, imported);
     await shows(page, DELETED);
-    await read(page, ['勇者', imported]);
+    await read(page, ['勇者']);
   });
   assert.deepEqual(errors, []);
   console.log('Variable menu verified');
