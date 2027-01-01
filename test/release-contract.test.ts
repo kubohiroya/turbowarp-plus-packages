@@ -233,6 +233,28 @@ test('a dispatch workflow that also runs on a push to a branch records that bran
   assert.equal('pushBranches' in profileFromContract(npmManifest, guarded).publish, false);
 });
 
+test('a tag workflow records the branch only when its job creates the tag itself', () => {
+  const tagAndBranch = (create: string) => pushAndDispatch.replace('  workflow_dispatch:\n', '').replace('    branches: [main]', "    tags: ['v*']\n    branches: [main]")
+    .replace('      - run: npm ci\n', `      - run: npm ci\n${create}`);
+  const publish = (text: string) => profileFromContract(npmManifest, text).publish;
+  for (const create of [
+    '      - run: git push origin "refs/tags/$RELEASE_TAG"\n',
+    '      - run: gh api -X POST "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$RELEASE_TAG" -f sha="$GITHUB_SHA"\n',
+  ]) assert.deepEqual(publish(tagAndBranch(create)), { mode: 'tag-workflow', workflow: 'release.yml', pushBranches: ['main'] });
+  assert.deepEqual(publish(tagAndBranch('')), { mode: 'tag-workflow', workflow: 'release.yml' }, 'the executor still pushes the tag');
+  const earlierJob = tagAndBranch('').replace('  publish:\n', `  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - run: git push origin "refs/tags/$RELEASE_TAG"
+  publish:
+    needs: tag
+`);
+  assert.deepEqual(publish(earlierJob), { mode: 'tag-workflow', workflow: 'release.yml', pushBranches: ['main'] });
+  assert.equal('pushBranches' in publish(earlierJob.replace('    needs: tag\n', '')), false, 'an unrelated job does not count');
+  const tagOnly = tagAndBranch('      - run: git push origin "refs/tags/$RELEASE_TAG"\n').replace('    branches: [main]\n', '');
+  assert.deepEqual(publish(tagOnly), { mode: 'tag-workflow', workflow: 'release.yml' });
+});
+
 test('a workflow is never handed a tarball hash', () => {
   const declared = workflow.replace('      version: { required: true, type: string }\n', '      version: { required: true, type: string }\n      shasum: { type: string }\n');
   const withHash = JSON.stringify({ ...JSON.parse(manifest()), turbowarpRelease: { schemaVersion: 1,

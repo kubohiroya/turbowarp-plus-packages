@@ -233,6 +233,41 @@ test('a version the merge push already published is accepted on resume', async (
   assert.equal(entry.workflowRun, 42);
 });
 
+test('a tag workflow that the merge starts is awaited before the tag check, and the executor pushes no tag', async () => {
+  const entry: ExecutionEntry = { ...record(), phase: 'merged' };
+  const configured: ReleaseProfile = { ...profile, publish: { mode: 'tag-workflow', workflow: 'release.yml', pushBranches: ['main'] } };
+  let polls = 0;
+  const execute = driver(async command => {
+    if (command[0] === 'fixture-npm') return registry;
+    assert.deepEqual(command.slice(0, 2), ['gh', 'api'], 'must not run git tag or push');
+    if (command.at(-1)!.includes('/git/ref/tags/')) {
+      assert.equal(polls, 2, 'the tag is read only after the run completed');
+      return JSON.stringify({ object: { type: 'commit', sha } });
+    }
+    const done = ++polls > 1;
+    return JSON.stringify({ workflow_runs: [
+      { id: 41, head_sha: sha, head_branch: 'v1.1.0', event: 'push', status: 'completed', conclusion: 'failure' },
+      { id: 42, head_sha: sha, head_branch: 'main', event: 'push', status: done ? 'completed' : 'in_progress', conclusion: done ? 'success' : null },
+    ] });
+  }, entry);
+  await execute.tagged(step, configured, entry);
+  assert.equal(entry.workflowRun, 42);
+  polls = 1;
+  await execute.published(step, configured, entry);
+  assert.equal(entry.workflowRun, 42);
+});
+
+test('a failed or mistagged merge run stops a tag workflow without pushing a tag', async () => {
+  const configured: ReleaseProfile = { ...profile, publish: { mode: 'tag-workflow', workflow: 'release.yml', pushBranches: ['main'] } };
+  const run = (conclusion: string, tag: string) => driver(async command => {
+    assert.deepEqual(command.slice(0, 2), ['gh', 'api'], 'must not run git tag or push');
+    if (command.at(-1)!.includes('/git/ref/tags/')) return JSON.stringify({ object: { type: 'commit', sha: tag } });
+    return JSON.stringify({ workflow_runs: [{ id: 42, head_sha: sha, head_branch: 'main', event: 'push', status: 'completed', conclusion }] });
+  }, record());
+  await assert.rejects(run('failure', sha).tagged(step, configured, record()), /公開workflow失敗/u);
+  await assert.rejects(run('success', 'd'.repeat(40)).tagged(step, configured, record()), /公開workflowが作ったタグ/u);
+});
+
 test('prepare-mode rechecks never clean remote branches', async () => {
   const entry = record();
   const state: ExecutionState = { schemaVersion: 1, digest: 'c'.repeat(64), entries: { tool: entry } };
