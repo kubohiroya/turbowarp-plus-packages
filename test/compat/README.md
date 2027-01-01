@@ -32,6 +32,7 @@ PLUS_EDITOR_DIR=/path/to/turbowarp-plus-editor node --import tsx test/compat/var
 
 - 取り込んだスプライトは書き出し元と変数 ID が同じなので、1つの選択肢「勇者, 勇者3 / MP」になる。値は対象のクローンの原本で決まる。
 - 削除した変数は「（削除された変数）」と表示される。
+- 2027年1月2日（日本時間）、公開カタログ（2027-01-01 19:29:55 UTC 生成）の Named Values 0.11.1、Events 0.0.1、Clones 0.0.2 と、公開中の Plus Editor `7731fe7` で全手順に成功した。Clones 0.0.1 は、スプライトの改名が表示に反映されず失敗する。
 - カタログに載る前のビルドは `CLONES_BUNDLE=/path/to/turbowarp-clones.js` で差し替える。Playwright 以外の Chromium は `CHROMIUM_PATH`、HTTPS のプロキシを通す環境では `NODE_USE_ENV_PROXY=1` を指定する。
 
 ## キー指定配送（[#467](https://github.com/kubohiroya/turbowarp-plus-packages/issues/467)・[#462](https://github.com/kubohiroya/turbowarp-plus-packages/issues/462)）
