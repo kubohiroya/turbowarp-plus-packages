@@ -13,7 +13,7 @@ const site = process.env.SITE ?? 'https://kubohiroya.github.io/turbowarp-plus-ed
 const packages = {nv: 'turbowarp-named-values', nf: 'turbowarp-named-functions', sd: 'structured-data', table: 'turbowarp-table',
   observer: 'turbowarp-data-observer', events: 'turbowarp-events', clones: 'turbowarp-clones'};
 /** What the tests are for. VERSIONS="table=0.0.4" takes another one. */
-const current = {nv: '0.11.2', nf: '0.31.2', sd: '0.19.1', table: '0.0.3', observer: '0.0.3', events: '0.0.2', clones: '0.0.3',
+const current = {nv: '0.11.2', nf: '0.31.3', sd: '0.19.3', table: '0.0.3', observer: '0.0.3', events: '0.0.2', clones: '0.0.3',
   ...Object.fromEntries(new URLSearchParams(process.env.VERSIONS ?? ''))};
 
 const work = await mkdtemp(resolve(tmpdir(), 'cross-'));
@@ -142,6 +142,15 @@ async function a1(compiler) {
     result['original beside the import'] = await use(hero);
     await T.load(await T.saved());
     for (const name of ['Hero', 'Copy', 'Import']) result[name + ' after saving and opening'] = await use(T.sprite(name));
+    // As an author would repair it: choose the sprite's own list in the menus again.
+    for (const name of ['Copy', 'Import']) {
+      const {variables, blocks} = T.sprite(name), list = Object.values(variables).find(item => item.name === 'rows');
+      for (const {opcode, fields} of Object.values(blocks._blocks)) {
+        if (opcode === 'kubohiroyatable_menu_lists') fields.lists.value = JSON.stringify({listId: list.id, scope: 'sprite'});
+      }
+      blocks.resetCache();
+      result[name + ' after choosing its list again'] = await use(T.sprite(name));
+    }
     return result;
   }, lists(asset)));
   const {problems, ...uses} = found;

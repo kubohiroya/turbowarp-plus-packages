@@ -13,7 +13,7 @@
 
 ## 対象の版
 
-Named Values 0.11.2、Named Functions 0.31.2、Structured Data 0.19.1、Table 0.0.3、Data Observer 0.0.3、Events 0.0.2、Clones 0.0.3。
+Named Values 0.11.2、Named Functions 0.31.3、Structured Data 0.19.3、Table 0.0.3、Data Observer 0.0.3、Events 0.0.2、Clones 0.0.3。Named Functions 0.31.2 と Structured Data 0.19.1、0.31.3 と 0.19.2 の組み合わせでも同じ結果だった。
 
 ## 確認手順
 
@@ -27,7 +27,7 @@ VERSIONS="table=0.0.4" node test/compat/cross.mjs a1
 
 `CHROMIUM_PATH` でブラウザー、`SITE` で調べる Plus Editor の場所を変えられる。作品は `cross-project.mjs` が組み立てる。
 
-## A1 で見つかった問題
+## A1 で見つかった問題（[Table #12](https://github.com/kubohiroya/turbowarp-table/issues/12)）
 
 スプライト用のリストを使う表のブロックは、次のとき `NO_LIST` になり、読むことも書くこともできない。
 
@@ -36,7 +36,7 @@ VERSIONS="table=0.0.4" node test/compat/cross.mjs a1
 | 複製する | 複製（そのクローンも） | リストには新しい ID が付くが、ブロックの選択は元の ID のまま |
 | 書き出したスプライトを同じ作品に取り込む | **元のスプライトと取り込んだ方の両方** | 両方のリストの ID が同じになり、Table は持ち主を1つに決められない |
 
-保存して開き直しても変わらない。複製はリストを選び直せば直る。取り込みでは選択肢の値も同じなので、選び直しても直らない（Table 0.0.3 のコードから判断した。画面では試していない）。Table の README は ID が重複したときの `NO_LIST` を仕様として書いている。
+保存して開き直しても変わらない。複製はリストを選び直せば直る。取り込みでは選択肢の値も同じなので、選び直しても直らない。選び直しは、メニューの値をそのスプライトのリストに書き換えて調べた。Table の README は ID が重複したときの `NO_LIST` を仕様として書いている。
 
 ## 範囲と限界
 
