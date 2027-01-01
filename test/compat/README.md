@@ -33,7 +33,7 @@ PLUS_EDITOR_DIR=/path/to/turbowarp-plus-editor node --import tsx test/compat/var
 - 取り込んだスプライトは書き出し元と変数 ID が同じなので、1つの選択肢「勇者, 勇者3 / MP」になる。値は対象のクローンの原本で決まる。
 - ブロックが使う変数は、別のスプライトからの参照も「読み取り」に数えられ、削除できない。どのブロックも使わなくなれば削除できる（[#490](https://github.com/kubohiroya/turbowarp-plus-packages/issues/490)）。
 - 変数を持つスプライトを削除すると、ほかのスプライトのブロックには「（削除された変数）」と表示される。
-- 2027年1月2日（日本時間）、公開カタログ（2027-01-01 19:29:55 UTC 生成）の Named Values 0.11.1、Events 0.0.1、Clones 0.0.2 と、公開中の Plus Editor `7731fe7` で全手順に成功した。Clones 0.0.1 は、スプライトの改名が表示に反映されず失敗する。
+- 2027年1月2日（日本時間）、公開カタログ（2027-01-01 22:34:17 UTC 生成）の Named Values 0.11.2、Events 0.0.2、Clones 0.0.3 と、公開中の Plus Editor `eec8fa7` で全手順に成功した。Project Model 0.4.4 以前を使う Plus Editor では、使用数が 0 になり失敗する。Clones 0.0.1 は、スプライトの改名が表示に反映されず失敗する。
 - 公開前の Plus Editor のビルドは `SITE=http://127.0.0.1:8000/turbowarp-plus-editor/` のように URL を指定して確かめる。
 - カタログに載る前のビルドは `CLONES_BUNDLE=/path/to/turbowarp-clones.js` で差し替える。Playwright 以外の Chromium は `CHROMIUM_PATH`、HTTPS のプロキシを通す環境では `NODE_USE_ENV_PROXY=1` を指定する。
 
