@@ -102,7 +102,8 @@ async function added(page, before) {
 }
 
 async function edit(page, sprite) {
-  await menuAction(page, sprite, '開く');
+  // Duplicating or importing a sprite can already open its editor.
+  if (!await region(page, sprite).isVisible()) await listed(page, sprite).dblclick();
   await page.waitForFunction(name => vm.editingTarget?.getName() === name, sprite);
   await view(page, sprite, '自由配置');
 }
