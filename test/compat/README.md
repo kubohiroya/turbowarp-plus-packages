@@ -20,6 +20,20 @@ PLUS_EDITOR_DIR=/path/to/turbowarp-plus-editor node test/compat/run.mjs
 
 Clones の `readVariable`、`hasVariable`、`listVariables` を使い、すべての条件でクローンの HP が23、存在判定が真、変数名の一覧が `["HP"]` になることを確認する。保存側の6条件では原本の HP が100のまま、変数IDを持つメニューが復元され、変数の公開指定が生成されないことも検査する。Named Values はイベントのシンボル用で、変数の読み取りには使わない。[改称後の Clones](https://github.com/kubohiroya/turbowarp-clones/issues/5) を `turbowarp-clones` に配置する。保存済みの拡張 ID `kubohiroyaactors` と opcode は維持する。ほかのパッケージは個体変数対応を含む版を使う。
 
+### 変数の一覧からの選択と編集
+
+公開中の Plus Editor の画面を操作し、公開カタログから追加した Clones 0.0.2 で確かめる。ビルドは要らない。`PLUS_EDITOR_DIR` は `npm ci` を済ませた Plus Editor の作業ツリーで、SB3 の検査に使う JSZip だけを読む。
+
+```sh
+PLUS_EDITOR_DIR=/path/to/turbowarp-plus-editor node --import tsx test/compat/variables.mjs
+```
+
+新規作品でスプライト変数 HP・MP を作り、「の変数」ブロックを置いて一覧から MP を選ぶ。続けてスプライトの改名、複製、書き出したファイルの取り込み、SB3 の保存と別タブでの再読込、変数の削除を行う。各段階でブロックの表示と、スプライトごとに違う値を持たせたクローンから読んだ値を照合する。クローンの作成と参照の受け渡しだけは VM を直接使う。
+
+- 取り込んだスプライトは書き出し元と変数 ID が同じなので、1つの選択肢「勇者, 勇者3 / MP」になる。値は対象のクローンの原本で決まる。
+- 削除した変数は「（削除された変数）」と表示される。
+- カタログに載る前のビルドは `CLONES_BUNDLE=/path/to/turbowarp-clones.js` で差し替える。Playwright 以外の Chromium は `CHROMIUM_PATH`、HTTPS のプロキシを通す環境では `NODE_USE_ENV_PROXY=1` を指定する。
+
 ## キー指定配送（[#467](https://github.com/kubohiroya/turbowarp-plus-packages/issues/467)・[#462](https://github.com/kubohiroya/turbowarp-plus-packages/issues/462)）
 
 上の手順に加え、同じ親ディレクトリの `turbowarp-extension-loader` で `npm ci --ignore-scripts` と `npm run build` を実行する。別の場所でビルドした場合は、下の `LOADER_DIR` にその絶対パスを渡す。Events は #462 の修正を含む版を使う。テスト用のVM、配布用ランタイム、拡張は手元のビルドを使い、製品の設定は変更しない。
