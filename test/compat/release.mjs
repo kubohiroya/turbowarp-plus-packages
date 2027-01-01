@@ -94,7 +94,7 @@ export async function publishedCatalog() {
   console.log('Published catalog', catalog.generatedAt, createHash('sha256').update(data).digest('hex'));
   const pins = new Map([
     ...Array.from(candidates, ([slug, id]) => [id, [slug, '0.0.1']]),
-    ['kubohiroyanamedvalues', ['named-values', '0.8.0']],
+    ['kubohiroyanamedvalues', ['named-values', '0.9.0']],
     ['kubohiroyanamedfunctions', ['named-functions', '0.29.1']],
     ['kubohiroyastructureddata', ['structured-data', '0.19.0', 'structured-data']],
     ['kubohiroyanameddata', ['named-data', '0.10.1', 'named-data']],
