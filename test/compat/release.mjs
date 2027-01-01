@@ -98,8 +98,8 @@ export async function publishedCatalog() {
     ['kubohiroyanamedfunctions', ['named-functions', '0.31.0']],
     ['kubohiroyastructureddata', ['structured-data', '0.19.1', 'structured-data']],
     ['kubohiroyanameddata', ['named-data', '0.10.1', 'named-data']],
-    ['kubohiroyayamljson', ['yaml-json', '0.14.1']],
-    ['kubohiroyadocumentdata', ['document-data', '0.10.4', 'document-data']]
+    ['kubohiroyayamljson', ['yaml-json', '0.14.2']],
+    ['kubohiroyadocumentdata', ['document-data', '0.10.5', 'document-data']]
   ]);
   const verified = await verifiedBundles(catalog, new Set(candidates.values()), (id, entry) => {
     assert(pins.has(id), 'Unexpected dependency ' + id);

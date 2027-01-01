@@ -142,7 +142,7 @@ async function verify(bytes, policy) {
 }
 
 const file = page => page.getByText('ファイル', {exact: true});
-async function open(page, bytes) {
+async function open(page, bytes, ready = () => globalThis.vm?.runtime?.getTargetForStage()?.variables?.deliveries) {
   await file(page).click();
   const opened = page.context().waitForEvent('page');
   const choosing = page.waitForEvent('filechooser');
@@ -159,7 +159,8 @@ async function open(page, bytes) {
     await row.locator('button[data-execution="unsandboxed"]').click();
   }
   await child.getByTestId('twextsec-complete').click();
-  await child.waitForFunction(() => globalThis.vm?.runtime?.getTargetForStage()?.variables?.deliveries);
+  await review.waitFor({state: 'hidden'});
+  await child.waitForFunction(ready);
   return child;
 }
 
@@ -446,6 +447,12 @@ async function exercise(browser, scenario) {
     let page = await startEditor(context);
     const properties = scenario.fresh ? await newProjectInfo(page) : undefined;
     const selected = catalog ? await fromCatalog(context, page, bundles, save, Zip, release) : undefined;
+    if (scenario.palette) {
+      const {palette} = await import('./palette.mjs');
+      await palette(page, release.ids, save, open, Zip);
+      assert.deepEqual(errors, []);
+      return;
+    }
     let bytes = await archive(scenario, properties, selected);
     for (let round = 0; round < 3; round++) {
       const child = await open(page, bytes);
@@ -476,19 +483,24 @@ async function exercise(browser, scenario) {
 
 const browser = await chromium.launch({headless: true});
 try {
-  for (const scenario of [
-    {keys: true, policy: false, fresh: true},
-    {keys: true, policy: 'absent', constant: true},
-    {keys: true, policy: 'absent'},
-    {keys: true, policy: 'unset', reverse: true},
-    {keys: true, policy: false},
-    {keys: true, policy: true, reverse: true},
-    {keys: false, policy: 'absent'}
-  ]) {
-    if (catalog && (scenario.fresh || typeof scenario.policy !== 'boolean')) continue;
-    if (fresh && !scenario.fresh) continue;
-    if (explicit && (scenario.fresh || typeof scenario.policy !== 'boolean')) continue;
-    await exercise(browser, scenario);
+  if (process.argv.includes('--palette')) {
+    assert(release && !rollbackDir, 'Use --palette with --published or --release and no rollback');
+    await exercise(browser, {fresh: true, palette: true});
+  } else {
+    for (const scenario of [
+      {keys: true, policy: false, fresh: true},
+      {keys: true, policy: 'absent', constant: true},
+      {keys: true, policy: 'absent'},
+      {keys: true, policy: 'unset', reverse: true},
+      {keys: true, policy: false},
+      {keys: true, policy: true, reverse: true},
+      {keys: false, policy: 'absent'}
+    ]) {
+      if (catalog && (scenario.fresh || typeof scenario.policy !== 'boolean')) continue;
+      if (fresh && !scenario.fresh) continue;
+      if (explicit && (scenario.fresh || typeof scenario.policy !== 'boolean')) continue;
+      await exercise(browser, scenario);
+    }
   }
 } finally {
   await browser.close();
