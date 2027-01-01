@@ -15,6 +15,14 @@ const plusURL = process.env.PLUS_EDITOR_URL ?? 'https://kubohiroya.github.io/tur
 const stockDir = process.env.STOCK_GUI_DIR;
 const packages = {nv: 'turbowarp-named-values', nf: 'turbowarp-named-functions', table: 'turbowarp-table', events: 'turbowarp-events'};
 const current = {nv: '0.11.2', nf: '0.31.2', table: '0.0.3', events: '0.0.2'};
+const report = process.argv.includes('--report');
+for (const [key, version] of new URLSearchParams(process.env.VERSIONS ?? '')) {
+  assert(key in current, 'Unknown package ' + key);
+  // Without an extension some parts cannot give their result, so there is nothing to compare.
+  assert(report || version !== 'none', 'Leaving out ' + key + ' requires --report');
+  current[key] = version;
+}
+console.log('Versions', JSON.stringify(current));
 
 const work = await mkdtemp(resolve(tmpdir(), 'closures-'));
 const bundles = new Map();
@@ -149,20 +157,18 @@ async function run(url, order, versions, compiler, names, edits = false) {
 const normal = ['nv', 'nf', 'table', 'events'];
 const editors = [...(process.env.ONLY_STOCK ? [] : [['Plus', plusURL]]), ...(stockDir ? [['TurboWarp', 'http://localhost:8000/editor.html']] : [])];
 try {
-  const versions = new URLSearchParams(process.env.VERSIONS ?? '');
   if (process.argv.includes('--edits')) await edits();
-  else if (versions.size) {
-    // Other versions, or `none` to leave one out: report what each part gives instead of comparing it.
-    const chosen = {...current, ...Object.fromEntries(versions)};
-    const order = normal.filter(key => chosen[key] !== 'none');
+  else if (report) {
+    // For versions that are known to differ: tell what each part gives instead of failing.
+    const order = normal.filter(key => current[key] !== 'none');
     for (const [editor, url] of editors) {
       const parts = Object.keys(expected).filter(name => partNeeds[name].every(key => order.includes(key)));
       const results = [];
-      while (parts.length) results.push(...await Promise.all(parts.splice(0, 4).map(async name => [name, await run(url, order, chosen, true, [name])])));
+      while (parts.length) results.push(...await Promise.all(parts.splice(0, 4).map(async name => [name, await run(url, order, current, true, [name])])));
       for (const [name, {first: {found, settled, error}, problems}] of results) {
         const wanted = name === 'deleted' ? [''] : expected[name];
         const have = name === 'clones' ? found[name].toSorted() : found[name];
-        console.log(editor, versions.toString(), name, JSON.stringify(have) === JSON.stringify(wanted) && settled ? 'ok' : JSON.stringify({have, settled, error, problems}));
+        console.log(editor, name, JSON.stringify(have) === JSON.stringify(wanted) && settled ? 'ok' : JSON.stringify({have, settled, error, problems}));
       }
     }
   } else if (process.argv.includes('--files')) await files();
@@ -198,11 +204,10 @@ async function compare() {
 
 /** A value left in a variable calls the same function after edits and saves. */
 async function edits() {
-  const versions = {...current, ...Object.fromEntries(new URLSearchParams(process.env.VERSIONS ?? ''))};
   for (const [editor, url] of editors) {
-    const {problems, ...count} = await run(url, normal, versions, true, undefined, true);
+    const {problems, ...count} = await run(url, normal, current, true, undefined, true);
     const ok = count.functions > 0 && count.same === count.functions * 12 && problems.length === 0;
-    console.log(editor, versions.nf, JSON.stringify(count), ok ? 'ok' : 'NG', ...problems);
+    console.log(editor, current.nf, JSON.stringify(count), ok ? 'ok' : 'NG', ...problems);
     if (!ok) process.exitCode = 1;
   }
 }

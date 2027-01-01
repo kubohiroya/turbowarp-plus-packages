@@ -20,9 +20,11 @@
 export STOCK_GUI_DIR=/path/to/scratch-gui/build
 node test/compat/closures.mjs                          # 読込順 × コンパイラー × 2エディター、保存して開き直し
 node test/compat/closures.mjs --files                  # Plus Editor の画面で開く・保存する・HTMLにする
-VERSIONS="nv=0.10.0&nf=0.29.1" node test/compat/closures.mjs  # ほかの版。none は拡張なし
+VERSIONS="nv=0.10.0&nf=0.29.1" node test/compat/closures.mjs --report  # 各部分の結果を並べるだけで、違っても失敗にしない。none は拡張なし
 node test/compat/closures.mjs --edits                  # 編集と保存を繰り返した後の、無名関数の値
 ```
+
+`VERSIONS` は4つの使い方のどれにも効く。指定しない拡張は既定の版になる。`--report` を付けなければ、既定の版と同じ条件をすべて調べ、1つでも違えば失敗する。
 
 作品は `closures-project.mjs` が組み立てる。npm の書庫は integrity を照合してから使う。結果のリストは実行のたびに空にするので、保存された前回の結果では合格しない。
 
