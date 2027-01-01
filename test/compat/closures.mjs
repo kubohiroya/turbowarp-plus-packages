@@ -14,7 +14,7 @@ import {expected, functionId, ids, partNeeds, shop} from './closures-project.mjs
 const plusURL = process.env.PLUS_EDITOR_URL ?? 'https://kubohiroya.github.io/turbowarp-plus-editor/editor.html';
 const stockDir = process.env.STOCK_GUI_DIR;
 const packages = {nv: 'turbowarp-named-values', nf: 'turbowarp-named-functions', table: 'turbowarp-table', events: 'turbowarp-events'};
-const current = {nv: '0.11.0', nf: '0.30.0', table: '0.0.1', events: '0.0.1'};
+const current = {nv: '0.11.0', nf: '0.31.0', table: '0.0.1', events: '0.0.1'};
 
 const work = await mkdtemp(resolve(tmpdir(), 'closures-'));
 const bundles = new Map();
@@ -52,7 +52,7 @@ const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="2" height="2"/>';
 const asset = createHash('md5').update(svg).digest('hex');
 const browser = await chromium.launch({executablePath: process.env.CHROMIUM, args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader']});
 
-async function run(url, order, versions, compiler, names, stale = false) {
+async function run(url, order, versions, compiler, names, edits = false) {
   const context = await browser.newContext({locale: 'ja-JP'});
   const page = await context.newPage();
   const problems = [];
@@ -64,7 +64,7 @@ async function run(url, order, versions, compiler, names, stale = false) {
       await bundle(key, versions[key]);
       await page.evaluate(src => vm.extensionManager.loadExtensionURL(src), `http://localhost:8000/bundle/${key}-${versions[key]}.js`);
     }
-    return await page.evaluate(async ({project, svg, asset, compiler, lists, ids, functionId, stale}) => {
+    return await page.evaluate(async ({project, svg, asset, compiler, lists, ids, functionId, edits}) => {
       const storage = vm.runtime.storage;
       storage.builtinHelper._store(storage.AssetType.ImageVector, storage.DataFormat.SVG, new TextEncoder().encode(svg), asset);
       vm.setCompilerOptions({enabled: compiler});
@@ -98,14 +98,22 @@ async function run(url, order, versions, compiler, names, stale = false) {
       const first = await play(project);
       const saved = await (await vm.saveProjectSb3()).arrayBuffer();
       const again = await play(saved);
-      if (stale) {
-        // Keep the values of the anonymous functions, delete one block, save, open, and ask what each value stands for now.
+      if (edits) {
+        // Keep a value of each anonymous function. Then delete a block, save and open again and again, and see what the values stand for.
         const shopNow = () => vm.runtime.targets.find(target => !target.isStage), blocks = () => shopNow().blocks;
-        const list = () => Object.values(blocks()._blocks).filter(block => block.opcode.endsWith('_anonymousFunction')).map(block => block.id);
         const reopen = async () => vm.loadProject(await (await vm.saveProjectSb3()).arrayBuffer());
+        // What a block says, without ids.
+        const read = id => {
+          const block = blocks().getBlock(id);
+          return block ? [block.opcode, Object.values(block.fields).map(field => field.value), Object.entries(block.inputs).map(([name, input]) => [name, read(input.block)]), read(block.next)] : null;
+        };
+        const script = block => JSON.stringify(Object.entries(block.inputs).map(([name, input]) => [name, read(input.block)]));
         await reopen();
-        const old = list(), found = [];
-        for (let edit = 1; edit <= 6; edit++) {
+        // Up to 0.30.0 a value had the id of the block.
+        const functions = Object.values(blocks()._blocks).filter(block => block.opcode.endsWith('_anonymousFunction'))
+          .map(block => ({value: JSON.stringify({$function: '#' + (block.mutation?.functionid ?? block.id), sprite: 'Shop'}), script: script(block)}));
+        const count = {functions: functions.length, same: 0, other: 0, gone: 0};
+        for (let edit = 0; edit < 12; edit++) {
           const flag = Object.values(blocks()._blocks).find(block => block.opcode === 'event_whenflagclicked');
           const first = blocks().getBlock(flag.next);
           flag.next = first.next;
@@ -113,15 +121,12 @@ async function run(url, order, versions, compiler, names, stale = false) {
           first.next = null;
           blocks().deleteBlock(first.id);
           await reopen();
-          for (const [was, id] of old.entries()) {
-            const is = list().indexOf(id);
-            if (is < 0 || is === was) continue;
-            const value = JSON.stringify({$function: '#' + id, sprite: 'Shop', with: {scope: {min: '100'}}});
-            const result = await vm.runtime[Symbol.for('@kubohiroya/turbowarp-named-functions/function-calls/v1')].callResult(value, [{price: 150}], shopNow().id);
-            found.push(`${edit} deleted: function ${was} became ${is}, ${result.ok ? 'runs and gives ' + JSON.stringify(result.value) : result.code}`);
+          for (const {value, script: before} of functions) {
+            const found = vm.runtime[Symbol.for('@kubohiroya/turbowarp-named-functions/function-calls/v1')].resolve(value, shopNow().id);
+            count[!found ? 'gone' : script(blocks().getBlock(found.blockId)) === before ? 'same' : 'other']++;
           }
         }
-        return {found};
+        return count;
       }
       // Functions that are deleted while the project is open.
       const shop = vm.runtime.targets.find(target => !target.isStage), calls = vm.runtime[Symbol.for('@kubohiroya/turbowarp-named-functions/function-calls/v1')];
@@ -132,10 +137,10 @@ async function run(url, order, versions, compiler, names, stale = false) {
         return results.map(result => result?.ok ? result.value : result?.code);
       };
       const deleted = [...await both()];
-      if (calls && kept) for (const id of [/"#(.*?)"/.exec(kept)[1], withId.id]) shop.blocks.deleteBlock(id);
+      if (calls && kept) for (const id of [calls.resolve(kept, shop.id).blockId, withId.id]) shop.blocks.deleteBlock(id);
       deleted.push(...await both());
       return {first, again, deleted};
-    }, {project: shop(asset, {names, loaded: order}), svg, asset, compiler, lists: Object.keys(expected), ids, functionId, stale}).then(result => ({...result, problems}));
+    }, {project: shop(asset, {names, loaded: order}), svg, asset, compiler, lists: Object.keys(expected), ids, functionId, edits}).then(result => ({...result, problems}));
   } finally {
     await context.close();
   }
@@ -145,7 +150,8 @@ const normal = ['nv', 'nf', 'table', 'events'];
 const editors = [...(process.env.ONLY_STOCK ? [] : [['Plus', plusURL]]), ...(stockDir ? [['TurboWarp', 'http://localhost:8000/editor.html']] : [])];
 try {
   const versions = new URLSearchParams(process.env.VERSIONS ?? '');
-  if (versions.size) {
+  if (process.argv.includes('--edits')) await edits();
+  else if (versions.size) {
     // Other versions, or `none` to leave one out: report what each part gives instead of comparing it.
     const chosen = {...current, ...Object.fromEntries(versions)};
     const order = normal.filter(key => chosen[key] !== 'none');
@@ -160,7 +166,6 @@ try {
       }
     }
   } else if (process.argv.includes('--files')) await files();
-  else if (process.argv.includes('--stale')) await stale();
   else await compare();
 } finally {
   await browser.close();
@@ -179,7 +184,7 @@ async function compare() {
     if (JSON.stringify(deleted) !== '[true,true,"NOT_FOUND","NOT_FOUND"]') { bad++; console.log('  DIFF deleted while open', JSON.stringify(deleted)); }
     for (const [time, result] of Object.entries({first, again})) {
       const label = `${editor}, ${reversed ? 'reversed' : 'normal'}, compiler ${compiler}, ${time}`;
-      if (!result.settled || result.targets !== 2 || result.kept !== 'NOT_FOUND' || result.error || problems.length) bad++;
+      if (!result.settled || result.targets !== 2 || result.kept !== (time === 'again' || 'NOT_FOUND') || result.error || problems.length) bad++;
       console.log(label, JSON.stringify({...result, found: undefined, problems}));
       for (const [name, want] of Object.entries(expected)) {
         const have = name === 'deleted' ? [...result.found.deleted, result.gone] : name === 'clones' ? result.found.clones.toSorted() : result.found[name];
@@ -191,9 +196,15 @@ async function compare() {
   process.exitCode = bad ? 1 : 0;
 }
 
-/** A known failure: after edits and saves, a value left in a variable can stand for another anonymous function. */
-async function stale() {
-  for (const [editor, url] of editors) console.log(editor, (await run(url, normal, current, true, undefined, true)).found);
+/** A value left in a variable calls the same function after edits and saves. */
+async function edits() {
+  const versions = {...current, ...Object.fromEntries(new URLSearchParams(process.env.VERSIONS ?? ''))};
+  for (const [editor, url] of editors) {
+    const {problems, ...count} = await run(url, normal, versions, true, undefined, true);
+    const ok = count.functions > 0 && count.same === count.functions * 12 && problems.length === 0;
+    console.log(editor, versions.nf, JSON.stringify(count), ok ? 'ok' : 'NG', ...problems);
+    if (!ok) process.exitCode = 1;
+  }
 }
 
 /** Opens the project with the screens of the published Plus Editor, saves it, and plays its single HTML file offline. */
