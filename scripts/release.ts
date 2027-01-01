@@ -5,6 +5,7 @@ import { parseArgs } from 'node:util';
 import { errorMessage } from './lib/errors.ts';
 import { parseBuildDelay, sleepBeforeBuild } from './lib/release-delay.ts';
 import { coordinateBump } from './lib/bump-requests.ts';
+import { useCorepackPnpm } from './lib/corepack-path.ts';
 import { defaultLockDir } from './lib/release-io.ts';
 import { requiresDistribution } from './lib/release-pages.ts';
 import { GithubNpmReleaseDriver } from './lib/release-driver.ts';
@@ -102,6 +103,7 @@ try {
       const bundle = values.candidates ? await verifyBundle(plan, config, values.workspace, values.candidates, values.confirm!) : undefined;
       if (!bundle && !values.prepare && values.confirm !== digest) throw new Error('実行digestが一致しません。');
       const workspace = values.workspace;
+      useCorepackPnpm(config, workspace);
       const lockDir = values['lock-dir'] ?? defaultLockDir;
       const result = await coordinateBump(plan, digest, workspace, lockDir, async yieldRequested => {
         const state = await executeReleasePlan(plan, config, workspace,
