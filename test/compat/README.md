@@ -2,6 +2,8 @@
 
 [共通試験 #447](https://github.com/kubohiroya/turbowarp-plus-packages/issues/447) のうち、[Epic #442](https://github.com/kubohiroya/turbowarp-plus-packages/issues/442) の新設6拡張を横断する最小例。依存先を含めて手元でビルドしたものを使うため、ファミリー単独の通常テストには含めていない。
 
+変数を捕捉した関数と、Named Values・Named Functions の公開版の組み合わせは [closures.md](closures.md) に記録する。
+
 ## 再現手順
 
 1. 同じ親ディレクトリに本リポジトリと下表の作業ツリーを配置する。Named Values は `named-values-public`、ほかはリポジトリ名で配置する。各拡張で `pnpm install --frozen-lockfile` と `pnpm build` を実行する。Named Values で Playwright の Chromium を用意する。
