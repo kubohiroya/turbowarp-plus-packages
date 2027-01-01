@@ -23,7 +23,7 @@ node --import tsx test/compat/editor.mjs --published
 ```
 
 - Plus Editor・GUI・VM・Packager のリビジョン、Loader の固定版とビルドに記録された npm の integrity を照合する。
-- [公開カタログ](https://kubohiroya.github.io/turbowarp-plus-packages/extensions-v1.json) の6件から依存をたどり、Named Values 0.9.0、Structured Data 0.19.0、Named Functions 0.29.1、Named Data 0.10.1、YAML JSON 0.14.1、Document Data 0.10.4 を含む12件の配信 URL、版、SHA-256 を検証する。公開版が変わったら信頼できる配布元と変更内容を確認してから `release.mjs` の期待値を更新する。
+- [公開カタログ](https://kubohiroya.github.io/turbowarp-plus-packages/extensions-v1.json) の6件から依存をたどり、Named Values 0.11.1、Structured Data 0.19.1、Named Functions 0.31.0、Named Data 0.10.1、YAML JSON 0.14.1、Document Data 0.10.4 を含む12件の配信 URL、版、SHA-256 を検証する。公開版が変わったら信頼できる配布元と変更内容を確認してから `release.mjs` の期待値を更新する。
 - ヘッドレス Chromium でも公開カタログと jsDelivr から直接取得する。対象外の TurboWarp ギャラリーは空にする。6件の選択から6依存が自動追加され、保存した SB3 のコード・権限・ハッシュが一致することを確かめる。この一覧で共通作品を構成し、通常順と逆順について下記と同じ再読込・単一 HTML 試験を行う。
 
 ### 直前のビルドで読み込む
@@ -35,6 +35,15 @@ ROLLBACK_SITE_DIR=/path/to/previous/build node --import tsx test/compat/editor.m
 ```
 
 旧版のリビジョン、GUI、VM、Packager、Loader の版を照合する。旧版ではコンパイラーを有効にして、現行版と同じ作品の実行結果を検査する。Loader 0.23.0 で加わった `getById` の検査は 0.22.0 の場合だけ省略する。旧版での再保存は保証しない。
+
+### Named Functions 0.31.0 での実行結果（2027年1月2日・日本時間）
+
+Plus Editor `5146c3f`（Loader 0.23.1）のローカルビルドで成功した。公開一覧は 2027-01-01 18:30:11 UTC 生成の57件で、SHA-256 は `1d8140440712065f536ce6dc2d52e6bd5e703f2e70dcebdd75939fd2eded627e`。
+
+- 前回の期待値から、Named Values 0.9.0 → 0.11.1、Named Functions 0.29.1 → 0.31.0、Structured Data 0.19.0 → 0.19.1 の3件が変わった。12件とも、jsDelivr と npm の書庫のファイルが一覧の SHA-256 と一致した。
+- 未使用拡張の保存 OFF・通常順と ON・逆順で、12件の導入、SB3 の別タブでの再読込各2回、オフラインの単一 HTML に成功した。2条件は別々のプロセスで動かした。
+- 直前のビルドで読み込む試験（`ROLLBACK_SITE_DIR`）は行っていない。
+- HTTPS のプロキシを通す環境では `NODE_USE_ENV_PROXY=1` を付ける。付けないと、Node からの一覧や配信 JS の取得に失敗する。
 
 ### Loader 0.23.0 での実行結果（2027年1月1日）
 
