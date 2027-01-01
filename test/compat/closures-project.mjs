@@ -1,4 +1,6 @@
 // #455. A fruit shop whose functions keep variables of `scope` blocks, built with real VM blocks.
+import {b, builder} from './blocks.mjs';
+
 const NV = 'kubohiroyanamedvalues_', NF = 'kubohiroyanamedfunctions_', TABLE = 'kubohiroyatable_', EVENTS = 'kubohiroyaevents_';
 export const ids = {nv: 'kubohiroyanamedvalues', nf: 'kubohiroyanamedfunctions', table: 'kubohiroyatable', events: 'kubohiroyaevents'};
 export const functionId = 'a1b2c3d4e5f60718293a4b5c6d7e8f90';
@@ -32,8 +34,6 @@ export const partNeeds = {
   deleted: ['nf'], events: [...both, 'events'], state: both, subscriptions: [...both, 'events'], functionsOnly: ['nf', 'table'], valuesOnly: ['nv', 'table']
 };
 
-/** A small tree becomes blocks: {op, in, fields, body, mutation}. Strings are typed in. */
-const b = (op, inputs = {}, fields = {}, more = {}) => ({op, inputs, fields, ...more});
 const get = name => ({variable: name});
 const scopeVar = name => b(NV + 'scopeVariable', {}, {NAME: name});
 const setScope = (name, VALUE) => b(NV + 'setScopeVariable', {VALUE}, {NAME: name});
@@ -155,43 +155,8 @@ const hats = [
 
 /** `names` are the parts to put into the script of the green flag, and `loaded` the extensions that the project uses. */
 export function shop(asset, {names = Object.keys(parts), loaded = Object.keys(ids)} = {}) {
-  const blocks = {};
-  let made = 0;
   const own = new Set(['mine', 'function']);
-  const variableOf = name => [12, name, 'v-' + name];
-  function place(node, parent, id = 'b' + made++) {
-    const block = blocks[id] = {opcode: node.op, next: null, parent, inputs: {}, shadow: false, topLevel: parent === null,
-      fields: Object.fromEntries(Object.entries(node.fields).map(([key, value]) => [key, Array.isArray(value) ? value : [value, null]])),
-      ...(parent === null ? {x: 40, y: 200 * made} : {}), ...(node.mutation ? {mutation: node.mutation} : {})};
-    for (const [key, value] of Object.entries(node.inputs)) {
-      if (typeof value === 'string') block.inputs[key] = [1, [10, value]];
-      else if (value.variable) block.inputs[key] = [3, variableOf(value.variable), [10, '']];
-      else if (value.menu) {
-        const [op, field, choice] = value.menu, menu = 'b' + made++;
-        blocks[menu] = {opcode: op, next: null, parent: id, inputs: {}, fields: {[field]: [choice, null]}, shadow: true, topLevel: false};
-        block.inputs[key] = [1, menu];
-      } else block.inputs[key] = key === 'CONDITION' ? [2, place(value, id)] : [3, place(value, id), [10, '']];
-    }
-    if (node.list) {
-      const menu = 'b' + made++;
-      blocks[menu] = {opcode: TABLE + 'menu_lists', next: null, parent: id, inputs: {}, shadow: true, topLevel: false,
-        fields: {lists: [JSON.stringify({listId: 'l-' + node.list, scope: 'stage'}), null]}};
-      block.inputs.LIST = [1, menu];
-    }
-    if (node.body?.length) block.inputs.SUBSTACK = [2, chain(node.body, id)];
-    if (node.next) block.next = chain(node.next, id);
-    return id;
-  }
-  function chain(nodes, parent) {
-    let first;
-    for (const node of nodes) {
-      const id = place(node, parent);
-      if (first === undefined) first = id;
-      else blocks[parent].next = id;
-      parent = id;
-    }
-    return first;
-  }
+  const {blocks, place} = builder();
   place(b('event_whenflagclicked', {}, {}, {next: [...['kept', ...names].map(name => b('data_deletealloflist', {}, {LIST: [name, 'l-' + name]})), ...names.flatMap(name => parts[name])]}), null, 'flag');
   const missing = Object.entries(ids).filter(([key]) => !loaded.includes(key)).map(([, id]) => id + '_');
   const has = node => !missing.some(prefix => JSON.stringify(node).includes(prefix));
