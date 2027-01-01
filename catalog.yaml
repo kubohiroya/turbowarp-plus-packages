@@ -106,6 +106,7 @@ categories:
       - vite-plugin-turbowarp-extension
       - turbowarp-sb3-source-builder
       - turbowarp-local-preview
+      - turbowarp-kamishibai-work-tools
 
   # Includes: SB3 storage-format contracts shared by the editor and build tools.
   # Excludes: editor-only UI (-> editor-extensions), loading/review support
@@ -797,6 +798,9 @@ overrides:
     dashboardGroup: extensions
   turbowarp-kamishibai-site-navigation:
     dashboardGroup: infrastructure
+  turbowarp-kamishibai-work-tools:
+    description: Shared build and publication tools for the repositories of TurboWarp Kamishibai works.
+    descriptionJa: 紙芝居の作品リポジトリが共通で使う、Web 版の生成と公開のためのツール。
   turbowarp-scene-graph:
     dashboardGroup: infrastructure
   qrcode-structured-append:

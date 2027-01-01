@@ -1,0 +1,23 @@
+kind: concept
+alt:
+  en: turbowarp-kamishibai-work-tools gives the repositories of Kamishibai works one shared set of build and publication tools
+  ja: turbowarp-kamishibai-work-tools は紙芝居の作品リポジトリに、生成と公開の共通ツールを提供する
+concept:
+  tagline:
+    en: Shared build and publication tools for the repositories of Kamishibai works.
+    ja: 紙芝居の作品リポジトリが共通で使う、生成と公開のためのツールです。
+  leftLabel: { en: "EACH WORK", ja: "各作品" }
+  left:
+    - { en: "Pinned extension copies", ja: "固定した拡張の複製" }
+    - { en: "Work settings", ja: "作品の設定" }
+  core:
+    - { en: "Verify against the lock", ja: "記録と照合" }
+    - { en: "Bake extensions offline", ja: "拡張を通信なしで変換" }
+    - { en: "Check catalog entries", ja: "カタログ項目の検証" }
+  rightLabel: { en: "OUTPUT", ja: "出力" }
+  right:
+    - { en: "Packager data URLs", ja: "Packager 用の data URL" }
+    - { en: "Validated entries", ja: "検証済みの項目" }
+  note:
+    en: The Kamishibai App keeps the rules for blocks and scripts.
+    ja: ブロックや台本の規則は紙芝居 App が持ちます。
