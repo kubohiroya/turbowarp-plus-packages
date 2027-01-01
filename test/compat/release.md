@@ -23,7 +23,7 @@ node --import tsx test/compat/editor.mjs --published
 ```
 
 - Plus Editor・GUI・VM・Packager のリビジョン、Loader の固定版とビルドに記録された npm の integrity を照合する。
-- [公開カタログ](https://kubohiroya.github.io/turbowarp-plus-packages/extensions-v1.json) の6件から依存をたどり、Named Values 0.11.2、Structured Data 0.19.1、Named Functions 0.31.2、Named Data 0.10.1、YAML JSON 0.14.2、Document Data 0.10.5 を含む12件の配信 URL、版、SHA-256 を検証する。公開版が変わったら信頼できる配布元と変更内容を確認してから `release.mjs` の期待値を更新する。
+- [公開カタログ](https://kubohiroya.github.io/turbowarp-plus-packages/extensions-v1.json) の6件から依存をたどり、Named Values 0.11.2、Structured Data 0.19.3、Named Functions 0.31.3、Named Data 0.10.1、YAML JSON 0.14.2、Document Data 0.10.5 を含む12件の配信 URL、版、SHA-256 を検証する。公開版が変わったら信頼できる配布元と変更内容を確認してから `release.mjs` の期待値を更新する。
 - ヘッドレス Chromium でも公開カタログと jsDelivr から直接取得する。対象外の TurboWarp ギャラリーは空にする。6件の選択から6依存が自動追加され、保存した SB3 のコード・権限・ハッシュが一致することを確かめる。この一覧で共通作品を構成し、通常順と逆順について下記と同じ再読込・単一 HTML 試験を行う。
 
 ### 新規作品から全6拡張のブロックを置く（#429・#449・#453）

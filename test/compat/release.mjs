@@ -100,8 +100,8 @@ export async function publishedCatalog() {
     [candidates.get('chat-ui'), ['chat-ui', '0.0.2']],
     [candidates.get('chat'), ['chat', '0.0.3']],
     ['kubohiroyanamedvalues', ['named-values', '0.11.2']],
-    ['kubohiroyanamedfunctions', ['named-functions', '0.31.2']],
-    ['kubohiroyastructureddata', ['structured-data', '0.19.1', 'structured-data']],
+    ['kubohiroyanamedfunctions', ['named-functions', '0.31.3']],
+    ['kubohiroyastructureddata', ['structured-data', '0.19.3', 'structured-data']],
     ['kubohiroyanameddata', ['named-data', '0.10.1', 'named-data']],
     ['kubohiroyayamljson', ['yaml-json', '0.14.2']],
     ['kubohiroyadocumentdata', ['document-data', '0.10.5', 'document-data']]

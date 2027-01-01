@@ -7,7 +7,7 @@
 | 拡張 | 版 |
 |---|---|
 | Named Values | 0.11.2 |
-| Named Functions | 0.31.2 |
+| Named Functions | 0.31.3 |
 | Table | 0.0.3 |
 | Events | 0.0.2 |
 
