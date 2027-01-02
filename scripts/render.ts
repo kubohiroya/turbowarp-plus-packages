@@ -2547,7 +2547,7 @@ async function main() {
     if (['editor-extensions', 'editor-testing'].includes(category)) return 'editor';
     if (['toolchain', 'toolchain-components'].includes(category)) return 'toolchain';
     if (category === 'forks') return 'forks';
-    if (['data', 'media', 'spatial', 'camera', 'sensing', 'network', 'wraps'].includes(category)) return 'extensions';
+    if (['data', 'computation', 'media', 'spatial', 'camera', 'sensing', 'network', 'wraps'].includes(category)) return 'extensions';
     return 'infrastructure';
   };
   const packageGroup = (pkg: DashboardPackage) => pkg.dashboardGroup
@@ -2566,9 +2566,9 @@ async function main() {
     'extensions:shell': ['App Controls', 'アプリ操作',
       'Loadable extensions for controlling the title and menus of a packaged app.', '作品からパッケージ化したアプリのタイトルやメニューを操作する機能拡張。'],
     'infrastructure:contracts': ['Extension Development Support', '拡張開発基盤',
-      'Templates, manifest contracts and shared APIs used to develop extensions.', '拡張を開発するためのテンプレート・マニフェスト契約・共通API。'],
+      'Templates and shared APIs used to develop extensions.', '拡張を開発するためのテンプレート・共通API。'],
     'infrastructure:shell': ['App Runtime Support', 'アプリ実行基盤',
-      'App shells, runtime adapters, extension loading and live reload.', 'アプリシェル・ランタイム接続・拡張読み込み・ライブリロード。'],
+      'App shells, extension loading and live reload.', 'アプリシェル・拡張読み込み・ライブリロード。'],
     'infrastructure:spatial': ['Support Libraries: 3D & Space', '補助ライブラリ（3D・空間）',
       'Libraries used by extensions and apps to process scene descriptions.', '機能拡張やアプリがシーン記述を処理するために利用するライブラリ。'],
     'infrastructure:camera': ['Support Libraries: QR Codes', '補助ライブラリ（QRコード）',

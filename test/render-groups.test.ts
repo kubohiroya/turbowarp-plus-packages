@@ -137,7 +137,7 @@ test('dashboard separates runnable extensions, support and forks without losing 
     for (const slug of ['events', 'clones', 'table', 'arrays', 'collections', 'data-observer', 'chat-ui', 'chat', 'structured-data-visualizer']) {
       assert.ok(listed.includes('turbowarp-' + slug), slug);
     }
-    assert.equal(repos('infrastructure').length, 21);
+    assert.equal(repos('infrastructure').length, 23);
     assert.ok(repos('infrastructure').includes('turbowarp-plus-site-header'));
     assert.ok(!repos('use').includes('turbowarp-plus-site-header'));
     assert.match(groups.get('use')!,/計測・空間・動作認識アプリ/);
@@ -153,7 +153,8 @@ test('dashboard separates runnable extensions, support and forks without losing 
       'turbowarp-named-functions', 'turbowarp-named-values', 'turbowarp-jotai-adapter', 'turbowarp-react-islands', 'turbowarp-diagnostic-overlay', 'turbowarp-compute']) {
       assert.ok(repos('extensions').includes(repo), repo);
     }
-    for (const repo of ['turbowarp-extension-template', 'turbowarp-extension-manifest', 'turbowarp-extension-data-editor',
+    for (const repo of ['turbowarp-extension-template', 'turbowarp-extension-manifest', 'vite-plugin-turbowarp-extension',
+      'turbowarp-extension-tools', 'turbowarp-extension-data-editor',
       'turbowarp-document-source', 'turbowarp-app-shell', 'turbowarp-runtime-adapter', 'turbowarp-extension-loader',
       'turbowarp-extension-security-dialog',
       'turbowarp-plus-editor-windows', 'turbowarp-plus-editor-project-model', 'turbowarp-plus-editor-variable-table',

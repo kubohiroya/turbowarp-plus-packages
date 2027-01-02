@@ -44,7 +44,9 @@ localProtocols: [file:, link:, workspace:, portal:, patch:]
 #   4. Is it a standalone project-development command?             -> toolchain
 #      Is it a shared SB3 storage-format contract or library?       -> project-formats
 #      Is it a build plugin or reusable tool library?               -> toolchain-components
-#      Is it a shared extension template or manifest contract?      -> contracts
+#      Is it the build plugin, commands, manifest contract or runtime
+#      adapter that nearly every extension uses?                     -> extension-base
+#      Is it a shared extension template?                           -> contracts
 #   5. Does it define the editor host interface or provide a shared
 #      project test runner or minimal runtime used in package tests? -> editor-testing
 #   6. Is it window or dialog UI shared by editor and other hosts? -> host-ui
@@ -55,6 +57,7 @@ localProtocols: [file:, link:, workspace:, portal:, patch:]
 #      or provide the template such an app starts from?            -> shell
 #   8. Is it a contract, API or adapter that extensions from several
 #      other categories build on, with no domain of its own?        -> contracts
+#      Does it schedule computation over Workers, Wasm or WebGPU?    -> computation
 #   9. Is it a camera source or an optical code format that packages
 #      in other categories read through?                            -> camera
 #  10. Does it mostly expose one JavaScript library or one browser
@@ -70,6 +73,7 @@ localProtocols: [file:, link:, workspace:, portal:, patch:]
 # dependency would close a cycle, move the lower-level package into a category
 # of its own (as camera was split from sensing) rather than draw an arrow back.
 # The dashboard warns about any cycle it finds in the collected data.
+# From the bottom up: extension-base, then contracts, then data, then computation.
 #
 # Dependency categories and dashboard roles are separate: a package may be a
 # runnable extension or a support library within the same dependency domain.
@@ -93,10 +97,10 @@ categories:
       - turbowarp-plus-project-folder-starter
       - turbowarp-app-template
 
-  # Includes: plugins, libraries and shared commands embedded in another
-  #   project's build or preview workflow, such as the sample, reference and
-  #   Pages commands every extension repository runs from its own scripts.
-  # Excludes: extension templates and manifest contracts (-> contracts),
+  # Includes: plugins and libraries embedded in another project's build
+  #   or preview workflow; these do not expose their own standalone command.
+  # Excludes: the build plugin, commands and manifest contract every extension
+  #   uses (-> extension-base), extension templates (-> contracts),
   #   runtime app infrastructure (-> shell), and standalone commands (-> toolchain).
   - id: toolchain-components
     title: Build Plugins & Tool Libraries
@@ -104,11 +108,9 @@ categories:
     description: Plugins and libraries integrated into build and preview workflows.
     descriptionJa: 他のプロジェクトのビルドやプレビュー処理へ組み込むプラグイン・ライブラリ。
     packages:
-      - vite-plugin-turbowarp-extension
       - turbowarp-sb3-source-builder
       - turbowarp-local-preview
       - turbowarp-kamishibai-work-tools
-      - turbowarp-extension-tools
 
   # Includes: SB3 storage-format contracts shared by the editor and build tools.
   # Excludes: editor-only UI (-> editor-extensions), loading/review support
@@ -224,7 +226,25 @@ categories:
       - scratch-render-fonts
       - rubygana
 
-  # Includes: DOM shell primitives, runtime adapters, and the title and
+  # Includes: what nearly every extension is built with or calls at run time:
+  #   the build plugin, the sample, reference and Pages commands, the manifest
+  #   contract, and the adapter to the TurboWarp runtime.
+  # Excludes: the extension template, which shows how to use contracts
+  #   (-> contracts), and tools for projects and apps (-> toolchain-components).
+  # Packages here may depend on each other only. Every other category builds on
+  #   this one, so any other family dependency would close a cycle.
+  - id: extension-base
+    title: Extension Foundations
+    titleJa: 拡張の土台
+    description: The build plugin, commands, manifest contract and runtime adapter that extensions are built on.
+    descriptionJa: 拡張のビルド、マニフェスト、TurboWarp の実行環境との接続を担う、各拡張に共通の部品。
+    packages:
+      - vite-plugin-turbowarp-extension
+      - turbowarp-extension-tools
+      - turbowarp-extension-manifest
+      - turbowarp-runtime-adapter
+
+  # Includes: DOM shell primitives and the title and
   #   application menu chrome and live reload control used to host the TurboWarp
   #   runtime in a packaged application page, the verified extension loading
   #   core and its extension catalog/review UI. Keep loading and review support
@@ -233,7 +253,7 @@ categories:
   #   trust and registration ports. App scaffolding commands belong in toolchain.
   #   Every app depends on turbowarp-app-shell.
   # Excludes: the editor (-> foundation), build-time preview (-> toolchain-components),
-  #   standalone app scaffolding commands (-> toolchain),
+  #   the runtime adapter extensions call (-> extension-base), standalone app scaffolding commands (-> toolchain),
   #   and the apps themselves (-> apps).
   - id: shell
     title: App Shell
@@ -242,7 +262,6 @@ categories:
     descriptionJa: アプリに TurboWarp の実行環境を載せ、ホスト共通の機能拡張の読み込み・確認を支える。
     packages:
       - turbowarp-app-shell
-      - turbowarp-runtime-adapter
       - turbowarp-extension-loader
       - turbowarp-extension-security-dialog
       - turbowarp-title-menu
@@ -253,12 +272,14 @@ categories:
   #   diagnostics that any DSL host or app reports and the stage displays,
   #   the data editing contract and API that extensions and the editor share),
   #   adapters to external UI and state frameworks (React, Jotai), and the
-  #   shared extension development template and its manifest contract, and
-  #   scheduling of computation over Workers, Wasm and WebGPU with its timeline,
-  #   and the trace events that extensions emit and the editor observes.
+  #   shared extension development template, and the trace events that
+  #   extensions emit and the editor observes.
   # Excludes: a contract used only within one family, or a package that mainly
   #   provides blocks for one kind of data, device or service (-> that domain's
-  #   category); anything only the editor uses (-> foundation).
+  #   category); anything only the editor uses (-> foundation); the manifest
+  #   contract and runtime adapter (-> extension-base); scheduling of
+  #   computation, which uses arrays (-> computation).
+  # The data category builds on this one, so nothing here may use data.
   - id: contracts
     title: Extension Contracts
     titleJa: 拡張共通の契約
@@ -266,7 +287,6 @@ categories:
     descriptionJa: カテゴリをまたいで拡張が共有する契約・アダプタ・開発テンプレート。
     packages:
       - turbowarp-extension-template
-      - turbowarp-extension-manifest
       - turbowarp-extension-data-editor
       - turbowarp-document-source
       - turbowarp-runtime-expression
@@ -278,8 +298,6 @@ categories:
       - turbowarp-jotai-adapter
       - turbowarp-react-islands
       - turbowarp-diagnostic-overlay
-      - turbowarp-parallel
-      - turbowarp-compute
       - turbowarp-algorithm-trace
 
   # Includes: values held and transformed inside the project: structured and
@@ -321,6 +339,19 @@ categories:
       - turbowarp-binary-data
       - turbowarp-kvs
       - turbowarp-browser-storage
+
+  # Includes: scheduling of computation over Workers, Wasm and WebGPU, with its
+  #   timeline. It reads and returns arrays and calls named functions, so it
+  #   sits above both data and contracts.
+  # Excludes: the values themselves and their plain operations (-> data).
+  - id: computation
+    title: Computation
+    titleJa: 計算
+    description: Run calculations in the background and compare ways to run them.
+    descriptionJa: 画面を止めずにまとめて計算したり、計算方法による速さの違いを比べたりします。
+    packages:
+      - turbowarp-parallel
+      - turbowarp-compute
 
   # Includes: what the player sees or hears in 2D: text rendering, bubbles,
   #   charts drawn from data, notifications shown by the project, and the loading, caching and
@@ -813,11 +844,9 @@ overrides:
   turbowarp-parallel:
     description: Run the same calculation in several ways and compare the speed and how much the screen freezes. Made for learning about parallel processing.
     descriptionJa: 同じ計算をいくつもの方法で実行し、速さや画面の止まり方の違いを比べます。並列処理を学ぶための拡張です。
-    dashboardGroup: extensions
   turbowarp-compute:
     description: Run a function made with blocks on many items in the background, at the speed of WebAssembly or WebGPU, and get the results in another function. You need the Named Functions extension.
     descriptionJa: ブロックで作った関数を、たくさんの項目に対して画面を止めずに計算します。WebAssemblyやWebGPUの速さで動き、結果は別の関数で受け取ります。Named Functions拡張と一緒に使います。
-    dashboardGroup: extensions
   turbowarp-kamishibai-site-navigation:
     dashboardGroup: infrastructure
   turbowarp-kamishibai-work-tools:
