@@ -15,7 +15,7 @@
 | 2 | 実行の区切り | `PROJECT_STOP_ALL` で活動を止める。S3 の計測結果だけは次の `PROJECT_START` まで残す |
 | 3 | 失敗の形 | `{ok: false, code, path?, row?, problems?}` に揃える |
 | 4 | ハットの連続起動 | 「順番」「最新」「破棄」「再起動」の4方式から、ハットごとに選ぶ |
-| 5 | 所有と ID | 新設は4パッケージ。4件は既存 ID に追加し、8件は新しい ID にする |
+| 5 | 所有と ID | 第3節の対応表を参照。作品に保存する ID と実装を持つパッケージを区別する |
 | 6 | 対応する配布 HTML | 拡張の種類で分ける。カタログの拡張は標準の Packager でも確認し、同梱の拡張は Plus Editor の HTML だけを対象にする |
 | 7 | 検証の分担 | 挙動は所有パッケージで確かめ、Plus Editor では共用作品1本の結線だけを確かめる |
 
@@ -147,46 +147,33 @@ runtime-adapter に、次の場面を流す試験用の関数を置き、各パ�
 
 ## 3. 所有パッケージ・拡張 ID・opcode
 
-新設を増やすと公開の連鎖も増えるため、既存パッケージで責務が合うものは既存に置きます。ID と名称は仮です。
+カタログの分類は配布データのキーで示します。Plus Editor 同梱（分類14）は Workbench の拡張一覧で提供します。ここでの同梱は開発中の統合候補を含みます。公開済みの Plus Editor で使える範囲は [#447](https://github.com/kubohiroya/turbowarp-plus-packages/issues/447) で確認してください。
 
-| 機能 | 所有パッケージ | 拡張 ID | 表示分類 | 提供 |
-|---|---|---|---|---|
-| S1 #429 | `turbowarp-clones`（旧 `turbowarp-actors`） | 互換維持 `kubohiroyaactors` | 04 ステージと演出 | カタログ |
-| S2 #430 | named-values に追加 | 既存 `kubohiroyanamedvalues` | 01 変数と関数 | カタログ |
-| S3 #431 | algorithm-trace の公開サブパス | 新 `kubohiroyadataobserver` | 02 データと保存 | カタログ |
-| S4 #436 | 新設 `turbowarp-chat-ui` | 新 `kubohiroyachatui` | 04 ステージと演出 | カタログ |
-| A1 #433 | plus-editor-actor-state に追加 | 既存 `twplusactorstate` | 14 Plus Editor 同梱 | 同梱 |
-| A2 #434 | plus-editor-workbench に追加 | 既存 `plusstage` | 14 Plus Editor 同梱 | 同梱 |
-| A3 #435 | plus-editor-project-model の公開サブパス | 新 `twplusmessages` | 14 Plus Editor 同梱 | 同梱 |
-| A4 #437 | 新設 `turbowarp-chat` | 新 `kubohiroyachat` | 09 通信とWebアプリ | 同梱 |
-| B1 #438 | plus-editor-recorder の公開口 | 新 `twplusrecorder` | 14 Plus Editor 同梱 | 同梱 |
-| B2 #439 | plus-editor-guide の公開口 | 新 `twplusstageguide` | 14 Plus Editor 同梱 | 同梱 |
-| B3 #440 | API は runtime-adapter、ブロックは新設 `turbowarp-runtime-info` | 新 `kubohiroyaruntimeinfo` | 10 計算とテスト | カタログ |
-| B4 #441 | async-input に追加 | 既存 `kubohiroyaasyncinput` | 05 入力と機器 | カタログ |
+| 機能 | 所有パッケージ | 作品に保存する拡張 ID | 分類・提供 |
+|---|---|---|---|
+| S1 #429 個体 | turbowarp-clones | `kubohiroyaactors`（互換維持） | contracts |
+| S2 #430 表 | turbowarp-table | `kubohiroyatable` | data |
+| S3 #431 観測 | turbowarp-data-observer | `kubohiroyadataobserver` | data |
+| S4 #436 会話表示 | turbowarp-chat-ui | `kubohiroyachatui` | media |
+| A1 #433 チェックポイント | turbowarp-named-values | `kubohiroyanamedvalues` | contracts |
+| A2 #434 ステージ | turbowarp-plus-editor-workbench | `plusstage` | 同梱 |
+| A3 #435 メッセージ照会 | turbowarp-plus-editor-project-model と Workbench | `kubohiroyamessagequeries` | 同梱 |
+| A4 #437 作品用チャット | turbowarp-chat | `kubohiroyachat` | network |
+| B1 #438 区間録画 | turbowarp-plus-editor-recorder | `twplusrecorder` | 同梱 |
+| B2 #439 ステージ案内 | turbowarp-plus-editor-guide | `kubohiroyaeditorguide` | 同梱 |
+| B3 #440 実行環境 | turbowarp-runtime-adapter と Workbench | `kubohiroyaruntimeinfo` | 同梱 |
+| B4 #441 キー入力 | turbowarp-async-input | `kubohiroyaasyncinput` | sensing |
 
-迷いやすい点の理由:
-
-- **S2**　リストの宣言・保持・再読込の正本が named-values にあります。別パッケージにすると、同じ格納方式の処理が2か所に分かれます。パレットが長くなりすぎる場合は、新設 `turbowarp-table` を代案とします。
-- **B2**　既存の Guide の ID には、編集画面を対象にしたブロックがあります。同じ ID に加えると、配布 HTML で動くものと動かないものが混ざります。
-- **B3**　runtime-adapter は、ブロックの定義を持たない方針を README で明示しています。
-- **A4・B1**　確認画面をホストが出す必要があるため、同梱にします。A4 を分類09に置くには、同梱の拡張を通常の分類に載せられるよう、表示定義の確認が必要です。
-
-確定までの手順:
-
-1. 所有パッケージ、ID、表示分類を、上の表で合意する。
-2. opcode の一覧を、各 Issue の最初の PR で提示して合意する。
-3. 試用版はプレリリースで公開し、カタログには載せない。カタログで試用を募る場合は、既定ではブロックを出さず、`availability: setup` と `startupLink` で有効にした版を案内する。同梱の拡張には、起動時に固定するフラグ（既定はオフ）を使う。
-4. 安定版の公開後は、ID、opcode、引数名、保存されるメニュー値を変えない。不要になったブロックは、削除せずパレットから隠す。
+- Workbench が照会の2件を登録します。送受信箇所はブロックの定義から、現在の購読数は呼出元に対応する Events の窓口から調べます。実行環境はホストが示す起動モードで決まり、機能の有無を調べるだけで通信・録画を開始しません。
+- 案内は既存の Guide に追加します。スプライトの原本は名前を保存し、読み込み後に現在の個体に解決します。クローンには Clones の参照を使います。ステージの物理キーは Workbench が Async Input に渡します。
+- 作品用チャットの中継先はビルド時の `TW_PLUS_PROJECT_CHAT_RELAY_ORIGIN` で指定します。共同編集と同じホストは拒否し、指定がないときは作品用の通信を登録しません。招待・入室確認と録画の許可は作品の外で行います。会話表示だけなら中継は不要です。
+- 公開後の ID、opcode、引数名、保存するメニュー値は維持します。廃止するブロックはパレットから隠し、保存済み作品を読み込めるようにします。
 
 ## 4. 配布 HTML への経路
 
-### 確認したこと
+### 統合候補
 
-[plus-editor の `builtins.ts`](https://github.com/kubohiroya/turbowarp-plus-editor/blob/de5b19ed342a95d88d80e21ad40ae97de6cf045b/site/extension-host/builtins.ts) には、同梱の3拡張（`plusstage`、`twplusactorstate`、`kubohiroyaeditorguide`）を単一HTMLの再生側にも登録する処理があります。出力側でも、これらを使う作品は標準の Packager ではなく、単一HTML出力に渡されます。
-
-**A1 と A2 には既存の経路があります。** Guide は登録されますが、案内の実体がない状態（`() => null`）なので、B2 には再生側の実体を渡す結線が必要です。A3、A4、B1、B2 の新しい ID も、この一覧と登録処理に加えます。
-
-これはコードを読んで確認した結果です。`twplusactorstate` は、出力した HTML での動作も PR #64 に記録されています。
+Plus Editor の `site/extension-host/builtins.ts` で、従来の3件（`plusstage`、`twplusactorstate`、`kubohiroyaeditorguide`）と、照会2件・録画を登録します。Guide はステージ上の案内を再生できます。配布先に録画の許可画面はありません。準備の結果は `UNAVAILABLE` となり、作品は続行できます。再現方法は[ホスト統合試験](../test/compat/host.md)を参照してください。
 
 ### 標準の Packager で動く範囲
 
@@ -219,8 +206,8 @@ runtime-adapter に、次の場面を流す試験用の関数を置き、各パ�
 
 12機能への当てはめ:
 
-- 標準の Packager でも確認する: S1、S2、S3、S4、B3、B4（カタログ提供）
-- Plus Editor の HTML だけを対象にする: A1、A2、A3、A4、B1、B2（同梱）
+- 標準の Packager でも確認する: S1、S2、S3、S4、A1、A4、B4（カタログ提供。A4 は中継を提供しない環境での挙動を含む）
+- Plus Editor の HTML だけを対象にする: A2、A3、B1、B2、B3（同梱）
 
 カタログ提供の機能は、同梱の機能がなくても単独で動くようにします。例えば S4 は、A2 の可視矩形がなければ論理ステージ全体に表示します。
 
