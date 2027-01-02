@@ -91,8 +91,9 @@ for (const { privatePackage, interruption, prepared, withoutNext = false } of li
     if (prepared) await writeFile(join(source, 'candidate-1.1.0.sb3'), 'verified candidate');
     await writeFile(join(source, 'index.js'), 'export const value = 1;\n');
     // Pinned examples follow the release; other packages, longer versions and the changelog stay as they are.
-    const readme = 'pnpm add @family/tool@1.0.0\nhttps://cdn.example/npm/@family/tool@1.0.0/dist/tool.js\n@family/other@1.0.0 @family/tool@1.0.0-rc.1\n';
-    const pinned = readme.replaceAll('@family/tool@1.0.0\n', '@family/tool@1.1.0\n').replace('@family/tool@1.0.0/dist', '@family/tool@1.1.0/dist');
+    const readme = 'pnpm add @family/tool@1.0.0\nhttps://cdn.example/npm/@family/tool@1.0.0/dist/tool.js\n@family/other@1.0.0 @family/tool@1.0.0-rc.1 @family/tool@1.0.0.1\nThe package is @family/tool@1.0.0.\n';
+    const pinned = readme.replaceAll('@family/tool@1.0.0\n', '@family/tool@1.1.0\n').replace('@family/tool@1.0.0/dist', '@family/tool@1.1.0/dist')
+      .replace('is @family/tool@1.0.0.', 'is @family/tool@1.1.0.');
     await writeFile(join(source, 'README.md'), prepared ? pinned : readme);
     await writeFile(join(source, 'CHANGELOG.md'), '## 1.0.0\n\n- @family/tool@1.0.0\n');
     await git(['add', '.'], source); await git(['commit', '-m', 'initial'], source);

@@ -263,7 +263,8 @@ export class GithubNpmReleaseDriver implements ReleaseDriver {
   private async pinDocuments(step: PackagePlan, cwd: string): Promise<void> {
     const previous = step.currentVersion;
     if (!step.name || !previous || previous === this.version(step)) return;
-    const pattern = new RegExp(`${escapeRegExp(`${step.name}@${previous}`)}(?![0-9A-Za-z.+-])`, 'gu');
+    // A period that ends a sentence is not a part of the version.
+    const pattern = new RegExp(`${escapeRegExp(`${step.name}@${previous}`)}(?![0-9A-Za-z+-]|\\.[0-9A-Za-z])`, 'gu');
     for (const file of (await this.git(step, 'ls-files')).split('\n').filter(pinnedDocument)) {
       const path = join(cwd, file);
       const source = await readFile(path, 'utf8');
