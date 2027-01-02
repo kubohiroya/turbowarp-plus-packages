@@ -186,13 +186,13 @@ async function placeReader(page, sprite) {
 }
 
 async function choose(page, text) {
-  const at = await page.evaluate(type => {
+  // Let Playwright wait for the dropdown to settle after switching tabs.
+  const id = await page.evaluate(type => {
     const block = ScratchBlocks.getMainWorkspace().getAllBlocks().find(item => item.type === type);
-    const {x, y, width, height} = block.getSvgRoot().getBoundingClientRect();
-    return [x + width / 2, y + height / 2];
+    return CSS.escape(block.id);
   }, MENU);
-  await page.mouse.click(...at);
-  await page.getByText(text, {exact: true}).last().click();
+  await page.locator(`[data-id="${id}"][data-argument-type="dropdown"]:visible`).click();
+  await page.getByText(text, {exact: true}).and(page.locator('.goog-menuitem-content:visible')).click();
 }
 
 const browser = await chromium.launch({headless: true, executablePath: process.env.CHROMIUM_PATH || undefined});
