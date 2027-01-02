@@ -95,7 +95,7 @@ export async function publishedCatalog() {
   const pins = new Map([
     [candidates.get('events'), ['events', '0.0.3']],
     [candidates.get('clones'), ['clones', '0.0.4']],
-    [candidates.get('table'), ['table', '0.0.5']],
+    [candidates.get('table'), ['table', '0.0.6']],
     [candidates.get('data-observer'), ['data-observer', '0.0.5']],
     [candidates.get('chat-ui'), ['chat-ui', '0.0.4']],
     [candidates.get('chat'), ['chat', '0.0.5']],
