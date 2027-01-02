@@ -835,9 +835,21 @@
   "number": 1,
   "title": "ふたりでやれば2倍速い？"
  },
+ "parallel/parallel-18": {
+  "number": 18,
+  "title": "計算のバトンをつなごう"
+ },
+ "parallel/parallel-16": {
+  "number": 16,
+  "title": "写真は数でできている"
+ },
  "parallel/parallel-10": {
   "number": 10,
   "title": "みんなの答えをひとつにしよう"
+ },
+ "parallel/parallel-17": {
+  "number": 17,
+  "title": "3万個の点をいっぺんに"
  },
  "refactoring/refactoring-rename": {
   "number": 2,

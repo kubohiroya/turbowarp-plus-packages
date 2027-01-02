@@ -1,5 +1,5 @@
 {
- "revision": "5e5e52b3b785d6437c03923a8b588ef0d0d6defc",
+ "revision": "078512598ffc20d14f91cb6d580bfc70909a7d57",
  "items": {
   "j17.SDF.algorithms-and-design.outcome4": {
    "standard": "j17",
@@ -606,6 +606,13 @@
    "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=94",
    "kind": "outcome",
    "locator": "BOK p.94 PD/Parallel Performance outcome 2"
+  },
+  "j17.MR.digital-representation-of-information": {
+   "standard": "j17",
+   "title": "Digital Representation of Information",
+   "url": "https://www.ipsj.or.jp/annai/committee/education/j07/9faeag000000uisc-att/J17CSBOK.pdf#page=70",
+   "kind": "unit",
+   "locator": "BOK p.70 MR/Digital Representation of Information"
   },
   "j17.SDF.development-methods.outcome7": {
    "standard": "j17",
@@ -4465,14 +4472,14 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：交代でも同じ動きになる例を示す。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-01.k4.yml#L275"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/a025a70b6c57b4b007be6e501fe9a13ac4602938/story/lessons/parallel-01.k4.yml#L280"
     },
     {
      "item": "j17.SF.parallelism.outcome2",
      "status": "partial",
      "level": 1,
      "reason": "交代でも同じ動きになる例を示す。 見かけの並行性を扱う。実行時間線の作図は追加課題。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-01.k4.yml#L275"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/a025a70b6c57b4b007be6e501fe9a13ac4602938/story/lessons/parallel-01.k4.yml#L280"
     }
    ]
   },
@@ -4484,14 +4491,14 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：計算時間と画面の更新を分けて説明する。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-02.k4.yml#L255"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/a025a70b6c57b4b007be6e501fe9a13ac4602938/story/lessons/parallel-02.k4.yml#L260"
     },
     {
      "item": "j17.SF.evaluation.outcome4",
      "status": "partial",
      "level": 2,
      "reason": "計算時間と画面の更新を分けて説明する。 最大更新間隔を観察する。関数別の分析は含まない。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-02.k4.yml#L255"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/a025a70b6c57b4b007be6e501fe9a13ac4602938/story/lessons/parallel-02.k4.yml#L260"
     }
    ]
   },
@@ -4503,14 +4510,14 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：総時間と更新間隔を両方比較する。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-03.k4.yml#L255"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/a025a70b6c57b4b007be6e501fe9a13ac4602938/story/lessons/parallel-03.k4.yml#L260"
     },
     {
      "item": "j17.SF.evaluation.outcome3",
      "status": "partial",
      "level": 2,
      "reason": "総時間と更新間隔を両方比較する。 処理の分割条件を変える。試行数の設計は要補足。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-03.k4.yml#L255"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/a025a70b6c57b4b007be6e501fe9a13ac4602938/story/lessons/parallel-03.k4.yml#L260"
     }
    ]
   },
@@ -4522,14 +4529,14 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：準備・通信も含む時間に言及する。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-04.k4.yml#L255"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/a025a70b6c57b4b007be6e501fe9a13ac4602938/story/lessons/parallel-04.k4.yml#L260"
     },
     {
      "item": "j17.SF.evaluation.outcome4",
      "status": "partial",
      "level": 2,
      "reason": "準備・通信も含む時間に言及する。 単一Workerの測定。通信だけの計測は未確認。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-04.k4.yml#L255"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/a025a70b6c57b4b007be6e501fe9a13ac4602938/story/lessons/parallel-04.k4.yml#L260"
     }
    ]
   },
@@ -4541,14 +4548,14 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：結果と依頼のIDを照合する。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-05.k4.yml#L255"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/a025a70b6c57b4b007be6e501fe9a13ac4602938/story/lessons/parallel-05.k4.yml#L260"
     },
     {
      "item": "j17.PD.parallel-decomposition.outcome1",
      "status": "partial",
      "level": 1,
      "reason": "結果と依頼のIDを照合する。 取消後に古い応答を採用しない理由を問う。同期手段の比較は別課題。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-05.k4.yml#L255"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/a025a70b6c57b4b007be6e501fe9a13ac4602938/story/lessons/parallel-05.k4.yml#L260"
     }
    ]
   },
@@ -4560,21 +4567,21 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：終了行を含めず端数を割り当てる。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-06.k4.yml#L255"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/a025a70b6c57b4b007be6e501fe9a13ac4602938/story/lessons/parallel-06.k4.yml#L260"
     },
     {
      "item": "j17.PD.parallel-decomposition.outcome2",
      "status": "partial",
      "level": 2,
      "reason": "終了行を含めず端数を割り当てる。 行単位の独立性を扱う。任意の逐次コードからの抽出は別課題。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-06.k4.yml#L255"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/a025a70b6c57b4b007be6e501fe9a13ac4602938/story/lessons/parallel-06.k4.yml#L260"
     },
     {
      "item": "j17.PD.parallel-decomposition.outcome5",
      "status": "partial",
      "level": 2,
      "reason": "終了行を含めず端数を割り当てる。 既存作例の分割を確認する。全体の自力実装は別課題。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-06.k4.yml#L255"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/a025a70b6c57b4b007be6e501fe9a13ac4602938/story/lessons/parallel-06.k4.yml#L260"
     }
    ]
   },
@@ -4586,14 +4593,14 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：行数と反復回数の違いを指摘する。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-07.k4.yml#L254"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/a025a70b6c57b4b007be6e501fe9a13ac4602938/story/lessons/parallel-07.k4.yml#L260"
     },
     {
      "item": "j17.PD.parallel-performance.outcome1",
      "status": "partial",
      "level": 2,
      "reason": "行数と反復回数の違いを指摘する。 負荷の検出まで。分担の変更は次の単元。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-07.k4.yml#L254"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/a025a70b6c57b4b007be6e501fe9a13ac4602938/story/lessons/parallel-07.k4.yml#L260"
     }
    ]
   },
@@ -4605,21 +4612,21 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：待ち時間と受け渡し回数の両方を使う。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-08.k4.yml#L254"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/a025a70b6c57b4b007be6e501fe9a13ac4602938/story/lessons/parallel-08.k4.yml#L260"
     },
     {
      "item": "j17.PD.parallel-performance.outcome5",
      "status": "partial",
      "level": 2,
      "reason": "待ち時間と受け渡し回数の両方を使う。 固定・動的な配分を比較する。同じ入力で記録すること。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-08.k4.yml#L254"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/a025a70b6c57b4b007be6e501fe9a13ac4602938/story/lessons/parallel-08.k4.yml#L260"
     },
     {
      "item": "j17.PD.parallel-performance.outcome1",
      "status": "partial",
      "level": 2,
      "reason": "待ち時間と受け渡し回数の両方を使う。 既存方式の切替による改善を確認。自作方式は含まない。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-08.k4.yml#L254"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/a025a70b6c57b4b007be6e501fe9a13ac4602938/story/lessons/parallel-08.k4.yml#L260"
     }
    ]
   },
@@ -4631,14 +4638,14 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：移転で元のバッファが切り離されると説明する。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-09.k4.yml#L255"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/a025a70b6c57b4b007be6e501fe9a13ac4602938/story/lessons/parallel-09.k4.yml#L260"
     },
     {
      "item": "j17.PD.parallel-performance.outcome3",
      "status": "partial",
      "level": 1,
      "reason": "移転で元のバッファが切り離されると説明する。 複製と移転による費用に限定。配置全般は扱わない。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-09.k4.yml#L255"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/a025a70b6c57b4b007be6e501fe9a13ac4602938/story/lessons/parallel-09.k4.yml#L260"
     }
    ]
   },
@@ -4650,14 +4657,14 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：整数の和とIDの重複・欠落を検査する。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-10.k4.yml#L254"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/a025a70b6c57b4b007be6e501fe9a13ac4602938/story/lessons/parallel-10.k4.yml#L259"
     },
     {
      "item": "j17.PD.parallel-decomposition.outcome1",
      "status": "partial",
      "level": 2,
      "reason": "整数の和とIDの重複・欠落を検査する。 全担当の結果を集める条件を扱う。共有メモリの排他制御は別課題。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-10.k4.yml#L254"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/a025a70b6c57b4b007be6e501fe9a13ac4602938/story/lessons/parallel-10.k4.yml#L259"
     }
    ]
   },
@@ -4669,14 +4676,14 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：初期化を分けて記録する。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-11.k4.yml#L254"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/a025a70b6c57b4b007be6e501fe9a13ac4602938/story/lessons/parallel-11.k4.yml#L320"
     },
     {
      "item": "j17.SF.evaluation.outcome4",
      "status": "partial",
      "level": 2,
      "reason": "初期化を分けて記録する。 初期化と計算の切り分け。Wasm利用可否を併記する。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-11.k4.yml#L254"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/a025a70b6c57b4b007be6e501fe9a13ac4602938/story/lessons/parallel-11.k4.yml#L320"
     }
    ]
   },
@@ -4688,28 +4695,28 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：アムダールの法則で理想上限2倍を説明する。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-12.k4.yml#L255"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/a025a70b6c57b4b007be6e501fe9a13ac4602938/story/lessons/parallel-12.k4.yml#L260"
     },
     {
      "item": "j17.SF.parallelism.outcome6",
      "status": "partial",
      "level": 2,
      "reason": "アムダールの法則で理想上限2倍を説明する。 資源数を変える。問題サイズを変えた測定は追加課題。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-12.k4.yml#L265"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/a025a70b6c57b4b007be6e501fe9a13ac4602938/story/lessons/parallel-12.k4.yml#L273"
     },
     {
      "item": "j17.SF.evaluation.outcome2",
      "status": "partial",
      "level": 1,
      "reason": "アムダールの法則で理想上限2倍を説明する。 固定した逐次部分を仮定。規模が変わる場合は要補足。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-12.k4.yml#L275"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/a025a70b6c57b4b007be6e501fe9a13ac4602938/story/lessons/parallel-12.k4.yml#L283"
     },
     {
      "item": "j17.PD.parallel-performance.outcome2",
      "status": "partial",
      "level": 2,
      "reason": "アムダールの法則で理想上限2倍を説明する。 逐次部分が半分の例に限定。実測からの推定は別課題。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-12.k4.yml#L265"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/a025a70b6c57b4b007be6e501fe9a13ac4602938/story/lessons/parallel-12.k4.yml#L273"
     }
    ]
   },
@@ -4721,14 +4728,14 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：画像外を参照しない条件を書く。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-13.k4.yml#L255"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/a025a70b6c57b4b007be6e501fe9a13ac4602938/story/lessons/parallel-13.k4.yml#L320"
     },
     {
      "item": "j17.PD.parallel-decomposition.outcome5",
      "status": "partial",
      "level": 1,
      "reason": "画像外を参照しない条件を書く。 画素への対応を確認する。独自カーネルの実装は対象外。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-13.k4.yml#L255"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/a025a70b6c57b4b007be6e501fe9a13ac4602938/story/lessons/parallel-13.k4.yml#L320"
     }
    ]
   },
@@ -4740,14 +4747,14 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：差分画素と読戻しを含めて説明する。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-14.k4.yml#L255"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/a025a70b6c57b4b007be6e501fe9a13ac4602938/story/lessons/parallel-14.k4.yml#L305"
     },
     {
      "item": "j17.SF.evaluation.outcome4",
      "status": "partial",
      "level": 2,
      "reason": "差分画素と読戻しを含めて説明する。 GPUの測定が可能な場合のみ。代替観察は実測と区別する。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-14.k4.yml#L255"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/a025a70b6c57b4b007be6e501fe9a13ac4602938/story/lessons/parallel-14.k4.yml#L305"
     }
    ]
   },
@@ -4759,14 +4766,71 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：正しさ・応答性・時間・端末差で判断する。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-15.k4.yml#L255"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/a025a70b6c57b4b007be6e501fe9a13ac4602938/story/lessons/parallel-15.k4.yml#L260"
     },
     {
      "item": "j17.SF.evaluation.outcome3",
      "status": "partial",
      "level": 3,
      "reason": "正しさ・応答性・時間・端末差で判断する。 作品ごとの条件で判断する。別端末での追試は記録を要する。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-15.k4.yml#L255"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/a025a70b6c57b4b007be6e501fe9a13ac4602938/story/lessons/parallel-15.k4.yml#L260"
+    }
+   ]
+  },
+  "parallel/parallel-16": {
+   "title": "写真は数でできている",
+   "links": [
+    {
+     "item": "j17.MR",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：高さも半分になり、200×150×4の120,000個が、100×75×4の30,000個になると説明する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/a025a70b6c57b4b007be6e501fe9a13ac4602938/story/lessons/parallel-16.k4.yml#L260"
+    },
+    {
+     "item": "j17.MR.digital-representation-of-information",
+     "status": "partial",
+     "level": 1,
+     "reason": "高さも半分になり、200×150×4の120,000個が、100×75×4の30,000個になると説明する。 写真の画素と色の数を読む。圧縮やファイル形式は扱わない。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/a025a70b6c57b4b007be6e501fe9a13ac4602938/story/lessons/parallel-16.k4.yml#L260"
+    }
+   ]
+  },
+  "parallel/parallel-17": {
+   "title": "3万個の点をいっぺんに",
+   "links": [
+    {
+     "item": "j17.PD",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：どの数も、ほかの数の答えを待たずに計算できると説明する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/a025a70b6c57b4b007be6e501fe9a13ac4602938/story/lessons/parallel-17.k4.yml#L275"
+    },
+    {
+     "item": "j17.PD.parallel-decomposition.outcome5",
+     "status": "partial",
+     "level": 2,
+     "reason": "どの数も、ほかの数の答えを待たずに計算できると説明する。 見本の関数の数値を直し、全要素に使う。分割は拡張機能に任せ、自分では実装しない。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/a025a70b6c57b4b007be6e501fe9a13ac4602938/story/lessons/parallel-17.k4.yml#L275"
+    }
+   ]
+  },
+  "parallel/parallel-18": {
+   "title": "計算のバトンをつなごう",
+   "links": [
+    {
+     "item": "j17.PD",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：渡しきる代わりに写せば、元の写真も手元に残ると説明する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/a025a70b6c57b4b007be6e501fe9a13ac4602938/story/lessons/parallel-18.k4.yml#L260"
+    },
+    {
+     "item": "j17.PD.parallel-performance.outcome3",
+     "status": "partial",
+     "level": 1,
+     "reason": "渡しきる代わりに写せば、元の写真も手元に残ると説明する。 複製と移転のどちらで渡すかを選ぶ。費用の測定は第9単元で扱う。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/a025a70b6c57b4b007be6e501fe9a13ac4602938/story/lessons/parallel-18.k4.yml#L260"
     }
    ]
   },
@@ -6073,7 +6137,10 @@
     "parallel/parallel-12",
     "parallel/parallel-13",
     "parallel/parallel-14",
-    "parallel/parallel-15"
+    "parallel/parallel-15",
+    "parallel/parallel-16",
+    "parallel/parallel-17",
+    "parallel/parallel-18"
    ]
   },
   {

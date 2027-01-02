@@ -615,8 +615,8 @@ overrides:
     demoUrl: https://kubohiroya.github.io/turbowarp-plus-guides-git/work/git-4.0.sb3
   turbowarp-plus-guides-parallel:
     label: 並列プログラミング
-    description: Explore scheduling, Worker communication, Wasm and WebGPU in fifteen hands-on experiments.
-    descriptionJa: 仕事の分担と待ち時間を観察し、Web Worker、Wasm、WebGPUによる計算を15単元で比較します。
+    description: Explore scheduling, Worker communication, Wasm and WebGPU in hands-on experiments, then process a whole photo at once.
+    descriptionJa: 仕事の分担と待ち時間を観察し、Web Worker、Wasm、WebGPUによる計算を比較します。写真をまとめて計算する応用編もあります。
     npm: false
     npmReason: *courseDistribution
     demoUrl: https://kubohiroya.github.io/turbowarp-plus-guides-parallel/talk-lessons/parallel-01.sb3

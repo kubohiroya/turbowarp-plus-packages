@@ -2534,9 +2534,9 @@
   "talk-lessons/04.html#parallel-04--u04-practice-1",
   "talk-lessons/06.html#parallel-06--u06-practice-0",
   "talk-lessons/07.html#parallel-07--u07-more-0",
-  "talk-lessons/11.html#parallel-11--u11-more-0",
+  "talk-lessons/11.html#parallel-11--u11-feature-figure-2",
   "talk-lessons/13.html#parallel-13--u13-motivation-0",
-  "talk-lessons/14.html#parallel-14--u14-practice-0"
+  "talk-lessons/14.html#parallel-14--u14-feature-figure-1"
  ],
  "parallel/queue": [
   "talk-lessons/07.html#parallel-07--u07-practice-1",
@@ -2555,7 +2555,8 @@
   "talk-lessons/05.html#parallel-05--u05-feature-0"
  ],
  "parallel/cpu": [
-  "talk-lessons/01.html#parallel-01--motivation-0"
+  "talk-lessons/01.html#parallel-01--motivation-0",
+  "talk-lessons/13.html#parallel-13--u13-feature-figure-1"
  ],
  "parallel/gpu": [
   "talk-lessons/13.html#parallel-13--u13-feature-0",
@@ -2590,8 +2591,12 @@
  "parallel/transfer": [
   "talk-lessons/09.html#parallel-09--u09-feature-0"
  ],
+ "parallel/array-data": [
+  "talk-lessons/18.html#parallel-18--u18-feature-0"
+ ],
  "parallel/buffer": [
-  "talk-lessons/09.html#parallel-09--u09-feature-0"
+  "talk-lessons/09.html#parallel-09--u09-feature-0",
+  "talk-lessons/14.html#parallel-14--u14-more-0"
  ],
  "parallel/band": [
   "talk-lessons/04.html#parallel-04--u04-more-1",
@@ -2599,6 +2604,9 @@
  ],
  "parallel/async": [
   "talk-lessons/05.html#parallel-05--u05-feature-0"
+ ],
+ "parallel/pixel-color": [
+  "talk-lessons/16.html#parallel-16--u16-feature-0"
  ],
  "parallel/frame": [
   "talk-lessons/02.html#parallel-02--u02-practice-1",
@@ -2650,7 +2658,9 @@
   "talk-lessons/04.html#parallel-04--u04-feature-0",
   "talk-lessons/08.html#parallel-08--u08-feature-0",
   "talk-lessons/11.html#parallel-11--u11-practice-1",
-  "talk-lessons/15.html#parallel-15--u15-more-1"
+  "talk-lessons/15.html#parallel-15--u15-more-1",
+  "talk-lessons/17.html#parallel-17--u17-feature-0",
+  "talk-lessons/18.html#parallel-18--u18-motivation-2"
  ],
  "refactoring/broadcast-wait": [
   "talk-lessons/index.html#refactoring-rename--practice-2"
