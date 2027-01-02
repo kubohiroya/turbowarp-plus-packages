@@ -1,0 +1,19 @@
+kind: concept
+alt:
+  en: "webrtc-air-hockey joins two connected screens into one air hockey table"
+  ja: "webrtc-air-hockey はつないだ2台の画面を、1つのエアホッケー台にする"
+concept:
+  tagline:
+    en: "One table across two screens."
+    ja: "2台の画面で1つの台を作ります。"
+  leftLabel: { en: "YOUR APP", ja: "利用するアプリ" }
+  left:
+    - { en: "Ordered message channel", ja: "順序を保つ通信路" }
+    - { en: "Delay between the screens", ja: "2台の間の遅れ" }
+  core:
+    - { en: "The side with the puck computes", ja: "パックがある側で計算" }
+    - { en: "Hand over at the center line", ja: "中央を越えたら引き継ぐ" }
+  rightLabel: { en: "GAME", ja: "ゲーム" }
+  right:
+    - { en: "Full-screen table", ja: "画面全体の台" }
+    - { en: "First to five points wins", ja: "先に5点で勝ち" }

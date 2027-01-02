@@ -1,0 +1,20 @@
+kind: concept
+alt:
+  en: "turbowarp-extension-tools builds samples, block references and a Pages site from an extension repository"
+  ja: "turbowarp-extension-tools は機能拡張のリポジトリから、サンプル、ブロックの説明、公開サイトを作る"
+concept:
+  tagline:
+    en: "Development commands shared by extension repositories."
+    ja: "機能拡張のリポジトリが共通で使う開発用コマンドです。"
+  leftLabel: { en: "EXTENSION REPOSITORY", ja: "拡張のリポジトリ" }
+  left:
+    - { en: "Block definitions", ja: "ブロックの定義" }
+    - { en: "Sample sources", ja: "サンプルの元データ" }
+  core:
+    - { en: "Build the same bytes every time", ja: "毎回同じ内容で生成" }
+    - { en: "Fail when a file is out of date", ja: "古いファイルを検出" }
+  rightLabel: { en: "OUTPUT", ja: "出力" }
+  right:
+    - { en: "Sample SB3 files", ja: "サンプルの SB3" }
+    - { en: "Block reference in the README", ja: "README のブロック説明" }
+    - { en: "GitHub Pages files", ja: "GitHub Pages のファイル" }

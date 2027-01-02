@@ -93,8 +93,9 @@ categories:
       - turbowarp-plus-project-folder-starter
       - turbowarp-app-template
 
-  # Includes: plugins and libraries embedded in another project's build
-  #   or preview workflow; these do not expose their own standalone command.
+  # Includes: plugins, libraries and shared commands embedded in another
+  #   project's build or preview workflow, such as the sample, reference and
+  #   Pages commands every extension repository runs from its own scripts.
   # Excludes: extension templates and manifest contracts (-> contracts),
   #   runtime app infrastructure (-> shell), and standalone commands (-> toolchain).
   - id: toolchain-components
@@ -107,6 +108,7 @@ categories:
       - turbowarp-sb3-source-builder
       - turbowarp-local-preview
       - turbowarp-kamishibai-work-tools
+      - turbowarp-extension-tools
 
   # Includes: SB3 storage-format contracts shared by the editor and build tools.
   # Excludes: editor-only UI (-> editor-extensions), loading/review support
@@ -124,15 +126,20 @@ categories:
   # Includes: host-independent window, menu and dialog UI primitives shared
   #   by editor libraries and extension review UI. These do not depend on
   #   the editor, extension loading, or project build tools.
+  #   Also the table for editing list variables, which the Table extension
+  #   shares with the editor, and the project model it reads. Keep both here:
+  #   in editor-extensions they would close a cycle with the data category.
   # Excludes: editor-only workspace features (-> editor-extensions),
   #   extension loading/review flows and runtime adapters (-> shell).
   - id: host-ui
     title: Shared Host UI
     titleJa: ホスト共通UI
-    description: Shared window, menu and dialog UI primitives for editors and other hosts.
-    descriptionJa: エディターや機能拡張の確認画面で共有する、ウィンドウ・メニュー・ダイアログのUI部品。
+    description: Shared window, menu, dialog and list-table UI parts for editors and other hosts.
+    descriptionJa: エディターや機能拡張の確認画面で共有する、ウィンドウ・メニュー・ダイアログ・リスト表のUI部品。
     packages:
       - turbowarp-plus-editor-windows
+      - turbowarp-plus-editor-project-model
+      - turbowarp-plus-editor-variable-table
 
   # Includes: only the TurboWarp-Plus-Editor web and desktop distributions.
   # Excludes: editor-only libraries (-> editor-extensions), the shared host
@@ -164,7 +171,6 @@ categories:
       - turbowarp-plus-editor-workbench
       - turbowarp-plus-editor-guide
       - turbowarp-plus-editor-pair-programming
-      - turbowarp-plus-editor-project-model
       - turbowarp-plus-editor-sprite-panes
       - turbowarp-plus-editor-project-folder
       - turbowarp-plus-editor-git
@@ -175,6 +181,11 @@ categories:
       - turbowarp-plus-editor-actor-state
       - turbowarp-plus-editor-workspace-hub
       - turbowarp-plus-editor-opfs-project
+      - turbowarp-plus-editor-co-creation
+      - turbowarp-plus-editor-chat
+      - turbowarp-plus-editor-media-editor
+      - turbowarp-plus-editor-recorder
+      - turbowarp-plus-editor-server-compiler
       - turbowarp-test
 
   # Editor libraries, extension contracts and standalone tools use test support.
@@ -243,7 +254,8 @@ categories:
   #   the data editing contract and API that extensions and the editor share),
   #   adapters to external UI and state frameworks (React, Jotai), and the
   #   shared extension development template and its manifest contract, and
-  #   scheduling of computation over Workers, Wasm and WebGPU with its timeline.
+  #   scheduling of computation over Workers, Wasm and WebGPU with its timeline,
+  #   and the trace events that extensions emit and the editor observes.
   # Excludes: a contract used only within one family, or a package that mainly
   #   provides blocks for one kind of data, device or service (-> that domain's
   #   category); anything only the editor uses (-> foundation).
@@ -268,6 +280,7 @@ categories:
       - turbowarp-diagnostic-overlay
       - turbowarp-parallel
       - turbowarp-compute
+      - turbowarp-algorithm-trace
 
   # Includes: values held and transformed inside the project: structured and
   #   binary data, text, HTML and Markdown built as values, and key-value
@@ -310,7 +323,7 @@ categories:
       - turbowarp-browser-storage
 
   # Includes: what the player sees or hears in 2D: text rendering, bubbles,
-  #   notifications shown by the project, and the loading, caching and
+  #   charts drawn from data, notifications shown by the project, and the loading, caching and
   #   playback of image and audio assets.
   # Excludes: 3D and AR scenes (-> spatial), camera images used as input
   #   (-> camera or sensing), dialogs that guard extension loading (-> foundation), the
@@ -325,6 +338,7 @@ categories:
       - turbowarp-svg-text
       - turbowarp-bubble
       - turbowarp-chat-ui
+      - turbowarp-structured-data-visualizer
       - turbowarp-asset-cache
       - turbowarp-extended-notification
 
@@ -382,6 +396,7 @@ categories:
       - turbowarp-async-input
 
   # Includes: talking to other machines: peer connections and their pairing,
+  #   libraries that build a shared activity on a peer connection,
   #   HTTP servers and the platforms that host them, AI and other third-party
   #   APIs, and remotely controlled devices reached through a cloud service.
   # Excludes: devices attached to this machine (-> camera, sensing or wraps) and data
@@ -395,6 +410,8 @@ categories:
       - turbowarp-webrtc
       - turbowarp-chat
       - turbowarp-webrtc-qrcode-pairing
+      - webrtc-group-chat
+      - webrtc-air-hockey
       - turbowarp-http-server
       - turbowarp-cloudflare-worker
       - turbowarp-openai-realtime-api
@@ -806,6 +823,41 @@ overrides:
   turbowarp-kamishibai-work-tools:
     description: Shared build and publication tools for the repositories of TurboWarp Kamishibai works.
     descriptionJa: 紙芝居の作品リポジトリが共通で使う、Web 版の生成と公開のためのツール。
+  turbowarp-extension-tools:
+    description: Commands shared by extension repositories for building samples, block references and GitHub Pages.
+    descriptionJa: 機能拡張のリポジトリが共通で使う、サンプル、ブロックの説明、GitHub Pages を作るコマンド。
+  turbowarp-plus-editor-co-creation:
+    description: Two to five people in the same room connect with QR codes and make one project together.
+    descriptionJa: 同じ部屋にいる2〜5人が QR コードでつながり、1つの作品をいっしょに作ります。
+  turbowarp-plus-editor-chat:
+    description: Chat with people in other places while building projects, with links to places in the project.
+    descriptionJa: 離れた場所にいる仲間と、作品の中の場所を示しながら話せるチャットです。
+  turbowarp-plus-editor-variable-table:
+    description: Edit a list of objects or arrays as a table or a tree.
+    descriptionJa: オブジェクトや配列を入れたリスト変数を、表やツリーで編集します。
+  turbowarp-plus-editor-media-editor:
+    description: Edit bitmap, SVG and sound files in a tab of the editor.
+    descriptionJa: ビットマップ画像・SVG・音声のファイルを、エディターのタブで編集します。
+  turbowarp-plus-editor-recorder:
+    description: Record the framed part of the editor as a video or an animated GIF.
+    descriptionJa: エディターの画面のうち枠で選んだ部分を録画し、動画や GIF アニメとして保存します。
+  turbowarp-plus-editor-server-compiler:
+    description: Convert the scripts that answer HTTP requests into a program for Cloudflare Workers.
+    descriptionJa: HTTP リクエストに答えるスクリプトを、Cloudflare Workers で動くプログラムに変換します。
+  turbowarp-algorithm-trace:
+    description: Follow reads, writes and function calls of a running algorithm in the order they occur.
+    descriptionJa: 実行中のアルゴリズムの値の読み書きや関数呼び出しを、起きた順に追うためのライブラリ。
+  turbowarp-structured-data-visualizer:
+    description: Turn JSON data into SVG charts, sparklines, outlines and statistics.
+    descriptionJa: JSON データを、SVG のグラフ、文字の小さなグラフ、見出し形式の一覧、統計量に変換します。
+  webrtc-group-chat:
+    description: Group chat, reactions and file sharing over WebRTC, for building into an app.
+    descriptionJa: WebRTC を使う会話・リアクション・ファイル共有を、アプリに組み込むためのライブラリ。
+    dashboardGroup: infrastructure
+  webrtc-air-hockey:
+    description: Air hockey across two connected screens, for building into an app.
+    descriptionJa: つないだ2台の画面で遊ぶエアホッケーを、アプリに組み込むためのライブラリ。
+    dashboardGroup: infrastructure
   turbowarp-scene-graph:
     dashboardGroup: infrastructure
   qrcode-structured-append:

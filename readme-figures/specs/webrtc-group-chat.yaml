@@ -1,0 +1,19 @@
+kind: concept
+alt:
+  en: "webrtc-group-chat delivers messages, reactions and files to everyone in a room over WebRTC"
+  ja: "webrtc-group-chat は発言・リアクション・ファイルを、WebRTC で部屋の全員に届ける"
+concept:
+  tagline:
+    en: "Group chat for apps, without a server of its own."
+    ja: "アプリに組み込むグループチャットです。"
+  leftLabel: { en: "YOUR APP", ja: "利用するアプリ" }
+  left:
+    - { en: "Open data channels", ja: "接続済みのデータチャンネル" }
+    - { en: "Who may join", ja: "参加の承認" }
+  core:
+    - { en: "Check and deliver messages", ja: "発言の検証と配信" }
+    - { en: "Split and restore files", ja: "ファイルの分割と復元" }
+  rightLabel: { en: "EVERYONE", ja: "全員" }
+  right:
+    - { en: "Conversation view", ja: "会話の表示" }
+    - { en: "Reactions and files", ja: "リアクションとファイル" }

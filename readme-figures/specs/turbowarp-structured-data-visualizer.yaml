@@ -1,0 +1,20 @@
+kind: concept
+alt:
+  en: "JSON data becomes SVG charts, sparklines, outlines and statistics"
+  ja: "JSON データを SVG のグラフ、スパークライン、アウトライン、統計量に変換する"
+concept:
+  tagline:
+    en: "Turns JSON data into charts and summaries."
+    ja: "JSON データをグラフや要約にします。"
+  leftLabel: { en: "INPUT", ja: "入力" }
+  left:
+    - { en: "Array of numbers", ja: "数値の配列" }
+    - { en: "JSON objects", ja: "JSON のオブジェクト" }
+  core:
+    - { en: "Twelve chart types", ja: "12種類のグラフ" }
+    - { en: "Summary statistics", ja: "要約統計量" }
+  rightLabel: { en: "OUTPUT", ja: "出力" }
+  right:
+    - { en: "SVG chart", ja: "SVG のグラフ" }
+    - { en: "Text sparkline", ja: "文字の小さなグラフ" }
+    - { en: "Mean, median and more", ja: "平均・中央値など" }
