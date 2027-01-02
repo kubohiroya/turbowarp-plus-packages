@@ -43,16 +43,22 @@ test('course-level flow uses the published snapshot, shows each course exactly o
     await writeFile(join(root, 'data/dashboard.json'), JSON.stringify(report));
     const reviewed = route();
     Object.assign(reviewed.groups[0]!.courses[0]!.unitLearning[0]!, {
-      priorSkills: [], outcomeSkills: ['edit'], learningNote: {ja:'編集は本単元で学ぶ',en:'Learn editing in this unit'}
+      label: '11-2', priorSkills: [], outcomeSkills: ['edit'], learningNote: {ja:'編集は本単元で学ぶ',en:'Learn editing in this unit'}
     });
     await setData(reviewed);
     const run = render();
     assert.equal(run.status, 0, run.stderr);
     const page = await readFile(join(root, 'site/courses.html'), 'utf8');
     assert.match(page, /id="recommended-learning-paths"/);
+    assert.match(page, /value="1" style="list-style-type:'11-2\. '"/);
+    assert.match(page, /第11-2単元/);
     assert.match(page, /この単元で学ぶ技能/);
     assert.match(page, /編集は本単元で学ぶ/);
     assert.match(page, /Skills developed in this unit/);
+    const invalidLabel=route();
+    Object.assign(invalidLabel.groups[0]!.courses[0]!.unitLearning[0]!, {label:"1'"});
+    await setData(invalidLabel);
+    assert.notEqual(render().status,0);
     const invalidOutcome=route();
     Object.assign(invalidOutcome.groups[0]!.courses[0]!.unitLearning[0]!, {outcomeSkills:['not-a-skill']});
     await setData(invalidOutcome);

@@ -51,6 +51,10 @@
   "number": 32,
   "title": "作品内文書とコードを並べて編集する"
  },
+ "intro/chapter_37": {
+  "number": 37,
+  "title": "保存とコピーを使い分ける"
+ },
  "intro/chapter_39": {
   "number": 39,
   "title": "作品のタイトル・作者・作品概要を設定する"
@@ -71,6 +75,14 @@
   "number": 13,
   "title": "コードやステージを別の作品で再利用する"
  },
+ "intro/chapter_48": {
+  "number": 48,
+  "title": "GitHubに接続して作品を管理する"
+ },
+ "intro/chapter_21_2": {
+  "number": "21-2",
+  "title": "リストに型を決めて入れ間違いを見つける"
+ },
  "intro/chapter_07": {
   "number": 7,
   "title": "パレットでブロックを検索する"
@@ -83,17 +95,13 @@
   "number": 9,
   "title": "表示するブロックグループを選ぶ"
  },
- "intro/chapter_29": {
-  "number": 29,
-  "title": "機能拡張ライブラリから機能拡張を追加する"
- },
- "intro/chapter_54": {
-  "number": 54,
-  "title": "エディター案内ブロックで操作を案内する"
- },
  "intro/chapter_01": {
   "number": 1,
   "title": "プラとモコと講座の進め方"
+ },
+ "intro/chapter_11_10": {
+  "number": "11-10",
+  "title": "拡張ブロックの参照をたどる"
  },
  "intro/chapter_33": {
   "number": 33,
@@ -115,9 +123,25 @@
   "number": 6,
   "title": "編集パネルを分割して見比べる"
  },
- "intro/chapter_11": {
-  "number": 11,
-  "title": "スクリプトを複数選択して移動する"
+ "intro/chapter_11_3": {
+  "number": "11-3",
+  "title": "関数とメッセージのつながりをたどる"
+ },
+ "intro/chapter_11_4": {
+  "number": "11-4",
+  "title": "関連するスクリプトを集める"
+ },
+ "intro/chapter_11_6": {
+  "number": "11-6",
+  "title": "矢印の表示を切り替える"
+ },
+ "intro/chapter_11_11": {
+  "number": "11-11",
+  "title": "関数の削除が取り消される理由を調べる"
+ },
+ "intro/chapter_11_12": {
+  "number": "11-12",
+  "title": "つながりをたどって三本を配置する"
  },
  "intro/chapter_12": {
   "number": 12,
@@ -163,17 +187,13 @@
   "number": 49,
   "title": "手元とGitHubを同期する"
  },
- "intro/chapter_37": {
-  "number": 37,
-  "title": "保存とコピーを使い分ける"
- },
- "intro/chapter_48": {
-  "number": 48,
-  "title": "GitHubに接続して作品を管理する"
- },
  "intro/chapter_51": {
   "number": 51,
   "title": "PRを確認してマージし、作品に反映する"
+ },
+ "intro/chapter_21": {
+  "number": 21,
+  "title": "変数とリストの値を見る"
  },
  "intro/chapter_28": {
   "number": 28,
@@ -183,13 +203,21 @@
   "number": 30,
   "title": "機能拡張の取得元と実行条件を確認する"
  },
+ "intro/chapter_54": {
+  "number": 54,
+  "title": "エディター案内ブロックで操作を案内する"
+ },
+ "intro/chapter_29": {
+  "number": 29,
+  "title": "機能拡張ライブラリから機能拡張を追加する"
+ },
+ "intro/chapter_50_2": {
+  "number": "50-2",
+  "title": "マージの前に2つの版を並べて試す"
+ },
  "intro/chapter_04": {
   "number": 4,
   "title": "スプライト一覧から編集対象を選ぶ"
- },
- "intro/chapter_21": {
-  "number": 21,
-  "title": "変数とリストの値を見る"
  },
  "intro/chapter_23": {
   "number": 23,
@@ -199,6 +227,14 @@
   "number": 10,
   "title": "長いセリフと数値を入力"
  },
+ "intro/chapter_11": {
+  "number": 11,
+  "title": "自由配置で選ぶ・外す"
+ },
+ "intro/chapter_11_5": {
+  "number": "11-5",
+  "title": "動かしながら配置する"
+ },
  "intro/chapter_15": {
   "number": 15,
   "title": "ミニマップとズームでコードを見渡す"
@@ -207,9 +243,37 @@
   "number": 18,
   "title": "スクリプトを個別の画面で編集する"
  },
+ "intro/chapter_41_2": {
+  "number": "41-2",
+  "title": "操作を録画して見せる"
+ },
  "intro/chapter_26": {
   "number": 26,
   "title": "コスチュームと音を並べて編集する"
+ },
+ "intro/chapter_11_2": {
+  "number": "11-2",
+  "title": "スクリプトをまとめて動かす"
+ },
+ "intro/chapter_11_7": {
+  "number": "11-7",
+  "title": "コピーする範囲を選ぶ"
+ },
+ "intro/chapter_11_8": {
+  "number": "11-8",
+  "title": "二本まとめて削除して戻す"
+ },
+ "intro/chapter_11_9": {
+  "number": "11-9",
+  "title": "スクリプトの変更をロックする"
+ },
+ "intro/chapter_11_14": {
+  "number": "11-14",
+  "title": "ロック中と解除後の操作を比べる"
+ },
+ "intro/chapter_11_16": {
+  "number": "11-16",
+  "title": "ロックした一本を残そう"
  },
  "intro/chapter_25": {
   "number": 25,
@@ -219,9 +283,25 @@
   "number": 22,
   "title": "変数やリストを統合する"
  },
+ "intro/chapter_11_13": {
+  "number": "11-13",
+  "title": "一つだけ切り取って元に戻す"
+ },
+ "intro/chapter_11_15": {
+  "number": "11-15",
+  "title": "つかむ場所で動きが変わる"
+ },
  "intro/chapter_42": {
   "number": 42,
   "title": "作品一覧を整理する"
+ },
+ "intro/chapter_52_2": {
+  "number": "52-2",
+  "title": "離れた仲間にブロックを見てもらう"
+ },
+ "intro/chapter_16_2": {
+  "number": "16-2",
+  "title": "データ構造の観察で配列の変化を追う"
  },
  "git/git-pr-review": {
   "number": 13,

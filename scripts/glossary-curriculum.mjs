@@ -37,6 +37,9 @@ export function project(data,revision){
   return {revision,items,units,paths:data.paths.map(({id,title,lessons})=>({id,title,lessons}))};
 }
 
+// Unit 11-2 sits between 11 and 12.
+const unitOrder=number=>{const [main,sub=0]=String(number).split('-').map(Number);return main*100+sub;};
+
 export function joinLessons(entries,occurrences=json('occurrences.json'),catalog=json('curriculum.json'),titles=json('lesson-titles.json')){
   assert.match(catalog.revision,/^[a-f0-9]{40}$/);
   const refs=new Set(), units=new Map();
@@ -69,7 +72,7 @@ export function joinLessons(entries,occurrences=json('occurrences.json'),catalog
     assert.ok(units.has(key),key);
   }
   const order=Object.keys(groupsByCourse);
-  return [...units.values()].sort((a,b)=>order.indexOf(a.course)-order.indexOf(b.course)||a.number-b.number);
+  return [...units.values()].sort((a,b)=>order.indexOf(a.course)-order.indexOf(b.course)||unitOrder(a.number)-unitOrder(b.number));
 }
 
 // Reviewed lesson IDs guard against silently losing a task on re-import.

@@ -68,9 +68,9 @@ export function occurrencesIn(course,html){
 export function titlesIn(course,html){
   if(isNumbered(course))return Object.fromEntries(numberedGlossary(course,html).map(x=>[course+'/'+x.unit,{number:Number(x.id),title:x.title}]));
   const titles={};
-  for(const [,number,title,unit] of html.matchAll(/第(\d+)単元「([^<]*?)」：<a href="[^"#]+#([\w-]+)--/g)){
+  for(const [,number,title,unit] of html.matchAll(/第(\d+(?:-\d+)?)単元「([^<]*?)」：<a href="[^"#]+#([\w-]+)--/g)){
     const key=course+'/'+unit;
-    const meta={number:Number(number),title:decode(title)};
+    const meta={number:number.includes('-')?number:Number(number),title:decode(title)};
     if(titles[key]) assert.deepEqual(titles[key],meta,key);
     titles[key]=meta;
   }
@@ -107,7 +107,7 @@ export function compile(rows=JSON.parse(read('sources.json')),policy=JSON.parse(
     const ref=course+'/'+id;
     assert.ok(!unique.has(ref),ref);
     unique.add(ref);
-    assert.ok(/^(talk-lessons|blocks|features)\//.test(path) && new URL(path,base(course)).href.startsWith(base(course)) && path.includes('#'),ref);
+    assert.ok(/^(talk-lessons|blocks|features)\//.test(path) && new URL(path,base(course)).href.startsWith(base(course)) && (path.includes('#')||/^features\/[a-z-]+\/$/.test(path)),ref);
     const name=policy.senses[ref]??policy.aliases[term]??term;
     const g=groups.get(name)??[];
     g.push({course,id,term,kana,definition,path});
@@ -192,7 +192,7 @@ export async function checkPublished(){
       const [url,fragment]=link.split('#');
       const key=base(course)+url;
       if(!pages.has(key)) pages.set(key,{course,anchors:new Set()});
-      pages.get(key).anchors.add(decodeURIComponent(fragment));
+      if(fragment)pages.get(key).anchors.add(decodeURIComponent(fragment));
     }
   }
   const tasks=pages.entries();
