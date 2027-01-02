@@ -1,0 +1,20 @@
+kind: concept
+alt:
+  en: "Bitmap, SVG and sound files are edited in a tab of Plus Editor and saved"
+  ja: "ビットマップ画像・SVG・音声のファイルを Plus Editor のタブで編集して保存する"
+concept:
+  tagline:
+    en: "Edits pictures and sounds in a tab of the editor."
+    ja: "画像と音声を、エディターのタブで編集します。"
+  leftLabel: { en: "FILE", ja: "ファイル" }
+  left:
+    - { en: "PNG, JPEG, WebP", ja: "PNG・JPEG・WebP" }
+    - { en: "SVG", ja: "SVG" }
+    - { en: "WAV, MP3, OGG", ja: "WAV・MP3・OGG" }
+  core:
+    - { en: "Editor for each kind", ja: "種類ごとの編集画面" }
+    - { en: "Load it only when needed", ja: "必要なときだけ読み込む" }
+  rightLabel: { en: "SAVED", ja: "保存" }
+  right:
+    - { en: "Same file", ja: "同じファイル" }
+    - { en: "New copy", ja: "新しい複製" }

@@ -1,0 +1,19 @@
+kind: concept
+alt:
+  en: "Plus Editor Chat lets people in different places talk with links to places in the project"
+  ja: "Plus Editor Chat は離れた場所にいる人どうしが、作品の中の場所を示しながら話せるようにする"
+concept:
+  tagline:
+    en: "Talk while building projects in different places."
+    ja: "離れた場所で作品を作りながら話せます。"
+  leftLabel: { en: "YOU", ja: "自分" }
+  left:
+    - { en: "Message or file", ja: "発言やファイル" }
+    - { en: "Selected block or sprite", ja: "選んだブロックやスプライト" }
+  core:
+    - { en: "Ask to join a room", ja: "部屋への参加を申し込む" }
+    - { en: "Deliver in order, once", ja: "順番どおりに1回だけ届ける" }
+  rightLabel: { en: "OTHERS", ja: "相手" }
+  right:
+    - { en: "Conversation and reactions", ja: "会話とリアクション" }
+    - { en: "Link to the place", ja: "場所へのリンク" }

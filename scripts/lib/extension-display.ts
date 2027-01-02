@@ -45,6 +45,7 @@ export const groups = [
       'kubohiroyabubble',
       'kubohiroyaactors',
       'kubohiroyachatui',
+      'kubohiroyastructureddatavisualizer',
       'kubohiroyaassetcache',
       'kubohiroyaextendednotification',
       'kubohiroyaturbowarptitlemenu',

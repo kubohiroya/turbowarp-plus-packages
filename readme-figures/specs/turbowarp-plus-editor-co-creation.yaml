@@ -1,0 +1,20 @@
+kind: concept
+alt:
+  en: "Two to five people connect with QR codes and edit one project together in Plus Editor"
+  ja: "2〜5人が QR コードでつながり、Plus Editor で1つの作品をいっしょに編集する"
+concept:
+  tagline:
+    en: "Make one project together in the same room."
+    ja: "同じ部屋にいる人どうしで、1つの作品を作ります。"
+  leftLabel: { en: "EACH PERSON", ja: "参加する人" }
+  left:
+    - { en: "Shows a QR code", ja: "QR コードを見せる" }
+    - { en: "Reads it with the camera", ja: "カメラで読み取る" }
+  core:
+    - { en: "Invite and join", ja: "招待と参加" }
+    - { en: "Connect over WebRTC", ja: "WebRTC で接続" }
+    - { en: "Reconnect after a break", ja: "切れたらつなぎ直す" }
+  rightLabel: { en: "TOGETHER", ja: "いっしょに" }
+  right:
+    - { en: "One shared project", ja: "共有する1つの作品" }
+    - { en: "A sprite for each person", ja: "担当の受け渡し" }

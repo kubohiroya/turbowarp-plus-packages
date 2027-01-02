@@ -1,0 +1,18 @@
+kind: concept
+alt:
+  en: "TurboWarp Algorithm Trace delivers the operations of a running algorithm in order"
+  ja: "TurboWarp Algorithm Trace は実行中のアルゴリズムの操作を、起きた順に届ける"
+concept:
+  tagline:
+    en: "Follows a running algorithm step by step."
+    ja: "実行中のアルゴリズムを、順を追って観察します。"
+  leftLabel: { en: "PRODUCERS", ja: "操作の発生元" }
+  left:
+    - { en: "Reads and writes", ja: "値の読み書き" }
+    - { en: "Function calls", ja: "関数呼び出し" }
+  core:
+    - { en: "One session for each run", ja: "実行ごとに1つの記録" }
+    - { en: "Choose a sprite or clone", ja: "スプライトやクローンを選ぶ" }
+  rightLabel: { en: "OBSERVER", ja: "観察する側" }
+  right:
+    - { en: "Events in order", ja: "起きた順の操作" }

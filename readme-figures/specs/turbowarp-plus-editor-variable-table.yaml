@@ -1,0 +1,19 @@
+kind: concept
+alt:
+  en: "A list variable of objects or arrays is edited as a table or a tree"
+  ja: "オブジェクトや配列を入れたリスト変数を、表やツリーで編集する"
+concept:
+  tagline:
+    en: "Edits structured lists as a table or a tree."
+    ja: "構造を持つリストを、表やツリーで編集します。"
+  leftLabel: { en: "INPUT", ja: "入力" }
+  left:
+    - { en: "List of objects", ja: "オブジェクトのリスト" }
+    - { en: "List of arrays", ja: "配列のリスト" }
+  core:
+    - { en: "Show as a table", ja: "表で表示" }
+    - { en: "Open nested values as a tree", ja: "入れ子をツリーで表示" }
+    - { en: "Keep the kind of each value", ja: "値の種類を保つ" }
+  rightLabel: { en: "OUTPUT", ja: "出力" }
+  right:
+    - { en: "The same list, edited", ja: "編集した元のリスト" }

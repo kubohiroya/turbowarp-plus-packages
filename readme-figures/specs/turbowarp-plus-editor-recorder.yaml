@@ -1,0 +1,20 @@
+kind: concept
+alt:
+  en: "The framed part of Plus Editor is recorded as a video or an animated GIF"
+  ja: "Plus Editor の画面のうち枠で選んだ部分を、動画や GIF アニメとして録画する"
+concept:
+  tagline:
+    en: "Records only the part you choose."
+    ja: "選んだ部分だけを録画します。"
+  leftLabel: { en: "SCREEN", ja: "画面" }
+  left:
+    - { en: "Stage", ja: "ステージ" }
+    - { en: "Code", ja: "コード" }
+    - { en: "Any frame you draw", ja: "自分で決めた枠" }
+  core:
+    - { en: "Ask before every recording", ja: "録画のたびに許可を確認" }
+    - { en: "Process on this computer", ja: "パソコンの中だけで処理" }
+  rightLabel: { en: "OUTPUT", ja: "出力" }
+  right:
+    - { en: "MP4 or WebM video", ja: "MP4・WebM の動画" }
+    - { en: "Animated GIF", ja: "GIF アニメ" }

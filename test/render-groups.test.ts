@@ -133,11 +133,11 @@ test('dashboard separates runnable extensions, support and forks without losing 
     assert.ok(repos('use').includes('teachable-machine-training'));
     assert.ok(repos('extensions').includes('turbowarp-teachable-machine'));
     assert.ok(repos('extensions').includes('turbowarp-browser-storage'));
-    assert.equal(repos('extensions').length, 54);
-    for (const slug of ['events', 'clones', 'table', 'arrays', 'collections', 'data-observer', 'chat-ui', 'chat']) {
+    assert.equal(repos('extensions').length, 55);
+    for (const slug of ['events', 'clones', 'table', 'arrays', 'collections', 'data-observer', 'chat-ui', 'chat', 'structured-data-visualizer']) {
       assert.ok(listed.includes('turbowarp-' + slug), slug);
     }
-    assert.equal(repos('infrastructure').length, 16);
+    assert.equal(repos('infrastructure').length, 21);
     assert.ok(repos('infrastructure').includes('turbowarp-plus-site-header'));
     assert.ok(!repos('use').includes('turbowarp-plus-site-header'));
     assert.match(groups.get('use')!,/計測・空間・動作認識アプリ/);
@@ -156,8 +156,9 @@ test('dashboard separates runnable extensions, support and forks without losing 
     for (const repo of ['turbowarp-extension-template', 'turbowarp-extension-manifest', 'turbowarp-extension-data-editor',
       'turbowarp-document-source', 'turbowarp-app-shell', 'turbowarp-runtime-adapter', 'turbowarp-extension-loader',
       'turbowarp-extension-security-dialog',
-      'turbowarp-plus-editor-windows',
-      'turbowarp-live-reload-controller', 'turbowarp-sb3-save-format', 'turbowarp-scene-graph', 'qrcode-structured-append', 'future-library']) {
+      'turbowarp-plus-editor-windows', 'turbowarp-plus-editor-project-model', 'turbowarp-plus-editor-variable-table',
+      'turbowarp-live-reload-controller', 'turbowarp-sb3-save-format', 'turbowarp-scene-graph', 'qrcode-structured-append', 'turbowarp-algorithm-trace',
+      'webrtc-group-chat', 'webrtc-air-hockey', 'future-library']) {
       assert.ok(repos('infrastructure').includes(repo), repo);
     }
     assert.ok(repos('toolchain').includes('turbowarp-app-template'));

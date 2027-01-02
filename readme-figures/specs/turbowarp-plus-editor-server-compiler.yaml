@@ -1,0 +1,19 @@
+kind: concept
+alt:
+  en: "Scripts that answer HTTP requests are converted into a program for Cloudflare Workers"
+  ja: "HTTP リクエストに答えるスクリプトを、Cloudflare Workers のプログラムに変換する"
+concept:
+  tagline:
+    en: "Turns a project into a server program."
+    ja: "作品をサーバーのプログラムに変換します。"
+  leftLabel: { en: "PROJECT", ja: "作品" }
+  left:
+    - { en: "HTTP request scripts", ja: "HTTP に答えるスクリプト" }
+    - { en: "Extension blocks", ja: "機能拡張のブロック" }
+  core:
+    - { en: "Check every block", ja: "すべてのブロックを検査" }
+    - { en: "Convert to JavaScript", ja: "JavaScript に変換" }
+  rightLabel: { en: "OUTPUT", ja: "出力" }
+  right:
+    - { en: "Cloudflare Workers program", ja: "Workers のプログラム" }
+    - { en: "Blocks that cannot be converted", ja: "変換できないブロックの一覧" }
