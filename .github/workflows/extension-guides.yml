@@ -1,0 +1,27 @@
+name: Check extension guides
+
+# The published catalog, samples and feature index change in other
+# repositories, so this runs on a schedule and not on pull requests.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '20 21 * * 0'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: List extensions without a guide, a sample or an index entry
+        run: npm run extension-guides

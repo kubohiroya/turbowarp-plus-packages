@@ -37,7 +37,8 @@
     "release:tasks": "node --import tsx scripts/release-tasks.ts",
     "release:finish": "node --import tsx scripts/release-finish.ts",
     "editor:distribution": "node --import tsx scripts/editor-distribution.ts",
-    "editor:catalog": "node --import tsx scripts/editor-catalog.ts"
+    "editor:catalog": "node --import tsx scripts/editor-catalog.ts",
+    "extension-guides": "node --import tsx scripts/check-extension-guides.ts"
   },
   "dependencies": {
     "semver": "7.8.6",

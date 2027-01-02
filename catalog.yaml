@@ -641,8 +641,8 @@ overrides:
     demoUrl: https://kubohiroya.github.io/turbowarp-plus-guides-editor/work/plus-library-4.0.sb3
   turbowarp-plus-guides-programming-basics:
     label: プラとモコのScratch／TurboWarp Plusプログラミング入門
-    description: Build, test and improve a small project with standard Scratch blocks in sixteen units.
-    descriptionJa: 標準Scratchブロックを使い、全16単元で自分の作品を作って試し、改善します。
+    description: Build, test and improve a small project with standard Scratch blocks in nineteen units.
+    descriptionJa: 標準Scratchブロックを使い、全19単元で自分の作品を作って試し、改善します。
     npm: false
     npmReason:
       en: The course is distributed as editable SB3 projects on GitHub Pages.

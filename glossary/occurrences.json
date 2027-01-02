@@ -258,7 +258,7 @@
  "intro/commit": [
   "talk-lessons/index.html#chapter_45--entry",
   "talk-lessons/index.html#chapter_46--want",
-  "talk-lessons/index.html#chapter_47--prepare",
+  "talk-lessons/index.html#chapter_47--example",
   "talk-lessons/index.html#chapter_49--check",
   "talk-lessons/index.html#chapter_50_2--prepare",
   "talk-lessons/index.html#chapter_51--answer",
@@ -424,7 +424,7 @@
   "talk-lessons/index.html#chapter_02--answer",
   "talk-lessons/index.html#chapter_04--capability",
   "talk-lessons/index.html#chapter_06--capability",
-  "talk-lessons/index.html#chapter_13--answer",
+  "talk-lessons/index.html#chapter_13--capability",
   "talk-lessons/index.html#chapter_26--review",
   "talk-lessons/index.html#chapter_28--example",
   "talk-lessons/index.html#chapter_29--clarify",
@@ -781,7 +781,6 @@
   "talk-lessons/index.html#chapter_11_6--example",
   "talk-lessons/index.html#chapter_11_12--entry",
   "talk-lessons/index.html#chapter_20--clarify",
-  "talk-lessons/index.html#chapter_46--review",
   "talk-lessons/index.html#chapter_52_2--capability"
  ],
  "intro/menu-bar": [
@@ -801,7 +800,6 @@
   "talk-lessons/index.html#chapter_16--check",
   "talk-lessons/index.html#chapter_38--want",
   "talk-lessons/index.html#chapter_11_5--check",
-  "talk-lessons/index.html#chapter_11_8--review",
   "talk-lessons/index.html#chapter_11_14--check"
  ],
  "intro/return-value": [],
@@ -920,7 +918,8 @@
   "talk-lessons/local.html#git-merge--feature-0",
   "talk-lessons/local.html#git-conflict--clarify",
   "talk-lessons/github.html#git-clone--clarify",
-  "talk-lessons/github.html#git-publish-safely--capability"
+  "talk-lessons/github.html#git-publish-safely--capability",
+  "talk-lessons/applied.html#git-story-tour--simulator-4"
  ],
  "git/gitignore": [
   "talk-lessons/github.html#git-publish-safely--feature-2"
@@ -1065,7 +1064,7 @@
  ],
  "git/version": [
   "talk-lessons/local.html#git-repository--history-definition",
-  "talk-lessons/local.html#git-snapshot--clarify",
+  "talk-lessons/local.html#git-snapshot--capability",
   "talk-lessons/local.html#git-diff--prepare",
   "talk-lessons/local.html#git-history--feature-0",
   "talk-lessons/local.html#git-history-intro--answer",
@@ -1075,7 +1074,7 @@
   "talk-lessons/github.html#git-remote--prepare",
   "talk-lessons/github.html#git-pr-merge--how",
   "talk-lessons/github.html#git-publish-safely--answer",
-  "talk-lessons/applied.html#git-story-tour--preview-result",
+  "talk-lessons/applied.html#git-story-tour--simulator-0",
   "talk-lessons/applied.html#git-story-home--ready",
   "talk-lessons/applied.html#git-story-lines--ready",
   "talk-lessons/applied.html#git-story-assets--ready",
@@ -1186,7 +1185,7 @@
   "talk-lessons/local.html#git-history--clarify",
   "talk-lessons/local.html#git-history-intro--want",
   "talk-lessons/local.html#git-recovery--feature-2",
-  "talk-lessons/local.html#git-branch--practice-1",
+  "talk-lessons/local.html#git-branch--simulator-4",
   "talk-lessons/local.html#git-merge--how",
   "talk-lessons/github.html#git-clone--want",
   "talk-lessons/github.html#git-remote--remote-diverged-answer",
@@ -1229,7 +1228,7 @@
   "talk-lessons/index.html#debugging-repair--capability"
  ],
  "debugging/reproduce": [
-  "talk-lessons/index.html#debugging-reproduce--want",
+  "talk-lessons/index.html#debugging-reproduce--capability",
   "talk-lessons/index.html#debugging-find--prepare",
   "talk-lessons/index.html#debugging-pause--prepare",
   "talk-lessons/index.html#debugging-repair--capability",
@@ -1340,7 +1339,7 @@
   "talk-lessons/index.html#events-parallel--caution-0",
   "talk-lessons/index.html#events-race--practice-2",
   "talk-lessons/index.html#events-guard--clarify",
-  "talk-lessons/index.html#events-ownership--want"
+  "talk-lessons/index.html#events-ownership--feature-2"
  ],
  "events/reset": [
   "talk-lessons/index.html#events-entry--prepare",
@@ -1365,7 +1364,6 @@
  ],
  "events/wait": [
   "talk-lessons/index.html#events-entry--practice-1",
-  "talk-lessons/index.html#events-parallel--practice-3",
   "talk-lessons/index.html#events-race--practice-3",
   "talk-lessons/index.html#events-guard--feature-3"
  ],
@@ -1387,10 +1385,11 @@
   "talk-lessons/index.html#events-ownership--prepare"
  ],
  "functions/function": [
-  "talk-lessons/index.html#functions-role--feature-0",
+  "talk-lessons/index.html#functions-role--capability",
   "talk-lessons/index.html#functions-inputs--feature-9",
   "talk-lessons/index.html#functions-cohesion--feature-0",
-  "talk-lessons/index.html#functions-effects--feature-0",
+  "talk-lessons/index.html#functions-effects--capability",
+  "talk-lessons/index.html#functions-testing--feature-8",
   "talk-lessons/index.html#functions-refactor--feature-3"
  ],
  "functions/expected": [
@@ -1418,7 +1417,7 @@
   "talk-lessons/index.html#functions-role--capability",
   "talk-lessons/index.html#functions-inputs--feature-3",
   "talk-lessons/index.html#functions-cohesion--want",
-  "talk-lessons/index.html#functions-effects--practice-1",
+  "talk-lessons/index.html#functions-effects--pure-mark",
   "talk-lessons/index.html#functions-testing--practice-3",
   "talk-lessons/index.html#functions-refactor--practice-1"
  ],
@@ -1426,13 +1425,14 @@
   "talk-lessons/index.html#functions-inputs--capability",
   "talk-lessons/index.html#functions-cohesion--feature-6",
   "talk-lessons/index.html#functions-effects--feature-8",
+  "talk-lessons/index.html#functions-testing--feature-9",
   "talk-lessons/index.html#functions-refactor--feature-7"
  ],
  "functions/side-effect": [
-  "talk-lessons/index.html#functions-effects--feature-0"
+  "talk-lessons/index.html#functions-effects--feature-0",
+  "talk-lessons/index.html#functions-testing--feature-8"
  ],
  "functions/behavior": [
-  "talk-lessons/index.html#functions-testing--feature-9",
   "talk-lessons/index.html#functions-refactor--capability"
  ],
  "functions/split": [
@@ -1445,6 +1445,7 @@
   "talk-lessons/index.html#functions-role--capability",
   "talk-lessons/index.html#functions-inputs--explanation",
   "talk-lessons/index.html#functions-cohesion--capability",
+  "talk-lessons/index.html#functions-effects--pure-example",
   "talk-lessons/index.html#functions-refactor--practice-2"
  ],
  "functions/random": [
@@ -1479,7 +1480,6 @@
   "talk-lessons/index.html#state-design-owners--capability"
  ],
  "state-design/item": [
-  "talk-lessons/index.html#state-design-model--practice-3",
   "talk-lessons/index.html#state-design-scope--practice-1",
   "talk-lessons/index.html#state-design-lists--feature-1"
  ],
@@ -1497,7 +1497,7 @@
  "state-design/initialize": [
   "talk-lessons/index.html#state-design-model--feature-2",
   "talk-lessons/index.html#state-design-lists--practice-0",
-  "talk-lessons/index.html#state-design-owners--answer",
+  "talk-lessons/index.html#state-design-owners--practice-1",
   "talk-lessons/index.html#state-design-reset--clarify"
  ],
  "state-design/initial": [
@@ -1519,7 +1519,8 @@
   "talk-lessons/index.html#state-design-reset--caution-0"
  ],
  "state-design/owner": [
-  "talk-lessons/index.html#state-design-model--capability"
+  "talk-lessons/index.html#state-design-model--capability",
+  "talk-lessons/index.html#state-design-scope--takeaway"
  ],
  "state-design/read": [
   "talk-lessons/index.html#state-design-owners--question"
@@ -1678,7 +1679,6 @@
   "talk-lessons/index.html#playtesting-iterate--answer"
  ],
  "playtesting/fact": [
-  "talk-lessons/index.html#playtesting-question--caution-1",
   "talk-lessons/index.html#playtesting-observe--practice-1",
   "talk-lessons/index.html#playtesting-iterate--practice-0"
  ],
@@ -1770,7 +1770,6 @@
   "talk-lessons/index.html#distribution-version--caution-1"
  ],
  "distribution/instructions": [
-  "talk-lessons/index.html#distribution-audience--caution-1",
   "talk-lessons/index.html#distribution-version--feature-2",
   "talk-lessons/index.html#distribution-showcase--feature-2"
  ],
@@ -1813,7 +1812,7 @@
  ],
  "pair-programming/git": [
   "talk-lessons/index.html#pair-programming-roles--feature-1",
-  "talk-lessons/index.html#pair-programming-disagree--caution-0"
+  "talk-lessons/index.html#pair-programming-disagree--feature-7"
  ],
  "pair-programming/github": [
   "talk-lessons/index.html#pair-programming-roles--practice-1",
@@ -1943,7 +1942,7 @@
  "extension-authoring/javascript": [
   "talk-lessons/index.html#extension-authoring-first--capability",
   "talk-lessons/index.html#extension-authoring-contract--prepare",
-  "talk-lessons/index.html#extension-authoring-arguments--prepare",
+  "talk-lessons/index.html#extension-authoring-arguments--feature-7",
   "talk-lessons/index.html#extension-authoring-state--feature-4",
   "talk-lessons/index.html#extension-authoring-async--prepare",
   "talk-lessons/index.html#extension-authoring-share--prepare"
@@ -2045,7 +2044,7 @@
  "kamishibai-authoring/greet": [
   "talk-lessons/index.html#kamishibai-authoring-plan--feature-1",
   "talk-lessons/index.html#kamishibai-authoring-scene--prepare",
-  "talk-lessons/index.html#kamishibai-authoring-navigate--practice-0",
+  "talk-lessons/index.html#kamishibai-authoring-navigate--practice-2",
   "talk-lessons/index.html#kamishibai-authoring-finish--prepare",
   "blocks/macro.html#block-macro--feature-5"
  ],
@@ -2097,7 +2096,19 @@
   "talk-lessons/index.html#kamishibai-authoring-finish--prepare",
   "blocks/include.html#block-include--feature-1",
   "blocks/variable.html#block-variable--practice-1",
-  "blocks/signal.html#block-signal--practice-2"
+  "blocks/click.html#block-click--practice-1",
+  "blocks/choice.html#block-choice--practice-1",
+  "blocks/memory.html#block-memory--practice-1",
+  "blocks/list.html#block-list--practice-1",
+  "blocks/reader.html#block-reader--practice-1",
+  "blocks/move.html#block-move--practice-1",
+  "blocks/sound.html#block-sound--practice-1",
+  "blocks/sparkle.html#block-sparkle--practice-1",
+  "blocks/signal.html#block-signal--practice-1",
+  "blocks/faces.html#block-faces--practice-1",
+  "blocks/ending.html#block-ending--practice-1",
+  "blocks/language.html#block-language--practice-1",
+  "blocks/finale.html#block-finale--practice-1"
  ],
  "kamishibai-authoring/string": [
   "blocks/macro.html#block-macro--feature-2"
@@ -2115,7 +2126,7 @@
   "talk-lessons/index.html#kamishibai-authoring-plan--why-script-answer",
   "talk-lessons/index.html#kamishibai-authoring-scene--clarify",
   "talk-lessons/index.html#kamishibai-authoring-assets--prepare",
-  "talk-lessons/index.html#kamishibai-authoring-navigate--practice-1",
+  "talk-lessons/index.html#kamishibai-authoring-navigate--practice-2",
   "talk-lessons/index.html#kamishibai-authoring-finish--capability",
   "blocks/include.html#block-include--feature-3",
   "blocks/macro.html#block-macro--feature-4",
@@ -2261,6 +2272,7 @@
  "kamishibai-authoring/variable": [
   "talk-lessons/index.html#kamishibai-authoring-guide--practice-1",
   "blocks/variable.html#block-variable--motivation-2",
+  "blocks/repeat.html#block-repeat--practice-1",
   "blocks/condition.html#block-condition--motivation-2",
   "blocks/memory.html#block-memory--motivation-2"
  ],
@@ -2312,7 +2324,7 @@
   "talk-lessons/index.html#vibe-pr-review--feature-01"
  ],
  "vibe-coding/dependency": [
-  "talk-lessons/index.html#vibe-decompose--feature-03"
+  "talk-lessons/index.html#vibe-decompose--feature-04"
  ],
  "vibe-coding/ai": [
   "talk-lessons/index.html#vibe-intro--motivation-03",
@@ -2329,7 +2341,7 @@
   "talk-lessons/index.html#vibe-debug--debug-motivation-02",
   "talk-lessons/index.html#vibe-alternatives--motivation-03",
   "talk-lessons/index.html#vibe-pr-review--motivation-01",
-  "talk-lessons/index.html#vibe-showcase--motivation-03"
+  "talk-lessons/index.html#vibe-showcase--feature-03"
  ],
  "vibe-coding/agent": [
   "talk-lessons/index.html#vibe-rules--feature-01"
@@ -2362,10 +2374,8 @@
   "talk-lessons/index.html#vibe-iterate--feature-04",
   "talk-lessons/index.html#vibe-project-folder--practice-04",
   "talk-lessons/index.html#vibe-prompt--practice-06",
-  "talk-lessons/index.html#vibe-spec--practice-03",
   "talk-lessons/index.html#vibe-decompose--practice-06",
   "talk-lessons/index.html#vibe-debug--debug-practice-07",
-  "talk-lessons/index.html#vibe-alternatives--feature-05",
   "talk-lessons/index.html#vibe-pr-review--practice-07b",
   "talk-lessons/index.html#vibe-showcase--practice-05"
  ],
@@ -2410,8 +2420,6 @@
   "talk-lessons/index.html#vibe-showcase--practice-06"
  ],
  "vibe-coding/steps": [
-  "talk-lessons/index.html#vibe-review-diff--review-diff-more-04",
-  "talk-lessons/index.html#vibe-testing--testing-practice-06",
   "talk-lessons/index.html#vibe-debug--debug-feature-01"
  ],
  "vibe-coding/least": [
@@ -2419,12 +2427,10 @@
  ],
  "vibe-coding/folder": [
   "talk-lessons/index.html#vibe-project-folder--feature-01",
-  "talk-lessons/index.html#vibe-rules--practice-06",
   "talk-lessons/index.html#vibe-review-diff--review-diff-feature-03"
  ],
  "vibe-coding/diff": [
   "talk-lessons/index.html#vibe-intro--practice-08",
-  "talk-lessons/index.html#vibe-iterate--more-03",
   "talk-lessons/index.html#vibe-project-folder--more-03",
   "talk-lessons/index.html#vibe-prompt--practice-02",
   "talk-lessons/index.html#vibe-review-diff--review-diff-feature-01",
@@ -2440,7 +2446,7 @@
  ],
  "vibe-coding/symptom": [
   "talk-lessons/index.html#vibe-iterate--practice-07",
-  "talk-lessons/index.html#vibe-debug--debug-motivation-03"
+  "talk-lessons/index.html#vibe-debug--debug-feature-01"
  ],
  "vibe-coding/state": [
   "talk-lessons/index.html#vibe-project-folder--more-02",
@@ -2448,7 +2454,7 @@
   "talk-lessons/index.html#vibe-decompose--feature-02",
   "talk-lessons/index.html#vibe-testing--testing-feature-02",
   "talk-lessons/index.html#vibe-debug--debug-more-04",
-  "talk-lessons/index.html#vibe-alternatives--feature-03",
+  "talk-lessons/index.html#vibe-alternatives--more-02",
   "talk-lessons/index.html#vibe-showcase--feature-02"
  ],
  "vibe-coding/script": [
@@ -2466,6 +2472,7 @@
   "talk-lessons/index.html#vibe-showcase--more-04"
  ],
  "vibe-coding/test": [
+  "talk-lessons/index.html#vibe-intro--more-04",
   "talk-lessons/index.html#vibe-first-request--more-01",
   "talk-lessons/index.html#vibe-spec--motivation-01",
   "talk-lessons/index.html#vibe-review-diff--review-diff-more-02",
@@ -2542,6 +2549,10 @@
   "talk-lessons/07.html#parallel-07--u07-practice-1",
   "talk-lessons/08.html#parallel-08--u08-feature-0"
  ],
+ "parallel/associative": [
+  "talk-lessons/10.html#parallel-10--u10-more-0",
+  "talk-lessons/19.html#parallel-19--u19-more-0"
+ ],
  "parallel/speedup": [
   "talk-lessons/12.html#parallel-12--u12-feature-0"
  ],
@@ -2561,6 +2572,9 @@
  "parallel/gpu": [
   "talk-lessons/13.html#parallel-13--u13-feature-0",
   "talk-lessons/14.html#parallel-14--u14-motivation-0"
+ ],
+ "parallel/convergence": [
+  "talk-lessons/20.html#parallel-20--u20-more-0"
  ],
  "parallel/static": [
   "talk-lessons/06.html#parallel-06--u06-practice-0",
