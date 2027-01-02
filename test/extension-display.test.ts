@@ -20,10 +20,10 @@ const catalog: EditorCatalog = {
 };
 const {display} = withExtensionDisplay(catalog);
 test('one primary category per extension and two distinct Kamishibai IDs', () => {
-  assert.equal(new Set(ids).size, 57);
+  assert.equal(new Set(ids).size, 58);
   assert.deepEqual(
     display.categories.map((c) => c.extensions.length),
-    [5, 9, 4, 8, 3, 4, 4, 5, 7, 4, 2, 1, 1, 3]
+    [5, 10, 4, 8, 3, 4, 4, 5, 7, 4, 2, 1, 1, 3]
   );
   assert.equal(display.categories.filter((c) => c.palette).length, 10);
   assert.equal(display.meta.length, 10);

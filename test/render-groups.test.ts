@@ -133,8 +133,8 @@ test('dashboard separates runnable extensions, support and forks without losing 
     assert.ok(repos('use').includes('teachable-machine-training'));
     assert.ok(repos('extensions').includes('turbowarp-teachable-machine'));
     assert.ok(repos('extensions').includes('turbowarp-browser-storage'));
-    assert.equal(repos('extensions').length, 53);
-    for (const slug of ['events', 'clones', 'table', 'arrays', 'data-observer', 'chat-ui', 'chat']) {
+    assert.equal(repos('extensions').length, 54);
+    for (const slug of ['events', 'clones', 'table', 'arrays', 'collections', 'data-observer', 'chat-ui', 'chat']) {
       assert.ok(listed.includes('turbowarp-' + slug), slug);
     }
     assert.equal(repos('infrastructure').length, 16);

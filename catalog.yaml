@@ -298,6 +298,7 @@ categories:
       - turbowarp-structured-data
       - turbowarp-table
       - turbowarp-arrays
+      - turbowarp-collections
       - turbowarp-data-observer
       - turbowarp-document-data
       - turbowarp-yaml-json
@@ -759,6 +760,10 @@ overrides:
   turbowarp-arrays:
     description: Handle large arrays of numbers. Read a costume as a picture, calculate with all of its numbers at once, and let a sprite look like the result.
     descriptionJa: 大量の数をまとめて扱います。コスチュームを画像として読み込んで計算し、結果をスプライトの見た目にできます。
+  turbowarp-collections:
+    description: Go through the items of an array one by one, or transform, search and compare arrays. Works together with Named Functions.
+    descriptionJa: 配列の項目を1つずつ処理したり、変換したり、探したり、比べたりします。Named Functions と一緒に使います。
+    pages: false
   turbowarp-data-observer:
     description: Count operations on Structured Data and review changes.
     descriptionJa: Structured Data の操作回数を数え、変更の履歴を調べます。
