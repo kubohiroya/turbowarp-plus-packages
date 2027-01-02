@@ -56,7 +56,12 @@ ROLLBACK_SITE_DIR=/path/to/previous/build node --import tsx test/compat/editor.m
 
 ### Named Functions 0.35.0・Structured Data 0.19.8・Table 0.0.6（2027年1月2日・日本時間）
 
-公開カタログから依存をたどった12件の版・配信 URL・SHA-256 の一致だけを確かめた。公開一覧は 2027-01-02 11:29:51 UTC 生成で、SHA-256 は `813891c86a6b41e9413863b4d36ae972b70c19b2505a415e3eed8d4b226e6497`。画面から導入する試験（`--published`、`--palette`）は、この版ではまだ行っていない。
+公開カタログから依存をたどった12件の版・配信 URL・SHA-256 の一致を確かめた。公開一覧は 2027-01-02 11:29:51 UTC 生成で、SHA-256 は `813891c86a6b41e9413863b4d36ae972b70c19b2505a415e3eed8d4b226e6497`。
+
+Plus Editor [`fcce0d5`](https://github.com/kubohiroya/turbowarp-plus-editor/commit/fcce0d5cb8a6c4491f0815efae6fa7162633ee37)（GUI `5b86478`、VM `87679cf`、Loader 0.23.1）をビルドし、画面から導入する2つの試験も行った。
+
+- `--published`：保存設定OFFの通常順とONの逆順で、SB3の再読込と、オフラインの単一HTMLの実行に成功した。
+- `--palette`：スプライト117個とステージ1個、合計118個の配置・再読込と、変数の選び直しに成功した。
 
 ### Named Functions 0.31.3・Structured Data 0.19.4・Table 0.0.4 での実行結果（2027年1月2日・日本時間）
 
