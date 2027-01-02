@@ -1,5 +1,7 @@
 # 変数を捕捉した関数の組み合わせ試験
 
+現在の試験は Named Functions 0.36.2 を使う。以下の実行記録は 0.36.1 のもの。
+
 [捕捉した変数と組み合わせ試験 #455](https://github.com/kubohiroya/turbowarp-plus-packages/issues/455) の記録。npm に公開された版だけを使う。2027年1月2日（日本時間）に Named Functions 0.30.0 で確認し、保存した無名関数の値を直した 0.31.0（[#117](https://github.com/kubohiroya/turbowarp-named-functions/issues/117)）で同じ日に確認し直した。
 
 ## 既定の試験対象

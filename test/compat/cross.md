@@ -1,5 +1,7 @@
 # 公開版の横断試験
 
+現在の試験は Named Functions 0.36.2 を使う。以下の実行記録は 0.36.1 のもの。
+
 [共通試験 #447](https://github.com/kubohiroya/turbowarp-plus-packages/issues/447) のうち、複数の拡張にまたがる次の4つの記録。npm に公開された版だけを使い、2027年1月3日（日本時間）に公開中の Plus Editor（サイト `ff77528`）で確認した。
 
 | 試験 | 確かめること | 結果 |

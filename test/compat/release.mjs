@@ -100,10 +100,10 @@ export async function publishedCatalog() {
     [candidates.get('chat-ui'), ['chat-ui', '0.0.4']],
     [candidates.get('chat'), ['chat', '0.0.6']],
     ['kubohiroyanamedvalues', ['named-values', '0.11.5']],
-    ['kubohiroyanamedfunctions', ['named-functions', '0.36.1']],
+    ['kubohiroyanamedfunctions', ['named-functions', '0.36.2']],
     ['kubohiroyastructureddata', ['structured-data', '0.19.9', 'structured-data']],
     ['kubohiroyanameddata', ['named-data', '0.10.1', 'named-data']],
-    ['kubohiroyayamljson', ['yaml-json', '0.14.4']],
+    ['kubohiroyayamljson', ['yaml-json', '0.14.5']],
     ['kubohiroyadocumentdata', ['document-data', '0.10.6', 'document-data']]
   ]);
   const verified = await verifiedBundles(catalog, new Set(candidates.values()), (id, entry) => {

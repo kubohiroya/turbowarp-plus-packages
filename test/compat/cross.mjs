@@ -13,7 +13,7 @@ const site = process.env.SITE ?? 'https://kubohiroya.github.io/turbowarp-plus-ed
 const packages = {nv: 'turbowarp-named-values', nf: 'turbowarp-named-functions', sd: 'structured-data', table: 'turbowarp-table',
   observer: 'turbowarp-data-observer', events: 'turbowarp-events', clones: 'turbowarp-clones'};
 /** What the tests are for. VERSIONS="table=0.0.4" takes another one. */
-const current = {nv: '0.11.5', nf: '0.36.1', sd: '0.19.9', table: '0.0.6', observer: '0.0.5', events: '0.0.3', clones: '0.0.4',
+const current = {nv: '0.11.5', nf: '0.36.2', sd: '0.19.9', table: '0.0.6', observer: '0.0.5', events: '0.0.3', clones: '0.0.4',
   ...Object.fromEntries(new URLSearchParams(process.env.VERSIONS ?? ''))};
 
 /** LOCAL="table=/path/to/turbowarp-table.js" takes a build that is not published. */
