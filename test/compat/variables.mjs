@@ -11,7 +11,7 @@ const editor = process.env.PLUS_EDITOR_DIR ?? resolve(import.meta.dirname, '../.
 const Zip = createRequire(resolve(editor, 'package.json'))('@turbowarp/jszip');
 const site = process.env.SITE ?? 'https://kubohiroya.github.io/turbowarp-plus-editor/';
 const CLONES = 'kubohiroyaactors';
-const VERSION = '0.0.3';
+const VERSION = '0.0.4';
 const MENU = CLONES + '_menu_variables';
 const DELETED = '（削除された変数）';
 const sha256 = data => createHash('sha256').update(data).digest('hex');

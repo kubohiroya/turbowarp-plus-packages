@@ -24,7 +24,7 @@ Clones の `readVariable`、`hasVariable`、`listVariables` を使い、すべ�
 
 ### 変数の一覧からの選択と編集
 
-公開中の Plus Editor の画面を操作し、公開カタログから追加した Clones 0.0.3 で確かめる。ビルドは要らない。`PLUS_EDITOR_DIR` は `npm ci` を済ませた Plus Editor の作業ツリーで、SB3 の検査に使う JSZip だけを読む。
+公開中の Plus Editor の画面を操作し、公開カタログから追加した Clones 0.0.4 で確かめる。ビルドは要らない。`PLUS_EDITOR_DIR` は `npm ci` を済ませた Plus Editor の作業ツリーで、SB3 の検査に使う JSZip だけを読む。
 
 ```sh
 PLUS_EDITOR_DIR=/path/to/turbowarp-plus-editor node --import tsx test/compat/variables.mjs
