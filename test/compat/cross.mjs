@@ -13,7 +13,7 @@ const site = process.env.SITE ?? 'https://kubohiroya.github.io/turbowarp-plus-ed
 const packages = {nv: 'turbowarp-named-values', nf: 'turbowarp-named-functions', sd: 'structured-data', table: 'turbowarp-table',
   observer: 'turbowarp-data-observer', events: 'turbowarp-events', clones: 'turbowarp-clones'};
 /** What the tests are for. VERSIONS="table=0.0.4" takes another one. */
-const current = {nv: '0.11.2', nf: '0.31.3', sd: '0.19.4', table: '0.0.4', observer: '0.0.3', events: '0.0.2', clones: '0.0.3',
+const current = {nv: '0.11.4', nf: '0.35.0', sd: '0.19.8', table: '0.0.5', observer: '0.0.5', events: '0.0.3', clones: '0.0.4',
   ...Object.fromEntries(new URLSearchParams(process.env.VERSIONS ?? ''))};
 
 /** LOCAL="table=/path/to/turbowarp-table.js" takes a build that is not published. */
@@ -72,7 +72,10 @@ function install({svg, asset}) {
 }
 
 async function session(loaded, compiler, run, versions = {}) {
-  const context = await browser.newContext({locale: 'ja-JP'}), page = await context.newPage(), problems = [];
+  const context = await browser.newContext({locale: 'ja-JP'}), problems = [];
+  // Chromium asks before a public site reads from this computer.
+  await context.grantPermissions(['local-network-access'], {origin: new URL(site).origin});
+  const page = await context.newPage();
   page.on('pageerror', error => problems.push(error.message));
   try {
     await page.goto(site + 'editor.html', {waitUntil: 'domcontentloaded'});

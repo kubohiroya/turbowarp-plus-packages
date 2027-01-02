@@ -14,7 +14,7 @@ import {expected, functionId, ids, partNeeds, shop} from './closures-project.mjs
 const plusURL = process.env.PLUS_EDITOR_URL ?? 'https://kubohiroya.github.io/turbowarp-plus-editor/editor.html';
 const stockDir = process.env.STOCK_GUI_DIR;
 const packages = {nv: 'turbowarp-named-values', nf: 'turbowarp-named-functions', table: 'turbowarp-table', events: 'turbowarp-events'};
-const current = {nv: '0.11.2', nf: '0.31.3', table: '0.0.4', events: '0.0.2'};
+const current = {nv: '0.11.4', nf: '0.35.0', table: '0.0.5', events: '0.0.3'};
 const report = process.argv.includes('--report');
 for (const [key, version] of new URLSearchParams(process.env.VERSIONS ?? '')) {
   assert(key in current, 'Unknown package ' + key);
@@ -62,6 +62,8 @@ const browser = await chromium.launch({executablePath: process.env.CHROMIUM, arg
 
 async function run(url, order, versions, compiler, names, edits = false) {
   const context = await browser.newContext({locale: 'ja-JP'});
+  // Chromium asks before a public site reads from this computer.
+  await context.grantPermissions(['local-network-access'], {origin: new URL(url).origin});
   const page = await context.newPage();
   const problems = [];
   page.on('pageerror', error => problems.push(error.message));
