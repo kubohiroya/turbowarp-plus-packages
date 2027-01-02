@@ -13,7 +13,7 @@
 
 ## 対象の版
 
-Named Values 0.11.2、Named Functions 0.31.3、Structured Data 0.19.3、Table 0.0.4、Data Observer 0.0.3、Events 0.0.2、Clones 0.0.3。Named Functions 0.31.2 と Structured Data 0.19.1、0.31.3 と 0.19.2 の組み合わせでは、Table 0.0.3 で A1 以外が合格した。
+Named Values 0.11.2、Named Functions 0.31.3、Structured Data 0.19.4、Table 0.0.4、Data Observer 0.0.3、Events 0.0.2、Clones 0.0.3。Named Functions 0.31.2 と Structured Data 0.19.1、0.31.3 と 0.19.2 の組み合わせでは、Table 0.0.3 で A1 以外が合格した。
 
 ## 確認手順
 
