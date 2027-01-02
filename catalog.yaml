@@ -583,8 +583,8 @@ overrides:
       ja: 教員・学習者向けの静的サイトです。
   turbowarp-plus-guides-editor:
     label: プラとモコのPlusエディター案内
-    description: Explore the Plus Editor in 56 short interactive chapters.
-    descriptionJa: Plus Editorの機能を、56の短い章から選んで体験します。
+    description: Explore the Plus Editor in short interactive units.
+    descriptionJa: Plus Editorの機能を、短い単元から選んで体験します。
     npm: false
     npmReason: &courseDistribution
       en: The course is distributed as an SB3 in its GitHub repository.

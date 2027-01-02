@@ -34,6 +34,7 @@
   "talk-lessons/index.html#chapter_41--capability",
   "talk-lessons/index.html#chapter_14--check",
   "talk-lessons/index.html#chapter_32--try",
+  "talk-lessons/index.html#chapter_37--entry",
   "talk-lessons/index.html#chapter_39--entry",
   "talk-lessons/index.html#chapter_43--want",
   "talk-lessons/index.html#chapter_50--example",
@@ -57,24 +58,26 @@
  "intro/export": [
   "talk-lessons/index.html#chapter_13--capability",
   "talk-lessons/index.html#chapter_27--example",
-  "talk-lessons/index.html#chapter_41--capability"
+  "talk-lessons/index.html#chapter_41--capability",
+  "talk-lessons/index.html#chapter_48--example",
+  "talk-lessons/index.html#chapter_52--check"
  ],
  "intro/storage-method": [
   "talk-lessons/index.html#chapter_40--entry"
  ],
  "intro/custom-extension": [],
  "intro/data-type": [
+  "talk-lessons/index.html#chapter_21_2--capability",
   "talk-lessons/index.html#chapter_31--capability"
  ],
  "intro/category": [
   "talk-lessons/index.html#chapter_07--answer",
   "talk-lessons/index.html#chapter_08--want",
-  "talk-lessons/index.html#chapter_09--entry",
-  "talk-lessons/index.html#chapter_29--example",
-  "talk-lessons/index.html#chapter_54--prepare"
+  "talk-lessons/index.html#chapter_09--entry"
  ],
  "intro/kamishibai": [
   "talk-lessons/index.html#chapter_01--prepare",
+  "talk-lessons/index.html#chapter_11_10--capability",
   "talk-lessons/index.html#chapter_32--want",
   "talk-lessons/index.html#chapter_33--want",
   "talk-lessons/index.html#chapter_53--entry"
@@ -89,7 +92,11 @@
  ],
  "intro/function": [
   "talk-lessons/index.html#chapter_06--want",
-  "talk-lessons/index.html#chapter_11--check",
+  "talk-lessons/index.html#chapter_11_3--clarify",
+  "talk-lessons/index.html#chapter_11_4--clarify",
+  "talk-lessons/index.html#chapter_11_6--clarify",
+  "talk-lessons/index.html#chapter_11_11--clarify",
+  "talk-lessons/index.html#chapter_11_12--prepare",
   "talk-lessons/index.html#chapter_12--check",
   "talk-lessons/index.html#chapter_16--example",
   "talk-lessons/index.html#chapter_17--clarify",
@@ -109,7 +116,8 @@
   "talk-lessons/index.html#chapter_45--capability",
   "talk-lessons/index.html#chapter_46--capability",
   "talk-lessons/index.html#chapter_47--capability",
-  "talk-lessons/index.html#chapter_49--check"
+  "talk-lessons/index.html#chapter_48--prepare",
+  "talk-lessons/index.html#chapter_49--prepare"
  ],
  "intro/github": [
   "talk-lessons/index.html#chapter_37--check",
@@ -132,6 +140,7 @@
  "intro/feature-guide": [
   "talk-lessons/index.html#chapter_01--entry",
   "talk-lessons/index.html#chapter_03--capability",
+  "talk-lessons/index.html#chapter_21--table-choice",
   "talk-lessons/index.html#chapter_28--prepare",
   "talk-lessons/index.html#chapter_30--prepare",
   "talk-lessons/index.html#chapter_31--prepare",
@@ -140,12 +149,15 @@
   "talk-lessons/index.html#chapter_37--check",
   "talk-lessons/index.html#chapter_45--prepare",
   "talk-lessons/index.html#chapter_48--prepare",
+  "talk-lessons/index.html#chapter_49--prepare",
   "talk-lessons/index.html#chapter_54--entry",
   "talk-lessons/index.html#chapter_56--try"
  ],
  "intro/extension": [
   "talk-lessons/index.html#chapter_08--example",
   "talk-lessons/index.html#chapter_09--want",
+  "talk-lessons/index.html#chapter_11_6--example",
+  "talk-lessons/index.html#chapter_11_10--capability",
   "talk-lessons/index.html#chapter_13--check",
   "talk-lessons/index.html#chapter_29--answer",
   "talk-lessons/index.html#chapter_30--want",
@@ -154,15 +166,18 @@
   "talk-lessons/index.html#chapter_36--check",
   "talk-lessons/index.html#chapter_40--want",
   "talk-lessons/index.html#chapter_41--example",
+  "talk-lessons/index.html#chapter_54--prepare",
   "talk-lessons/index.html#chapter_56--example"
  ],
  "intro/extension-library": [
-  "talk-lessons/index.html#chapter_29--capability"
+  "talk-lessons/index.html#chapter_29--capability",
+  "talk-lessons/index.html#chapter_54--prepare"
  ],
  "intro/cache": [],
  "intro/boundary-value": [],
  "intro/conflict": [
-  "talk-lessons/index.html#chapter_44--capability"
+  "talk-lessons/index.html#chapter_44--capability",
+  "talk-lessons/index.html#chapter_50_2--entry"
  ],
  "intro/cloud-variable": [],
  "intro/credential-helper": [],
@@ -196,7 +211,12 @@
   "talk-lessons/index.html#chapter_06--capability",
   "talk-lessons/index.html#chapter_07--example",
   "talk-lessons/index.html#chapter_10--prepare",
-  "talk-lessons/index.html#chapter_11--prepare",
+  "talk-lessons/index.html#chapter_11--entry",
+  "talk-lessons/index.html#chapter_11_3--answer",
+  "talk-lessons/index.html#chapter_11_4--want",
+  "talk-lessons/index.html#chapter_11_5--answer",
+  "talk-lessons/index.html#chapter_11_6--prepare",
+  "talk-lessons/index.html#chapter_11_12--try",
   "talk-lessons/index.html#chapter_12--want",
   "talk-lessons/index.html#chapter_13--review",
   "talk-lessons/index.html#chapter_14--want",
@@ -210,8 +230,10 @@
   "talk-lessons/index.html#chapter_32--want",
   "talk-lessons/index.html#chapter_36--check",
   "talk-lessons/index.html#chapter_40--example",
+  "talk-lessons/index.html#chapter_41_2--entry",
   "talk-lessons/index.html#chapter_45--entry",
   "talk-lessons/index.html#chapter_46--example",
+  "talk-lessons/index.html#chapter_48--check",
   "talk-lessons/index.html#chapter_53--check",
   "talk-lessons/index.html#chapter_54--clarify",
   "talk-lessons/index.html#chapter_55--answer"
@@ -222,7 +244,6 @@
   "talk-lessons/index.html#chapter_08--prepare",
   "talk-lessons/index.html#chapter_14--entry",
   "talk-lessons/index.html#chapter_15--prepare",
-  "talk-lessons/index.html#chapter_16--entry",
   "talk-lessons/index.html#chapter_54--entry"
  ],
  "intro/costume": [
@@ -239,6 +260,7 @@
   "talk-lessons/index.html#chapter_46--want",
   "talk-lessons/index.html#chapter_47--prepare",
   "talk-lessons/index.html#chapter_49--check",
+  "talk-lessons/index.html#chapter_50_2--prepare",
   "talk-lessons/index.html#chapter_51--answer",
   "talk-lessons/index.html#chapter_52--capability",
   "talk-lessons/index.html#chapter_55--check"
@@ -249,7 +271,9 @@
  ],
  "intro/compiler": [],
  "intro/rearrange": [
+  "talk-lessons/index.html#chapter_11_5--capability",
   "talk-lessons/index.html#chapter_15--check",
+  "talk-lessons/index.html#chapter_11_12--check",
   "talk-lessons/index.html#chapter_16--capability"
  ],
  "intro/working-tree": [],
@@ -295,15 +319,15 @@
  "intro/run-screen": [
   "talk-lessons/index.html#chapter_03--example",
   "talk-lessons/index.html#chapter_05--capability",
+  "talk-lessons/index.html#chapter_11_2--review",
+  "talk-lessons/index.html#chapter_11_3--check",
   "talk-lessons/index.html#chapter_36--entry"
  ],
  "intro/zip": [],
  "intro/sha256": [],
  "intro/free-layout": [
   "talk-lessons/index.html#chapter_11--entry",
-  "talk-lessons/index.html#chapter_12--entry",
-  "talk-lessons/index.html#chapter_16--prepare",
-  "talk-lessons/index.html#chapter_18--prepare"
+  "talk-lessons/index.html#chapter_12--entry"
  ],
  "intro/initial-value": [
   "talk-lessons/index.html#chapter_35--clarify"
@@ -313,14 +337,25 @@
   "talk-lessons/index.html#chapter_01--plus-explain",
   "talk-lessons/index.html#chapter_02--want",
   "talk-lessons/index.html#chapter_03--want",
+  "talk-lessons/index.html#chapter_21_2--check",
   "talk-lessons/index.html#chapter_50--answer"
  ],
  "intro/script": [
   "talk-lessons/index.html#chapter_11--want",
+  "talk-lessons/index.html#chapter_11_2--want",
+  "talk-lessons/index.html#chapter_11_3--example",
+  "talk-lessons/index.html#chapter_11_4--clarify",
+  "talk-lessons/index.html#chapter_11_5--example",
+  "talk-lessons/index.html#chapter_11_7--example",
+  "talk-lessons/index.html#chapter_11_8--capability",
+  "talk-lessons/index.html#chapter_11_9--prepare",
+  "talk-lessons/index.html#chapter_11_12--entry",
+  "talk-lessons/index.html#chapter_11_14--prepare",
+  "talk-lessons/index.html#chapter_11_16--prepare",
   "talk-lessons/index.html#chapter_12--capability",
   "talk-lessons/index.html#chapter_13--capability",
   "talk-lessons/index.html#chapter_15--want",
-  "talk-lessons/index.html#chapter_16--prepare",
+  "talk-lessons/index.html#chapter_16--entry",
   "talk-lessons/index.html#chapter_17--entry",
   "talk-lessons/index.html#chapter_18--want",
   "talk-lessons/index.html#chapter_34--example"
@@ -330,12 +365,18 @@
   "talk-lessons/index.html#chapter_03--capability",
   "talk-lessons/index.html#chapter_04--want",
   "talk-lessons/index.html#chapter_05--try",
+  "talk-lessons/index.html#chapter_11--prepare",
+  "talk-lessons/index.html#chapter_11_2--prepare",
+  "talk-lessons/index.html#chapter_11_3--prepare",
+  "talk-lessons/index.html#chapter_11_4--prepare",
+  "talk-lessons/index.html#chapter_11_5--prepare",
   "talk-lessons/index.html#chapter_12--capability",
   "talk-lessons/index.html#chapter_13--capability",
   "talk-lessons/index.html#chapter_16--example",
   "talk-lessons/index.html#chapter_21--want",
   "talk-lessons/index.html#chapter_23--example",
   "talk-lessons/index.html#chapter_28--how",
+  "talk-lessons/index.html#chapter_41_2--stage",
   "talk-lessons/index.html#chapter_53--clarify",
   "talk-lessons/index.html#chapter_55--prepare"
  ],
@@ -347,7 +388,8 @@
   "talk-lessons/index.html#chapter_03--want",
   "talk-lessons/index.html#chapter_04--clarify",
   "talk-lessons/index.html#chapter_06--entry",
-  "talk-lessons/index.html#chapter_09--example",
+  "talk-lessons/index.html#chapter_11_3--review",
+  "talk-lessons/index.html#chapter_11_4--example",
   "talk-lessons/index.html#chapter_12--answer",
   "talk-lessons/index.html#chapter_14--want",
   "talk-lessons/index.html#chapter_16--example",
@@ -369,6 +411,7 @@
  ],
  "intro/sprite-variable": [
   "talk-lessons/index.html#chapter_21--example",
+  "talk-lessons/index.html#chapter_21_2--prepare",
   "talk-lessons/index.html#chapter_23--capability"
  ],
  "intro/thread": [
@@ -419,30 +462,39 @@
  "intro/tracking": [],
  "intro/upstream-branch": [],
  "intro/layout-view": [
-  "talk-lessons/index.html#chapter_15--example",
-  "talk-lessons/index.html#chapter_18--entry"
+  "talk-lessons/index.html#chapter_15--example"
  ],
  "intro/tooltip": [],
  "intro/definition": [
   "talk-lessons/index.html#chapter_06--want",
   "talk-lessons/index.html#chapter_17--check",
-  "talk-lessons/index.html#chapter_11--check",
+  "talk-lessons/index.html#chapter_11_3--clarify",
+  "talk-lessons/index.html#chapter_11_4--entry",
+  "talk-lessons/index.html#chapter_11_5--entry",
+  "talk-lessons/index.html#chapter_11_6--check",
+  "talk-lessons/index.html#chapter_11_11--want",
+  "talk-lessons/index.html#chapter_11_12--example",
   "talk-lessons/index.html#chapter_19--capability"
  ],
  "intro/data-url": [],
  "intro/desktop": [
-  "talk-lessons/index.html#chapter_37--check"
+  "talk-lessons/index.html#chapter_32--check",
+  "talk-lessons/index.html#chapter_37--check",
+  "talk-lessons/index.html#chapter_48--check"
  ],
  "intro/test": [
   "talk-lessons/index.html#chapter_29--clarify",
   "talk-lessons/index.html#chapter_35--capability",
   "talk-lessons/index.html#chapter_36--want",
+  "talk-lessons/index.html#chapter_50_2--try",
   "talk-lessons/index.html#chapter_55--try"
  ],
  "intro/test-hat": [
   "talk-lessons/index.html#chapter_35--entry"
  ],
- "intro/device-code": [],
+ "intro/device-code": [
+  "talk-lessons/index.html#chapter_48--check"
+ ],
  "intro/debugger": [
   "talk-lessons/index.html#chapter_34--capability"
  ],
@@ -454,7 +506,8 @@
  ],
  "intro/bundle": [
   "talk-lessons/index.html#chapter_28--capability",
-  "talk-lessons/index.html#chapter_40--example"
+  "talk-lessons/index.html#chapter_40--example",
+  "talk-lessons/index.html#chapter_54--prepare"
  ],
  "intro/token": [],
  "intro/undock": [],
@@ -470,6 +523,7 @@
  ],
  "intro/merge-target": [
   "talk-lessons/index.html#chapter_50--entry",
+  "talk-lessons/index.html#chapter_50_2--second",
   "talk-lessons/index.html#chapter_51--capability"
  ],
  "intro/drawer": [],
@@ -485,6 +539,8 @@
  ],
  "intro/backdrop": [
   "talk-lessons/index.html#chapter_04--want",
+  "talk-lessons/index.html#chapter_11--entry",
+  "talk-lessons/index.html#chapter_11_8--example",
   "talk-lessons/index.html#chapter_13--clarify",
   "talk-lessons/index.html#chapter_28--want"
  ],
@@ -495,7 +551,14 @@
   "talk-lessons/index.html#chapter_41--entry"
  ],
  "intro/hat-block": [
+  "talk-lessons/index.html#chapter_11_2--example",
   "talk-lessons/index.html#chapter_17--capability",
+  "talk-lessons/index.html#chapter_11_9--prepare",
+  "talk-lessons/index.html#chapter_11_11--prepare",
+  "talk-lessons/index.html#chapter_11_13--clarify",
+  "talk-lessons/index.html#chapter_11_14--prepare",
+  "talk-lessons/index.html#chapter_11_15--clarify",
+  "talk-lessons/index.html#chapter_11_16--clarify",
   "talk-lessons/index.html#chapter_35--entry"
  ],
  "intro/pat": [],
@@ -504,22 +567,25 @@
   "talk-lessons/index.html#chapter_07--capability",
   "talk-lessons/index.html#chapter_08--answer",
   "talk-lessons/index.html#chapter_09--clarify",
-  "talk-lessons/index.html#chapter_11--check",
   "talk-lessons/index.html#chapter_12--example",
+  "talk-lessons/index.html#chapter_22--entry",
   "talk-lessons/index.html#chapter_23--entry",
-  "talk-lessons/index.html#chapter_29--want"
+  "talk-lessons/index.html#chapter_29--want",
+  "talk-lessons/index.html#chapter_54--prepare"
  ],
  "intro/palette-search": [
   "talk-lessons/index.html#chapter_07--check"
  ],
  "intro/version": [
   "talk-lessons/index.html#chapter_29--check",
+  "talk-lessons/index.html#chapter_32--example",
   "talk-lessons/index.html#chapter_37--entry",
   "talk-lessons/index.html#chapter_38--example",
   "talk-lessons/index.html#chapter_39--answer",
   "talk-lessons/index.html#chapter_42--want",
   "talk-lessons/index.html#chapter_45--entry",
   "talk-lessons/index.html#chapter_47--want",
+  "talk-lessons/index.html#chapter_50_2--capability",
   "talk-lessons/index.html#chapter_51--clarify",
   "talk-lessons/index.html#chapter_52--want"
  ],
@@ -536,7 +602,8 @@
   "talk-lessons/index.html#chapter_31--want"
  ],
  "intro/stage-drawer": [
-  "talk-lessons/index.html#chapter_05--example"
+  "talk-lessons/index.html#chapter_05--example",
+  "talk-lessons/index.html#chapter_52_2--prepare"
  ],
  "intro/file-system-access": [],
  "intro/vscode": [
@@ -569,9 +636,9 @@
  "intro/branch": [
   "talk-lessons/index.html#chapter_45--entry",
   "talk-lessons/index.html#chapter_47--capability",
-  "talk-lessons/index.html#chapter_46--entry",
   "talk-lessons/index.html#chapter_49--capability",
   "talk-lessons/index.html#chapter_50--example",
+  "talk-lessons/index.html#chapter_50_2--want",
   "talk-lessons/index.html#chapter_51--answer"
  ],
  "intro/pull": [
@@ -594,25 +661,38 @@
   "talk-lessons/index.html#chapter_09--prepare",
   "talk-lessons/index.html#chapter_10--want",
   "talk-lessons/index.html#chapter_11--want",
+  "talk-lessons/index.html#chapter_11_2--capability",
+  "talk-lessons/index.html#chapter_11_3--check",
+  "talk-lessons/index.html#chapter_11_6--capability",
+  "talk-lessons/index.html#chapter_11_7--clarify",
+  "talk-lessons/index.html#chapter_11_9--capability",
+  "talk-lessons/index.html#chapter_11_10--clarify",
+  "talk-lessons/index.html#chapter_11_13--want",
+  "talk-lessons/index.html#chapter_11_14--want",
+  "talk-lessons/index.html#chapter_11_15--clarify",
   "talk-lessons/index.html#chapter_12--example",
   "talk-lessons/index.html#chapter_13--example",
   "talk-lessons/index.html#chapter_15--review",
-  "talk-lessons/index.html#chapter_16--entry",
+  "talk-lessons/index.html#chapter_16_2--example",
   "talk-lessons/index.html#chapter_17--want",
+  "talk-lessons/index.html#chapter_18--entry",
   "talk-lessons/index.html#chapter_20--prepare",
+  "talk-lessons/index.html#chapter_21_2--check",
   "talk-lessons/index.html#chapter_22--answer",
-  "talk-lessons/index.html#chapter_23--check",
+  "talk-lessons/index.html#chapter_23--entry",
   "talk-lessons/index.html#keyword-search--want",
   "talk-lessons/index.html#chapter_29--want",
   "talk-lessons/index.html#chapter_30--answer",
   "talk-lessons/index.html#chapter_31--prepare",
-  "talk-lessons/index.html#chapter_32--example",
+  "talk-lessons/index.html#chapter_32--entry",
   "talk-lessons/index.html#chapter_33--want",
   "talk-lessons/index.html#chapter_34--answer",
   "talk-lessons/index.html#chapter_35--entry",
   "talk-lessons/index.html#chapter_36--capability",
+  "talk-lessons/index.html#chapter_41_2--clarify",
   "talk-lessons/index.html#chapter_45--clarify",
   "talk-lessons/index.html#chapter_46--answer",
+  "talk-lessons/index.html#chapter_52_2--want",
   "talk-lessons/index.html#chapter_53--example",
   "talk-lessons/index.html#chapter_54--capability",
   "talk-lessons/index.html#chapter_55--want"
@@ -621,10 +701,12 @@
   "talk-lessons/index.html#chapter_09--capability"
  ],
  "intro/property": [
-  "talk-lessons/index.html#chapter_21--entry"
+  "talk-lessons/index.html#chapter_21--entry",
+  "talk-lessons/index.html#chapter_21_2--prepare"
  ],
  "intro/pair-programming": [],
  "intro/pane": [
+  "talk-lessons/index.html#chapter_18--entry",
   "talk-lessons/index.html#chapter_26--example",
   "talk-lessons/index.html#chapter_32--entry"
  ],
@@ -641,9 +723,7 @@
  "intro/edit-panel": [
   "talk-lessons/index.html#chapter_03--capability",
   "talk-lessons/index.html#chapter_06--capability",
-  "talk-lessons/index.html#chapter_11--entry",
   "talk-lessons/index.html#chapter_17--entry",
-  "talk-lessons/index.html#chapter_18--entry",
   "talk-lessons/index.html#chapter_19--entry",
   "talk-lessons/index.html#chapter_20--entry",
   "talk-lessons/index.html#chapter_21--entry",
@@ -654,6 +734,7 @@
   "talk-lessons/index.html#chapter_12--check",
   "talk-lessons/index.html#chapter_13--check",
   "talk-lessons/index.html#chapter_21--clarify",
+  "talk-lessons/index.html#chapter_21_2--prepare",
   "talk-lessons/index.html#chapter_22--capability",
   "talk-lessons/index.html#chapter_23--capability",
   "talk-lessons/index.html#keyword-search--clarify",
@@ -673,6 +754,7 @@
  ],
  "intro/merge": [
   "talk-lessons/index.html#chapter_50--example",
+  "talk-lessons/index.html#chapter_50_2--capability",
   "talk-lessons/index.html#chapter_51--clarify"
  ],
  "intro/merge-commit": [],
@@ -686,30 +768,41 @@
  ],
  "intro/main": [
   "talk-lessons/index.html#chapter_45--entry",
-  "talk-lessons/index.html#chapter_46--entry",
   "talk-lessons/index.html#chapter_47--entry",
   "talk-lessons/index.html#chapter_50--entry",
+  "talk-lessons/index.html#chapter_50_2--want",
   "talk-lessons/index.html#chapter_51--entry"
  ],
  "intro/metadata": [],
  "intro/message": [
+  "talk-lessons/index.html#chapter_11_3--example",
   "talk-lessons/index.html#chapter_16--example",
+  "talk-lessons/index.html#chapter_11_4--try",
+  "talk-lessons/index.html#chapter_11_6--example",
+  "talk-lessons/index.html#chapter_11_12--entry",
   "talk-lessons/index.html#chapter_20--clarify",
-  "talk-lessons/index.html#chapter_46--review"
+  "talk-lessons/index.html#chapter_46--review",
+  "talk-lessons/index.html#chapter_52_2--capability"
  ],
  "intro/menu-bar": [
   "talk-lessons/index.html#chapter_05--entry",
-  "talk-lessons/index.html#chapter_37--example"
+  "talk-lessons/index.html#chapter_37--example",
+  "talk-lessons/index.html#chapter_41_2--entry"
  ],
  "intro/string": [
   "talk-lessons/index.html#chapter_10--prepare",
   "talk-lessons/index.html#chapter_25--capability",
+  "talk-lessons/index.html#chapter_21_2--capability",
   "talk-lessons/index.html#chapter_31--clarify"
  ],
  "intro/undo": [
+  "talk-lessons/index.html#chapter_11_2--check",
   "talk-lessons/index.html#chapter_14--entry",
   "talk-lessons/index.html#chapter_16--check",
-  "talk-lessons/index.html#chapter_38--want"
+  "talk-lessons/index.html#chapter_38--want",
+  "talk-lessons/index.html#chapter_11_5--check",
+  "talk-lessons/index.html#chapter_11_8--review",
+  "talk-lessons/index.html#chapter_11_14--check"
  ],
  "intro/return-value": [],
  "intro/yaml": [
@@ -722,7 +815,9 @@
   "talk-lessons/index.html#chapter_19--entry"
  ],
  "intro/caller": [
-  "talk-lessons/index.html#chapter_19--capability"
+  "talk-lessons/index.html#chapter_11_3--entry",
+  "talk-lessons/index.html#chapter_19--capability",
+  "talk-lessons/index.html#chapter_11_11--capability"
  ],
  "intro/readme": [
   "talk-lessons/index.html#chapter_44--try",
@@ -730,13 +825,14 @@
  ],
  "intro/list": [
   "talk-lessons/index.html#chapter_21--capability",
+  "talk-lessons/index.html#chapter_21_2--want",
   "talk-lessons/index.html#chapter_22--capability",
   "talk-lessons/index.html#chapter_23--capability"
  ],
  "intro/repository": [
   "talk-lessons/index.html#chapter_39--example",
   "talk-lessons/index.html#chapter_48--clarify",
-  "talk-lessons/index.html#chapter_49--prepare",
+  "talk-lessons/index.html#chapter_49--entry",
   "talk-lessons/index.html#chapter_50--entry"
  ],
  "intro/remote": [
@@ -762,7 +858,8 @@
  ],
  "intro/local-git": [
   "talk-lessons/index.html#chapter_45--entry",
-  "talk-lessons/index.html#chapter_46--entry"
+  "talk-lessons/index.html#chapter_46--entry",
+  "talk-lessons/index.html#chapter_50_2--entry"
  ],
  "intro/local-bridge": [
   "talk-lessons/index.html#chapter_32--example"

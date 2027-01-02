@@ -1,5 +1,5 @@
 {
- "revision": "ff46f1c3f05b821706bc81a9eb77f757bf462219",
+ "revision": "5e5e52b3b785d6437c03923a8b588ef0d0d6defc",
  "items": {
   "j17.SDF.algorithms-and-design.outcome4": {
    "standard": "j17",
@@ -2866,11 +2866,11 @@
      "status": "partial",
      "level": 2,
      "reason": "応用課題で確認すること：直す前と後の案内と、どの操作を分かりやすくしたか。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/transfer-checks.json#L2"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L2"
     }
    ],
    "transfer": {
-    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/transfer-checks.json#L2",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L2",
     "record": "直す前と後の案内と、どの操作を分かりやすくしたか。",
     "task": "会話を止めて一つ前を読み直す方法を、初めて読む人向けに書こう。自分でその手順を試し、迷いそうな言葉を一つ直そう。"
    }
@@ -2883,11 +2883,11 @@
      "status": "partial",
      "level": 2,
      "reason": "応用課題で確認すること：二つのファイル名、各版のセリフ、取り違えを防ぐ工夫。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/transfer-checks.json#L3"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L3"
     }
    ],
    "transfer": {
-    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/transfer-checks.json#L3",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L3",
     "record": "二つのファイル名、各版のセリフ、取り違えを防ぐ工夫。",
     "task": "練習作品のセリフを変えて別名で保存し、別の作品を開こう。保存した版と元の版を開き直し、変更が残った方を調べよう。"
    }
@@ -2900,11 +2900,11 @@
      "status": "partial",
      "level": 2,
      "reason": "応用課題で確認すること：選んだ対象、変えたブロック、動きの予想と結果。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/transfer-checks.json#L4"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L4"
     }
    ],
    "transfer": {
-    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/transfer-checks.json#L4",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L4",
     "record": "選んだ対象、変えたブロック、動きの予想と結果。",
     "task": "別の作品で、動きを変えたいキャラクターを選ぼう。速さを決める数を変え、予想どおりに動くか試そう。"
    }
@@ -2917,11 +2917,11 @@
      "status": "partial",
      "level": 2,
      "reason": "応用課題で確認すること：それぞれの名前と実行結果、編集する相手を見分けた手掛かり。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/transfer-checks.json#L5"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L5"
     }
    ],
    "transfer": {
-    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/transfer-checks.json#L5",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L5",
     "record": "それぞれの名前と実行結果、編集する相手を見分けた手掛かり。",
     "task": "二つのスプライトに似た名前を付けよう。一方のセリフだけを変え、もう一方に影響がないか試そう。"
    }
@@ -2934,11 +2934,11 @@
      "status": "partial",
      "level": 2,
      "reason": "応用課題で確認すること：二つの画面の簡単な図と、それぞれで見やすくしたもの。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/transfer-checks.json#L6"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L6"
     }
    ],
    "transfer": {
-    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/transfer-checks.json#L6",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L6",
     "record": "二つの画面の簡単な図と、それぞれで見やすくしたもの。",
     "task": "コードを直すときと、作品を人に見せるときで画面の広さを変えよう。同じ作品を使って見やすさを比べよう。"
    }
@@ -2951,7 +2951,7 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：横分割した左右のタブで関数の呼び出しと定義を同時に表示し、引数を見比べる。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/lessons/chapter_06.k4.yml#L101"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/lessons/chapter_06.k4.yml#L105"
     }
    ]
   },
@@ -2963,11 +2963,11 @@
      "status": "partial",
      "level": 2,
      "reason": "応用課題で確認すること：選んだブロックと理由、2点と3点でのセリフ。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/transfer-checks.json#L7"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L7"
     }
    ],
    "transfer": {
-    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/transfer-checks.json#L7",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L7",
     "record": "選んだブロックと理由、2点と3点でのセリフ。",
     "task": "「もし」と「もし〜でなければ」を探そう。点数が3以上なら「クリア」、それ以外なら「もう少し」と言う処理を作ろう。"
    }
@@ -2980,7 +2980,7 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：パレット幅または順序を変え、探すブロックへの到達がどう変わるか比べる。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/lessons/chapter_08.k4.yml#L99"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/lessons/chapter_08.k4.yml#L99"
     }
    ]
   },
@@ -2992,11 +2992,11 @@
      "status": "partial",
      "level": 2,
      "reason": "応用課題で確認すること：二つの対象に置いた処理と、そこで使えるブロックの違い。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/transfer-checks.json#L8"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L8"
     }
    ],
    "transfer": {
-    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/transfer-checks.json#L8",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L8",
     "record": "二つの対象に置いた処理と、そこで使えるブロックの違い。",
     "task": "ステージとスプライトで使えるブロックを比べよう。背景を変えてから登場人物を動かすには、どちらに何を書けばよいか試そう。"
    }
@@ -3009,30 +3009,285 @@
      "status": "partial",
      "level": 2,
      "reason": "応用課題で確認すること：変えた数、予想と実際の移動先、結果を比べるためにそろえた条件。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/transfer-checks.json#L9"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L9"
     }
    ],
    "transfer": {
-    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/transfer-checks.json#L9",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L9",
     "record": "変えた数、予想と実際の移動先、結果を比べるためにそろえた条件。",
     "task": "「10歩動かす」の数を変えよう。同じ位置と向きから始めて、移動先を予想してから実行しよう。"
    }
   },
   "intro/chapter_11": {
-   "title": "スクリプトを複数選択して移動する",
+   "title": "自由配置で選ぶ・外す",
+   "links": [
+    {
+     "item": "j17.HCI",
+     "status": "partial",
+     "level": 2,
+     "reason": "応用課題で確認すること：再クリックとEscで、どの青い輪郭が消えたか。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L10"
+    }
+   ],
+   "transfer": {
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L10",
+    "record": "再クリックとEscで、どの青い輪郭が消えたか。",
+    "task": "対角の二つを選ぼう。Ctrl（Macは⌘）を押しながら片方をもう一度クリックして外し、Escで残りの選択を解除しよう。"
+   }
+  },
+  "intro/chapter_11_2": {
+   "title": "スクリプトをまとめて動かす",
    "links": [
     {
      "item": "j17.SE",
      "status": "partial",
      "level": 2,
-     "reason": "応用課題で確認すること：同じ開始条件と操作、移動前後の結果、ブロックのつながりを確認した箇所。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/transfer-checks.json#L10"
+     "reason": "応用課題で確認すること：コピー先の二つのスクリプトと、元のスプライトに残った四つを確認しよう。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L11"
     }
    ],
    "transfer": {
-    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/transfer-checks.json#L10",
-    "record": "同じ開始条件と操作、移動前後の結果、ブロックのつながりを確認した箇所。",
-    "task": "二つのスクリプトをまとめて移動しよう。前後で同じ操作をして、位置を変えただけで動きが変わるか調べよう。"
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L11",
+    "record": "コピー先の二つのスクリプトと、元のスプライトに残った四つを確認しよう。",
+    "task": "下の二本を選び、左下のスクリプトを「練習相手」の星へドラッグしよう。二つの星を交互に開いて、元のコードとコピーを見比べよう。"
+   }
+  },
+  "intro/chapter_11_3": {
+   "title": "関数とメッセージのつながりをたどる",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 2,
+     "reason": "応用課題で確認すること：行き先ごとのスプライト名と、ジャンプ直後とスクロール後でEscの働きがどう違ったか。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L12"
+    }
+   ],
+   "transfer": {
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L12",
+    "record": "行き先ごとのスプライト名と、ジャンプ直後とスクロール後でEscの働きがどう違ったか。",
+    "task": "「配置練習」の「星の準備を送る」から受信先へジャンプしよう。「配置練習」と「練習相手」を順に選び、スプライト名を確かめよう。"
+   }
+  },
+  "intro/chapter_11_4": {
+   "title": "関連するスクリプトを集める",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 2,
+     "reason": "応用課題で確認すること：一つだけ追加した場合と、すべて追加した場合で、青い輪郭が付いたスクリプトの数。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L13"
+    }
+   ],
+   "transfer": {
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L13",
+    "record": "一つだけ追加した場合と、すべて追加した場合で、青い輪郭が付いたスクリプトの数。",
+    "task": "右上の定義からGキーの呼び出し元だけを選ぼう。空白で解除したら呼び出し元をすべて選ぼう。右下の受信側でも、Hキーだけを選んだ場合と両方選んだ場合を比べよう。"
+   }
+  },
+  "intro/chapter_11_5": {
+   "title": "動かしながら配置する",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 2,
+     "reason": "応用課題で確認すること：固定した二つが解除後にどう動いたか。閉じた後に元の配置が保たれたか。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L14"
+    }
+   ],
+   "transfer": {
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L14",
+    "record": "固定した二つが解除後にどう動いたか。閉じた後に元の配置が保たれたか。",
+    "task": "自動配置を始め、二つを別々にドラッグして固定しよう。「すべての固定を解除」を押したら、「キャンセル」で閉じよう。"
+   }
+  },
+  "intro/chapter_11_6": {
+   "title": "矢印の表示を切り替える",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 2,
+     "reason": "応用課題で確認すること：どのチェックを外すと、どこからどこへ向かう線が残ったか。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L15"
+    }
+   ],
+   "transfer": {
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L15",
+    "record": "どのチェックを外すと、どこからどこへ向かう線が残ったか。",
+    "task": "練習作品で、関数の線だけ、次は合図の線だけを見よう。最後に両方を表示しよう。"
+   }
+  },
+  "intro/chapter_11_7": {
+   "title": "コピーする範囲を選ぶ",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 2,
+     "reason": "応用課題で確認すること：各操作でどのブロックが先頭になり、末尾がどうなったか。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L16"
+    }
+   ],
+   "transfer": {
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L16",
+    "record": "各操作でどのブロックが先頭になり、末尾がどうなったか。",
+    "task": "別の練習用の一本で途中のブロックを選び、二通りにコピーしよう。"
+   }
+  },
+  "intro/chapter_11_8": {
+   "title": "二本まとめて削除して戻す",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 2,
+     "reason": "応用課題で確認すること：削除前の輪郭と本数、削除後に残ったもの、一回で戻ったもの。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L17"
+    }
+   ],
+   "transfer": {
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L17",
+    "record": "削除前の輪郭と本数、削除後に残ったもの、一回で戻ったもの。",
+    "task": "練習作品のコピーで、二本をまとめて削除してから一回で戻そう。"
+   }
+  },
+  "intro/chapter_11_9": {
+   "title": "スクリプトの変更をロックする",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 2,
+     "reason": "応用課題で確認すること：ロックした一本と、錠が現れた場所、消えたときの操作。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L18"
+    }
+   ],
+   "transfer": {
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L18",
+    "record": "ロックした一本と、錠が現れた場所、消えたときの操作。",
+    "task": "練習作品で、別のハットにも錠を付けてから解除しよう。"
+   }
+  },
+  "intro/chapter_11_10": {
+   "title": "拡張ブロックの参照をたどる",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 2,
+     "reason": "応用課題で確認すること：二つに共通する名前と、表示を切り替えても変わらなかったもの。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L19"
+    }
+   ],
+   "transfer": {
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L19",
+    "record": "二つに共通する名前と、表示を切り替えても変わらなかったもの。",
+    "task": "紙芝居の練習作品で移る命令から行き先を探そう。"
+   }
+  },
+  "intro/chapter_11_11": {
+   "title": "関数の削除が取り消される理由を調べる",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 2,
+     "reason": "応用課題で確認すること：取り消された組み合わせと、手動で元に戻した組み合わせ。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L20"
+    }
+   ],
+   "transfer": {
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L20",
+    "record": "取り消された組み合わせと、手動で元に戻した組み合わせ。",
+    "task": "練習作品のコピーで、削除前に定義を使う場所を探そう。"
+   }
+  },
+  "intro/chapter_11_12": {
+   "title": "つながりをたどって三本を配置する",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 2,
+     "reason": "応用課題で確認すること：動かした三本と、固定した場所、動かさずに残した一本。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L21"
+    }
+   ],
+   "transfer": {
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L21",
+    "record": "動かした三本と、固定した場所、動かさずに残した一本。",
+    "task": "練習作品で固定する場所を変え、矢印の読みやすさを比べよう。"
+   }
+  },
+  "intro/chapter_11_13": {
+   "title": "一つだけ切り取って元に戻す",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 2,
+     "reason": "応用課題で確認すること：切る前の上下、切った直後に隣り合った二つ、取り消した後の順番。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L22"
+    }
+   ],
+   "transfer": {
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L22",
+    "record": "切る前の上下、切った直後に隣り合った二つ、取り消した後の順番。",
+    "task": "練習作品で左下の「表示する」を切り取り、上下を確かめてから元に戻そう。"
+   }
+  },
+  "intro/chapter_11_14": {
+   "title": "ロック中と解除後の操作を比べる",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 2,
+     "reason": "応用課題で確認すること：錠の有無で変わったメニュー項目と、元の並びを変えずに使える操作。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L23"
+    }
+   ],
+   "transfer": {
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L23",
+    "record": "錠の有無で変わったメニュー項目と、元の並びを変えずに使える操作。",
+    "task": "練習作品で左下の一本にも錠を付け、コピーと切り取りの違いを確かめよう。"
+   }
+  },
+  "intro/chapter_11_15": {
+   "title": "つかむ場所で動きが変わる",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 2,
+     "reason": "応用課題で確認すること：つかんだ場所、押したキー、一緒に動いた範囲。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L24"
+    }
+   ],
+   "transfer": {
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L24",
+    "record": "つかんだ場所、押したキー、一緒に動いた範囲。",
+    "task": "練習作品で左の二本を選び、先頭からのドラッグと途中からのShift＋ドラッグを比べよう。"
+   }
+  },
+  "intro/chapter_11_16": {
+   "title": "ロックした一本を残そう",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 2,
+     "reason": "応用課題で確認すること：錠を付けた場所、選択した本数、削除された本数、元に戻した後の錠。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L25"
+    }
+   ],
+   "transfer": {
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L25",
+    "record": "錠を付けた場所、選択した本数、削除された本数、元に戻した後の錠。",
+    "task": "練習作品を開き直し、今度は左下だけをロックして左の二本を選ぼう。削除本数と残る一本を予想し、削除してから一回戻そう。"
    }
   },
   "intro/chapter_12": {
@@ -3043,7 +3298,7 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：コピー先でスクリプトと変数・メッセージの参照を確認する。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/lessons/chapter_12.k4.yml#L98"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/lessons/chapter_12.k4.yml#L102"
     }
    ]
   },
@@ -3055,7 +3310,7 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：処理だけを渡す場合と背景や音を渡す場合の書き出し形式を選ぶ。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/lessons/chapter_13.k4.yml#L98"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/lessons/chapter_13.k4.yml#L102"
     }
    ]
   },
@@ -3067,11 +3322,11 @@
      "status": "partial",
      "level": 2,
      "reason": "応用課題で確認すること：消したものごとの復元手順と、元の動きに戻ったと判断した理由。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/transfer-checks.json#L11"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L26"
     }
    ],
    "transfer": {
-    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/transfer-checks.json#L11",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L26",
     "record": "消したものごとの復元手順と、元の動きに戻ったと判断した理由。",
     "task": "練習用のコピーで、ブロックを消した場合とスプライトを消した場合を別々に試そう。それぞれを復元して動かそう。"
    }
@@ -3084,11 +3339,11 @@
      "status": "partial",
      "level": 2,
      "reason": "応用課題で確認すること：探した処理の入口、変更前後の動き、場所が正しいと判断した根拠。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/transfer-checks.json#L12"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L27"
     }
    ],
    "transfer": {
-    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/transfer-checks.json#L12",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L27",
     "record": "探した処理の入口、変更前後の動き、場所が正しいと判断した根拠。",
     "task": "長いコードから動きを決める処理を探そう。候補の数値を一つだけ変えて動かし、見つけた場所が正しいか試そう。"
    }
@@ -3101,13 +3356,30 @@
      "status": "partial",
      "level": 2,
      "reason": "応用課題で確認すること：変更前後の配置かコメントの例と、同じ入力で結果が変わらなかったか。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/transfer-checks.json#L13"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L28"
     }
    ],
    "transfer": {
-    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/transfer-checks.json#L13",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L28",
     "record": "変更前後の配置かコメントの例と、同じ入力で結果が変わらなかったか。",
     "task": "別の人が処理を追えるように、コードの配置とコメントを直そう。入口から結果まで順にたどり、動きも確かめよう。"
+   }
+  },
+  "intro/chapter_16_2": {
+   "title": "データ構造の観察で配列の変化を追う",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 2,
+     "reason": "応用課題で確認すること：最初の二つの数、追加の直後と交換の直後の2の位置。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L29"
+    }
+   ],
+   "transfer": {
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L29",
+    "record": "最初の二つの数、追加の直後と交換の直後の2の位置。",
+    "task": "練習を終えたら、履歴のつまみを動かし、まだ数が二つしかないところを探そう。そこから一手ずつ進めて、2がどこに現れてどこに移ったか説明しよう。"
    }
   },
   "intro/chapter_17": {
@@ -3118,11 +3390,11 @@
      "status": "partial",
      "level": 2,
      "reason": "応用課題で確認すること：呼び出しと定義の対応、二つの入力と結果。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/transfer-checks.json#L14"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L30"
     }
    ],
    "transfer": {
-    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/transfer-checks.json#L14",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L30",
     "record": "呼び出しと定義の対応、二つの入力と結果。",
     "task": "関数を呼ぶ場所と定義を探そう。同じ関数に二通りの値を渡し、結果の違いを調べよう。"
    }
@@ -3135,11 +3407,11 @@
      "status": "partial",
      "level": 2,
      "reason": "応用課題で確認すること：編集対象、変更前後のセリフ、ほかの処理に影響があったか。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/transfer-checks.json#L15"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L31"
     }
    ],
    "transfer": {
-    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/transfer-checks.json#L15",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L31",
     "record": "編集対象、変更前後のセリフ、ほかの処理に影響があったか。",
     "task": "個別画面でセリフを一つ直そう。元の画面に戻り、どのスクリプトに反映されたかを実行して確認しよう。"
    }
@@ -3152,7 +3424,7 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：関数の呼び出し元と定義の位置を図からたどる。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/lessons/chapter_19.k4.yml#L107"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/lessons/chapter_19.k4.yml#L111"
     }
    ]
   },
@@ -3164,7 +3436,7 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：メッセージの送信元と受信先を一組確認する。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/lessons/chapter_20.k4.yml#L103"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/lessons/chapter_20.k4.yml#L107"
     }
    ]
   },
@@ -3176,7 +3448,19 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：ステージとスプライトを選んで、変数やリストの所属と現在値を区別して読む。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/lessons/chapter_21.k4.yml#L104"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/lessons/chapter_21.k4.yml#L108"
+    }
+   ]
+  },
+  "intro/chapter_21_2": {
+   "title": "リストに型を決めて入れ間違いを見つける",
+   "links": [
+    {
+     "item": "j17.SDF",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：列に型を決め、合わない値に付いた赤い印を見つけて正しい値に直す。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/lessons/chapter_21_2.k4.yml#L112"
     }
    ]
   },
@@ -3188,7 +3472,7 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：統合の前後で参照先がどう揃うか確認し、練習コピーで検証する。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/lessons/chapter_22.k4.yml#L102"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/lessons/chapter_22.k4.yml#L106"
     }
    ]
   },
@@ -3200,7 +3484,7 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：作品全体とスプライト専用の値を区別し、変更前後の参照範囲を確認する。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/lessons/chapter_23.k4.yml#L103"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/lessons/chapter_23.k4.yml#L107"
     }
    ]
   },
@@ -3212,25 +3496,25 @@
      "status": "partial",
      "level": 2,
      "reason": "応用課題で確認すること：送信側と受信側の場所、古い名前の検索結果、受信時の動き。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/transfer-checks.json#L16"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L32"
     },
     {
      "item": "j17.IM.information-management-concepts.outcome1",
      "status": "partial",
      "level": 2,
      "reason": "キーワードで対象の処理を複数箇所から探す。異なる利用者の情報要求と入口を説明する。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/lessons/keyword-search.k4.yml#L87"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/lessons/keyword-search.k4.yml#L87"
     },
     {
      "item": "j17.IM.information-storage-and-retrieval.outcome1",
      "status": "partial",
      "level": 2,
      "reason": "語から該当する処理の位置を確かめる。保存・索引・検索結果の関係を説明する。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/lessons/keyword-search.k4.yml#L87"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/lessons/keyword-search.k4.yml#L87"
     }
    ],
    "transfer": {
-    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/transfer-checks.json#L16",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L32",
     "record": "送信側と受信側の場所、古い名前の検索結果、受信時の動き。",
     "task": "同じメッセージを送る側と受ける側を検索しよう。両方の名前をそろえて変更し、受け手が動くか試そう。"
    }
@@ -3243,7 +3527,7 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：変更対象を一つ選び、選ばなかった検索結果が変わらないか確かめる。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/lessons/chapter_25.k4.yml#L99"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/lessons/chapter_25.k4.yml#L103"
     }
    ]
   },
@@ -3255,11 +3539,11 @@
      "status": "partial",
      "level": 2,
      "reason": "応用課題で確認すること：絵と音の組み合わせ、狙ったタイミングと実際に見聞きした結果。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/transfer-checks.json#L17"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L33"
     }
    ],
    "transfer": {
-    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/transfer-checks.json#L17",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L33",
     "record": "絵と音の組み合わせ、狙ったタイミングと実際に見聞きした結果。",
     "task": "一つの場面で絵と音を変えよう。絵が切り替わるときに音が鳴るようにして再生し、ずれがあれば直そう。"
    }
@@ -3272,7 +3556,7 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：Webフォントと代替フォントを区別し、表示できない環境の扱いを説明する。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/lessons/chapter_27.k4.yml#L103"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/lessons/chapter_27.k4.yml#L107"
     }
    ]
   },
@@ -3284,11 +3568,11 @@
      "status": "partial",
      "level": 2,
      "reason": "応用課題で確認すること：二つの表示の違いと、作品の目的に合う方を選んだ理由。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/transfer-checks.json#L18"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L34"
     }
    ],
    "transfer": {
-    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/transfer-checks.json#L18",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L34",
     "record": "二つの表示の違いと、作品の目的に合う方を選んだ理由。",
     "task": "同じ絵を背景とスプライトに使おう。絵だけを動かしたい場面ではどちらが適しているか試そう。"
    }
@@ -3301,11 +3585,11 @@
      "status": "partial",
      "level": 2,
      "reason": "応用課題で確認すること：目的、選んだ拡張とブロック、実際に起きたこと。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/transfer-checks.json#L19"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L35"
     }
    ],
    "transfer": {
-    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/transfer-checks.json#L19",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L35",
     "record": "目的、選んだ拡張とブロック、実際に起きたこと。",
     "task": "作品に足したい動きを決め、授業で使用できる機能拡張から一つ選ぼう。追加したブロックを小さな作品で試そう。"
    }
@@ -3318,7 +3602,7 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：機能拡張の出所・読み込み状態・実行条件のどれを確認すべきか説明する。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/lessons/chapter_30.k4.yml#L98"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/lessons/chapter_30.k4.yml#L102"
     }
    ]
   },
@@ -3330,7 +3614,7 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：フォームの項目名と型を読み、一つの練習値を変えて確認する。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/lessons/chapter_31.k4.yml#L97"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/lessons/chapter_31.k4.yml#L97"
     }
    ]
   },
@@ -3342,11 +3626,11 @@
      "status": "partial",
      "level": 2,
      "reason": "応用課題で確認すること：修正したコードと説明の対応、読み直して試した結果。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/transfer-checks.json#L20"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L36"
     }
    ],
    "transfer": {
-    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/transfer-checks.json#L20",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L36",
     "record": "修正したコードと説明の対応、読み直して試した結果。",
     "task": "作品の操作を一つ変え、作品内の説明文も直そう。開き直して、説明のとおりに操作できるか確かめよう。"
    }
@@ -3359,11 +3643,11 @@
      "status": "partial",
      "level": 2,
      "reason": "応用課題で確認すること：変更前後の場面の順番と、どちらが意図に合うかを示す理由。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/transfer-checks.json#L21"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L37"
     }
    ],
    "transfer": {
-    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/transfer-checks.json#L21",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L37",
     "record": "変更前後の場面の順番と、どちらが意図に合うかを示す理由。",
     "task": "場面を見せる順番を決め、プレビューと比べよう。一つの素材の出る時点を変え、伝わり方を比べよう。"
    }
@@ -3376,7 +3660,7 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：処理を停止した場所とその時点の変数値を対応させて記録する。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/lessons/chapter_34.k4.yml#L102"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/lessons/chapter_34.k4.yml#L106"
     }
    ]
   },
@@ -3388,7 +3672,7 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：操作・期待する結果・実際の結果を一組のテストとして整理する。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/lessons/chapter_35.k4.yml#L102"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/lessons/chapter_35.k4.yml#L102"
     }
    ]
   },
@@ -3400,7 +3684,7 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：失敗から対象ブロックへ移り、変更後に同じ検査をやり直す。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/lessons/chapter_36.k4.yml#L97"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/lessons/chapter_36.k4.yml#L101"
     }
    ]
   },
@@ -3412,11 +3696,11 @@
      "status": "partial",
      "level": 2,
      "reason": "応用課題で確認すること：三つの保存名と結末、上書きと別名保存を使い分けた場面。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/transfer-checks.json#L22"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L38"
     }
    ],
    "transfer": {
-    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/transfer-checks.json#L22",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L38",
     "record": "三つの保存名と結末、上書きと別名保存を使い分けた場面。",
     "task": "元の作品を残して、結末が異なる二つのコピーを作ろう。三つとも開き直して、意図した結末が入っているか調べよう。"
    }
@@ -3429,7 +3713,7 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：復元前に現在の状態を確認し、練習用の復元ポイントと復元結果を比べる。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/lessons/chapter_38.k4.yml#L102"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/lessons/chapter_38.k4.yml#L106"
     }
    ]
   },
@@ -3441,11 +3725,11 @@
      "status": "partial",
      "level": 2,
      "reason": "応用課題で確認すること：変更前後の紹介文と、読む人が作品を選ぶ手掛かり。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/transfer-checks.json#L23"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L39"
     }
    ],
    "transfer": {
-    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/transfer-checks.json#L23",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L39",
     "record": "変更前後の紹介文と、読む人が作品を選ぶ手掛かり。",
     "task": "遊ぶ人が作品を選べるように題名と概要を直そう。保存名と題名が違っても、何をする作品か分かるか読み返そう。"
    }
@@ -3458,7 +3742,7 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：機能拡張や素材を同梱する場合と参照する場合の必要環境を説明する。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/lessons/chapter_40.k4.yml#L101"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/lessons/chapter_40.k4.yml#L105"
     }
    ]
   },
@@ -3470,7 +3754,19 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：編集用SB3と遊ぶためのHTMLを区別し、出力物を開く。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/lessons/chapter_41.k4.yml#L103"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/lessons/chapter_41.k4.yml#L107"
+    }
+   ]
+  },
+  "intro/chapter_41_2": {
+   "title": "操作を録画して見せる",
+   "links": [
+    {
+     "item": "j17.MR",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：コードの範囲だけを短く録画し、余計なものが写っていないか見直して保存する。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/lessons/chapter_41_2.k4.yml#L107"
     }
    ]
   },
@@ -3482,11 +3778,11 @@
      "status": "partial",
      "level": 2,
      "reason": "応用課題で確認すること：二つの保存場所と中身、どの情報で版を区別できたか。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/transfer-checks.json#L24"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L40"
     }
    ],
    "transfer": {
-    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/transfer-checks.json#L24",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L40",
     "record": "二つの保存場所と中身、どの情報で版を区別できたか。",
     "task": "別々の練習用フォルダに、表示名が同じで内容が違う作品を保存しよう。開く前に目当ての版を予想し、実際に確かめよう。"
    }
@@ -3499,11 +3795,11 @@
      "status": "partial",
      "level": 2,
      "reason": "応用課題で確認すること：それぞれの環境で開けたものと、相手の作業に合わせて選んだ理由。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/transfer-checks.json#L25"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L41"
     }
    ],
    "transfer": {
-    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/transfer-checks.json#L25",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L41",
     "record": "それぞれの環境で開けたものと、相手の作業に合わせて選んだ理由。",
     "task": "練習作品をフォルダとSB3で開き比べよう。台本を編集したい人と、作品を試したい人にどちらを渡すか考えよう。"
    }
@@ -3516,7 +3812,7 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：外部変更の確認前にEditorの未保存編集を保護する順序を説明する。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/lessons/chapter_44.k4.yml#L104"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/lessons/chapter_44.k4.yml#L104"
     }
    ]
   },
@@ -3528,7 +3824,7 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：差分から変更したブロックと値を一つ見つけ、意図と照合する。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/lessons/chapter_45.k4.yml#L102"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/lessons/chapter_45.k4.yml#L106"
     }
    ]
   },
@@ -3540,7 +3836,7 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：小さな目的に対応する変更・確認結果・コミットを対応させる。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/lessons/chapter_46.k4.yml#L101"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/lessons/chapter_46.k4.yml#L105"
     }
    ]
   },
@@ -3552,7 +3848,7 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：作業ブランチと基準版の違いを確認し、取り込む条件を決める。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/lessons/chapter_47.k4.yml#L101"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/lessons/chapter_47.k4.yml#L105"
     }
    ]
   },
@@ -3564,21 +3860,21 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：接続方法と権限を区別する。認証できない場合は図解のみと記録する。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/lessons/chapter_48.k4.yml#L102"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/lessons/chapter_48.k4.yml#L102"
     },
     {
      "item": "mext-jhs-d-1-a",
      "status": "partial",
      "level": 1,
      "reason": "評価対象：接続方法と権限を区別する。認証できない場合は図解のみと記録する。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/lessons/chapter_48.k4.yml#L102"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/lessons/chapter_48.k4.yml#L102"
     },
     {
      "item": "j17.IAS.foundational-concepts-in-security.outcome3",
      "status": "partial",
      "level": 1,
      "reason": "接続の認証と書込み・公開権限を区別する。操作ごとのアクセス制御を説明する。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/lessons/chapter_48.k4.yml#L102"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/lessons/chapter_48.k4.yml#L102"
     }
    ]
   },
@@ -3590,7 +3886,7 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：fetch・pull・pushが何をどちらへ動かすか説明する。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/lessons/chapter_49.k4.yml#L105"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/lessons/chapter_49.k4.yml#L105"
     }
    ]
   },
@@ -3602,7 +3898,19 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：PRの変更理由とレビューで確かめる差分・動作を示す。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/lessons/chapter_50.k4.yml#L102"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/lessons/chapter_50.k4.yml#L102"
+    }
+   ]
+  },
+  "intro/chapter_50_2": {
+   "title": "マージの前に2つの版を並べて試す",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：2つの世代を並べて動かし、違いを確かめてから残すほうを選ぶ。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/lessons/chapter_50_2.k4.yml#L112"
     }
    ]
   },
@@ -3614,7 +3922,7 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：取り込み先・対象の差分・マージ後の確認の順序を説明する。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/lessons/chapter_51.k4.yml#L102"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/lessons/chapter_51.k4.yml#L102"
     }
    ]
   },
@@ -3626,7 +3934,19 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：配布コミット・版名・添付するファイルの対応を確認する。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/lessons/chapter_52.k4.yml#L101"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/lessons/chapter_52.k4.yml#L101"
+    }
+   ]
+  },
+  "intro/chapter_52_2": {
+   "title": "離れた仲間にブロックを見てもらう",
+   "links": [
+    {
+     "item": "j17.SE",
+     "status": "partial",
+     "level": 1,
+     "reason": "評価対象：招待した友だちを確かめて部屋に入れ、見てほしいブロックの場所を付けて送る。",
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/lessons/chapter_52_2.k4.yml#L110"
     }
    ]
   },
@@ -3638,11 +3958,11 @@
      "status": "partial",
      "level": 2,
      "reason": "応用課題で確認すること：案内を出す場所、書き直した文と、その文で目的の操作ができたか。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/transfer-checks.json#L26"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L42"
     }
    ],
    "transfer": {
-    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/transfer-checks.json#L26",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L42",
     "record": "案内を出す場所、書き直した文と、その文で目的の操作ができたか。",
     "task": "案内を閉じ、別の作品で同じ操作を試そう。迷いそうな場所を一つ選び、案内文を書き直して試そう。"
    }
@@ -3655,7 +3975,7 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：待つ操作が成立する場合としない場合の案内の進行を比較する。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/lessons/chapter_54.k4.yml#L104"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/lessons/chapter_54.k4.yml#L108"
     }
    ]
   },
@@ -3667,7 +3987,7 @@
      "status": "partial",
      "level": 1,
      "reason": "評価対象：AIに渡す修正範囲・変えない条件・確認方法を具体的に書く。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/lessons/chapter_55.k4.yml#L105"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/lessons/chapter_55.k4.yml#L109"
     }
    ]
   },
@@ -3679,11 +3999,11 @@
      "status": "partial",
      "level": 2,
      "reason": "応用課題で確認すること：二通りの手順と操作回数、どんなときに使うと便利か。",
-     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/transfer-checks.json#L27"
+     "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L43"
     }
    ],
    "transfer": {
-    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/transfer-checks.json#L27",
+    "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/37b1bb62549482a1bf6fdeffdda2c25ab569afaf/story/transfer-checks.json#L43",
     "record": "二通りの手順と操作回数、どんなときに使うと便利か。",
     "task": "手間のかかる操作を一つ選び、使えるアドオンを探そう。同じ作業を有効にする前後で試し、設定を元に戻そう。"
    }

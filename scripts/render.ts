@@ -326,6 +326,7 @@ td.name .pkg .icon svg { width: 100%; height: 100%; display: block; }
 .course-unit-details { font-size:13px; font-weight:400; margin-top:10px; }
 .course-unit-details summary { cursor:pointer; font-weight:600; }
 .course-unit-details ol { padding-left:1.4rem; margin:8px 0; }
+.course-unit-details ol.sub-units { padding-left:3.4rem; }
 .course-unit-details li { margin:0 0 10px; overflow-wrap:anywhere; }
 .course-unit-details li small { display:block; color:var(--muted); line-height:1.5; }
 .course-unit-details li[hidden] { display:none; }
@@ -1383,7 +1384,7 @@ function workRuntime(demo?: DemoProject | null): string {
 type CoursePathText = {en: string; ja: string};
 type CourseLevel = 'beginner' | 'foundation' | 'intermediate' | 'advanced';
 type CoursePathLink = {title: CoursePathText; path: string; units?: number};
-type CourseUnit = {id:string; number:number; title:string; path:string; source:string; stage:CourseLevel; priorSkills:string[]; environments:string[]; recommendedUnits:string[]; outcomeSkills?:string[]; learningNote?:{ja:string;en:string}};
+type CourseUnit = {id:string; number:number; label?:string; title:string; path:string; source:string; stage:CourseLevel; priorSkills:string[]; environments:string[]; recommendedUnits:string[]; outcomeSkills?:string[]; learningNote?:{ja:string;en:string}};
 type ActivityLearning = Pick<CourseUnit,'stage'|'priorSkills'|'environments'>;
 type CourseRelation = {from:string; kind:'recommended'|'optional'; fromUnits:string[]; toUnits:string[]; reason:CoursePathText};
 type CourseVocabulary = Record<string, CoursePathText>;
@@ -1450,7 +1451,7 @@ function courseDirectory(data: CoursePathData, packages: DashboardPackage[], sou
       if(node.kind==='course'){
         if(!/^[a-f0-9]{40}$/.test(node.sourceSha??'')||!Array.isArray(node.unitLearning)||node.unitLearning.length!==node.units)throw new Error('Invalid unit learning inventory: '+node.id);
         for(const [i,u] of node.unitLearning.entries()){
-          if(!learningValid(u)||(u.outcomeSkills!==undefined&&(!u.outcomeSkills.length||!refs(u.outcomeSkills,skillKeys)))||(u.learningNote!==undefined&&!validText(u.learningNote))||!u.title?.trim()||!u.id||earlier.has(u.id)||u.number!==i+1||!u.path||/(^\/|[:\\\s]|(?:^|\/)\.\.(?:\/|$))/.test(u.path)||!publicHttps(u.source)||!refs(u.recommendedUnits,earlier))throw new Error('Invalid unit learning: '+node.id+'/'+u.id);
+          if(!learningValid(u)||(u.outcomeSkills!==undefined&&(!u.outcomeSkills.length||!refs(u.outcomeSkills,skillKeys)))||(u.learningNote!==undefined&&!validText(u.learningNote))||!u.title?.trim()||!u.id||earlier.has(u.id)||u.number!==i+1||(u.label!==undefined&&!/^\d+(-\d+)?$/.test(u.label))||!u.path||/(^\/|[:\\\s]|(?:^|\/)\.\.(?:\/|$))/.test(u.path)||!publicHttps(u.source)||!refs(u.recommendedUnits,earlier))throw new Error('Invalid unit learning: '+node.id+'/'+u.id);
           earlier.add(u.id);
         }
       }else if(!node.learning||!learningValid(node.learning))throw new Error('Invalid activity learning: '+node.id);
@@ -1664,9 +1665,11 @@ function unitTitle(entry:DirectoryEntry,u:CourseUnit){
   const shared=prefix?entry.node.unitLearning!.filter(o=>o.title.startsWith(prefix)&&o.title.length>prefix.length).length:0;
   return prefix&&shared>=3?u.title.slice(prefix.length):u.title;
 }
+// The number printed in the course (11-2), which can differ from the position in it.
+function unitLabel(u:CourseUnit){return u.label??String(u.number);}
 function unitLink(entry:DirectoryEntry,u:CourseUnit, short=false){
   const url=courseLink(entry.pkg,u.path);
-  const title=short?t('Unit '+u.number,'第'+u.number+'単元'):esc(unitTitle(entry,u));
+  const title=short?t('Unit '+unitLabel(u),'第'+unitLabel(u)+'単元'):esc(unitTitle(entry,u));
   return url?`<a data-unit-link="${esc(entry.node.id+'/'+u.id)}" href="${esc(url)}">${title}</a>`:title;
 }
 function unitLinks(entry:DirectoryEntry,ids:string[]){
@@ -1679,8 +1682,8 @@ function courseMetadata(entry:DirectoryEntry) {
   <div class="work-description">${n.tags.map(localText).join(' · ')}</div>
   ${n.note?`<p class="work-description">${localText(n.note)}</p>`:''}
   ${n.links?.length?`<ul class="course-resources">${n.links.map(link=>{const url=courseLink(entry.pkg,link.path);return `<li>${url?`<a href="${esc(url)}">${localText(link.title)}</a>`:localText(link.title)}${link.units?` <small>(${t(link.units+' units',link.units+'単元')})</small>`:''}</li>`;}).join('')}</ul>`:''}
-  ${n.kind==='activity'?`<p class="work-description">${t('Practice conditions: ','実習環境・条件：')}${vocabulary(n.learning!.environments,entry.environments)}</p>`:`<details class="course-unit-details"><summary>${t('Unit stages, prior skills and practice conditions','単元別の学習段階・前提知識・実習条件')} <span data-course-match-count></span></summary><ol>
-    ${n.unitLearning!.map(u=>`<li data-learning-unit="${esc(u.id)}" value="${u.number}">${unitLink(entry,u)} <span class="unit-stage">(${localText(courseLevels[u.stage])})</span>
+  ${n.kind==='activity'?`<p class="work-description">${t('Practice conditions: ','実習環境・条件：')}${vocabulary(n.learning!.environments,entry.environments)}</p>`:`<details class="course-unit-details"><summary>${t('Unit stages, prior skills and practice conditions','単元別の学習段階・前提知識・実習条件')} <span data-course-match-count></span></summary><ol${n.unitLearning!.some(u=>u.label?.includes('-'))?' class="sub-units"':''}>
+    ${n.unitLearning!.map(u=>`<li data-learning-unit="${esc(u.id)}" value="${u.number}"${u.label?` style="list-style-type:'${u.label}. '"`:''}>${unitLink(entry,u)} <span class="unit-stage">(${localText(courseLevels[u.stage])})</span>
       <small>${t('Suggested prior skills: ','推奨する前提知識：')}${vocabulary(u.priorSkills,entry.skills)}</small>
       ${u.outcomeSkills?.length?`<small>${t('Skills developed in this unit: ','この単元で学ぶ技能：')}${vocabulary(u.outcomeSkills,entry.skills)}</small>`:''}
       ${u.learningNote?`<small>${localText(u.learningNote)}</small>`:''}
