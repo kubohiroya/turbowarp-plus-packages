@@ -98,7 +98,7 @@ export async function publishedCatalog() {
     [candidates.get('table'), ['table', '0.0.6']],
     [candidates.get('data-observer'), ['data-observer', '0.0.5']],
     [candidates.get('chat-ui'), ['chat-ui', '0.0.4']],
-    [candidates.get('chat'), ['chat', '0.0.5']],
+    [candidates.get('chat'), ['chat', '0.0.6']],
     ['kubohiroyanamedvalues', ['named-values', '0.11.5']],
     ['kubohiroyanamedfunctions', ['named-functions', '0.36.1']],
     ['kubohiroyastructureddata', ['structured-data', '0.19.9', 'structured-data']],

@@ -1,6 +1,6 @@
 # 6拡張と Extension Loader の公開版・配布候補を検証する
 
-[Epic #442](https://github.com/kubohiroya/turbowarp-plus-packages/issues/442)・[共通試験 #447](https://github.com/kubohiroya/turbowarp-plus-packages/issues/447) の対象は Table が 0.0.6、Data Observer・Chat が各 0.0.5、Chat UI・Clones が各 0.0.4、Events が 0.0.3、Extension Loader が 0.23.1。既存の作品で使う ID と opcode を維持する。
+[Epic #442](https://github.com/kubohiroya/turbowarp-plus-packages/issues/442)・[共通試験 #447](https://github.com/kubohiroya/turbowarp-plus-packages/issues/447) の対象は Table・Chat が各 0.0.6、Data Observer が 0.0.5、Chat UI・Clones が各 0.0.4、Events が 0.0.3、Extension Loader が 0.23.1。既存の作品で使う ID と opcode を維持する。
 
 | 拡張 | 保存用 ID | カタログで直接要求する拡張 | 非サンドボックス実行 |
 |---|---|---|---|
@@ -60,7 +60,7 @@ ROLLBACK_SITE_DIR=/path/to/previous/build node --import tsx test/compat/editor.m
 
 - Named Values 0.11.5、Named Functions 0.36.1、Structured Data 0.19.9、YAML JSON 0.14.4 を含む12件の URL・版・ハッシュと、SB3 の埋め込み内容が一致した。
 - 保存設定オフの通常順とオンの逆順で、初回と2回の再読込、作品切替、オフライン HTML に合格した。`--palette` ではスプライト117個、ステージ1個の再読込と変数選択の変更を確認した。
-- 同じカタログの12件で行った[同時負荷試験](host.md)には、未公開の4パッケージを組み込んだローカルの Plus Editor を使用した。公開中の Plus Editor に対する試験と区別する。
+- 同じカタログの12件で行った[同時負荷試験](host.md)には、未公開の4パッケージを組み込んだローカルの Plus Editor を使用した。この時点の Chat 配布 JS は 0.0.5 で、作品用の入室画面は開発中のホストから提供した。公開中の Plus Editor に対する試験と区別する。
 
 ### Named Functions 0.35.0・Structured Data 0.19.8・Table 0.0.6（2027年1月2日・日本時間）
 
