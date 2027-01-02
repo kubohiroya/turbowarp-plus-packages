@@ -1,0 +1,19 @@
+# カタログに載せた拡張のうち、説明が足りないと分かっているもの。
+# npm run extension-guides が公開中のカタログと照合する。
+# ここにない不足が見つかるか、ここに書いた不足が解消すると失敗する。解消したら行を消す。
+#
+# guide  : 利用ガイドのページ（カタログの docsURL）
+# sample : 動かせるサンプル（samples/manifest.json）
+# index  : Plus Editor 機能ガイドの機能索引（日本語版・英語版）
+# availability: unimplemented の拡張は対象にしない。
+
+kubohiroyatest: {missing: [sample], reason: テストの書き方を試せるサンプルを準備する}
+kubohiroyakamishibai4: {missing: [sample], reason: 作品例は紙芝居作品の一覧にある}
+kubohiroyakamishibaiauthoring4: {missing: [sample], reason: 旧形式の作品を開くための拡張なのでサンプルは作らない}
+kubohiroyaevents: {missing: [guide, sample], reason: 利用ガイドとサンプルを準備する}
+kubohiroyaactors: {missing: [guide, sample], reason: 利用ガイドとサンプルを準備する}
+kubohiroyatable: {missing: [guide, sample], reason: 利用ガイドとサンプルを準備する}
+kubohiroyacollections: {missing: [guide, sample], reason: 利用ガイドとサンプルを準備する}
+kubohiroyadataobserver: {missing: [guide, sample], reason: 利用ガイドとサンプルを準備する}
+kubohiroyachatui: {missing: [guide, sample], reason: 利用ガイドとサンプルを準備する}
+kubohiroyachat: {missing: [guide, sample], reason: 作品用の中継サーバーが決まってから準備する}

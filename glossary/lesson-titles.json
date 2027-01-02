@@ -367,6 +367,10 @@
   "number": 8,
   "title": "Git：作品の未来を枝分かれさせよう"
  },
+ "git/git-publish-safely": {
+  "number": 15,
+  "title": "Git：作品を安全に公開しよう"
+ },
  "git/git-story-conflict": {
   "number": 23,
   "title": "Git：二人とも同じセリフを直しちゃった！"
@@ -378,10 +382,6 @@
  "git/git-history-intro": {
   "number": 6,
   "title": "Git：昨日の作品を実行して取り戻そう"
- },
- "git/git-publish-safely": {
-  "number": 15,
-  "title": "Git：作品を安全に公開しよう"
  },
  "git/git-pr-merge": {
   "number": 14,
@@ -467,13 +467,13 @@
   "number": 4,
   "title": "関数：副作用と状態"
  },
- "functions/functions-refactor": {
-  "number": 6,
-  "title": "関数：育てる・直す"
- },
  "functions/functions-testing": {
   "number": 5,
   "title": "関数：どう確かめる？"
+ },
+ "functions/functions-refactor": {
+  "number": 6,
+  "title": "関数：育てる・直す"
  },
  "state-design/state-design-owners": {
   "number": 4,
@@ -707,13 +707,13 @@
   "number": 12,
   "title": "第12単元　ポーズで物語を進める"
  },
- "kamishibai-authoring/block-list": {
-  "number": 16,
-  "title": "第16単元　ヒントを順番に読む"
- },
  "kamishibai-authoring/block-choice": {
   "number": 14,
   "title": "第14単元　ボタンで行き先を選ぶ"
+ },
+ "kamishibai-authoring/block-list": {
+  "number": 16,
+  "title": "第16単元　ヒントを順番に読む"
  },
  "kamishibai-authoring/block-move": {
   "number": 18,
@@ -823,6 +823,14 @@
   "number": 8,
   "title": "終わった人から次の仕事へ"
  },
+ "parallel/parallel-10": {
+  "number": 10,
+  "title": "みんなの答えをひとつにしよう"
+ },
+ "parallel/parallel-19": {
+  "number": 19,
+  "title": "百万本の棒で円をはかろう"
+ },
  "parallel/parallel-12": {
   "number": 12,
   "title": "CPUを増やせばどこまで速くなる？"
@@ -835,6 +843,10 @@
   "number": 1,
   "title": "ふたりでやれば2倍速い？"
  },
+ "parallel/parallel-20": {
+  "number": 20,
+  "title": "あと何回で、熱は落ち着くの？"
+ },
  "parallel/parallel-18": {
   "number": 18,
   "title": "計算のバトンをつなごう"
@@ -842,10 +854,6 @@
  "parallel/parallel-16": {
   "number": 16,
   "title": "写真は数でできている"
- },
- "parallel/parallel-10": {
-  "number": 10,
-  "title": "みんなの答えをひとつにしよう"
  },
  "parallel/parallel-17": {
   "number": 17,
@@ -879,13 +887,13 @@
   "number": 1,
   "title": "アルゴリズムとは？"
  },
+ "algorithms/complexity": {
+  "number": 15,
+  "title": "計算量とアルゴリズムの比較"
+ },
  "algorithms/arrays": {
   "number": 2,
   "title": "配列とリスト"
- },
- "algorithms/linear-search": {
-  "number": 3,
-  "title": "線形探索"
  },
  "algorithms/binary-search": {
   "number": 4,
@@ -895,25 +903,37 @@
   "number": 5,
   "title": "バブルソート"
  },
- "algorithms/stack": {
-  "number": 6,
-  "title": "スタック：最後に入れたものから"
- },
- "algorithms/queue": {
-  "number": 7,
-  "title": "キュー：先に来たものから"
+ "algorithms/heap": {
+  "number": 10,
+  "title": "ヒープ：一番小さい値を管理"
  },
  "algorithms/linked-list": {
   "number": 8,
   "title": "連結リスト：順序はつなぎ方で"
  },
+ "algorithms/merge-sort": {
+  "number": 14,
+  "title": "より効率的な整列：マージソート"
+ },
+ "algorithms/linear-search": {
+  "number": 3,
+  "title": "線形探索"
+ },
  "algorithms/tree": {
   "number": 9,
   "title": "二分探索木"
  },
- "algorithms/heap": {
-  "number": 10,
-  "title": "ヒープ：一番小さい値を管理"
+ "algorithms/stack": {
+  "number": 6,
+  "title": "スタック：最後に入れたものから"
+ },
+ "algorithms/graph-search": {
+  "number": 13,
+  "title": "幅優先探索と深さ優先探索"
+ },
+ "algorithms/queue": {
+  "number": 7,
+  "title": "キュー：先に来たものから"
  },
  "algorithms/recursion": {
   "number": 11,
@@ -922,18 +942,6 @@
  "algorithms/graph": {
   "number": 12,
   "title": "グラフ：関係を表す"
- },
- "algorithms/graph-search": {
-  "number": 13,
-  "title": "幅優先探索と深さ優先探索"
- },
- "algorithms/merge-sort": {
-  "number": 14,
-  "title": "より効率的な整列：マージソート"
- },
- "algorithms/complexity": {
-  "number": 15,
-  "title": "計算量とアルゴリズムの比較"
  },
  "component-design/simplicity": {
   "number": 1,
