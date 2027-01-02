@@ -1,17 +1,21 @@
 # 変数を捕捉した関数の組み合わせ試験
 
+現在の試験は Named Functions 0.36.2 を使う。以下の実行記録は 0.36.1 のもの。
+
 [捕捉した変数と組み合わせ試験 #455](https://github.com/kubohiroya/turbowarp-plus-packages/issues/455) の記録。npm に公開された版だけを使う。2027年1月2日（日本時間）に Named Functions 0.30.0 で確認し、保存した無名関数の値を直した 0.31.0（[#117](https://github.com/kubohiroya/turbowarp-named-functions/issues/117)）で同じ日に確認し直した。
 
 ## 既定の試験対象
 
 | 拡張 | 版 |
 |---|---|
-| Named Values | 0.11.4 |
-| Named Functions | 0.35.0 |
+| Named Values | 0.11.5 |
+| Named Functions | 0.36.1 |
 | Table | 0.0.6 |
 | Events | 0.0.3 |
 
-2027年1月2日（日本時間）に、この版と公開中の Plus Editor（サイト `2ee842c`）と TurboWarp の GUI `1d25ab0` で、下の3つの手順がすべて成功した。
+2027年1月3日（日本時間）に公開中の Plus Editor（サイト `ff77528`）で上表の版を確認した。通常・編集・ファイルの3手順に合格し、読込順2通りで保存後の再読込とオフライン HTML の実行を確認した。
+
+2027年1月2日（日本時間）に、Named Values 0.11.4、Named Functions 0.35.0 と当時公開中の Plus Editor（サイト `2ee842c`）と TurboWarp の GUI `1d25ab0` で、下の3つの手順がすべて成功した。
 
 その前の Named Values 0.11.2、Named Functions 0.31.3、Table 0.0.4、Events 0.0.2 では、Plus Editor（サイト `91b36d3`）と TurboWarp の GUI `1d25ab0` の両方で成功した。
 

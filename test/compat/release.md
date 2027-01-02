@@ -1,6 +1,6 @@
 # 6拡張と Extension Loader の公開版・配布候補を検証する
 
-[Epic #442](https://github.com/kubohiroya/turbowarp-plus-packages/issues/442)・[共通試験 #447](https://github.com/kubohiroya/turbowarp-plus-packages/issues/447) の対象は Table が 0.0.6、Data Observer・Chat が各 0.0.5、Chat UI・Clones が各 0.0.4、Events が 0.0.3、Extension Loader が 0.23.1。既存の作品で使う ID と opcode を維持する。
+[Epic #442](https://github.com/kubohiroya/turbowarp-plus-packages/issues/442)・[共通試験 #447](https://github.com/kubohiroya/turbowarp-plus-packages/issues/447) の対象は Table・Chat が各 0.0.6、Data Observer が 0.0.5、Chat UI・Clones が各 0.0.4、Events が 0.0.3、Extension Loader が 0.23.1。既存の作品で使う ID と opcode を維持する。
 
 | 拡張 | 保存用 ID | カタログで直接要求する拡張 | 非サンドボックス実行 |
 |---|---|---|---|
@@ -23,7 +23,7 @@ node --import tsx test/compat/editor.mjs --published
 ```
 
 - Plus Editor・GUI・VM・Packager のリビジョン、Loader の固定版とビルドに記録された npm の integrity を照合する。
-- [公開カタログ](https://kubohiroya.github.io/turbowarp-plus-packages/extensions-v1.json) の6件から依存をたどり、Named Values 0.11.4、Structured Data 0.19.8、Named Functions 0.35.0、Named Data 0.10.1、YAML JSON 0.14.3、Document Data 0.10.6 を含む12件の配信 URL、版、SHA-256 を検証する。公開版が変わったら信頼できる配布元と変更内容を確認してから `release.mjs` の期待値を更新する。
+- [公開カタログ](https://kubohiroya.github.io/turbowarp-plus-packages/extensions-v1.json) の6件から依存をたどり、Named Values 0.11.5、Structured Data 0.19.9、Named Functions 0.36.2、Named Data 0.10.1、YAML JSON 0.14.5、Document Data 0.10.6 を含む12件の配信 URL、版、SHA-256 を検証する。公開版が変わったら信頼できる配布元と変更内容を確認してから `release.mjs` の期待値を更新する。
 - ヘッドレス Chromium でも公開カタログと jsDelivr から直接取得する。対象外の TurboWarp ギャラリーは空にする。6件の選択から6依存が自動追加され、保存した SB3 のコード・権限・ハッシュが一致することを確かめる。この一覧で共通作品を構成し、通常順と逆順について下記と同じ再読込・単一 HTML 試験を行う。
 
 ### 新規作品から全6拡張のブロックを置く（#429・#449・#453）
@@ -53,6 +53,14 @@ ROLLBACK_SITE_DIR=/path/to/previous/build node --import tsx test/compat/editor.m
 ```
 
 旧版のリビジョン、GUI、VM、Packager、Loader の版を照合する。旧版ではコンパイラーを有効にして、現行版と同じ作品の実行結果を検査する。Loader 0.23.0 で加わった `getById` の検査は 0.22.0 の場合だけ省略する。旧版での再保存は保証しない。
+
+### 公開構成と同梱候補（2027年1月3日・日本時間）
+
+[Plus Editor の CI 成果物](https://github.com/kubohiroya/turbowarp-plus-editor/actions/runs/53311927933) と公開サイトのリビジョンは `ff77528`。Loader は 0.23.1。公開カタログの生成時刻は 2027年1月2日 14時02分39秒（UTC）。
+
+- Named Values 0.11.5、Named Functions 0.36.1、Structured Data 0.19.9、YAML JSON 0.14.4 を含む12件の URL・版・ハッシュと、SB3 の埋め込み内容が一致した。
+- 保存設定オフの通常順とオンの逆順で、初回と2回の再読込、作品切替、オフライン HTML に合格した。`--palette` ではスプライト117個、ステージ1個の再読込と変数選択の変更を確認した。
+- 同じカタログの12件で行った[同時負荷試験](host.md)には、未公開の4パッケージを組み込んだローカルの Plus Editor を使用した。この時点の Chat 配布 JS は 0.0.5 で、作品用の入室画面は開発中のホストから提供した。公開中の Plus Editor に対する試験と区別する。
 
 ### Named Functions 0.35.0・Structured Data 0.19.8・Table 0.0.6（2027年1月2日・日本時間）
 

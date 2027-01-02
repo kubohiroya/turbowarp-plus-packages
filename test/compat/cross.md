@@ -1,6 +1,8 @@
 # 公開版の横断試験
 
-[共通試験 #447](https://github.com/kubohiroya/turbowarp-plus-packages/issues/447) のうち、複数の拡張にまたがる次の4つの記録。npm に公開された版だけを使い、2027年1月2日（日本時間）に公開中の Plus Editor（サイト `2ee842c`）で確認した。
+現在の試験は Named Functions 0.36.2 を使う。以下の実行記録は 0.36.1 のもの。
+
+[共通試験 #447](https://github.com/kubohiroya/turbowarp-plus-packages/issues/447) のうち、複数の拡張にまたがる次の4つの記録。npm に公開された版だけを使い、2027年1月3日（日本時間）に公開中の Plus Editor（サイト `ff77528`）で確認した。
 
 | 試験 | 確かめること | 結果 |
 |---|---|---|
@@ -13,7 +15,7 @@
 
 ## 対象の版
 
-Named Values 0.11.4、Named Functions 0.35.0、Structured Data 0.19.8、Table 0.0.6、Data Observer 0.0.5、Events 0.0.3、Clones 0.0.4。Named Functions 0.33 以降で増えたブロック（繰り返しを抜ける、エラー、開始と待機）は、この試験では使っていない。Named Functions 0.31.2 と Structured Data 0.19.1、0.31.3 と 0.19.2 の組み合わせでは、Table 0.0.3 で A1 以外が合格した。
+Named Values 0.11.5、Named Functions 0.36.1、Structured Data 0.19.9、Table 0.0.6、Data Observer 0.0.5、Events 0.0.3、Clones 0.0.4。Named Functions 0.33 以降で増えたブロック（繰り返しを抜ける、エラー、開始と待機）は、この試験では使っていない。Named Functions 0.31.2 と Structured Data 0.19.1、0.31.3 と 0.19.2 の組み合わせでは、Table 0.0.3 で A1 以外が合格した。
 
 ## 確認手順
 

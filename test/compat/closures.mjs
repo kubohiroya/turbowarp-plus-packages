@@ -14,7 +14,7 @@ import {expected, functionId, ids, partNeeds, shop} from './closures-project.mjs
 const plusURL = process.env.PLUS_EDITOR_URL ?? 'https://kubohiroya.github.io/turbowarp-plus-editor/editor.html';
 const stockDir = process.env.STOCK_GUI_DIR;
 const packages = {nv: 'turbowarp-named-values', nf: 'turbowarp-named-functions', table: 'turbowarp-table', events: 'turbowarp-events'};
-const current = {nv: '0.11.4', nf: '0.35.0', table: '0.0.6', events: '0.0.3'};
+const current = {nv: '0.11.5', nf: '0.36.2', table: '0.0.6', events: '0.0.3'};
 const report = process.argv.includes('--report');
 for (const [key, version] of new URLSearchParams(process.env.VERSIONS ?? '')) {
   assert(key in current, 'Unknown package ' + key);
