@@ -1,0 +1,20 @@
+kind: concept
+alt:
+  en: TurboWarp Collections takes an array written as JSON text or a list, goes through, transforms, searches or compares its items, and reports a new array or one value
+  ja: TurboWarp Collections は JSON の文字で書いた配列やリストを受け取り、項目を順に処理・変換・検索・比較して、新しい配列や1つの値を返します。
+concept:
+  tagline:
+    en: Works on every item of an array.
+    ja: 配列の項目を、まとめて扱います。
+  leftLabel: { en: "INPUT", ja: "入力" }
+  left:
+    - { en: "JSON array", ja: "JSON の配列" }
+    - { en: "Scratch list", ja: "Scratch のリスト" }
+  core:
+    - { en: "Go through the items", ja: "1つずつ処理" }
+    - { en: "Transform with a function", ja: "関数で変換" }
+    - { en: "Search and compare", ja: "探す・比べる" }
+  rightLabel: { en: "OUTPUT", ja: "出力" }
+  right:
+    - { en: "New array", ja: "新しい配列" }
+    - { en: "One value", ja: "1つの値" }
