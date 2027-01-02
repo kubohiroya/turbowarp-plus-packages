@@ -23,7 +23,7 @@ node --import tsx test/compat/editor.mjs --published
 ```
 
 - Plus Editor・GUI・VM・Packager のリビジョン、Loader の固定版とビルドに記録された npm の integrity を照合する。
-- [公開カタログ](https://kubohiroya.github.io/turbowarp-plus-packages/extensions-v1.json) の6件から依存をたどり、Named Values 0.11.2、Structured Data 0.19.3、Named Functions 0.31.3、Named Data 0.10.1、YAML JSON 0.14.2、Document Data 0.10.5 を含む12件の配信 URL、版、SHA-256 を検証する。公開版が変わったら信頼できる配布元と変更内容を確認してから `release.mjs` の期待値を更新する。
+- [公開カタログ](https://kubohiroya.github.io/turbowarp-plus-packages/extensions-v1.json) の6件から依存をたどり、Named Values 0.11.2、Structured Data 0.19.4、Named Functions 0.31.3、Named Data 0.10.1、YAML JSON 0.14.2、Document Data 0.10.5 を含む12件の配信 URL、版、SHA-256 を検証する。公開版が変わったら信頼できる配布元と変更内容を確認してから `release.mjs` の期待値を更新する。
 - ヘッドレス Chromium でも公開カタログと jsDelivr から直接取得する。対象外の TurboWarp ギャラリーは空にする。6件の選択から6依存が自動追加され、保存した SB3 のコード・権限・ハッシュが一致することを確かめる。この一覧で共通作品を構成し、通常順と逆順について下記と同じ再読込・単一 HTML 試験を行う。
 
 ### 新規作品から全6拡張のブロックを置く（#429・#449・#453）
@@ -53,6 +53,15 @@ ROLLBACK_SITE_DIR=/path/to/previous/build node --import tsx test/compat/editor.m
 ```
 
 旧版のリビジョン、GUI、VM、Packager、Loader の版を照合する。旧版ではコンパイラーを有効にして、現行版と同じ作品の実行結果を検査する。Loader 0.23.0 で加わった `getById` の検査は 0.22.0 の場合だけ省略する。旧版での再保存は保証しない。
+
+### Named Functions 0.31.3・Structured Data 0.19.4・Table 0.0.4 での実行結果（2027年1月2日・日本時間）
+
+Plus Editor `762371c`（Loader 0.23.1、Workspace Hub 0.3.8）のローカルビルドで成功した。公開サイトも同じリビジョン。公開一覧は 2027-01-02 01:03:23 UTC 生成の57件で、SHA-256 は `0c5d6eedab325fcecfd5326bfa0c1574fbac5af1c607f80ec55d54047fa28886`。
+
+- 通常の `--published` は4回続けて成功した。`--palette` はスプライト117個とステージ1個の配置・再読込と変数の選び直しに成功した。
+- 直前の Plus Editor `91b36d3`（Workspace Hub 0.3.7）では、「ファイル」を押してもメニューが開かず、保存で止まることがあった。共有を始めてから編集の権利を得るまでの約10ミリ秒の入力を捨てていたためで、[Workspace Hub 0.3.8](https://github.com/kubohiroya/turbowarp-plus-editor-workspace-hub/pull/43) で直した。
+- 公開一覧が更新された直後は、配信元によって新旧の一覧が混ざる。その間に、版の照合の失敗が2回と、拡張の導入が30秒で終わらない失敗が1回あった。後者の原因は特定できていない。一覧が揃ってからは起きていない。
+- 直前のビルドで読み込む試験（`ROLLBACK_SITE_DIR`）は行っていない。
 
 ### Named Functions 0.31.0 での実行結果（2027年1月2日・日本時間）
 
