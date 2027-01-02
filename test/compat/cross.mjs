@@ -2,7 +2,7 @@
 import {isDeepStrictEqual} from 'node:util';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {mkdtemp, rm, writeFile} from 'node:fs/promises';
+import {mkdtemp, readFile, rm, writeFile} from 'node:fs/promises';
 import {createServer} from 'node:http';
 import {tmpdir} from 'node:os';
 import {resolve} from 'node:path';
@@ -13,14 +13,18 @@ const site = process.env.SITE ?? 'https://kubohiroya.github.io/turbowarp-plus-ed
 const packages = {nv: 'turbowarp-named-values', nf: 'turbowarp-named-functions', sd: 'structured-data', table: 'turbowarp-table',
   observer: 'turbowarp-data-observer', events: 'turbowarp-events', clones: 'turbowarp-clones'};
 /** What the tests are for. VERSIONS="table=0.0.4" takes another one. */
-const current = {nv: '0.11.2', nf: '0.31.3', sd: '0.19.3', table: '0.0.3', observer: '0.0.3', events: '0.0.2', clones: '0.0.3',
+const current = {nv: '0.11.2', nf: '0.31.3', sd: '0.19.3', table: '0.0.4', observer: '0.0.3', events: '0.0.2', clones: '0.0.3',
   ...Object.fromEntries(new URLSearchParams(process.env.VERSIONS ?? ''))};
+
+/** LOCAL="table=/path/to/turbowarp-table.js" takes a build that is not published. */
+const local = Object.fromEntries(new URLSearchParams(process.env.LOCAL ?? ''));
 
 const work = await mkdtemp(resolve(tmpdir(), 'cross-'));
 const bundles = new Map();
 function bundle(key, version) {
   const name = key + '-' + version;
   if (!bundles.has(name)) bundles.set(name, (async () => {
+    if (local[key] && version === current[key]) return readFile(local[key]);
     const pkg = packages[key] === 'structured-data' ? 'turbowarp-structured-data' : packages[key];
     const response = await fetch(`https://registry.npmjs.org/@kubohiroya%2f${pkg}/${version}`);
     if (!response.ok) throw new Error(name + ' ' + response.status);
@@ -128,7 +132,11 @@ async function a1(compiler) {
     };
     const hero = T.sprite('Hero');
     result.alone = await use(hero);
+    let shown;
+    vm.on('workspaceUpdate', ({xml}) => { shown = xml; });
     const copy = await added(() => vm.duplicateSprite(hero.id));
+    const own = Object.values(copy.variables).find(item => item.name === 'rows').id;
+    result.shown = {own: shown.includes(`{&quot;listId&quot;:&quot;${own}`), old: shown.includes('{&quot;listId&quot;:&quot;l-rows')};
     copy.sprite.name = 'Copy';
     result.copy = await use(copy);
     result['original beside the copy'] = await use(hero);
@@ -153,7 +161,7 @@ async function a1(compiler) {
     }
     return result;
   }, lists(asset)));
-  const {problems, ...uses} = found;
+  const {problems, shown, ...uses} = found;
   const owner = {alone: 'Hero', copy: 'Copy', 'original beside the copy': 'Hero', 'clone of the copy': 'Copy clone', import: 'Import',
     'original beside the import': 'Hero'};
   for (const [name, {sum, filter, write, changed}] of Object.entries(uses)) {
@@ -162,6 +170,7 @@ async function a1(compiler) {
     check(`A1 ${name}: reads and writes its own list`, {sum, filter, write, changed},
       {sum: ['30', ''], filter: ['[{"price":20}]', ''], write: ['120', ''], changed: [own]});
   }
+  check('A1 copy: the editor shows its own list in the blocks', shown, {own: true, old: false});
   check('A1 page errors', problems, []);
 }
 
@@ -339,7 +348,7 @@ const tests = {a1, a2, a3, a4}, chosen = process.argv.slice(2);
 try {
   const names = chosen.length ? chosen : Object.keys(tests);
   for (const name of names) if (!tests[name]) throw new Error('Unknown test ' + name);
-  console.log('Versions', JSON.stringify(current), 'site', (await (await fetch(site + 'build-info.json')).json()).siteRevision);
+  console.log('Versions', JSON.stringify({...current, ...local}), 'site', (await (await fetch(site + 'build-info.json')).json()).siteRevision);
   for (const compiler of [true, false]) {
     console.log('--- compiler', compiler);
     await Promise.all(names.map(name => tests[name](compiler)));
