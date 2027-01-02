@@ -8,7 +8,7 @@
 |---|---|
 | Named Values | 0.11.2 |
 | Named Functions | 0.31.3 |
-| Table | 0.0.3 |
+| Table | 0.0.4 |
 | Events | 0.0.2 |
 
 以前の 0.31.0 の検証に使ったのは当時公開中の Plus Editor（サイト `5146c3f`、GUI `5b86478`、VM `87679cf`、Loader 0.23.1）と、TurboWarp の GUI `1d25ab0` を手元でビルドしたもの。
