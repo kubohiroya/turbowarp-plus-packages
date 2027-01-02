@@ -1,6 +1,6 @@
 # 6拡張と Extension Loader の公開版・配布候補を検証する
 
-[Epic #442](https://github.com/kubohiroya/turbowarp-plus-packages/issues/442)・[共通試験 #447](https://github.com/kubohiroya/turbowarp-plus-packages/issues/447) の対象は Table・Chat が各 0.0.4、Data Observer・Chat UI・Clones が各 0.0.3、Events が 0.0.2、Extension Loader が 0.23.1。既存の作品で使う ID と opcode を維持する。
+[Epic #442](https://github.com/kubohiroya/turbowarp-plus-packages/issues/442)・[共通試験 #447](https://github.com/kubohiroya/turbowarp-plus-packages/issues/447) の対象は Table が 0.0.6、Data Observer・Chat が各 0.0.5、Chat UI・Clones が各 0.0.4、Events が 0.0.3、Extension Loader が 0.23.1。既存の作品で使う ID と opcode を維持する。
 
 | 拡張 | 保存用 ID | カタログで直接要求する拡張 | 非サンドボックス実行 |
 |---|---|---|---|
@@ -23,7 +23,7 @@ node --import tsx test/compat/editor.mjs --published
 ```
 
 - Plus Editor・GUI・VM・Packager のリビジョン、Loader の固定版とビルドに記録された npm の integrity を照合する。
-- [公開カタログ](https://kubohiroya.github.io/turbowarp-plus-packages/extensions-v1.json) の6件から依存をたどり、Named Values 0.11.2、Structured Data 0.19.4、Named Functions 0.31.3、Named Data 0.10.1、YAML JSON 0.14.2、Document Data 0.10.5 を含む12件の配信 URL、版、SHA-256 を検証する。公開版が変わったら信頼できる配布元と変更内容を確認してから `release.mjs` の期待値を更新する。
+- [公開カタログ](https://kubohiroya.github.io/turbowarp-plus-packages/extensions-v1.json) の6件から依存をたどり、Named Values 0.11.4、Structured Data 0.19.8、Named Functions 0.35.0、Named Data 0.10.1、YAML JSON 0.14.3、Document Data 0.10.6 を含む12件の配信 URL、版、SHA-256 を検証する。公開版が変わったら信頼できる配布元と変更内容を確認してから `release.mjs` の期待値を更新する。
 - ヘッドレス Chromium でも公開カタログと jsDelivr から直接取得する。対象外の TurboWarp ギャラリーは空にする。6件の選択から6依存が自動追加され、保存した SB3 のコード・権限・ハッシュが一致することを確かめる。この一覧で共通作品を構成し、通常順と逆順について下記と同じ再読込・単一 HTML 試験を行う。
 
 ### 新規作品から全6拡張のブロックを置く（#429・#449・#453）
@@ -53,6 +53,10 @@ ROLLBACK_SITE_DIR=/path/to/previous/build node --import tsx test/compat/editor.m
 ```
 
 旧版のリビジョン、GUI、VM、Packager、Loader の版を照合する。旧版ではコンパイラーを有効にして、現行版と同じ作品の実行結果を検査する。Loader 0.23.0 で加わった `getById` の検査は 0.22.0 の場合だけ省略する。旧版での再保存は保証しない。
+
+### Named Functions 0.35.0・Structured Data 0.19.8・Table 0.0.6（2027年1月2日・日本時間）
+
+公開カタログから依存をたどった12件の版・配信 URL・SHA-256 の一致だけを確かめた。公開一覧は 2027-01-02 11:29:51 UTC 生成で、SHA-256 は `813891c86a6b41e9413863b4d36ae972b70c19b2505a415e3eed8d4b226e6497`。画面から導入する試験（`--published`、`--palette`）は、この版ではまだ行っていない。
 
 ### Named Functions 0.31.3・Structured Data 0.19.4・Table 0.0.4 での実行結果（2027年1月2日・日本時間）
 

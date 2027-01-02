@@ -6,12 +6,14 @@
 
 | 拡張 | 版 |
 |---|---|
-| Named Values | 0.11.2 |
-| Named Functions | 0.31.3 |
-| Table | 0.0.4 |
-| Events | 0.0.2 |
+| Named Values | 0.11.4 |
+| Named Functions | 0.35.0 |
+| Table | 0.0.6 |
+| Events | 0.0.3 |
 
-2027年1月2日（日本時間）に、この版と公開中の Plus Editor（サイト `91b36d3`）、TurboWarp の GUI `1d25ab0` で、下の3つの手順がすべて成功した。
+2027年1月2日（日本時間）に、この版と公開中の Plus Editor（サイト `2ee842c`）で、下の3つの手順がすべて成功した。TurboWarp の GUI では、この版をまだ試していない。
+
+その前の Named Values 0.11.2、Named Functions 0.31.3、Table 0.0.4、Events 0.0.2 では、Plus Editor（サイト `91b36d3`）と TurboWarp の GUI `1d25ab0` の両方で成功した。
 
 以前の 0.31.0 の検証に使ったのは当時公開中の Plus Editor（サイト `5146c3f`、GUI `5b86478`、VM `87679cf`、Loader 0.23.1）と、TurboWarp の GUI `1d25ab0` を手元でビルドしたもの。
 

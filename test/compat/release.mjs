@@ -93,18 +93,18 @@ export async function publishedCatalog() {
   assert.equal(catalog.schemaVersion, 1);
   console.log('Published catalog', catalog.generatedAt, createHash('sha256').update(data).digest('hex'));
   const pins = new Map([
-    [candidates.get('events'), ['events', '0.0.2']],
-    [candidates.get('clones'), ['clones', '0.0.3']],
-    [candidates.get('table'), ['table', '0.0.4']],
-    [candidates.get('data-observer'), ['data-observer', '0.0.3']],
-    [candidates.get('chat-ui'), ['chat-ui', '0.0.3']],
-    [candidates.get('chat'), ['chat', '0.0.4']],
-    ['kubohiroyanamedvalues', ['named-values', '0.11.2']],
-    ['kubohiroyanamedfunctions', ['named-functions', '0.31.3']],
-    ['kubohiroyastructureddata', ['structured-data', '0.19.4', 'structured-data']],
+    [candidates.get('events'), ['events', '0.0.3']],
+    [candidates.get('clones'), ['clones', '0.0.4']],
+    [candidates.get('table'), ['table', '0.0.6']],
+    [candidates.get('data-observer'), ['data-observer', '0.0.5']],
+    [candidates.get('chat-ui'), ['chat-ui', '0.0.4']],
+    [candidates.get('chat'), ['chat', '0.0.5']],
+    ['kubohiroyanamedvalues', ['named-values', '0.11.4']],
+    ['kubohiroyanamedfunctions', ['named-functions', '0.35.0']],
+    ['kubohiroyastructureddata', ['structured-data', '0.19.8', 'structured-data']],
     ['kubohiroyanameddata', ['named-data', '0.10.1', 'named-data']],
-    ['kubohiroyayamljson', ['yaml-json', '0.14.2']],
-    ['kubohiroyadocumentdata', ['document-data', '0.10.5', 'document-data']]
+    ['kubohiroyayamljson', ['yaml-json', '0.14.3']],
+    ['kubohiroyadocumentdata', ['document-data', '0.10.6', 'document-data']]
   ]);
   const verified = await verifiedBundles(catalog, new Set(candidates.values()), (id, entry) => {
     assert(pins.has(id), 'Unexpected dependency ' + id);

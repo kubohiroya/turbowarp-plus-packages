@@ -1,6 +1,6 @@
 # 公開版の横断試験
 
-[共通試験 #447](https://github.com/kubohiroya/turbowarp-plus-packages/issues/447) のうち、複数の拡張にまたがる次の4つの記録。npm に公開された版だけを使い、2027年1月2日（日本時間）に公開中の Plus Editor（サイト `91b36d3`）で確認した。
+[共通試験 #447](https://github.com/kubohiroya/turbowarp-plus-packages/issues/447) のうち、複数の拡張にまたがる次の4つの記録。npm に公開された版だけを使い、2027年1月2日（日本時間）に公開中の Plus Editor（サイト `2ee842c`）で確認した。
 
 | 試験 | 確かめること | 結果 |
 |---|---|---|
@@ -13,7 +13,7 @@
 
 ## 対象の版
 
-Named Values 0.11.2、Named Functions 0.31.3、Structured Data 0.19.4、Table 0.0.4、Data Observer 0.0.3、Events 0.0.2、Clones 0.0.3。Named Functions 0.31.2 と Structured Data 0.19.1、0.31.3 と 0.19.2 の組み合わせでは、Table 0.0.3 で A1 以外が合格した。
+Named Values 0.11.4、Named Functions 0.35.0、Structured Data 0.19.8、Table 0.0.6、Data Observer 0.0.5、Events 0.0.3、Clones 0.0.4。Named Functions 0.33 以降で増えたブロック（繰り返しを抜ける、エラー、開始と待機）は、この試験では使っていない。Named Functions 0.31.2 と Structured Data 0.19.1、0.31.3 と 0.19.2 の組み合わせでは、Table 0.0.3 で A1 以外が合格した。
 
 ## 確認手順
 
@@ -25,6 +25,8 @@ node test/compat/cross.mjs a1 a3      # 選んだ試験だけ
 VERSIONS="table=0.0.3" node test/compat/cross.mjs a1
 LOCAL="table=/path/to/turbowarp-table/dist/turbowarp-table.js" node test/compat/cross.mjs  # 公開前のビルド
 ```
+
+Chromium 161 は、公開サイトから `localhost` を読むときに許可を求める。試験はこの許可を、調べるサイトに限って与える。
 
 `CHROMIUM_PATH` でブラウザー、`SITE` で調べる Plus Editor の場所を変えられる。作品は `cross-project.mjs` が組み立てる。
 
