@@ -6,6 +6,8 @@
 
 実行できるサンプル: [配信方式と全機能拡張のデモ計画一覧](docs/sample-projects/plan.ja.md)。
 
+講座の台詞: [プラとモコの人物設定と口調](docs/pura-moko-characters.ja.md)。
+
 Editor向け: [機能拡張メタデータJSONと依存関係の契約](docs/editor-extension-catalog.md)。
 
 データ・ドキュメント: [内部構造の投影と、反復・ASTの組み合わせ方（設計案）](docs/data-projection.ja.md)。
